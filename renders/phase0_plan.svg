@@ -1,0 +1,391 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="2000" viewBox="0 0 2000 2000">
+<defs>
+        <style>
+          .title { font: 700 28px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #0f172a; }
+          .subtitle { font: 400 15px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #475569; }
+          .panel-title { font: 700 17px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #0f172a; }
+          .grid-lbl { font: 500 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #64748b; }
+          .struct-lbl { font: 600 11px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #0f172a; text-anchor: middle; }
+          .elev-lbl { font: 600 12px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #0f172a; text-anchor: middle; }
+          .cam-lbl { font: 700 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+          .legend-hd { font: 700 14px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #0f172a; }
+          .legend-txt { font: 400 13px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #334155; }
+          .mono { font: 500 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+        </style>
+        <marker id="arrow-path" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+        </marker>
+        </defs>
+<rect x="0" y="0" width="2000" height="2000" fill="#f8fafc"/>
+<text x="40" y="48" class="title">PHASE 0 MASTERPLAN — GOTHIC HILLTOP CASTLE CAMPUS (1:1 UNREAL ENGINE 5 SCALE)</text>
+<text x="40" y="74" class="subtitle">Generated directly from specs/masterplan.json  |  Blender 5.2.1 LTS (Apple M3 Pro Metal)  |  1 unit = 1m = 100 UE cm  |  Datum Z=0m: Sunken Lawn</text>
+<rect x="40" y="100" width="1180" height="1220" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="60" y="130" class="panel-title">TOP-DOWN CAMPUS PLAN (NORTH = +Y, 20m METRIC GRID)</text>
+<line x1="239.4" y1="1278.0" x2="239.4" y2="148.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="239.4" y="1293.0" class="grid-lbl" text-anchor="middle">-100m</text>
+<line x1="320.1" y1="1278.0" x2="320.1" y2="148.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="320.1" y="1293.0" class="grid-lbl" text-anchor="middle">-80m</text>
+<line x1="400.9" y1="1278.0" x2="400.9" y2="148.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="400.9" y="1293.0" class="grid-lbl" text-anchor="middle">-60m</text>
+<line x1="481.6" y1="1278.0" x2="481.6" y2="148.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="481.6" y="1293.0" class="grid-lbl" text-anchor="middle">-40m</text>
+<line x1="562.3" y1="1278.0" x2="562.3" y2="148.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="562.3" y="1293.0" class="grid-lbl" text-anchor="middle">-20m</text>
+<line x1="643.0" y1="1278.0" x2="643.0" y2="148.0" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="643.0" y="1293.0" class="grid-lbl" text-anchor="middle">0m</text>
+<line x1="723.7" y1="1278.0" x2="723.7" y2="148.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="723.7" y="1293.0" class="grid-lbl" text-anchor="middle">20m</text>
+<line x1="804.4" y1="1278.0" x2="804.4" y2="148.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="804.4" y="1293.0" class="grid-lbl" text-anchor="middle">40m</text>
+<line x1="885.1" y1="1278.0" x2="885.1" y2="148.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="885.1" y="1293.0" class="grid-lbl" text-anchor="middle">60m</text>
+<line x1="965.9" y1="1278.0" x2="965.9" y2="148.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="965.9" y="1293.0" class="grid-lbl" text-anchor="middle">80m</text>
+<line x1="1046.6" y1="1278.0" x2="1046.6" y2="148.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="1046.6" y="1293.0" class="grid-lbl" text-anchor="middle">100m</text>
+<line x1="231.4" y1="1229.6" x2="1054.6" y2="1229.6" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="225.4" y="1233.6" class="grid-lbl" text-anchor="end">-140m</text>
+<line x1="231.4" y1="1148.9" x2="1054.6" y2="1148.9" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="225.4" y="1152.9" class="grid-lbl" text-anchor="end">-120m</text>
+<line x1="231.4" y1="1068.1" x2="1054.6" y2="1068.1" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="225.4" y="1072.1" class="grid-lbl" text-anchor="end">-100m</text>
+<line x1="231.4" y1="987.4" x2="1054.6" y2="987.4" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="225.4" y="991.4" class="grid-lbl" text-anchor="end">-80m</text>
+<line x1="231.4" y1="906.7" x2="1054.6" y2="906.7" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="225.4" y="910.7" class="grid-lbl" text-anchor="end">-60m</text>
+<line x1="231.4" y1="826.0" x2="1054.6" y2="826.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="225.4" y="830.0" class="grid-lbl" text-anchor="end">-40m</text>
+<line x1="231.4" y1="745.3" x2="1054.6" y2="745.3" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="225.4" y="749.3" class="grid-lbl" text-anchor="end">-20m</text>
+<line x1="231.4" y1="664.6" x2="1054.6" y2="664.6" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="225.4" y="668.6" class="grid-lbl" text-anchor="end">0m</text>
+<line x1="231.4" y1="583.9" x2="1054.6" y2="583.9" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="225.4" y="587.9" class="grid-lbl" text-anchor="end">20m</text>
+<line x1="231.4" y1="503.1" x2="1054.6" y2="503.1" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="225.4" y="507.1" class="grid-lbl" text-anchor="end">40m</text>
+<line x1="231.4" y1="422.4" x2="1054.6" y2="422.4" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="225.4" y="426.4" class="grid-lbl" text-anchor="end">60m</text>
+<line x1="231.4" y1="341.7" x2="1054.6" y2="341.7" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="225.4" y="345.7" class="grid-lbl" text-anchor="end">80m</text>
+<line x1="231.4" y1="261.0" x2="1054.6" y2="261.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="225.4" y="265.0" class="grid-lbl" text-anchor="end">100m</text>
+<line x1="231.4" y1="180.3" x2="1054.6" y2="180.3" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="225.4" y="184.3" class="grid-lbl" text-anchor="end">120m</text>
+<rect x="497.7" y="1011.6" width="290.6" height="201.8" rx="8" fill="#f0fdf4" fill-opacity="0.28" stroke="#cbd5e1" stroke-dasharray="5,4" stroke-width="0.9"/>
+<rect x="538.1" y="890.6" width="209.9" height="40.4" rx="8" fill="#ecfccb" fill-opacity="0.28" stroke="#cbd5e1" stroke-dasharray="5,4" stroke-width="0.9"/>
+<rect x="546.1" y="858.3" width="137.2" height="48.4" rx="8" fill="#fef9c3" fill-opacity="0.28" stroke="#cbd5e1" stroke-dasharray="5,4" stroke-width="0.9"/>
+<rect x="699.5" y="801.8" width="121.1" height="72.6" rx="8" fill="#ffedd5" fill-opacity="0.28" stroke="#cbd5e1" stroke-dasharray="5,4" stroke-width="0.9"/>
+<rect x="312.1" y="729.1" width="290.6" height="88.8" rx="8" fill="#fef3c7" fill-opacity="0.28" stroke="#cbd5e1" stroke-dasharray="5,4" stroke-width="0.9"/>
+<rect x="287.9" y="462.8" width="718.4" height="282.5" rx="8" fill="#f1f5f9" fill-opacity="0.28" stroke="#cbd5e1" stroke-dasharray="5,4" stroke-width="0.9"/>
+<rect x="408.9" y="269.1" width="306.7" height="209.9" rx="8" fill="#fae8ff" fill-opacity="0.28" stroke="#cbd5e1" stroke-dasharray="5,4" stroke-width="0.9"/>
+<rect x="312.1" y="591.9" width="282.5" height="226.0" rx="8" fill="#fef3c7" fill-opacity="0.28" stroke="#d97706" stroke-width="2.6"/>
+<text x="588.6" y="605.9" class="grid-lbl" text-anchor="end" style="fill:#d97706;font-weight:700">Z01 (Z=44m)</text>
+<rect x="380.7" y="648.4" width="137.2" height="64.6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="449.3" y="678.2" class="struct-lbl">Great Hall</text>
+<text x="449.3" y="690.7" class="struct-lbl">(6 bays, 44–80m)</text>
+<rect x="517.9" y="616.1" width="64.6" height="64.6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="550.2" y="645.9" class="struct-lbl">Machicolated</text>
+<text x="550.2" y="658.4" class="struct-lbl">Keep (76m)</text>
+<rect x="404.9" y="604.0" width="121.1" height="24.2" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="465.4" y="619.6" class="struct-lbl">Skylit Corridor</text>
+<rect x="324.2" y="729.1" width="96.9" height="72.6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="372.6" y="763.0" class="struct-lbl">Formal</text>
+<text x="372.6" y="775.5" class="struct-lbl">Gardens</text>
+<circle cx="364.5" cy="801.8" r="15.3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="364.5" y="799.3" class="struct-lbl">Hollow</text>
+<text x="364.5" y="811.8" class="struct-lbl">Turret</text>
+<rect x="488.8" y="733.2" width="17.8" height="28.2" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="489.7" y="752.8" class="struct-lbl">Stairs</text>
+<rect x="519.9" y="755.4" width="36.3" height="36.3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="538.1" y="771.0" class="struct-lbl">Lion</text>
+<text x="538.1" y="783.5" class="struct-lbl">Bastion</text>
+<circle cx="562.3" cy="717.0" r="12.9" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="562.3" y="714.5" class="struct-lbl">Ivy</text>
+<text x="562.3" y="727.0" class="struct-lbl">Turret</text>
+<rect x="566.3" y="737.2" width="24.2" height="24.2" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="584.4" y="766.8" class="struct-lbl">Wisteria</text>
+<text x="584.4" y="779.3" class="struct-lbl">Gate</text>
+<rect x="481.6" y="801.8" width="355.1" height="411.6" rx="8" fill="#dcfce7" fill-opacity="0.28" stroke="#15803d" stroke-width="1.6" stroke-dasharray="8,4"/>
+<text x="830.7" y="815.8" class="grid-lbl" text-anchor="end" style="fill:#15803d;font-weight:700">Z02 (Z=0m)</text>
+<rect x="546.1" y="1035.9" width="193.7" height="129.1" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="643.0" y="1097.9" class="struct-lbl">Sunken Lawn Court</text>
+<text x="643.0" y="1110.4" class="struct-lbl">48×32m (Z=0m, 24 figures)</text>
+<rect x="687.4" y="922.9" width="24.2" height="109.0" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="699.5" y="968.8" class="struct-lbl">Grand</text>
+<text x="699.5" y="981.3" class="struct-lbl">Staircase</text>
+<text x="699.5" y="993.8" class="struct-lbl">(0→14m)</text>
+<rect x="578.4" y="896.6" width="129.1" height="20.2" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="643.0" y="928.2" class="struct-lbl">Crag Retaining Arcade (14→24m)</text>
+<circle cx="586.5" cy="890.6" r="11.3" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="552.5" y="880.1" class="struct-lbl">Watch</text>
+<text x="552.5" y="892.6" class="struct-lbl">Pavilion</text>
+<rect x="719.7" y="822.0" width="40.4" height="40.4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="735.9" y="855.6" class="struct-lbl">Hillside</text>
+<text x="735.9" y="868.1" class="struct-lbl">Gate</text>
+<circle cx="788.3" cy="834.1" r="22.2" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="792.3" y="831.6" class="struct-lbl">Drum</text>
+<text x="792.3" y="844.1" class="struct-lbl">Bastion</text>
+<rect x="586.5" y="559.6" width="411.6" height="201.8" rx="8" fill="#dbeafe" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="8,4"/>
+<text x="992.1" y="573.6" class="grid-lbl" text-anchor="end" style="fill:#1d4ed8;font-weight:700">Z03 (Z=44m)</text>
+<circle cx="634.9" cy="640.4" r="30.3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="624.9" y="637.9" class="struct-lbl">Round Grand</text>
+<text x="624.9" y="650.4" class="struct-lbl">Tower (96m)</text>
+<rect x="657.1" y="619.8" width="48.4" height="16.9" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="681.3" y="653.8" class="struct-lbl">Skybridge</text>
+<text x="681.3" y="666.2" class="struct-lbl">(72m)</text>
+<circle cx="727.8" cy="616.1" r="26.2" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="735.8" y="599.6" class="struct-lbl">Astronomy</text>
+<text x="735.8" y="612.1" class="struct-lbl">Tower (104m)</text>
+<rect x="785.1" y="701.7" width="38.7" height="38.7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="804.4" y="718.6" class="struct-lbl">Clock/Bell</text>
+<text x="804.4" y="731.1" class="struct-lbl">Tower (92m)</text>
+<rect x="747.9" y="660.5" width="145.3" height="40.4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="820.6" y="684.2" class="struct-lbl">Arched Gallery Wing (62m)</text>
+<rect x="893.2" y="644.4" width="96.9" height="56.5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="941.6" y="670.1" class="struct-lbl">East Gothic</text>
+<text x="941.6" y="682.6" class="struct-lbl">Wing (74m)</text>
+<rect x="287.9" y="454.7" width="217.9" height="153.4" rx="8" fill="#ede9fe" fill-opacity="0.28" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="8,4"/>
+<text x="499.8" y="468.7" class="grid-lbl" text-anchor="end" style="fill:#7c3aed;font-weight:700">Z04 (Z=44m)</text>
+<path d="M 294.2,539.0 L 296.9,545.9 L 300.2,552.5 L 303.9,558.9 L 308.0,565.0 L 312.6,570.8 L 317.5,576.3 L 322.8,581.4 L 328.5,586.1 L 334.5,590.4 L 340.8,594.3 L 347.3,597.7 L 354.0,600.7 L 361.0,603.1 L 368.1,605.1 L 375.3,606.6 L 382.6,607.6 L 390.0,608.0 L 397.4,608.0 L 404.7,607.4 L 412.0,606.3 L 419.2,604.7 L 426.3,602.6 L 433.2,600.0 L 439.9,596.9 L 446.3,593.4 L 452.6,589.4 L 458.5,585.0 L 464.0,580.2 L 469.3,575.0 L 474.1,569.4 L 478.6,563.5 L 482.6,557.4 L 486.2,550.9 L 489.3,544.2 L 492.0,537.4 L 494.1,530.3 L 461.0,521.4 L 459.6,526.2 L 457.8,530.8 L 455.7,535.3 L 453.3,539.6 L 450.5,543.8 L 447.5,547.7 L 444.3,551.5 L 440.8,555.0 L 437.0,558.2 L 433.0,561.2 L 428.8,563.9 L 424.5,566.3 L 420.0,568.3 L 415.3,570.1 L 410.6,571.5 L 405.7,572.6 L 400.8,573.3 L 395.9,573.7 L 390.9,573.7 L 385.9,573.4 L 381.0,572.8 L 376.2,571.8 L 371.4,570.4 L 366.7,568.8 L 362.2,566.8 L 357.8,564.5 L 353.5,561.9 L 349.5,559.0 L 345.7,555.8 L 342.1,552.4 L 338.8,548.7 L 335.7,544.8 L 332.9,540.7 L 330.5,536.4 L 328.3,531.9 L 326.4,527.3 Z" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="396.6" y="564.3" class="struct-lbl">Curved Library Rotunda</text>
+<text x="396.6" y="576.8" class="struct-lbl">(3-Story Loggia, 68m)</text>
+<rect x="400.9" y="277.1" width="282.5" height="201.8" rx="8" fill="#ffe4e6" fill-opacity="0.28" stroke="#be123c" stroke-width="1.6" stroke-dasharray="8,4"/>
+<text x="677.4" y="291.1" class="grid-lbl" text-anchor="end" style="fill:#be123c;font-weight:700">Z05 (Z=48m)</text>
+<circle cx="586.5" cy="406.3" r="36.3" fill="#ffe4e6" stroke="#be123c" stroke-width="2"/>
+<text x="586.5" y="403.8" class="struct-lbl">Conical Citadel</text>
+<text x="586.5" y="416.3" class="struct-lbl">Keep (108m)</text>
+<rect x="473.5" y="402.2" width="80.7" height="56.5" fill="#ffe4e6" stroke="#be123c" stroke-width="2"/>
+<text x="513.9" y="428.0" class="struct-lbl">Rose-Window</text>
+<text x="513.9" y="440.5" class="struct-lbl">Hall (76m)</text>
+<circle cx="465.4" cy="365.9" r="26.2" fill="#ffe4e6" stroke="#be123c" stroke-width="2"/>
+<text x="465.4" y="363.4" class="struct-lbl">Domed</text>
+<text x="465.4" y="375.9" class="struct-lbl">Chapel</text>
+<rect x="408.9" y="386.1" width="32.3" height="56.5" fill="#ffe4e6" stroke="#be123c" stroke-width="2"/>
+<text x="425.1" y="411.9" class="struct-lbl">Citadel</text>
+<text x="425.1" y="424.4" class="struct-lbl">Arch</text>
+<rect x="683.4" y="365.9" width="314.8" height="250.2" rx="8" fill="#e2e8f0" fill-opacity="0.28" stroke="#475569" stroke-width="1.6" stroke-dasharray="8,4"/>
+<text x="992.1" y="379.9" class="grid-lbl" text-anchor="end" style="fill:#475569;font-weight:700">Z06 (Z=44m)</text>
+<rect x="780.2" y="478.9" width="161.4" height="129.1" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+<text x="860.9" y="541.0" class="struct-lbl">East Cloister Quad</text>
+<text x="860.9" y="553.5" class="struct-lbl">(Inferred, 61m)</text>
+<polyline points="643.0,398.2 812.5,398.2 957.8,470.9 982.0,624.2" fill="none" stroke="#475569" stroke-width="8.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="745.8" y="391.7" class="struct-lbl">North Curtain Wall (Inferred, 2m thick)</text>
+<polyline points="643.0,1100.4 699.5,1031.8 699.5,922.9 643.0,902.7 598.6,886.5 675.3,862.3 739.9,842.1 659.1,801.8 578.4,749.3 505.8,761.4 497.7,727.1 360.5,680.7" fill="none" stroke="#059669" stroke-width="3.2" stroke-dasharray="8,5" marker-end="url(#arrow-path)"/>
+<circle cx="643.0" cy="1100.4" r="4.2" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+<text x="601.0" y="1084.4" class="grid-lbl" style="fill:#047857;font-weight:700">Z=0m</text>
+<circle cx="699.5" cy="1031.8" r="4.2" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="699.5" cy="922.9" r="4.2" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="643.0" cy="902.7" r="4.2" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="598.6" cy="886.5" r="4.2" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="675.3" cy="862.3" r="4.2" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="739.9" cy="842.1" r="4.2" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+<text x="749.9" y="828.1" class="grid-lbl" style="fill:#047857;font-weight:700">Z=30m</text>
+<circle cx="659.1" cy="801.8" r="4.2" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="578.4" cy="749.3" r="4.2" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+<text x="590.4" y="737.3" class="grid-lbl" style="fill:#047857;font-weight:700">Z=40.6m</text>
+<circle cx="505.8" cy="761.4" r="4.2" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="497.7" cy="727.1" r="4.2" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="360.5" cy="680.7" r="4.2" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+<text x="314.5" y="668.7" class="grid-lbl" style="fill:#047857;font-weight:700">Z=44m</text>
+<polygon points="380.7,674.7 386.7,680.7 380.7,686.7 374.7,680.7" fill="#06b6d4" stroke="#0e7490" stroke-width="1.5"/>
+<polygon points="493.7,707.0 499.7,713.0 493.7,719.0 487.7,713.0" fill="#06b6d4" stroke="#0e7490" stroke-width="1.5"/>
+<polygon points="517.9,674.7 523.9,680.7 517.9,686.7 511.9,680.7" fill="#06b6d4" stroke="#0e7490" stroke-width="1.5"/>
+<polygon points="578.4,743.3 584.4,749.3 578.4,755.3 572.4,749.3" fill="#06b6d4" stroke="#0e7490" stroke-width="1.5"/>
+<polygon points="538.1,749.4 544.1,755.4 538.1,761.4 532.1,755.4" fill="#06b6d4" stroke="#0e7490" stroke-width="1.5"/>
+<polygon points="739.9,856.3 745.9,862.3 739.9,868.3 733.9,862.3" fill="#06b6d4" stroke="#0e7490" stroke-width="1.5"/>
+<polygon points="634.9,664.6 640.9,670.6 634.9,676.6 628.9,670.6" fill="#06b6d4" stroke="#0e7490" stroke-width="1.5"/>
+<polygon points="425.1,573.8 431.1,579.8 425.1,585.8 419.1,579.8" fill="#06b6d4" stroke="#0e7490" stroke-width="1.5"/>
+<polygon points="550.2,400.3 556.2,406.3 550.2,412.3 544.2,406.3" fill="#06b6d4" stroke="#0e7490" stroke-width="1.5"/>
+<polygon points="304.0,874.4 342.7,745.1 421.7,808.3" fill="#d97706" fill-opacity="0.14" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="304.0" cy="874.4" r="7" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+<text x="316.0" y="892.4" class="cam-lbl" style="fill:#d97706">CAM_REF_ABOVE (Z=78m)</text>
+<polygon points="651.1,1237.6 602.4,1111.7 703.5,1113.2" fill="#15803d" fill-opacity="0.14" stroke="#15803d" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="651.1" cy="1237.6" r="7" fill="#15803d" stroke="#ffffff" stroke-width="2"/>
+<text x="541.1" y="1259.6" class="cam-lbl" style="fill:#15803d">CAM_REF_BELOW (Z=2.2m)</text>
+<polygon points="328.2,196.4 452.5,249.2 381.0,320.7" fill="#be123c" fill-opacity="0.14" stroke="#be123c" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="328.2" cy="196.4" r="7" fill="#be123c" stroke="#ffffff" stroke-width="2"/>
+<text x="342.2" y="200.4" class="cam-lbl" style="fill:#be123c">CAM_REF_NIGHT (Z=52m)</text>
+<circle cx="1160" cy="178" r="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+<polygon points="1160,158 1167,178 1160,173 1153,178" fill="#0f172a"/>
+<text x="1160" y="148" class="cam-lbl" text-anchor="middle">N (+Y)</text>
+<rect x="990.2" y="248.0" width="201.8" height="8" fill="#0f172a"/>
+<rect x="1091.1" y="248.0" width="100.9" height="8" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+<text x="990.2" y="243.0" class="grid-lbl">0m</text>
+<text x="1091.1" y="243.0" class="grid-lbl" text-anchor="middle">25m</text>
+<text x="1192.0" y="243.0" class="grid-lbl" text-anchor="end">50m</text>
+<text x="1091.1" y="270.0" class="grid-lbl" text-anchor="middle">Scale (5,000 UE cm)</text>
+<rect x="1245" y="100" width="715" height="1220" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="1267" y="132" class="panel-title">ZONE OWNERSHIP &amp; INCREMENTAL BUILD ORDER</text>
+<rect x="1267" y="153" width="18" height="18" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="1295" y="166" class="legend-hd">Z01_GreatHall_Courtyards  —  Hero #1 (above.png)</text>
+<text x="1295" y="184" class="legend-txt">Great Hall, Formal Gardens &amp; Courtyard Gate</text>
+<text x="1295" y="201" class="grid-lbl">Plateau Z=44m  |  LOD0 ≤ 450,000 tris  |  Instancing ≥ 3.5×</text>
+<rect x="1267" y="217" width="18" height="18" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="1295" y="230" class="legend-hd">Z02_SunkenLawn_CragAscent  —  M2 (below.png)</text>
+<text x="1295" y="248" class="legend-txt">Sunken Lawn, Grand Staircase &amp; Hillside Ascent</text>
+<text x="1295" y="265" class="grid-lbl">Plateau Z=0m  |  LOD0 ≤ 300,000 tris  |  Instancing ≥ 3.0×</text>
+<rect x="1267" y="281" width="18" height="18" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="1295" y="294" class="legend-hd">Z03_TwinTowers_BellTower_Skyline  —  M3 (below.png)</text>
+<text x="1295" y="312" class="legend-txt">Twin Bridged Towers, Bell Tower &amp; South Gallery</text>
+<text x="1295" y="329" class="grid-lbl">Plateau Z=44m  |  LOD0 ≤ 400,000 tris  |  Instancing ≥ 4.0×</text>
+<rect x="1267" y="345" width="18" height="18" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="1295" y="358" class="legend-hd">Z04_CurvedRotunda_NorthWing  —  M4 (above.png)</text>
+<text x="1295" y="376" class="legend-txt">Curved Multi-Story Library Rotunda</text>
+<text x="1295" y="393" class="grid-lbl">Plateau Z=44m  |  LOD0 ≤ 280,000 tris  |  Instancing ≥ 4.0×</text>
+<rect x="1267" y="409" width="18" height="18" rx="4" fill="#ffe4e6" stroke="#be123c" stroke-width="2"/>
+<text x="1295" y="422" class="legend-hd">Z05_NightCitadel_Keep  —  M5 (night.png)</text>
+<text x="1295" y="440" class="legend-txt">NW Conical Citadel Keep, Rose-Window Hall &amp; Domed Chapel</text>
+<text x="1295" y="457" class="grid-lbl">Plateau Z=48m  |  LOD0 ≤ 380,000 tris  |  Instancing ≥ 3.5×</text>
+<rect x="1267" y="473" width="18" height="18" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+<text x="1295" y="486" class="legend-hd">Z06_EastWings_Perimeter  —  M6 (inferred)</text>
+<text x="1295" y="504" class="legend-txt">Inferred East Cloister, North Curtain Wall &amp; Postern Gate</text>
+<text x="1295" y="521" class="grid-lbl">Plateau Z=44m  |  LOD0 ≤ 220,000 tris  |  Instancing ≥ 4.5×</text>
+<line x1="1265" y1="548" x2="1940" y2="548" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="1267" y="570" class="panel-title">MAP SYMBOLS &amp; RECONCILIATION</text>
+<line x1="1269" y1="594" x2="1309" y2="594" stroke="#059669" stroke-width="3.2" stroke-dasharray="6,4"/>
+<text x="1319" y="598" class="legend-txt">1:1 Playable Walkthrough (Lawn 0m → Gate 30m → Great Hall 44m)</text>
+<polygon points="1289,616 1295,622 1289,628 1283,622" fill="#06b6d4" stroke="#0e7490" stroke-width="1.5"/>
+<text x="1319" y="626" class="legend-txt">Reserved Portal / Interior Sockets (9 watertight openings)</text>
+<circle cx="1289" cy="650" r="6" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1319" y="654" class="legend-txt">Locked Reference QA Cameras (above / below / night)</text>
+<rect x="1267" y="680" width="671" height="248" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+<text x="1283" y="704" class="legend-hd">KEY REFERENCE RECONCILIATIONS (LOCKED)</text>
+<text x="1283" y="728.0" class="mono">R1  Night Plate (night.png) → Placed on NW high crag (Z05, Z=48m)</text>
+<text x="1283" y="746.5" class="mono">    so CAM_REF_NIGHT frames Conical Keep + Rose Hall + Domed Chapel</text>
+<text x="1283" y="765.0" class="mono">    with Z03 Astronomy Tower behind it — zero conflict with above/below.</text>
+<text x="1283" y="783.5" class="mono">R2  Unified Limestone Albedo → Single warm buff/honey stone palette;</text>
+<text x="1283" y="802.0" class="mono">    color differences come from calibrated 3-mood lighting rigs.</text>
+<text x="1283" y="820.5" class="mono">R3  Great Hall Anchor → West-SW plateau (Z01, Z=44m) matching both</text>
+<text x="1283" y="839.0" class="mono">    below.png upper-left silhouette and above.png SSW aerial angle.</text>
+<text x="1283" y="857.5" class="mono">R4  Inferred Climb-Way → Vaulted ramp behind Hillside Gatehouse</text>
+<text x="1283" y="876.0" class="mono">    (Z=30m → 40.6m) emerging through Wisteria Gateway to Great Hall.</text>
+<text x="1283" y="894.5" class="mono">R5  360° Watertight Enclosure → Inferred East Cloister + 2m North</text>
+<text x="1283" y="913.0" class="mono">    Curtain Wall (Z06) so there are zero flat movie-set backs.</text>
+<rect x="1267" y="948" width="671" height="284" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="1283" y="974" class="legend-hd">UNREAL ENGINE 5 &amp; BLENDER 5.2.1 CONTRACT</text>
+<text x="1283" y="998.0" class="mono">• Units / Scale:  1 Blender unit = 1.0m = 100 UE cm (scale 1,1,1)</text>
+<text x="1283" y="1016.5" class="mono">• Human Capsule:  1.80m H × 0.34m R | Doors ≥ 2.60m × 1.40m</text>
+<text x="1283" y="1035.0" class="mono">• Stairs / Paths: Riser ≤ 0.19m | Tread ≥ 0.30m | Paths ≥ 3.0m W</text>
+<text x="1283" y="1053.5" class="mono">• Wall Thickness: 1.60m exterior / 2.00m fortress keeps (watertight)</text>
+<text x="1283" y="1072.0" class="mono">• Normal Maps:    DirectX (-Y green channel) baked to assets/textures/</text>
+<text x="1283" y="1090.5" class="mono">• ORM Maps:       R = AO | G = Roughness | B = Metallic (Linear)</text>
+<text x="1283" y="1109.0" class="mono">• Trim / Tile:    4K Gothic trim sheet + 2K ashlar/slate tileables</text>
+<text x="1283" y="1127.5" class="mono">• Texel Density:  10.24 px/cm walkable | 5.12 px/cm upper towers</text>
+<text x="1283" y="1146.0" class="mono">• Vertex Colors:  R = Moss | G = Grime Streaks | B = Mortar/Tone</text>
+<text x="1283" y="1164.5" class="mono">• Collision:      UCX_&lt;Mesh&gt;_XX convex hulls + smooth stair ramps</text>
+<text x="1283" y="1183.0" class="mono">• Exporters:      glTF 2.0 (.glb) / FBX / USD (instanced campus)</text>
+<text x="1283" y="1201.5" class="mono">• Render / Color: BLENDER_EEVEE &amp; CYCLES (M3 Pro Metal) | AgX</text>
+<text x="1283" y="1220.0" class="mono">• Build Order:    Phase 1 Full Greybox → Phase 2-3 Hero Z01 First</text>
+<rect x="40" y="1345" width="1920" height="615" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="62" y="1377" class="panel-title">SOUTH SKYLINE ELEVATION PROFILE — LOOKING NORTH (+Y), WEST (-X) TO EAST (+X), Z = 0m TO 112m</text>
+<line x1="110.0" y1="1887.3" x2="1835.0" y2="1887.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="100.0" y="1891.3" class="grid-lbl" text-anchor="end">0m</text>
+<line x1="110.0" y1="1805.1" x2="1835.0" y2="1805.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="100.0" y="1809.1" class="grid-lbl" text-anchor="end">20m</text>
+<line x1="110.0" y1="1722.8" x2="1835.0" y2="1722.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="100.0" y="1726.8" class="grid-lbl" text-anchor="end">40m</text>
+<line x1="110.0" y1="1640.5" x2="1835.0" y2="1640.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="100.0" y="1644.5" class="grid-lbl" text-anchor="end">60m</text>
+<line x1="110.0" y1="1558.3" x2="1835.0" y2="1558.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="100.0" y="1562.3" class="grid-lbl" text-anchor="end">80m</text>
+<line x1="110.0" y1="1476.0" x2="1835.0" y2="1476.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="100.0" y="1480.0" class="grid-lbl" text-anchor="end">100m</text>
+<line x1="253.8" y1="1912.0" x2="253.8" y2="1402.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="253.8" y="1930.0" class="grid-lbl" text-anchor="middle">X=-80m</text>
+<line x1="433.4" y1="1912.0" x2="433.4" y2="1402.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="433.4" y="1930.0" class="grid-lbl" text-anchor="middle">X=-60m</text>
+<line x1="613.1" y1="1912.0" x2="613.1" y2="1402.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="613.1" y="1930.0" class="grid-lbl" text-anchor="middle">X=-40m</text>
+<line x1="792.8" y1="1912.0" x2="792.8" y2="1402.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="792.8" y="1930.0" class="grid-lbl" text-anchor="middle">X=-20m</text>
+<line x1="972.5" y1="1912.0" x2="972.5" y2="1402.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="972.5" y="1930.0" class="grid-lbl" text-anchor="middle">X=0m</text>
+<line x1="1152.2" y1="1912.0" x2="1152.2" y2="1402.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="1152.2" y="1930.0" class="grid-lbl" text-anchor="middle">X=20m</text>
+<line x1="1331.9" y1="1912.0" x2="1331.9" y2="1402.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="1331.9" y="1930.0" class="grid-lbl" text-anchor="middle">X=40m</text>
+<line x1="1511.6" y1="1912.0" x2="1511.6" y2="1402.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="1511.6" y="1930.0" class="grid-lbl" text-anchor="middle">X=60m</text>
+<line x1="1691.2" y1="1912.0" x2="1691.2" y2="1402.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="1691.2" y="1930.0" class="grid-lbl" text-anchor="middle">X=80m</text>
+<line x1="110.0" y1="1887.3" x2="1835.0" y2="1887.3" stroke="#94a3b8" stroke-dasharray="4,4" stroke-width="0.9"/>
+<text x="1841.0" y="1891.3" class="grid-lbl">T0 Lawn 0m</text>
+<line x1="110.0" y1="1829.7" x2="1835.0" y2="1829.7" stroke="#94a3b8" stroke-dasharray="4,4" stroke-width="0.9"/>
+<text x="1841.0" y="1833.7" class="grid-lbl">T1 Stair Top 14m</text>
+<line x1="110.0" y1="1763.9" x2="1835.0" y2="1763.9" stroke="#94a3b8" stroke-dasharray="4,4" stroke-width="0.9"/>
+<text x="1841.0" y="1767.9" class="grid-lbl">T3 Gate 30m</text>
+<line x1="110.0" y1="1706.4" x2="1835.0" y2="1706.4" stroke="#94a3b8" stroke-dasharray="4,4" stroke-width="0.9"/>
+<text x="1841.0" y="1710.4" class="grid-lbl">T5 Plateau 44m</text>
+<line x1="110.0" y1="1689.9" x2="1835.0" y2="1689.9" stroke="#94a3b8" stroke-dasharray="4,4" stroke-width="0.9"/>
+<text x="1841.0" y="1693.9" class="grid-lbl">T6 Citadel 48m</text>
+<polygon points="128.0,1887.3 235.8,1720.3 289.7,1706.4 774.8,1706.4 828.8,1689.9 1080.3,1689.9 1116.2,1706.4 1745.2,1706.4 1817.0,1821.5 1817.0,1887.3 128.0,1887.3" fill="#e2e8f0" fill-opacity="0.7" stroke="#94a3b8" stroke-width="1.4"/>
+<rect x="518.8" y="1648.8" width="116.8" height="41.1" fill="#ffe4e6" fill-opacity="0.88" stroke="#be123c" stroke-width="1.6"/>
+<polygon points="518.8,1648.8 577.2,1613.8 635.6,1648.8" fill="#be123c" fill-opacity="0.22" stroke="#be123c" stroke-width="1.4"/>
+<rect x="765.9" y="1517.2" width="161.7" height="172.7" fill="#ffe4e6" fill-opacity="0.88" stroke="#be123c" stroke-width="1.6"/>
+<polygon points="765.9,1517.2 846.7,1443.1 927.6,1517.2" fill="#be123c" fill-opacity="0.22" stroke="#be123c" stroke-width="1.4"/>
+<rect x="451.4" y="1640.5" width="71.9" height="49.4" fill="#ffe4e6" fill-opacity="0.88" stroke="#be123c" stroke-width="1.6"/>
+<polygon points="451.4,1640.5 487.3,1624.1 523.3,1640.5" fill="#be123c" fill-opacity="0.22" stroke="#be123c" stroke-width="1.4"/>
+<rect x="595.2" y="1615.9" width="179.7" height="74.0" fill="#ffe4e6" fill-opacity="0.88" stroke="#be123c" stroke-width="1.6"/>
+<polygon points="595.2,1615.9 685.0,1574.7 774.8,1615.9" fill="#be123c" fill-opacity="0.22" stroke="#be123c" stroke-width="1.4"/>
+<rect x="181.9" y="1615.9" width="467.2" height="90.5" fill="#ede9fe" fill-opacity="0.88" stroke="#7c3aed" stroke-width="1.6"/>
+<polygon points="181.9,1615.9 415.5,1605.6 649.1,1615.9" fill="#7c3aed" fill-opacity="0.22" stroke="#7c3aed" stroke-width="1.4"/>
+<rect x="1278.0" y="1657.0" width="359.4" height="49.4" fill="#e2e8f0" fill-opacity="0.88" stroke="#475569" stroke-width="1.6"/>
+<polygon points="1278.0,1657.0 1457.7,1636.4 1637.3,1657.0" fill="#475569" fill-opacity="0.22" stroke="#475569" stroke-width="1.4"/>
+<rect x="442.4" y="1665.2" width="269.5" height="41.1" fill="#fef3c7" fill-opacity="0.88" stroke="#d97706" stroke-width="1.6"/>
+<polygon points="442.4,1665.2 577.2,1650.8 712.0,1665.2" fill="#d97706" fill-opacity="0.22" stroke="#d97706" stroke-width="1.4"/>
+<rect x="1102.8" y="1484.3" width="116.8" height="222.1" fill="#dbeafe" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.6"/>
+<polygon points="1102.8,1484.3 1161.2,1459.6 1219.6,1484.3" fill="#1d4ed8" fill-opacity="0.22" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="1003.9" y="1591.2" width="107.8" height="20.6" fill="#dbeafe" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.6"/>
+<polygon points="1003.9,1591.2 1057.9,1576.8 1111.8,1591.2" fill="#1d4ed8" fill-opacity="0.22" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="887.1" y="1550.1" width="134.8" height="156.3" fill="#dbeafe" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.6"/>
+<polygon points="887.1,1550.1 954.5,1492.5 1021.9,1550.1" fill="#1d4ed8" fill-opacity="0.22" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="694.0" y="1591.2" width="143.8" height="115.2" fill="#fef3c7" fill-opacity="0.88" stroke="#d97706" stroke-width="1.6"/>
+<polygon points="694.0,1591.2 765.9,1574.7 837.7,1591.2" fill="#d97706" fill-opacity="0.22" stroke="#d97706" stroke-width="1.4"/>
+<rect x="1529.5" y="1648.8" width="215.6" height="57.6" fill="#dbeafe" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.6"/>
+<polygon points="1529.5,1648.8 1637.3,1583.0 1745.2,1648.8" fill="#1d4ed8" fill-opacity="0.22" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="388.5" y="1640.5" width="305.5" height="65.8" fill="#fef3c7" fill-opacity="0.88" stroke="#d97706" stroke-width="1.6"/>
+<polygon points="388.5,1640.5 541.2,1558.3 694.0,1640.5" fill="#d97706" fill-opacity="0.22" stroke="#d97706" stroke-width="1.4"/>
+<rect x="1206.1" y="1657.0" width="323.4" height="49.4" fill="#dbeafe" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.6"/>
+<polygon points="1206.1,1657.0 1367.8,1632.3 1529.5,1657.0" fill="#1d4ed8" fill-opacity="0.22" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="764.1" y="1624.1" width="57.5" height="82.3" fill="#fef3c7" fill-opacity="0.88" stroke="#d97706" stroke-width="1.6"/>
+<polygon points="764.1,1624.1 792.8,1615.9 821.6,1624.1" fill="#d97706" fill-opacity="0.22" stroke="#d97706" stroke-width="1.4"/>
+<rect x="1288.8" y="1533.6" width="86.2" height="172.7" fill="#dbeafe" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.6"/>
+<polygon points="1288.8,1533.6 1331.9,1508.9 1375.0,1533.6" fill="#1d4ed8" fill-opacity="0.22" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="629.3" y="1706.4" width="39.5" height="14.0" fill="#fef3c7" fill-opacity="0.88" stroke="#d97706" stroke-width="1.6"/>
+<rect x="801.8" y="1689.9" width="53.9" height="30.4" fill="#fef3c7" fill-opacity="0.88" stroke="#d97706" stroke-width="1.6"/>
+<rect x="262.7" y="1713.8" width="215.6" height="6.6" fill="#fef3c7" fill-opacity="0.88" stroke="#d97706" stroke-width="1.6"/>
+<rect x="698.5" y="1681.7" width="80.9" height="38.7" fill="#fef3c7" fill-opacity="0.88" stroke="#d97706" stroke-width="1.6"/>
+<rect x="318.4" y="1689.9" width="68.3" height="30.4" fill="#fef3c7" fill-opacity="0.88" stroke="#d97706" stroke-width="1.6"/>
+<rect x="1246.5" y="1673.5" width="98.8" height="90.5" fill="#dcfce7" fill-opacity="0.88" stroke="#15803d" stroke-width="1.6"/>
+<polygon points="1246.5,1673.5 1295.9,1665.2 1345.4,1673.5" fill="#15803d" fill-opacity="0.22" stroke="#15803d" stroke-width="1.4"/>
+<rect x="1143.2" y="1726.9" width="89.8" height="37.0" fill="#dcfce7" fill-opacity="0.88" stroke="#15803d" stroke-width="1.6"/>
+<polygon points="1143.2,1726.9 1188.1,1706.4 1233.0,1726.9" fill="#15803d" fill-opacity="0.22" stroke="#15803d" stroke-width="1.4"/>
+<rect x="821.6" y="1778.3" width="50.3" height="18.5" fill="#dcfce7" fill-opacity="0.88" stroke="#15803d" stroke-width="1.6"/>
+<polygon points="821.6,1778.3 846.7,1759.8 871.9,1778.3" fill="#15803d" fill-opacity="0.22" stroke="#15803d" stroke-width="1.4"/>
+<rect x="828.8" y="1788.6" width="287.5" height="41.1" fill="#dcfce7" fill-opacity="0.88" stroke="#15803d" stroke-width="1.6"/>
+<rect x="1071.3" y="1829.7" width="53.9" height="57.6" fill="#dcfce7" fill-opacity="0.88" stroke="#15803d" stroke-width="1.6"/>
+<rect x="756.9" y="1882.0" width="431.2" height="5.3" fill="#dcfce7" fill-opacity="0.88" stroke="#15803d" stroke-width="1.6"/>
+<text x="370.5" y="1573.1" class="elev-lbl">Curved Rotunda</text>
+<text x="370.5" y="1587.1" class="elev-lbl">68.5m (back)</text>
+<text x="541.2" y="1527.8" class="elev-lbl">Great Hall</text>
+<text x="541.2" y="1541.8" class="elev-lbl">Twin Spires / Flèche 80m</text>
+<text x="756.9" y="1548.4" class="elev-lbl">Machicolated</text>
+<text x="756.9" y="1562.4" class="elev-lbl">Keep 76m</text>
+<text x="846.7" y="1416.8" class="elev-lbl">Conical Citadel Keep</text>
+<text x="846.7" y="1430.8" class="elev-lbl">108m (Z05 back)</text>
+<text x="954.5" y="1466.1" class="elev-lbl">Round Grand</text>
+<text x="954.5" y="1480.1" class="elev-lbl">Tower 96m</text>
+<text x="1057.9" y="1548.4" class="elev-lbl">Skybridge</text>
+<text x="1057.9" y="1562.4" class="elev-lbl">72m</text>
+<text x="1161.2" y="1433.2" class="elev-lbl">Astronomy</text>
+<text x="1161.2" y="1447.2" class="elev-lbl">Tower 104m</text>
+<text x="1331.9" y="1482.6" class="elev-lbl">Clock/Bell</text>
+<text x="1331.9" y="1496.6" class="elev-lbl">Tower 92m</text>
+<text x="1637.3" y="1556.6" class="elev-lbl">East Gothic</text>
+<text x="1637.3" y="1570.6" class="elev-lbl">Wing 74m</text>
+<text x="972.5" y="1858.5" class="elev-lbl">Sunken Lawn Z=0m (24 figures @ 1.75m)</text>
+<text x="846.7" y="1733.5" class="elev-lbl">Watch</text>
+<text x="846.7" y="1747.5" class="elev-lbl">Pavilion 31m</text>
+<text x="1188.1" y="1684.1" class="elev-lbl">Hillside Gate 30m</text>
+<text x="1188.1" y="1698.1" class="elev-lbl">+ Drum Bastion 54m</text>
+</svg>

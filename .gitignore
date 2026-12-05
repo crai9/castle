@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# Blender backups & temporary files
+*.blend1
+*.blend2
+*.blend@
+blender.crash.txt
+
+# Generated deterministic build outputs (reproducible from specs/ + src/)
+build/*
+!build/.gitkeep
+
+# Optional: heavy external assets (HDRIs / baked high-res textures)
+# Track smaller baked trim sheets or enable Git LFS before committing large PNGs/EXRs.
+assets/hdri/*.exr
+assets/hdri/*.hdr
+
+# Scratch QA renders (keep curated milestone renders explicitly)
+renders/scratch/

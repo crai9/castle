@@ -1,0 +1,340 @@
+{
+  "schema_version": "1.0.0",
+  "target_engine": "Unreal Engine 5",
+  "normal_map_convention": "DirectX (-Y)",
+  "collision_convention": "UCX_<StaticMeshName>_XX",
+  "pivot_convention": "Bottom-center of structural base (Z=0 local); wall segments pivot at bottom-left-exterior corner on grid",
+  "shared_materials": [
+    {
+      "id": "M_Stone_Limestone_Ashlar_A",
+      "type": "tileable_pbr",
+      "resolution": 2048,
+      "tile_size_m": 2.0,
+      "albedo_srgb_range": [0.36, 0.48],
+      "maps": ["BaseColor", "ORM", "Normal_DX"],
+      "vertex_color_blend": true,
+      "notes": "Primary warm honey/buff dressed limestone ashlar with subtle block tonal variation."
+    },
+    {
+      "id": "M_Stone_Limestone_Ashlar_B",
+      "type": "tileable_pbr",
+      "resolution": 2048,
+      "tile_size_m": 2.0,
+      "albedo_srgb_range": [0.28, 0.40],
+      "maps": ["BaseColor", "ORM", "Normal_DX"],
+      "vertex_color_blend": true,
+      "notes": "Heavier weathered coursed rubble/ashlar for plinths, retaining walls, and lower tower shafts."
+    },
+    {
+      "id": "M_Gothic_Stone_Trim",
+      "type": "trim_sheet_pbr",
+      "resolution": 4096,
+      "texel_density_px_per_cm": 10.24,
+      "albedo_srgb_range": [0.34, 0.50],
+      "maps": ["BaseColor", "ORM", "Normal_DX"],
+      "strips": [
+        "corbel_machicolation",
+        "crenellation_coping",
+        "gothic_mullion_tracery",
+        "arch_voussoir",
+        "stringcourse_moulding",
+        "pinnacle_crocket",
+        "balustrade_rail",
+        "stair_nosing"
+      ]
+    },
+    {
+      "id": "M_Roof_Slate_Tile",
+      "type": "tileable_pbr",
+      "resolution": 2048,
+      "tile_size_m": 2.0,
+      "albedo_srgb_range": [0.12, 0.22],
+      "maps": ["BaseColor", "ORM", "Normal_DX"],
+      "notes": "Overlapping blue-grey weathered slate shingles with lichen variation via vertex R."
+    },
+    {
+      "id": "M_Glass_Leaded_Gothic",
+      "type": "tileable_pbr_emissive",
+      "resolution": 1024,
+      "maps": ["BaseColor", "ORM", "Normal_DX", "EmissiveMask"],
+      "notes": "Diamond-leaded dark cathedral glass with switchable warm 2400K interior emissive mask for night lighting."
+    },
+    {
+      "id": "M_Wood_Oak_Weathered",
+      "type": "tileable_pbr",
+      "resolution": 2048,
+      "tile_size_m": 2.0,
+      "albedo_srgb_range": [0.14, 0.26],
+      "maps": ["BaseColor", "ORM", "Normal_DX"],
+      "notes": "Heavy timber doors, trusses, and bridge decking."
+    },
+    {
+      "id": "M_Metal_Iron_Forged",
+      "type": "tileable_pbr",
+      "resolution": 1024,
+      "albedo_srgb_range": [0.06, 0.14],
+      "metallic": 0.92,
+      "maps": ["BaseColor", "ORM", "Normal_DX"],
+      "notes": "Portcullis grilles, hinges, window bars, torch sconces, and bell hardware."
+    },
+    {
+      "id": "M_Crag_Rock_Cliff",
+      "type": "tileable_pbr",
+      "resolution": 2048,
+      "tile_size_m": 4.0,
+      "albedo_srgb_range": [0.18, 0.30],
+      "maps": ["BaseColor", "ORM", "Normal_DX"],
+      "notes": "Stratified grey-brown cliff rock outcrops with grass/moss blend."
+    },
+    {
+      "id": "M_Foliage_Atlas_IvyWisteria",
+      "type": "masked_foliage_atlas",
+      "resolution": 2048,
+      "maps": ["BaseColor_Opacity", "ORM", "Normal_DX", "Subsurface"],
+      "notes": "Alpha-tested leaf cards for green ivy, autumn red/orange Virginia creeper, purple wisteria, and clipped boxwood."
+    },
+    {
+      "id": "M_Heraldry_Shield_Decal",
+      "type": "unique_prop_pbr",
+      "resolution": 1024,
+      "maps": ["BaseColor", "ORM", "Normal_DX"],
+      "notes": "Carved painted red-lion heraldic crest for Lion-Shield Bastion."
+    }
+  ],
+  "modular_kits": {
+    "KIT_Z01_GreatHall": {
+      "library_file": "build/libs/kit_z01_greathall.blend",
+      "milestone": 1,
+      "modules": [
+        {
+          "id": "SM_GH_ButtressBay_480",
+          "dimensions_m": [4.8, 3.6, 16.0],
+          "lod0_tris": 4200,
+          "lod1_tris": 1800,
+          "lod2_tris": 600,
+          "collision": "UCX_box_4",
+          "materials": ["M_Stone_Limestone_Ashlar_A", "M_Gothic_Stone_Trim", "M_Glass_Leaded_Gothic"],
+          "notes": "Single 4.8m structural bay: 1.6m thick wall, pointed lancet window, flying buttress arch, and crocketed pinnacle. Instanced 12x (6 south + 6 north)."
+        },
+        {
+          "id": "SM_GH_WestGable_Window",
+          "dimensions_m": [16.0, 5.2, 16.0],
+          "lod0_tris": 8500,
+          "lod1_tris": 3400,
+          "lod2_tris": 900,
+          "collision": "UCX_portal_frame",
+          "materials": ["M_Stone_Limestone_Ashlar_A", "M_Gothic_Stone_Trim", "M_Glass_Leaded_Gothic", "M_Wood_Oak_Weathered"],
+          "notes": "Westwork facade with 5-lancet perpendicular window, paired side oculus rose windows, and openable 3.6x5.0m west portal socket."
+        },
+        {
+          "id": "SM_GH_UpperGallery_9Arch",
+          "dimensions_m": [16.0, 4.0, 6.0],
+          "lod0_tris": 5200,
+          "lod1_tris": 2100,
+          "lod2_tris": 650,
+          "collision": "UCX_box_1",
+          "materials": ["M_Stone_Limestone_Ashlar_A", "M_Gothic_Stone_Trim"],
+          "notes": "Nine-arch blind/open gothic arcade crowning the westwork between the twin spires."
+        },
+        {
+          "id": "SM_GH_WestSpire_Tower",
+          "dimensions_m": [3.8, 3.8, 18.0],
+          "lod0_tris": 4800,
+          "lod1_tris": 1900,
+          "lod2_tris": 550,
+          "collision": "UCX_hull_2",
+          "materials": ["M_Stone_Limestone_Ashlar_A", "M_Gothic_Stone_Trim"],
+          "notes": "Twin western square belfry spire with lancet openings, corner pinnacles, and crocketed stone spire (instanced 2x)."
+        },
+        {
+          "id": "SM_GH_RoofBay_480",
+          "dimensions_m": [4.8, 16.0, 8.0],
+          "lod0_tris": 1600,
+          "lod1_tris": 600,
+          "lod2_tris": 160,
+          "collision": "UCX_prism_1",
+          "materials": ["M_Roof_Slate_Tile", "M_Gothic_Stone_Trim"],
+          "notes": "Steep slate gable roof module with lead ridge cresting (instanced 6x)."
+        },
+        {
+          "id": "SM_GH_CentralFleche",
+          "dimensions_m": [4.4, 4.4, 14.0],
+          "lod0_tris": 5400,
+          "lod1_tris": 2000,
+          "lod2_tris": 600,
+          "collision": "UCX_hull_2",
+          "materials": ["M_Stone_Limestone_Ashlar_A", "M_Roof_Slate_Tile", "M_Gothic_Stone_Trim"],
+          "notes": "Octagonal ridge lantern with louvered lancet openings and tall overlapping slate spire."
+        }
+      ]
+    },
+    "KIT_Z01_Courtyard_Fortifications": {
+      "library_file": "build/libs/kit_z01_courtyard.blend",
+      "milestone": 1,
+      "modules": [
+        {
+          "id": "SM_Wall_Curtain_400",
+          "dimensions_m": [4.0, 1.6, 8.0],
+          "lod0_tris": 1400,
+          "lod1_tris": 550,
+          "lod2_tris": 180,
+          "collision": "UCX_box_1",
+          "materials": ["M_Stone_Limestone_Ashlar_A", "M_Gothic_Stone_Trim"],
+          "notes": "Modular 4m crenellated courtyard/curtain wall segment with merlons, embrasures, and chamfered coping."
+        },
+        {
+          "id": "SM_Keep_Machicolated_Bay",
+          "dimensions_m": [4.0, 2.0, 12.0],
+          "lod0_tris": 2400,
+          "lod1_tris": 900,
+          "lod2_tris": 300,
+          "collision": "UCX_box_2",
+          "materials": ["M_Stone_Limestone_Ashlar_A", "M_Gothic_Stone_Trim"],
+          "notes": "Corbeled machicolation parapet and narrow lancet arrow-slit facade module for Machicolated Keep."
+        },
+        {
+          "id": "SM_Bastion_LionShield",
+          "dimensions_m": [9.0, 9.0, 10.6],
+          "lod0_tris": 5800,
+          "lod1_tris": 2200,
+          "lod2_tris": 700,
+          "collision": "UCX_portal_frame",
+          "materials": ["M_Stone_Limestone_Ashlar_A", "M_Gothic_Stone_Trim", "M_Heraldry_Shield_Decal"],
+          "notes": "Crenellated square gate bastion with carved red lion shield and recessed interior guardroom socket."
+        },
+        {
+          "id": "SM_Turret_HollowRound",
+          "dimensions_m": [7.6, 7.6, 8.6],
+          "lod0_tris": 4600,
+          "lod1_tris": 1800,
+          "lod2_tris": 550,
+          "collision": "UCX_ring_8",
+          "materials": ["M_Stone_Limestone_Ashlar_B", "M_Gothic_Stone_Trim"],
+          "notes": "SW hollow round watch turret with arrow slits and walkable parapet ring."
+        },
+        {
+          "id": "SM_Turret_OctagonalCorner",
+          "dimensions_m": [6.4, 6.4, 22.0],
+          "lod0_tris": 5200,
+          "lod1_tris": 2100,
+          "lod2_tris": 650,
+          "collision": "UCX_hull_2",
+          "materials": ["M_Stone_Limestone_Ashlar_A", "M_Gothic_Stone_Trim"],
+          "notes": "Tall crenellated octagonal turret flanking the SE ivy wall and Wisteria Gateway."
+        },
+        {
+          "id": "SM_Gate_WisteriaArch",
+          "dimensions_m": [6.0, 6.0, 8.6],
+          "lod0_tris": 3600,
+          "lod1_tris": 1400,
+          "lod2_tris": 420,
+          "collision": "UCX_arch_3",
+          "materials": ["M_Stone_Limestone_Ashlar_A", "M_Gothic_Stone_Trim", "M_Foliage_Atlas_IvyWisteria"],
+          "notes": "Vaulted 4.0m W x 4.6m H arched courtyard entrance draped in wisteria vines."
+        },
+        {
+          "id": "SM_Stair_Courtyard_440",
+          "dimensions_m": [4.4, 7.0, 3.4],
+          "lod0_tris": 1800,
+          "lod1_tris": 700,
+          "lod2_tris": 220,
+          "collision": "UCX_ramp_smooth",
+          "materials": ["M_Stone_Limestone_Ashlar_B", "M_Gothic_Stone_Trim"],
+          "notes": "18-riser stone staircase (0.189m rise, 0.32m tread) with smooth invisible ramp collision for UE character movement."
+        },
+        {
+          "id": "SM_Balustrade_200",
+          "dimensions_m": [2.0, 0.45, 1.15],
+          "lod0_tris": 650,
+          "lod1_tris": 260,
+          "lod2_tris": 80,
+          "collision": "UCX_box_1",
+          "materials": ["M_Gothic_Stone_Trim"],
+          "notes": "Carved gothic pierced stone balustrade segment for courtyard terraces and stairs."
+        }
+      ]
+    },
+    "KIT_Grounds_Foliage": {
+      "library_file": "build/libs/kit_grounds_foliage.blend",
+      "milestone": 1,
+      "modules": [
+        {
+          "id": "SM_Hedge_Boxwood_400",
+          "dimensions_m": [4.0, 1.0, 1.5],
+          "lod0_tris": 1200,
+          "lod1_tris": 450,
+          "lod2_tris": 120,
+          "collision": "UCX_box_1",
+          "materials": ["M_Foliage_Atlas_IvyWisteria"],
+          "notes": "Clipped formal boxwood hedge core + alpha-tested foliage shell for cloister gardens and sunken lawn."
+        },
+        {
+          "id": "SM_Topiary_Cluster",
+          "dimensions_m": [2.2, 2.2, 2.4],
+          "lod0_tris": 1400,
+          "lod1_tris": 500,
+          "lod2_tris": 140,
+          "collision": "UCX_hull_1",
+          "materials": ["M_Foliage_Atlas_IvyWisteria"],
+          "notes": "Sculpted formal garden topiary shrubs (3 size variants)."
+        },
+        {
+          "id": "SM_Ivy_Vine_Cluster",
+          "dimensions_m": [4.0, 0.4, 8.0],
+          "lod0_tris": 2200,
+          "lod1_tris": 800,
+          "lod2_tris": 250,
+          "collision": "none",
+          "materials": ["M_Foliage_Atlas_IvyWisteria"],
+          "notes": "Modular climbing ivy / autumn Virginia creeper / wisteria foliage cards placed via Geometry Nodes splines."
+        },
+        {
+          "id": "SM_Crag_Boulder_Large",
+          "dimensions_m": [8.0, 6.0, 5.0],
+          "lod0_tris": 2400,
+          "lod1_tris": 950,
+          "lod2_tris": 320,
+          "collision": "UCX_hull_1",
+          "materials": ["M_Crag_Rock_Cliff"],
+          "notes": "Sculpted cliff rock outcrop kit (4 variants) tiled around crag slopes."
+        }
+      ]
+    },
+    "KIT_Campus_Towers_Future": {
+      "library_file": "build/libs/kit_campus_towers.blend",
+      "milestone": 3,
+      "modules": [
+        {
+          "id": "SM_Tower_RoundShaft_Ring",
+          "dimensions_m": [15.0, 15.0, 6.0],
+          "lod0_tris": 3600,
+          "lod1_tris": 1400,
+          "lod2_tris": 450,
+          "collision": "UCX_ring_12",
+          "materials": ["M_Stone_Limestone_Ashlar_B", "M_Gothic_Stone_Trim"],
+          "notes": "Stackable cylindrical tower shaft ring for Z03 Round Grand Tower and Z05 Conical Citadel Keep."
+        },
+        {
+          "id": "SM_Tower_ConicalSpire",
+          "dimensions_m": [16.0, 16.0, 16.0],
+          "lod0_tris": 4200,
+          "lod1_tris": 1600,
+          "lod2_tris": 480,
+          "collision": "UCX_cone_1",
+          "materials": ["M_Roof_Slate_Tile", "M_Gothic_Stone_Trim"],
+          "notes": "Steep conical slate roof with dormer lucarnes for major round towers."
+        },
+        {
+          "id": "SM_Skybridge_Arch_1200",
+          "dimensions_m": [12.0, 4.2, 8.5],
+          "lod0_tris": 4800,
+          "lod1_tris": 1900,
+          "lod2_tris": 600,
+          "collision": "UCX_bridge_3",
+          "materials": ["M_Stone_Limestone_Ashlar_A", "M_Gothic_Stone_Trim"],
+          "notes": "High-altitude flying stone bridge arch spanning between Round Grand Tower and Astronomy Tower."
+        }
+      ]
+    }
+  }
+}
