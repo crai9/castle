@@ -1,0 +1,46 @@
+{
+  "checkpoint": "f4cd85f3ff6486e0faf14bb4c8fbf48b64ef2fa6",
+  "plate": "reference/above.png",
+  "frame": [4280,2148],
+  "bands_px": {"clear":9,"soft":16,"crossing":9,"corrected_left":3},
+  "crops": {"aisle":[2260,1170,2640,2148],"westwork":[1150,395,2010,1165],"openings":[2220,970,2940,1410]},
+  "traces": {
+    "aisle":{
+      "A1 roof foot at nave":["soft",[[2497,1258],[2523,1242]]],
+      "A2 aisle eave in notch":["soft",[[2548,1437],[2555,1432]]],
+      "A3 upper head":["clear",[[2541,1564],[2548,1553],[2558,1545],[2564,1546],[2570,1552]]],
+      "A4 upper sill":["clear",[[2522,1678],[2549,1660],[2571,1646]]],
+      "A5 lower head":["clear",[[2539,1743],[2548,1727],[2558,1720],[2566,1721],[2571,1729]]],
+      "A6 lower sill":["soft",[[2522,2018],[2544,2003],[2564,1989]]],
+      "A7 eave behind coping":["occluded",[[2512,1459],[2539,1443]]],
+      "A8 roof behind flyer":["occluded",[[2530,1238],[2555,1223]]],
+      "W1 adjacent roof foot":["soft",[[2320,1365],[2367,1335]]],
+      "W2 adjacent upper head":["clear",[[2370,1679],[2381,1666],[2391,1661],[2399,1665]]],
+      "W3 adjacent upper sill":["clear",[[2351,1794],[2377,1776],[2398,1761]]],
+      "W4 adjacent lower head":["soft",[[2370,1854],[2382,1841],[2393,1837],[2400,1841]]],
+      "W5 adjacent lower sill":["soft",[[2352,2134],[2376,2116],[2393,2104]]]
+    },
+    "westwork":{
+      "B1 south shoulder lower":["clear",[[1708,709],[1854,734],[1947,711]]],
+      "B2 south shoulder upper":["soft",[[1724,670],[1843,689],[1934,667]]],
+      "B3 south shoulder arris":["clear",[[1843,689],[1854,730]]],
+      "B4 lower west reveal":["clear",[[1745,817],[1745,782],[1751,773],[1757,771],[1764,775],[1770,785]]],
+      "B5 lower south reveal":["clear",[[1886,823],[1886,785],[1891,775],[1898,768],[1904,772],[1907,780]]],
+      "B6 upper west reveal":["soft",[[1761,628],[1761,596],[1767,580],[1777,571],[1783,572],[1791,581]]],
+      "B7 upper south reveal":["soft",[[1873,622],[1873,593],[1880,577],[1891,567],[1898,571],[1906,582]]],
+      "N1 north shoulder":["clear",[[1196,618],[1300,635],[1414,609]]],
+      "N2 north shoulder arris":["soft",[[1298,593],[1301,634]]],
+      "P1 parapet crest":["clear",[[1378,707],[1491,721],[1599,735],[1695,747]]],
+      "P2 crest behind tower":["occluded",[[1696,747],[1720,751]]],
+      "G1 last return arch":["clear",[[1939,984],[1939,951],[1944,943],[1950,937],[1955,940],[1960,948]]],
+      "G2 visible arcade end":["clear",[[1971,933],[1974,1000],[1975,1075]]]
+    }
+  },
+  "openings":{
+    "control":{"foreground_x":-56.0,"support_x":-51.8,"sections":[[1370,2311,2398],[1334,2306,2372],[1302,2300,2342]]},
+    "corrected":{"foreground_x":-51.8,"support_x":-47.0,"sections":[[1272,2488,2562],[1240,2481,2537],[1208,2472,2506]]},
+    "holdout":{"foreground_x":-42.2,"support_x":-37.4,"sections":[[1108,2800,2851],[1090,2800,2839],[1068,2800,2820]]}
+  },
+  "holdout_selection":"First fully readable opening east of the square ivy-covered obstruction. The intervening opening has a concealed right bearing.",
+  "occlusions":"Roof foot disappears under flyers. Eave is visible only in coping notches. Outer edges of the lower sill fade into ivy. North tower hides the remote end of the crest. The square obstruction masks the opening immediately after the corrected bay."
+}

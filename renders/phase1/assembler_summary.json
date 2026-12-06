@@ -4,8 +4,8 @@
   "engine": "BLENDER_EEVEE",
   "samples": 8,
   "mesh_count": 79,
-  "total_verts": 91196,
-  "total_polys": 102579,
+  "total_verts": 92818,
+  "total_polys": 103442,
   "non_unit_scale_meshes": [],
   "cameras": [
     "CAM_ORTHO_SOUTH",
@@ -14,7 +14,7 @@
     "CAM_REF_ABOVE",
     "CAM_REF_BELOW"
   ],
-  "total_seconds": 11.07,
+  "total_seconds": 11.6,
   "qa_outputs": {
     "renders": {
       "ref_above_greybox.png": {
@@ -23,7 +23,7 @@
           4280,
           2148
         ],
-        "seconds": 2.53
+        "seconds": 2.82
       },
       "ref_below_greybox.png": {
         "path": "/Users/craig/Documents/Code/castle/renders/phase1/ref_below_greybox.png",
@@ -31,7 +31,7 @@
           1683,
           935
         ],
-        "seconds": 0.52
+        "seconds": 0.56
       },
       "ortho_top.png": {
         "path": "/Users/craig/Documents/Code/castle/renders/phase1/ortho_top.png",
@@ -47,7 +47,7 @@
           1600,
           900
         ],
-        "seconds": 0.43
+        "seconds": 0.42
       }
     },
     "overlays": {
@@ -57,7 +57,7 @@
           4280,
           2148
         ],
-        "seconds": 2.35
+        "seconds": 2.42
       },
       "overlay_below.png": {
         "path": "/Users/craig/Documents/Code/castle/renders/phase1/overlay_below.png",
@@ -65,7 +65,7 @@
           1683,
           935
         ],
-        "seconds": 0.43
+        "seconds": 0.44
       }
     },
     "walkthrough": {

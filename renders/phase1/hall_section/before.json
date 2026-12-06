@@ -1,0 +1,491 @@
+{
+  "sections": {
+    "control": [
+      {
+        "row": 1370,
+        "target": [
+          2311,
+          2398
+        ],
+        "model": [
+          2314,
+          2397
+        ],
+        "right_xyz_m": [
+          -52.1,
+          9.197,
+          79.948
+        ],
+        "above_aisle_eave_m": 3.478,
+        "signed": [
+          3,
+          -1
+        ],
+        "width_error": -4,
+        "right_component": "flyer",
+        "right_face": 62478,
+        "right_bounds": [
+          [
+            -52.1,
+            8.55,
+            79.48
+          ],
+          [
+            -51.5,
+            11.45,
+            81.79
+          ]
+        ],
+        "inside": true
+      },
+      {
+        "row": 1334,
+        "target": [
+          2306,
+          2372
+        ],
+        "model": [
+          2307,
+          2371
+        ],
+        "right_xyz_m": [
+          -52.1,
+          9.599,
+          80.365
+        ],
+        "above_aisle_eave_m": 3.895,
+        "signed": [
+          1,
+          -1
+        ],
+        "width_error": -2,
+        "right_component": "flyer",
+        "right_face": 62481,
+        "right_bounds": [
+          [
+            -52.1,
+            8.55,
+            79.48
+          ],
+          [
+            -51.5,
+            11.45,
+            81.79
+          ]
+        ],
+        "inside": true
+      },
+      {
+        "row": 1302,
+        "target": [
+          2300,
+          2342
+        ],
+        "model": [
+          2301,
+          2339
+        ],
+        "right_xyz_m": [
+          -52.1,
+          10.094,
+          80.709
+        ],
+        "above_aisle_eave_m": 4.239,
+        "signed": [
+          1,
+          -3
+        ],
+        "width_error": -4,
+        "right_component": "flyer",
+        "right_face": 62482,
+        "right_bounds": [
+          [
+            -52.1,
+            8.55,
+            79.48
+          ],
+          [
+            -51.5,
+            11.45,
+            81.79
+          ]
+        ],
+        "inside": true
+      }
+    ],
+    "corrected": [
+      {
+        "row": 1272,
+        "target": [
+          2488,
+          2562
+        ],
+        "model": [
+          2485,
+          2577
+        ],
+        "right_xyz_m": [
+          -47.3,
+          9.14,
+          79.886
+        ],
+        "above_aisle_eave_m": 3.416,
+        "signed": [
+          -3,
+          15
+        ],
+        "width_error": 18,
+        "right_component": "flyer",
+        "right_face": 62630,
+        "right_bounds": [
+          [
+            -47.3,
+            8.55,
+            79.48
+          ],
+          [
+            -46.7,
+            11.45,
+            81.79
+          ]
+        ],
+        "inside": false
+      },
+      {
+        "row": 1240,
+        "target": [
+          2481,
+          2537
+        ],
+        "model": [
+          2479,
+          2555
+        ],
+        "right_xyz_m": [
+          -47.3,
+          9.5,
+          80.286
+        ],
+        "above_aisle_eave_m": 3.816,
+        "signed": [
+          -2,
+          18
+        ],
+        "width_error": 20,
+        "right_component": "flyer",
+        "right_face": 62633,
+        "right_bounds": [
+          [
+            -47.3,
+            8.55,
+            79.48
+          ],
+          [
+            -46.7,
+            11.45,
+            81.79
+          ]
+        ],
+        "inside": false
+      },
+      {
+        "row": 1208,
+        "target": [
+          2472,
+          2506
+        ],
+        "model": [
+          2473,
+          2523
+        ],
+        "right_xyz_m": [
+          -47.3,
+          10.018,
+          80.658
+        ],
+        "above_aisle_eave_m": 4.188,
+        "signed": [
+          1,
+          17
+        ],
+        "width_error": 16,
+        "right_component": "flyer",
+        "right_face": 62634,
+        "right_bounds": [
+          [
+            -47.3,
+            8.55,
+            79.48
+          ],
+          [
+            -46.7,
+            11.45,
+            81.79
+          ]
+        ],
+        "inside": false
+      }
+    ],
+    "holdout": [
+      {
+        "row": 1108,
+        "target": [
+          2800,
+          2851
+        ],
+        "model": [
+          2813,
+          2878
+        ],
+        "right_xyz_m": [
+          -37.7,
+          9.035,
+          79.756
+        ],
+        "above_aisle_eave_m": 3.286,
+        "signed": [
+          13,
+          27
+        ],
+        "width_error": 14,
+        "right_component": "flyer",
+        "right_face": 62933,
+        "right_bounds": [
+          [
+            -37.7,
+            8.55,
+            79.48
+          ],
+          [
+            -37.1,
+            11.45,
+            81.79
+          ]
+        ],
+        "inside": false
+      },
+      {
+        "row": 1090,
+        "target": [
+          2800,
+          2839
+        ],
+        "model": [
+          2811,
+          2866
+        ],
+        "right_xyz_m": [
+          -37.7,
+          9.253,
+          80.013
+        ],
+        "above_aisle_eave_m": 3.543,
+        "signed": [
+          11,
+          27
+        ],
+        "width_error": 16,
+        "right_component": "flyer",
+        "right_face": 62934,
+        "right_bounds": [
+          [
+            -37.7,
+            8.55,
+            79.48
+          ],
+          [
+            -37.1,
+            11.45,
+            81.79
+          ]
+        ],
+        "inside": false
+      },
+      {
+        "row": 1068,
+        "target": [
+          2800,
+          2820
+        ],
+        "model": [
+          2807,
+          2850
+        ],
+        "right_xyz_m": [
+          -37.7,
+          9.541,
+          80.322
+        ],
+        "above_aisle_eave_m": 3.852,
+        "signed": [
+          7,
+          30
+        ],
+        "width_error": 23,
+        "right_component": "flyer",
+        "right_face": 62937,
+        "right_bounds": [
+          [
+            -37.7,
+            8.55,
+            79.48
+          ],
+          [
+            -37.1,
+            11.45,
+            81.79
+          ]
+        ],
+        "inside": false
+      }
+    ]
+  },
+  "contours": {
+    "A1 roof foot at nave": {
+      "status": "no visible matching section"
+    },
+    "A2 aisle eave in notch": {
+      "status": "no visible matching section"
+    },
+    "A3 upper head": {
+      "status": "no visible matching section"
+    },
+    "A4 upper sill": {
+      "status": "no visible matching section"
+    },
+    "A5 lower head": {
+      "status": "no visible matching section"
+    },
+    "A6 lower sill": {
+      "status": "no visible matching section"
+    },
+    "A7 eave behind coping": {
+      "status": "occluded on plate"
+    },
+    "A8 roof behind flyer": {
+      "status": "occluded on plate"
+    },
+    "W1 adjacent roof foot": {
+      "status": "no visible matching section"
+    },
+    "W2 adjacent upper head": {
+      "status": "no visible matching section"
+    },
+    "W3 adjacent upper sill": {
+      "status": "no visible matching section"
+    },
+    "W4 adjacent lower head": {
+      "status": "no visible matching section"
+    },
+    "W5 adjacent lower sill": {
+      "status": "no visible matching section"
+    },
+    "B1 south shoulder lower": {
+      "p95": 23.2,
+      "maximum": 23.8,
+      "inside": false
+    },
+    "B2 south shoulder upper": {
+      "p95": 11.7,
+      "maximum": 12.2,
+      "inside": true
+    },
+    "B3 south shoulder arris": {
+      "p95": 15.9,
+      "maximum": 16.9,
+      "inside": false
+    },
+    "B4 lower west reveal": {
+      "p95": 23.8,
+      "maximum": 23.9,
+      "inside": false
+    },
+    "B5 lower south reveal": {
+      "status": "no visible matching section"
+    },
+    "B6 upper west reveal": {
+      "p95": 16.5,
+      "maximum": 16.6,
+      "inside": false
+    },
+    "B7 upper south reveal": {
+      "status": "no visible matching section"
+    },
+    "N1 north shoulder": {
+      "p95": 6.7,
+      "maximum": 6.9,
+      "inside": true
+    },
+    "N2 north shoulder arris": {
+      "p95": 21.7,
+      "maximum": 23.7,
+      "inside": false
+    },
+    "P1 parapet crest": {
+      "status": "no visible matching section"
+    },
+    "P2 crest behind tower": {
+      "status": "occluded on plate"
+    },
+    "G1 last return arch": {
+      "status": "no visible matching section"
+    },
+    "G2 visible arcade end": {
+      "status": "no visible matching section"
+    },
+    "E1 upper head": {
+      "status": "no visible matching section"
+    },
+    "E2 upper sill": {
+      "status": "no visible matching section"
+    },
+    "E3 lower head": {
+      "status": "no visible matching section"
+    },
+    "E4 lower sill behind foreground parapet": {
+      "status": "occluded on plate"
+    },
+    "E5 next bay behind the ivy shaft": {
+      "status": "occluded on plate"
+    }
+  },
+  "fixed_solids": {
+    "nave roof": [
+      "e3cd5e41aceeceb870bfc2f24d0548ac15b5f3eea5408ea7105cc4e5bdeff989"
+    ],
+    "spire tips": [
+      "3de613386b36a29b2db865e2cef51000d90fbda00ae20189ed607501dc9d8a9d",
+      "5ab07ad1cab700ad868ca1c6554ef0796a81e788367988e4f46121b37b8c1be0",
+      "bece97e12fc770568ddc94cc5aa91a36064f7ef33d55cf1734eb16abf3af9788"
+    ],
+    "nine gallery arches": [
+      "11a7ae55a247252b0288ddbf701d90a50bfe050c29d19174f27007699a63e362",
+      "19ec606eef37fa278c9a855d8922aa19d04ba4fe795b7f6fdfd014fd002fae9e",
+      "30b027a803bf39e59c20a685134e20f1121757ba79d94858d1a1638e369d2593",
+      "6188bf6d8828c75a3b54bffca34a6be98da3f5414cc51f3ff651caf632b6b4b7",
+      "72787fa458834d33891b5764e98b0b7eb6a230e190d051b03a18011445b69f3a",
+      "89fc9b642f2be71ae3f9b90c47bd701d2d03c2ec016c3a802718a5964e9775e6",
+      "b2d51c664742d3d2233d61ae57f64424e6a221bdb2f5f97b9ce55044e9ac901a",
+      "c187281b37d684f9ded58770bd3f59f861d9c77f479b6401985e0e8b58266b99",
+      "f062354e38218fe149ce0ae0c20284a01fa33e84940e5632ff9efed8eec8eaa3"
+    ],
+    "ledge return": [
+      "49b41ca9aeff4b2d148f8e264d41f837721352a60b9140f5d6229ea9ba9f4a16",
+      "54d5356df00bbebbb1fc06cabc7e2e0f7cc6cd0681c7c130f6ec46e691a41f61",
+      "711c62ef1b476bc964aa295a2458838265fde1b6a06f4a0d48c5a7ef5338c253",
+      "d3aaaee41d3fd04fa2a65bf3348595df9654de8fa260a8047823a702c570d675",
+      "fb32ee5adf757e123a5bf5a36c4537371ab0a5adeecfeb2de65b7fe35b69ef8e"
+    ],
+    "hall floor": [
+      "aa30ab65d0b7cf93b435706599c1bdd0ac4ee1cc8fa2f30ed4675e250b2e7138"
+    ]
+  },
+  "camera_lock": true,
+  "picks_sha256": "a1f7aee498d6db92110b883a3eb1a950e818febd22455b1b535421d023403089",
+  "front_arcade_mask_sha256": "7592e1b84bf3cf69dffd8b1aa300a9d2394a2de8bd15b42286505cce47d7a92f",
+  "front_arcade_pixels": 45791,
+  "checkpoint": "f4cd85f3ff6486e0faf14bb4c8fbf48b64ef2fa6",
+  "blend_sha256": "c4a5724c2939885954a0265cbe54262df29d45d25c2b88c136f3d8542319f500",
+  "camera_sha256": "0f6b4cd6badc941b48ded1b461baec9c01b7e3feb418a8ffcde9acc7180a3056",
+  "ridge_p95": 1.2
+}

@@ -169,5 +169,9 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('stage',choices=['before','after'])
     parser.add_argument('folder',type=Path)
+    parser.add_argument('--output',type=Path,default=OUT,
+                        help='Evidence directory for checking a later scene against these picks')
     args=parser.parse_args()
+    OUT=args.output
+    OUT.mkdir(parents=True,exist_ok=True)
     review(args.folder,args.stage)

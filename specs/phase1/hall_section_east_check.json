@@ -1,0 +1,11 @@
+{
+  "purpose": "Additional eastward elevation check after fitting. Uses the original clear and soft bands.",
+  "crop": [2620,1080,2920,1700],
+  "traces": {
+    "E1 upper head":["clear",[[2834,1374],[2841,1362],[2849,1354],[2854,1356],[2859,1363]]],
+    "E2 upper sill":["clear",[[2818,1477],[2838,1465],[2857,1452]]],
+    "E3 lower head":["soft",[[2834,1534],[2842,1518],[2849,1510],[2855,1513],[2859,1521]]],
+    "E4 lower sill behind foreground parapet":["occluded",[[2817,1670],[2857,1641]]],
+    "E5 next bay behind the ivy shaft":["occluded",[[2698,1398],[2698,1584]]]
+  }
+}

@@ -416,6 +416,31 @@ class SolidMeshBuilder:
             self.west_section(x,x+depth,section,"MAT_Greybox_Stone_Warm")
         self.add_box(x+depth,x+depth+.12,y0,y1,sill,top,mat=backing)
 
+    def arch_screen(self, axis, face, depth, limits, sill, spring, crown, top,
+                    count, clear_width, backing, center_scale=1.0, center_offset=0.0):
+        """Extrude an arched screen on a west or south face, with a recessed closure."""
+        lo, hi = limits
+        pitch = (hi-lo)/count
+        for i in range(count):
+            spacing = pitch*center_scale
+            mid = (lo+hi)/2 + ((i+.5)-count/2)*spacing + center_offset
+            a = lo if i == 0 else mid-spacing/2
+            b = hi if i == count-1 else mid+spacing/2
+            radius = clear_width/2
+            curve = [(mid-radius*math.cos(math.pi*j/16),
+                      spring+(crown-spring)*math.sin(math.pi*j/16)) for j in range(17)]
+            profile = [(a,sill),(mid-radius,sill),*curve,(mid+radius,sill),
+                       (b,sill),(b,top),(a,top)]
+            if axis == "west":
+                self.west_section(face,face+depth,profile,"MAT_Greybox_Stone_Warm")
+            else:
+                self.loft([(u,face,z) for u,z in profile],
+                          [(u,face+depth,z) for u,z in profile],"MAT_Greybox_Stone_Warm")
+        if axis == "west":
+            self.add_box(face+depth,face+depth+.06,lo,hi,sill,top,mat=backing)
+        else:
+            self.add_box(lo,hi,face+depth,face+depth+.06,sill,top,mat=backing)
+
     def add_gable_roof(
         self,
         x0: float,
@@ -799,8 +824,10 @@ def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
     gh.add_box(x0 - 1.2, x0, 25.0, y1, zb, 68.0, mat="MAT_Greybox_Stone_Warm")
     gh.add_gable_roof(x0 - 1.2, x0, 25.0, y1, 68.0, 69.3, ridge_axis="X", mat="MAT_Greybox_Roof_Slate")
 
+    aisle = detail["south_aisle"]
+    aisle_eave = aisle["eave_z"]
     # South Wall (Y in [11.0, 12.6]) w/ SOCK_GreatHall_SouthCloisterDoor (X in [-34.7, -32.3], Z in [64.0, 67.8])
-    gh.add_wall_with_openings("X", y0, y0 + wt, x0 + wt, x1 - ewt, zb, ze, openings=[(-34.7, -32.3, 64.0, 67.8)], mat="MAT_Greybox_Stone_Warm")
+    gh.add_wall_with_openings("X", y0, y0 + wt, x0 + wt, x1 - ewt, zb, aisle_eave, openings=[(-34.7, -32.3, 64.0, 67.8)], mat="MAT_Greybox_Stone_Warm")
     # North Wall (Y in [27.4, 29.0]) solid 1.6m wall
     gh.add_box(x0 + wt, x1 - ewt, y1 - wt, y1, zb, ze, mat="MAT_Greybox_Stone_Warm")
     # East Wall (X in [-25.0, -23.0], 2.0m thick) w/ SOCK_GreatHall_EastKeepLink (Y in [18.5, 21.5], Z in [64.0, 68.4])
@@ -815,17 +842,47 @@ def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
     gh.west_section(x0,x0+3.1,[(y0,ze-.05),(y1,ze-.05),(gy1,gs),(gy0,gs)],"MAT_Greybox_Stone_Warm")
     gh.add_box(gx-.14,gx+gallery["depth_m"],gy0-.16,gy1+.16,gs-.24,gs+.12,mat="MAT_Greybox_Stone_Trim")
     gh.recessed_arcade(gx,.55,gy0,gy1,gs+.12,gc-.82,gc-.24,gc,9,"MAT_Greybox_Stone_Dark")
-    gh.add_box(gx+.68,gx+gallery["depth_m"],gy0,gy1,gs,gc)
+    gh.add_box(gx+.68,gx+gallery["depth_m"],gy0+.32,gy1,gs,gc)
+    # The existing sill slab wraps the corner. The last side jamb rises from it.
+    gh.arch_screen("south",gy0-.12,.42,(gx,gx+1.92),gs+.12,gc-.86,
+                  gc-.64,gc,3,.39,"MAT_Greybox_Stone_Dark",center_scale=.875,center_offset=-.06)
     for cy in (15.72,24.6):
         for cz in (74.92,77.80):
             outline=[(cy+.70*math.cos(i*math.tau/24),cz+.70*math.sin(i*math.tau/24)) for i in range(24)]
             gh.west_section(x0-.10,x0+.02,outline,"MAT_Greybox_Stone_Trim")
             gh.west_section(x0-.13,x0-.10,[(cy+(y-cy)*.76,cz+(z-cz)*.76) for y,z in outline],"MAT_Greybox_Glass_Window")
-    for sx,sy in detail["twin_west_spire_centers_xy"]:
-        for wide,low,high in [(1.20,gc,88.87),(.96,88.87,91.25)]:
-            gh.add_box(sx-wide,sx+wide,sy-wide,sy+wide,low,high)
-            gh.recessed_arcade(sx-wide-.12,.11,sy-wide+.12,sy+wide-.12,low+.15,high-.68,high-.28,high,2,"MAT_Greybox_Stone_Dark")
-            gh.add_box(sx-wide-.13,sx+wide+.13,sy-wide-.13,sy+wide+.13,high-.19,high,mat="MAT_Greybox_Stone_Trim")
+    stone, trim = "MAT_Greybox_Stone_Warm", "MAT_Greybox_Stone_Trim"
+    dark = "MAT_Greybox_Stone_Dark"
+    centers = detail["twin_west_spire_centers_xy"]
+    crest_z = detail["west_parapet_crest_z"]
+    # Set behind the open front arcade, with the coping dying into the towers.
+    gh.add_box(-54.93,-54.43,centers[0][1],centers[1][1],gc,crest_z-.12,mat=stone)
+    gh.add_box(-55.00,-54.36,centers[0][1],centers[1][1],crest_z-.12,crest_z,mat=trim)
+    for sx,sy in centers:
+        # Carry both square towers down behind the arcade and its recessed backs.
+        gh.add_box(sx-1.20,sx+1.20,sy-1.20,sy+1.20,ze,gc,mat=stone)
+        foot = 88.35 if sy < 20 else 88.57
+        neck = 88.95 if sy < 20 else 89.04
+        for wide,low,high,count,clear,apex,rise in [
+                (1.20,gc,foot,2,.49,87.72,.28),
+                (.96,neck,91.25,1,.76,90.29,.49)]:
+            # Recess into the stage on both exposed faces. The core closes the back
+            # of the blind arches while the square corner carries the shoulder.
+            depth = .38
+            gh.add_box(sx-wide+depth+.06,sx+wide,sy-wide+depth+.06,sy+wide,low,high,mat=stone)
+            gh.add_box(sx-wide,sx+wide,sy-wide,sy+wide,low,low+.06,mat=trim)
+            for axis,face,center in [("west",sx-wide,sy),("south",sy-wide,sx)]:
+                gh.arch_screen(axis,face,depth,(center-wide+.15,center+wide-.15),
+                               low+.06,apex-rise,apex,high,count,clear,dark,center_scale=.71,
+                               center_offset=(.12 if axis=="west" else -.07) if count==1 else 0)
+            gh.add_box(sx-wide,sx-wide+.15,sy-wide,sy-wide+.15,low,high,mat=stone)
+            gh.add_box(sx-wide,sx-wide+depth+.06,sy+wide-.15,sy+wide,low,high,mat=stone)
+            gh.add_box(sx+wide-.15,sx+wide,sy-wide,sy-wide+depth+.06,low,high,mat=stone)
+            gh.add_box(sx-wide-.09,sx+wide+.09,sy-wide-.09,sy+wide+.09,
+                       high-.12,high,mat=trim)
+        square = [(-1,-1),(1,-1),(1,1),(-1,1)]
+        gh.loft([(sx+1.29*u,sy+1.29*v,foot) for u,v in square],
+                [(sx+.96*u,sy+.96*v,neck) for u,v in square],trim)
         gh.add_cylinder(sx,sy,91.25,detail["twin_west_spire_tips_z"],1.06,0,segments=4,phase_rad=math.pi/4,mat="MAT_Greybox_Stone_Trim")
 
     # 6 Flying-Buttress Bays on BOTH South (Y=11) and North (Y=29) flanks
@@ -836,8 +893,17 @@ def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
         # Preserve the load-bearing lower shaft and its audited outer arris.
         stone = "MAT_Greybox_Stone_Warm"
         trim = "MAT_Greybox_Stone_Trim"
-        gh.add_box(px-.48,px+.48,8.50,9.55,zb,79.24,mat=stone)
+        # The broad rear quadrant of the old rectangular shaft masked the aisle
+        # lights. A chamfered shaft beneath the same spring preserves the outer arris.
+        shaft = [(px-.48,8.24),(px-.24,8.02),(px+.26,8.02),(px+.48,8.19),
+                 (px+.48,8.50),(px+.16,8.68),(px-.16,8.64),(px-.48,8.46)]
         gh.add_box(px-.58,px+.58,8.38,9.67,zb,zb+3,mat=stone)
+        # The foot stays behind the audited path. Corbel out above head height.
+        gh.loft([(x,y+.38,zb+3) for x,y in shaft],
+                [(x,y,zb+3.45) for x,y in shaft],trim)
+        gh.add_prism(shaft,zb+3.45,78.91,mat=stone)
+        gh.loft([(x,y,78.91) for x,y in shaft],
+                [(x,8.90+(y-8.35)*1.45,79.24) for x,y in shaft],stone)
         gh.add_box(px-.51,px+.51,8.44,9.39,79.24,79.44,mat=trim)
         gh.add_box(px-.38,px+.38,8.37,8.97,79.44,79.91,mat=stone)
         gh.add_box(px-.42,px+.42,8.30,8.99,79.91,80.07,mat=trim)
@@ -850,10 +916,15 @@ def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
             return
         # A single closed transverse section. The concave intrados springs
         # steeply from the pier and flattens at its bearing on the nave.
-        gh.add_box(px-.32,px+.32,11.04,12.98,79.35,81.62,mat=stone)
+        bearing_top = 81.62 if px == pier_xs[0] else aisle_eave+4.99
+        gh.add_box(px-.32,px+.32,11.04,12.98,79.35,bearing_top,mat=stone)
         profile = [(8.55,79.48),(8.99,79.64),(9.08,79.81),(9.53,80.30),
                    (9.88,80.58),(10.15,80.73),(10.55,80.90),(11.09,81.06),
                    (11.45,81.08),(11.45,81.79),(11.01,81.59),(8.55,80.34)]
+        if px != pier_xs[0]:
+            # Standard bays share one section above the aisle eave. The short
+            # western transition retains its surveyed flyer and terminal pinnacle.
+            profile = [(y,aisle_eave+h) for y,h in aisle["flyer_section_yh"]]
         gh.west_section(px-.30,px+.30,profile,trim)
 
     south_pier(-56.0,terminal=True)
@@ -864,7 +935,7 @@ def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
                 px - pw * 0.5, px + pw * 0.5,
                 wall_y + (side_sign * 0.34 if side_sign < 0 else -0.05),
                 wall_y + (0.05 if side_sign < 0 else side_sign * 0.42),
-                zb, ze + 1.0, mat="MAT_Greybox_Stone_Trim",
+                zb, aisle_eave if side_sign < 0 else ze + 1.0, mat="MAT_Greybox_Stone_Trim",
             )
             if side_sign < 0:
                 south_pier(px)
@@ -895,7 +966,36 @@ def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
                 faces = [gh.bm.faces.new([verts[k] for k in fd]) for fd in fdefs]
                 gh._assign_mat_and_normals(faces, "MAT_Greybox_Stone_Trim")
 
-        # Tall lancet window recesses in all 6 bays
+        if side_sign < 0:
+            face = aisle["wall_y"]
+            roof_y, nave_y = aisle["eave_y"], aisle["nave_y"]
+            roof_top = aisle["junction_z"]
+            gh.west_section(x0+wt,x1,[(roof_y,aisle_eave-.12),(nave_y,roof_top-.12),
+                            (nave_y,roof_top),(roof_y,aisle_eave)],"MAT_Greybox_Roof_Slate")
+            gh.add_box(x0+wt,x1,nave_y,nave_y+wt,aisle_eave-.12,81.45,mat=stone)
+            # Each pair of windows shares its centre line and an actual reveal.
+            for left,right in zip([-56.0,*pier_xs],pier_xs):
+                mid = (left+right)/2-.43
+                limits = (mid-1.22,mid+1.22)
+                # Dress the full aisle face around the two recessed openings.
+                # Preserve the load-bearing core and the clear socket lintel.
+                start = 68.85 if left == -37.4 else aisle["tiers_sill_head_rise"][0][0]
+                for a,b in ((left,limits[0]),(limits[1],right)):
+                    gh.add_box(a,b,face,y0,start,aisle_eave)
+                lower, upper = aisle["tiers_sill_head_rise"]
+                gh.add_box(*limits,face,y0,lower[1]+.26,upper[0]-.12)
+                gh.add_box(*limits,face,y0,upper[1]+.26,aisle_eave)
+                if left != -37.4:
+                    gh.add_box(left,right,face,y0,zb,start-.12)
+                for sill,head,rise in aisle["tiers_sill_head_rise"]:
+                    if left == -37.4:
+                        sill = max(sill,68.85)  # clear the south cloister portal
+                    gh.arch_screen("south",face,y0-face-.06,limits,sill,head-rise,
+                                   head,head+.26,1,1.66,"MAT_Greybox_Glass_Window")
+                    gh.add_box(*limits,face-.04,y0,sill-.12,sill,mat=trim)
+            continue
+
+        # Tall lancet window recesses in all 6 north bays
         for b_i in range(6):
             bx0 = pier_xs[b_i] + 0.85
             bx1 = pier_xs[b_i + 1] - 0.85
@@ -908,7 +1008,7 @@ def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
 
     sy,ridge_y,ny = detail["roof_section_y"]
     eave = hall["eave_z"]
-    gh.west_section(x0+2.3,x1,[(y0,ze-.06),(y1,ze-.06),(ny,eave),(sy,eave)],"MAT_Greybox_Stone_Warm")
+    gh.west_section(x0+2.3,x1,[(aisle["nave_y"],ze-.06),(y1,ze-.06),(ny,eave),(sy,eave)],"MAT_Greybox_Stone_Warm")
     roof_section=[(sy,eave),(ny,eave),(ridge_y,zr)]
     gh.west_section(x0+2.3,x1,roof_section,"MAT_Greybox_Roof_Slate")
     for y in (sy,ny):
