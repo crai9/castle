@@ -224,16 +224,21 @@
         {
           "id": "STR_NorthRoundTurret",
           "shape": "circle",
-          "center_xy": [-48.5, 31.5],
-          "radius": 3.5,
+          "center_xy": [-42.58, 31.5],
+          "radius": 1.78,
           "base_z": 64.0,
-          "eave_z": 87.5,
-          "peak_z": 89.0,
+          "eave_z": 87.55,
+          "peak_z": 88.15,
           "roof_type": "crenellated_flat",
           "visible_in": ["above.png"],
           "architectural_features": {
             "corbeled_parapet": true,
-            "crenellated_merlons": 12
+            "crenellated_merlons": 8,
+            "parapet_radius_m": 1.95,
+            "corbel_radius_m": 2.03,
+            "parapet_face_m": 1.04,
+            "corbel_depth_m": 0.22,
+            "merlon_phase_deg": 6.0
           },
           "notes": "Cylindrical crenellated stone watch turret directly behind the Great Hall's west-center, centered precisely between the Great Hall's twin west spires in above.png."
         },

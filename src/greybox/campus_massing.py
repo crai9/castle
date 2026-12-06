@@ -981,12 +981,24 @@ def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
     corridor.location = (18.3,71,-2)
     objs.append(corridor)
 
-    # 7. STR_NorthRoundTurret: [-48.5, 31.5], circle r=3.5m, Z=64..87.5..89m (between west spires in above.png!)
-    nrt = SolidMeshBuilder("STR_NorthRoundTurret")
-    ncx, ncy = -48.5, 31.5
-    nrt.add_cylinder(ncx, ncy, 64.0, 87.5, 3.5, 3.5, segments=24, mat="MAT_Greybox_Stone_Warm")
-    nrt.add_cylinder(ncx, ncy, 86.4, 87.7, 3.85, 3.85, segments=24, mat="MAT_Greybox_Stone_Trim")
-    nrt.add_crenellations_circle(ncx, ncy, 3.85, 87.7, merlon_h=1.3, parapet_t=0.65, count=12, mat="MAT_Greybox_Stone_Trim")
+    # The aerial gap fixes lateral placement. The check reserves the lower molding.
+    turret = _get_structure_spec(spec, "STR_NorthRoundTurret")
+    nrt = SolidMeshBuilder(turret["id"])
+    cx, cy = turret["center_xy"]
+    profile = turret["architectural_features"]
+    deck = turret["eave_z"]
+    shoulder = deck - profile["parapet_face_m"]
+    neck = shoulder - profile["corbel_depth_m"]
+    radius = profile["parapet_radius_m"]
+    trim = "MAT_Greybox_Stone_Trim"
+    nrt.add_cylinder(cx, cy, turret["base_z"], neck, turret["radius"])
+    nrt.add_cylinder(cx, cy, neck, shoulder, turret["radius"], profile["corbel_radius_m"], mat=trim)
+    nrt.add_cylinder(cx, cy, shoulder, deck, radius)
+    count = profile["crenellated_merlons"]
+    for i in range(count):
+        start = profile["merlon_phase_deg"] + i * 360 / count
+        nrt.add_hollow_cylinder_arc(cx, cy, radius - .32, radius, deck, turret["peak_z"],
+                                    start, start + .56 * 360 / count, segments=4, mat=trim)
     objs.append(nrt.finish(col))
 
     # 8. STR_NWConnectingWing: [-51, 58], 14x9m (X in [-58, -44], Y in [53.5, 62.5]), Z=64..81.5..86m

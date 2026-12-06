@@ -1,0 +1,10 @@
+name: Gate 2 checkpoint
+on: [push, pull_request]
+jobs:
+  checkpoint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 src/verify/check_checkpoint.py

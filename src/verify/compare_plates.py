@@ -34,12 +34,13 @@ def render_traces(im, side):
         if sid not in seen:
             seen.add(sid)
             label(dr,pts[0],sid.replace('STR_',''),col,18 if side=='above' else 11)
-def measure_edges(stage,side,scene,ref):
+def measure_edges(stage,side,scene,ref,cache=None,folder=None):
+    cache = cache or ROOT/f"build/comparison_{stage}"
+    folder = folder or OUT/stage
     w,h=ref.size
-    m=np.array(json.loads((ROOT/f'build/comparison_{stage}/{side}.json').read_text()))
+    m=np.array(json.loads((cache/f'{side}.json').read_text()))
     edges,ids,depth = visible_edges(scene,m,w,h,with_depth=True)
-    np.savez_compressed(ROOT/f"build/comparison_{stage}/{side}_visibility.npz", ids=ids.astype(np.int16), inv_depth=depth)
-    folder=OUT/stage
+    np.savez_compressed(cache/f"{side}_visibility.npz", ids=ids.astype(np.int16), inv_depth=depth)
     data=np.asarray(ref).copy()
     mask=Image.fromarray(edges)
     rim=np.asarray(mask.convert('L').filter(ImageFilter.MaxFilter(3)))>0
@@ -78,6 +79,8 @@ def measure_edges(stage,side,scene,ref):
                 diff=xy-point
                 deltas.append(diff[np.argmin(np.einsum('ij,ij->i',diff,diff))])
         result=dict(structure=sid,feature=ft['feature'].strip(),held_out=ft['held_out'])
+        if stage in ('before','after') and sid=='STR_NorthRoundTurret' and result['feature']=='crown':
+            result.update(held_out=False,role='fitted',historically_held_out=True)
         if deltas:
             dist=np.linalg.norm(deltas,axis=1)
             k = np.argsort(dist)[round(.95*(len(dist)-1))]

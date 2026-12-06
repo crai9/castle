@@ -1,0 +1,15 @@
+{
+  "baseline_commit": "33c38dd9856944f53baa1f1ddfb2cb46a3739ab0",
+  "owner": "STR_NorthRoundTurret",
+  "plate": "above",
+  "crop": [1350, 410, 1780, 675],
+  "features": {
+    "crown": {"role":"fit","tolerance_px":24,"points":[[1434,486],[1441,482],[1454,476],[1477,470],[1498,466],[1516,465],[1531,465],[1533,469],[1531,495],[1536,495],[1537,529],[1550,524],[1561,524],[1561,464],[1565,463],[1599,463],[1605,465],[1605,488],[1616,488],[1616,472],[1621,469],[1638,469],[1644,466],[1660,466],[1663,470]]},
+    "rim": {"role":"reserved","tolerance_px":9,"points":[[1433,584],[1441,592],[1462,601],[1493,608],[1523,613],[1562,614],[1601,612],[1630,606],[1654,597],[1670,587]]},
+    "gap_left": {"role":"foreground","tolerance_px":9,"points":[[1397,535]]},
+    "gap_right": {"role":"foreground","tolerance_px":9,"points":[[1716,535]]},
+    "bay_cap_corner": {"role":"control","tolerance_px":9,"points":[[1582,1329]]}
+  },
+  "overlap_note":"At row 535 the nearer left belfry ends near x1397. The right belfry starts near x1716. The stepped roof return near x1667 conceals the east tangent; the gallery hides the drum foot. A dark background roof is visible through the notches. The right crown-to-roof contact is soft.",
+  "acceptance":"Both directed crown p95 distances <=24 native px, both rim p95 distances <=9 px, and visual agreement at the two tangencies. Signed offsets are model minus plate (right/down positive). Contours are sampled at native pixels. Do not tune to the reserved rim."
+}

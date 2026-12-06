@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import numpy as np
+from mesh_features import bay_cap
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT/'renders/phase1/comparison'
@@ -24,7 +25,9 @@ def measure(stage,side):
     cache=ROOT/f'build/comparison_{stage}'
     matrix=np.array(json.loads((cache/f'{side}.json').read_text()))
     visibility=np.load(cache/f'{side}_visibility.npz')
-    names=np.load(cache/'scene.npz')['names']
+    geometry=dict(np.load(cache/'scene.npz'))
+    cap=bay_cap(geometry) if side=='above' else None
+    names=geometry['names']
     ids=visibility['ids']
     depth=visibility['inv_depth']
     h,w=ids.shape
@@ -46,6 +49,9 @@ def measure(stage,side):
             status='visible' if xy is not None else 'no visible crossing'
         else:
             world=mark['rebuilt_xyz' if stage=='rebuilt' else 'original_xyz']
+            is_cap = owner=='STR_GreatHall' and mark['feature']=='bay cap front south corner'
+            if is_cap:
+                world = cap[2] if cap is not None else None
             xy=None
             if world is None:
                 status='feature absent'
@@ -71,7 +77,7 @@ def measure(stage,side):
                     status='visible' if ok else 'occluded'
                     if not ok:
                         i=ids[v,u];result['foreground_owner']=str(names[i]) if i>=0 else 'sky'
-            result['method']='world vertical at plate row' if 'vertical_z_range' in mark else 'corresponding world point'
+            result['method']='world vertical at plate row' if 'vertical_z_range' in mark else ('evaluated hipped-cap corner' if is_cap else 'historical authored world point')
         result['status']=status
         if xy is not None:
             delta=xy-[x,y]

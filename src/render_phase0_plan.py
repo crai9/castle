@@ -97,7 +97,7 @@ def octagon_points(cx, cy, r, to_px):
     return " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
 
 
-def render_svg():
+def render_svg(output=OUT_SVG):
     data = json.loads(SPEC_PATH.read_text())
     structures = {s["id"]: s for z in data["zones"] for s in z["structures"]}
     W, H = 2000, 2000
@@ -505,9 +505,9 @@ def render_svg():
             svg.append(f'<text x="{px:.1f}" y="{py - (len(lines)-1-i)*13.5:.1f}" class="elev-lbl">{escape(ln)}</text>')
 
     svg.append("</svg>")
-    OUT_SVG.parent.mkdir(parents=True, exist_ok=True)
-    OUT_SVG.write_text("\n".join(svg))
-    print(f"Wrote {OUT_SVG}")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text("\n".join(svg))
+    print(f"Wrote {output}")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 """Assemble the Gate 2 review from the native projections, traces and frozen-camera renders."""
 import json
 from pathlib import Path
+from feature_pairs import pair_features
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -55,7 +56,7 @@ def table(header, rows):
 
 
 def paired(name):
-    return list(zip(*(read(stage, name) for stage in STAGES), strict=True))
+    return pair_features(*(read(stage, name) for stage in STAGES))
 
 
 def point(record):

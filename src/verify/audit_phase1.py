@@ -21,6 +21,7 @@ from __future__ import annotations
 import datetime
 import json
 import math
+import os
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -37,8 +38,9 @@ from mathutils.bvhtree import BVHTree
 # ---------------------------------------------------------------------------
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-SPEC_PATH = REPO_ROOT / "specs" / "masterplan.json"
-REPORT_PATH = REPO_ROOT / "renders" / "phase1" / "audit_report.json"
+SPEC_PATH = Path(os.environ.get("CASTLE_MASTERPLAN", REPO_ROOT / "specs" / "masterplan.json"))
+RENDER_DIR = Path(os.environ.get("CASTLE_QA_DIR", REPO_ROOT / "renders" / "phase1"))
+REPORT_PATH = RENDER_DIR / "audit_report.json"
 
 SCALE_TOL = 1e-4
 
@@ -1340,7 +1342,7 @@ def audit_gate4_cameras_and_renders(spec: dict[str, Any]) -> dict[str, Any]:
         if o.type == "CAMERA" and "night" in o.name.lower()
     ]
 
-    renders_dir = REPO_ROOT / "renders" / "phase1"
+    renders_dir = RENDER_DIR
     renders_status: dict[str, Any] = {}
     missing_renders: list[str] = []
     for fname in EXPECTED_RENDERS:

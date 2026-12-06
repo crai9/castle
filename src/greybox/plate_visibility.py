@@ -29,7 +29,7 @@ def evaluated_triangles(scene, deps):
     return dict(v=np.concatenate(vertices), f=np.concatenate(faces), ids=np.asarray(owners), names=np.asarray(names))
 
 
-def visible_edges(scene,m,w,h,with_depth=False):
+def raster_faces(scene,m,w,h):
     v,f=scene['v'],scene['f']
     m=np.asarray(m,dtype=np.float64)
     f=np.ascontiguousarray(f,dtype=np.int32)
@@ -45,6 +45,12 @@ def visible_edges(scene,m,w,h,with_depth=False):
     ptr=ctypes.c_void_p
     raster.argtypes=[ptr,ptr,ctypes.c_int,ctypes.c_int,ctypes.c_int,ptr,ptr]
     raster(pts.ctypes.data,f.ctypes.data,len(f),w,h,depth.ctypes.data,faces.ctypes.data)
+    return faces, depth
+
+
+def visible_edges(scene,m,w,h,with_depth=False):
+    faces, depth = raster_faces(scene,m,w,h)
+    v,f = scene["v"],scene["f"]
     tri=v[f]; normal=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0])
     normal/=np.maximum(np.linalg.norm(normal,axis=1,keepdims=True),1e-12)
     ids=np.r_[scene['ids'],-1][faces]
