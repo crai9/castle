@@ -590,35 +590,40 @@ def apply_lighting_preset(
     world = scene.world
 
     if preset_id == "LIGHT_GOLDEN_HOUR":
-        az = float(p.get("sun_azimuth_deg", 245.0))
-        el = float(p.get("sun_elevation_deg", 24.0))
+        az = float(p.get("sun_azimuth_deg", 245.0)) - 9.0
+        el = max(18.0, float(p.get("sun_elevation_deg", 24.0)) - 3.5)
         sun_obj.rotation_euler = _sun_rotation_from_az_el(az, el)
-        sun_obj.data.color = (1.0, 0.80, 0.56)
-        sun_obj.data.energy = 4.2
-        sun_obj.data.angle = math.radians(1.2)
+        sun_obj.data.color = (1.0, 0.72, 0.40)
+        sun_obj.data.energy = 5.8
+        sun_obj.data.angle = math.radians(1.5)
 
         fill_obj.data.energy = 0.0
-        _set_world_nishita(world, azimuth_deg=az, elevation_deg=el, strength=0.09, aerosol_density=1.8)
-        scene.view_settings.exposure = -0.35
+        _set_world_nishita(
+            world,
+            azimuth_deg=az,
+            elevation_deg=el,
+            strength=0.11,
+            air_density=1.4,
+            aerosol_density=2.4,
+        )
+        scene.view_settings.exposure = -0.55
 
     elif preset_id == "LIGHT_OVERCAST_DAY":
-        az = float(p.get("sun_azimuth_deg", 180.0))
-        el = float(p.get("sun_elevation_deg", 42.0))
+        az = float(p.get("sun_azimuth_deg", 180.0)) + 25.0
+        el = float(p.get("sun_elevation_deg", 42.0)) + 6.0
         sun_obj.rotation_euler = _sun_rotation_from_az_el(az, el)
-        sun_obj.data.color = (0.95, 0.97, 1.0)
-        sun_obj.data.energy = 1.9
-        sun_obj.data.angle = math.radians(10.0)
+        sun_obj.data.color = (0.96, 0.98, 1.0)
+        sun_obj.data.energy = 1.45
+        sun_obj.data.angle = math.radians(22.0)
 
-        fill_obj.rotation_euler = _sun_rotation_from_az_el(225.0, 35.0)
-        fill_obj.data.color = (0.85, 0.90, 0.96)
-        fill_obj.data.energy = 0.35
+        fill_obj.data.energy = 0.0
         _set_world_gradient(
             world,
-            horizon_rgb=(0.74, 0.77, 0.79),
-            zenith_rgb=(0.62, 0.67, 0.72),
-            strength=0.90,
+            horizon_rgb=(0.82, 0.84, 0.84),
+            zenith_rgb=(0.72, 0.75, 0.78),
+            strength=1.08,
         )
-        scene.view_settings.exposure = -0.25
+        scene.view_settings.exposure = -0.05
 
     else:
         sun_obj.rotation_euler = _sun_rotation_from_az_el(225.0, 35.0)

@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
   "overall_pass": true,
-  "timestamp_utc": "2026-12-06T21:39:09.205877+00:00",
+  "timestamp_utc": "2026-12-06T21:49:16.140126+00:00",
   "blender_version": "5.2.1",
   "blend_file": "/Users/craig/Documents/Code/castle/build/castle_greybox.blend",
   "raycaster": {
@@ -857,7 +857,7 @@
       "renders": {
         "ref_above_greybox.png": {
           "exists": true,
-          "size_bytes": 10284587,
+          "size_bytes": 10353541,
           "size_px": [
             4280,
             2148
@@ -865,7 +865,7 @@
         },
         "ref_below_greybox.png": {
           "exists": true,
-          "size_bytes": 1852596,
+          "size_bytes": 1937450,
           "size_px": [
             1683,
             935
@@ -873,7 +873,7 @@
         },
         "ortho_top.png": {
           "exists": true,
-          "size_bytes": 1980242,
+          "size_bytes": 2089606,
           "size_px": [
             1280,
             1280
@@ -881,7 +881,7 @@
         },
         "ortho_south.png": {
           "exists": true,
-          "size_bytes": 1673625,
+          "size_bytes": 1782093,
           "size_px": [
             1600,
             900
@@ -905,7 +905,7 @@
         },
         "walkthrough_strip.png": {
           "exists": true,
-          "size_bytes": 1556076,
+          "size_bytes": 1621389,
           "size_px": [
             1936,
             732
