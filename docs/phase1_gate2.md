@@ -1,6 +1,6 @@
 # Phase 1 castle greybox · Gate 2 review
 
-**Decision pending visual approval.** The rebuilt scene passes all four automated checks. The Great Hall west window, ridge, retaining arches and central stair span now have corresponding visible edges close to the plates. The north turret outline, garden edges and sections of the crag remain outside the pre-fit tolerances. The campus-wide visual gate stays open.
+**Phase 1 remains incomplete. Gate 2 is open.** The December 6 visual review accepted the rebuild in `140cdef` as a progress checkpoint. All four automated checks passed. The Great Hall west window, ridge, retaining arches and central stair span now have corresponding visible edges close to the plates. The north turret outline, garden edges and sections of the crag remain outside the pre-fit tolerances and need further Phase 1 work.
 
 [Rebuilt Blender scene](../build/castle_greybox.blend) · [Aerial before and after](../renders/phase1/comparison/above_review.jpg) · [Lower view before and after](../renders/phase1/comparison/below_review.jpg) · [All 32 structures with signed errors and diagnoses](../renders/phase1/comparison/measurements.md)
 
