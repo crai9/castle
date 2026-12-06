@@ -1698,131 +1698,254 @@ def _build_crag_outcrops_and_trees(
             subdivisions=2,
             roughness=0.24,
         )
+    outcrop_obj: bpy.types.Object | None = None
     if len(bm_rock.verts) > 0:
-        objs.append(_finalize_bmesh(bm_rock, "TER_CragOutcrops", terrain_collection, mat=mats["crag_rock"]))
+        outcrop_obj = _finalize_bmesh(bm_rock, "TER_CragOutcrops", terrain_collection, mat=mats["crag_rock"])
+        objs.append(outcrop_obj)
     else:
         bm_rock.free()
 
-    # 2. Greybox Tree Massing Clusters framing reference/below.png & reference/above.png
-    tree_specs: list[tuple[float, float, float, float, bool]] = [
-        # A) Left hillside woods (west of Sunken Lawn & climbing up west crag shoulder)
-        (-36, -124, 5.2, 13.0, False),
-        (-48, -118, 6.2, 15.0, False),
-        (-62, -112, 6.8, 16.5, False),
-        (-76, -106, 7.2, 17.5, False),
-        (-34, -106, 5.2, 13.0, False),
-        (-46, -100, 6.0, 14.5, True),
-        (-58, -94, 6.6, 16.0, False),
-        (-72, -88, 7.0, 17.0, False),
-        (-86, -82, 7.4, 18.0, False),
-        (-36, -86, 5.0, 12.5, False),
-        (-48, -78, 5.8, 14.0, False),
-        (-62, -70, 6.4, 15.5, False),
-        (-76, -62, 6.8, 16.5, False),
-        (-42, -62, 5.2, 13.0, False),
-        (-56, -54, 5.6, 14.0, False),
-        # B) Lower hillside scattering west of Grand Staircase (below Retaining Arcade, clear of 4 arches!)
-        (-22, -112, 4.4, 11.0, False),
-        (-12, -108, 4.6, 11.5, False),
-        (-5, -108, 4.0, 10.2, False),
-        (-24, -98, 4.4, 11.0, False),
-        (-15, -96, 4.2, 10.5, True),
-        # C) Right foreground & east cliffside dense woods (framing right edge of reference/below.png!)
-        (36, -138, 6.2, 16.5, True),
-        (48, -132, 7.4, 19.5, False),
-        (62, -124, 8.0, 21.0, False),
-        (38, -120, 6.0, 16.0, False),
-        (50, -114, 7.2, 19.0, False),
-        (64, -106, 7.8, 20.5, False),
-        (32, -104, 5.2, 14.0, False),
-        (44, -98, 6.4, 17.0, False),
-        (58, -90, 7.4, 19.5, True),
-        (72, -82, 8.0, 21.0, False),
-        (48, -82, 5.8, 15.5, False),
-        (64, -72, 6.8, 18.0, False),
-        (78, -62, 7.4, 19.0, False),
-        (70, -48, 6.8, 17.5, False),
-        (86, -40, 7.4, 19.0, False),
-        (102, -32, 7.8, 20.0, False),
-        # D) Mid-cliff accent trees strictly clear of path
-        (-20, -64, 3.6, 9.2, False),
-        (-10, -56, 3.8, 9.5, True),
-        (4, -64, 3.6, 9.0, False),
-        # E) Northern hillside woodland backdrop behind Z01/Z03 (visible in upper reference/above.png)
-        (-98, 26, 6.8, 16.5, False),
-        (-98, 46, 7.0, 17.0, False),
-        (-86, 68, 6.8, 16.5, False),
-        (-66, 74, 6.8, 16.5, False),
-        (-38, 72, 6.5, 16.0, False),
-        (-16, 68, 6.5, 16.0, False),
-        (8, 64, 6.5, 16.0, False),
-        (34, 62, 6.8, 16.5, False),
-        (64, 58, 7.0, 17.0, False),
-        (144, 24, 7.2, 18.0, False),
+    # Grounding helper: exact planting surface = max(TER_MainCliffCampus heightfield, TER_CragOutcrops top)
+    outcrop_bvh = None
+    if outcrop_obj is not None:
+        from mathutils.bvhtree import BVHTree
+        me_rock = outcrop_obj.data
+        me_rock.calc_loop_triangles()
+        r_verts = [v.co.copy() for v in me_rock.vertices]
+        r_polys = [tuple(tri.vertices) for tri in me_rock.loop_triangles]
+        if r_polys:
+            outcrop_bvh = BVHTree.FromPolygons(r_verts, r_polys)
+
+    def sample_planting_z(x: float, y: float) -> float:
+        tz = sample_z(x, y)
+        if outcrop_bvh is not None:
+            loc, _, _, _ = outcrop_bvh.ray_cast(Vector((x, y, 200.0)), Vector((0.0, 0.0, -1.0)), 250.0)
+            if loc is not None:
+                tz = max(tz, float(loc.z))
+        return tz
+
+    def add_bounded_canopy(
+        bm: bmesh.types.BMesh,
+        cx: float,
+        cy: float,
+        cz: float,
+        rx: float,
+        ry: float,
+        rz: float,
+        seed: int,
+        mat_idx: int = 0,
+    ) -> None:
+        """Closed manifold organic tree crown strictly bounded within (rx, ry, rz)."""
+        before = len(bm.faces)
+        ret = bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.0)
+        rng_c = np.random.default_rng(seed)
+        for v in ret["verts"]:
+            # Mild organic undulation strictly <= 1.0 so bounding envelope matches target pixels
+            n = 0.93 + 0.07 * float(rng_c.uniform(0.0, 1.0))
+            v.co.x = cx + v.co.x * rx * n
+            v.co.y = cy + v.co.y * ry * n
+            v.co.z = cz + v.co.z * rz * n
+        # Two subordinate shoulder lobes strictly tucked within the main ellipsoid
+        for sub in range(2):
+            ang = float(rng_c.uniform(0.0, math.tau))
+            dx = rx * 0.28 * math.cos(ang)
+            dy = ry * 0.28 * math.sin(ang)
+            dz = rz * (-0.18 + 0.30 * sub)
+            srx = rx * 0.66
+            sry = ry * 0.66
+            srz = rz * 0.62
+            ret_s = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0)
+            for v in ret_s["verts"]:
+                n = 0.92 + 0.08 * float(rng_c.uniform(0.0, 1.0))
+                v.co.x = cx + dx + v.co.x * srx * n
+                v.co.y = cy + dy + v.co.y * sry * n
+                v.co.z = cz + dz + v.co.z * srz * n
+        if mat_idx != 0:
+            bm.faces.ensure_lookup_table()
+            for f in bm.faces[before:]:
+                f.material_index = mat_idx
+
+    # 2. Distinguishable trees matched to reference/below.png (specs/phase1/below_trees.json)
+    # Format: (tree_id, x, y, rx, rz, crown_bot_rel_z, trunk_r, is_autumn, crown_dx)
+    # Every tree is grounded directly on sample_planting_z(x, y) and strictly clear of walkthrough waypoints.
+    below_tree_specs: list[tuple[str, float, float, float, float, float, float, bool, float]] = [
+        # Left meadow & foreground park (T01..T06)
+        ("T01", -51.23, -112.00, 4.35, 6.95, 1.40, 0.32, False, -0.45),
+        ("T02", -44.57, -112.00, 4.25, 6.75, 0.60, 0.32, False, -0.25),
+        ("T03", -47.65, -107.00, 2.75, 2.55, 12.60, 0.22, True, 0.0),
+        ("T04", -35.37, -110.21, 5.30, 6.60, 1.65, 0.44, True, 0.0),
+        ("T05", -21.84, -114.56, 3.65, 1.75, 1.23, 0.22, False, 0.0),
+        ("T06", -15.11, -113.56, 2.85, 4.15, 0.30, 0.24, True, 0.0),
+        # Center lower hillside between Left Steps & Grand Staircase (T07..T12)
+        ("T07", -5.46, -115.09, 5.20, 4.15, 2.44, 0.44, False, 0.0),
+        ("T08", 0.08, -114.22, 2.05, 2.15, 0.30, 0.18, False, 0.0),
+        ("T09", -2.15, -91.00, 3.60, 2.65, 0.30, 0.30, False, 0.0),
+        ("T10", 9.60, -115.53, 5.35, 5.00, 0.88, 0.40, False, -0.25),
+        ("T11", 10.65, -98.00, 2.95, 3.45, 3.76, 0.26, True, 0.0),
+        ("T12", 18.22, -86.50, 3.75, 2.15, 0.30, 0.30, False, 0.0),
+        # Right foreground lawn margin (T13..T15)
+        ("T13", 32.67, -118.40, 2.70, 3.25, 1.99, 0.22, True, 0.22),
+        ("T14", 35.07, -118.17, 2.95, 4.00, 2.34, 0.22, True, 0.50),
+        ("T15", 42.55, -128.37, 7.10, 10.40, 1.71, 0.92, True, 0.0),
+        # Upper & mid cliff distinguishable trees (T16..T24)
+        ("T16", -60.82, -36.00, 4.15, 5.05, 0.30, 0.34, False, 0.0),
+        ("T17", -50.54, -39.20, 3.95, 3.20, 0.30, 0.32, False, 0.0),
+        ("T18", -13.65, -36.20, 4.10, 3.95, 0.30, 0.34, False, 0.0),
+        ("T19", -1.95, -75.00, 1.95, 1.95, 5.20, 0.18, False, -0.65),
+        ("T20", 2.73, -62.40, 4.05, 6.90, 0.30, 0.34, False, 0.0),
+        ("T21", 11.80, -20.00, 4.55, 7.20, 7.10, 0.38, False, 0.0),
+        ("T22", 16.58, -47.00, 3.10, 5.45, 2.17, 0.26, True, 0.0),
+        ("T23", 37.30, -8.50, 4.35, 5.25, 12.10, 0.36, False, -1.25),
+        ("T24", 36.25, -50.00, 2.60, 3.55, 7.72, 0.22, False, 0.0),
     ]
 
-    # Cluster canopy envelopes on the wooded slopes around the exposed rock and
-    # the outer sides of the ascent, leaving a view corridor to its two entrances.
-    grove_rng = np.random.default_rng(318)
-    for cx,cy,rx,ry,count in [(-32,-100,17,17,36),(-46,-59,23,18,54),
-                              (-21,-48,15,15,30),(14,-52,12,10,22),
-                              (53,-93,12,18,46),(79,-37,23,18,65),
-                              (98,-6,24,18,55)]:
-        for _ in range(count):
-            angle = grove_rng.uniform(0,math.tau)
-            frac = math.sqrt(grove_rng.uniform())
-            x,y = cx+rx*frac*math.cos(angle),cy+ry*frac*math.sin(angle)
-            r = grove_rng.uniform(1.6,3.6)
-            tree_specs.append((x,y,r,r*2.3,grove_rng.uniform()<.14))
-    bm_trunks = bmesh.new()
-    bm_green = bmesh.new()
-    bm_autumn = bmesh.new()
+    for idx, (tid, tx, ty, rx, rz, cbot, trunk_r, is_autumn, crown_dx) in enumerate(below_tree_specs):
+        tz = sample_planting_z(tx, ty)
+        # Trunk rooted 1.8m below planting surface up into lower crown
+        trunk_top_z = tz + cbot + min(rz * 0.45, 2.5)
+        bm_tr = bmesh.new()
+        _add_cylinder(
+            bm_tr, tx, ty, tz - 1.8, trunk_top_z,
+            r_bot=trunk_r * 1.25, r_top=trunk_r * 0.72, segs=10,
+        )
+        objs.append(
+            _finalize_bmesh(bm_tr, f"FOL_Tree_{tid}_Trunk", foliage_collection, mat=mats["tree_trunk"])
+        )
 
-    rng = np.random.default_rng(42)
-    placed_count = 0
-    for idx, (tx, ty, cr, th, is_autumn) in enumerate(tree_specs):
-        if -67 < tx < -26 and 41 < ty < 90:
+        bm_cn = bmesh.new()
+        cz = tz + cbot + rz
+        if tid == "T15":
+            # Massive right-edge tree: lower green boughs (mat 0) + sunlit russet upper crown (mat 1)
+            add_bounded_canopy(bm_cn, tx - 0.6, ty, tz + cbot + rz * 0.48, rx * 0.96, rx * 0.88, rz * 0.50, seed=1501, mat_idx=0)
+            add_bounded_canopy(bm_cn, tx, ty, tz + cbot + rz * 1.38, rx * 0.90, rx * 0.86, rz * 0.64, seed=1502, mat_idx=1)
+            cn_obj = _finalize_bmesh(bm_cn, f"FOL_Tree_{tid}", foliage_collection, mat=mats["tree_canopy"])
+            cn_obj.data.materials.append(mats["tree_canopy_autumn"])
+            objs.append(cn_obj)
+        else:
+            add_bounded_canopy(bm_cn, tx + crown_dx, ty, cz, rx, rx * 0.92, rz, seed=1100 + idx * 17)
+            mat_cn = mats["tree_canopy_autumn"] if is_autumn else mats["tree_canopy"]
+            objs.append(_finalize_bmesh(bm_cn, f"FOL_Tree_{tid}", foliage_collection, mat=mat_cn))
+
+    # 3. Inseparable wooded clusters (C01..C05) matching visible skyline contours & gap clearances
+    # without assigning an unsupported exact tree count.
+    # Format per lobe: (x, y, rx, rz, crown_bot_rel_z, add_trunk)
+    cluster_lobes: dict[str, list[tuple[float, float, float, float, float, bool]]] = {
+        "C01": [
+            # Far-left frame edge behind T01 (roots hidden; foliage extends low behind T01)
+            (-63.40, -110.00, 3.20, 14.10, 0.80, False),
+            (-59.20, -106.00, 3.40, 11.40, 0.80, False),
+            (-56.46, -104.00, 3.60, 12.60, 0.80, False),
+            (-53.20, -105.00, 3.30, 8.90, 0.80, False),
+        ],
+        "C02": [
+            (-52.60, -104.20, 4.40, 10.60, 0.80, False),
+            (-49.02, -100.00, 4.80, 12.80, 0.80, False),
+            (-45.37, -98.00, 5.20, 13.00, 0.80, False),
+            (-40.42, -96.00, 5.20, 11.40, 0.80, False),
+            (-36.49, -95.00, 4.60, 8.70, 0.40, True),
+            (-32.38, -94.00, 5.10, 5.95, 0.40, True),
+            (-26.76, -92.00, 5.80, 4.95, 0.40, True),
+            (-20.97, -92.00, 5.30, 5.55, 0.40, True),
+            (-15.97, -91.00, 5.10, 3.70, 0.40, True),
+            (-9.74, -90.00, 4.60, 2.65, 0.40, True),
+            (-6.91, -90.00, 3.20, 2.65, 0.40, True),
+        ],
+        "C03": [
+            (-40.60, -46.00, 4.20, 7.80, 5.06, True),
+            (-35.05, -43.00, 4.30, 7.20, 4.85, True),
+            (-29.78, -41.00, 4.20, 6.05, 4.07, True),
+            (-24.93, -39.00, 4.90, 6.20, 3.42, True),
+            (-21.30, -37.50, 3.30, 4.00, 0.40, True),
+            (-18.20, -37.50, 2.10, 1.50, 0.30, False),
+        ],
+        "C04": [
+            # Strictly clear of WP08 (28,-52) -> WP09 (4,-24) corridor & below Switchback Wall!
+            (20.22, -24.00, 3.30, 5.95, 8.10, True),
+            (23.28, -24.00, 3.40, 8.95, 5.50, True),
+            (22.60, -56.00, 3.40, 4.90, 0.40, True),
+            (26.20, -58.00, 3.30, 3.55, 0.40, True),
+            (27.80, -61.50, 3.90, 2.60, 0.40, True),
+        ],
+        "C05": [
+            # Lower east bank (strictly east of Grand Staircase & strictly below bare cliff G05!)
+            (23.10, -110.00, 2.90, 3.50, 0.40, True),
+            (26.60, -108.00, 3.90, 2.15, 0.40, True),
+            (30.40, -106.00, 3.60, 2.35, 0.40, True),
+            # Mid-east slope climbing east of Gatehouse & Drum Bastions (clear of G05 bare rock!)
+            (40.10, -94.00, 3.10, 4.20, 0.40, True),
+            (43.20, -86.00, 3.90, 5.15, 0.40, True),
+            (47.80, -76.00, 5.50, 7.75, 0.40, True),
+            # Upper-east cliff shoulder below East Conical Tower, East Gothic Wing & East Spire Tower
+            (76.23, -4.00, 6.80, 4.95, 0.40, True),
+            (83.02, -2.00, 7.80, 6.15, 0.40, True),
+            (91.29, 0.00, 8.60, 8.20, 0.40, True),
+            (100.20, 1.00, 7.80, 8.90, 0.40, True),
+            (106.40, 1.50, 6.20, 8.70, 0.40, True),
+            # Mid-foreground dense eastern forest wall filling behind T13, T14, T15
+            (45.44, -95.00, 6.50, 10.60, 0.40, True),
+            (49.20, -100.00, 6.80, 13.80, 3.18, True),
+            # Foreground right-edge tall canopy framing right edge of East Spire Tower (x=1600..1682)
+            (49.70, -116.00, 4.10, 11.40, 13.60, False),
+            (51.10, -120.00, 5.80, 13.80, 14.30, False),
+            (53.00, -122.00, 6.40, 13.40, 13.60, False),
+        ],
+    }
+
+    for c_idx, (cid, lobes) in enumerate(cluster_lobes.items()):
+        bm_cl = bmesh.new()
+        bm_ct = bmesh.new()
+        for l_idx, (lx, ly, lrx, lrz, lcbot, add_trunk) in enumerate(lobes):
+            if _min_dist_to_path_xy(lx, ly, wps_list) < 4.5:
+                continue
+            ltz = sample_planting_z(lx, ly)
+            if add_trunk:
+                tr = max(0.28, min(0.75, lrx * 0.08))
+                _add_cylinder(
+                    bm_ct, lx, ly, ltz - 2.0, ltz + lcbot + min(lrz * 0.4, 2.5),
+                    r_bot=tr * 1.2, r_top=tr * 0.7, segs=8,
+                )
+            add_bounded_canopy(
+                bm_cl, lx, ly, ltz + lcbot + lrz, lrx, lrx * 0.92, lrz,
+                seed=3000 + c_idx * 100 + l_idx * 29,
+            )
+        if len(bm_cl.verts) > 0:
+            objs.append(_finalize_bmesh(bm_cl, f"FOL_Cluster_{cid}", foliage_collection, mat=mats["tree_canopy"]))
+        else:
+            bm_cl.free()
+        if len(bm_ct.verts) > 0:
+            objs.append(_finalize_bmesh(bm_ct, f"FOL_Cluster_{cid}_Trunks", foliage_collection, mat=mats["tree_trunk"]))
+        else:
+            bm_ct.free()
+
+    # 4. Northern hillside woodland backdrop behind Z01/Z03 (outside CAM_REF_BELOW, preserves Z01 context)
+    north_backdrop: list[tuple[float, float, float, float]] = [
+        (-98.0, 26.0, 6.8, 16.5),
+        (-98.0, 46.0, 7.0, 17.0),
+        (-86.0, 68.0, 6.8, 16.5),
+        (-66.0, 74.0, 6.8, 16.5),
+        (-38.0, 72.0, 6.5, 16.0),
+        (-16.0, 68.0, 6.5, 16.0),
+        (8.0, 64.0, 6.5, 16.0),
+        (34.0, 62.0, 6.8, 16.5),
+        (64.0, 58.0, 7.0, 17.0),
+        (144.0, 24.0, 7.2, 18.0),
+    ]
+    bm_nb_tr = bmesh.new()
+    bm_nb_cn = bmesh.new()
+    for idx, (nx, ny, cr, th) in enumerate(north_backdrop):
+        if -67 < nx < -26 and 41 < ny < 90:
             continue
-        if (27 < tx < 36 and -110 < ty < -87) or not _is_clear_for_prop(tx, ty, cr, wps_list):
-            continue
-        tz = sample_z(tx, ty)
+        nz = sample_z(nx, ny)
         trunk_h = th * 0.42
         trunk_r = max(0.28, cr * 0.11)
-        _add_cylinder(bm_trunks, tx, ty, tz - 1.5, tz + trunk_h, r_bot=trunk_r * 1.25, r_top=trunk_r * 0.7, segs=8)
-
-        bm_target = bm_autumn if is_autumn else bm_green
-        canopy_base_z = tz + trunk_h * 0.85
-        _add_faceted_blob(
-            bm_target, tx, ty, canopy_base_z + cr * 0.78, cr, cr * 0.96, cr * 0.92,
-            seed=1000 + idx * 7, subdivisions=2, roughness=0.14
-        )
-        for sub in range(2):
-            ang = float(rng.uniform(0.0, 2.0 * math.pi))
-            off = cr * 0.45
-            _add_faceted_blob(
-                bm_target,
-                tx + off * math.cos(ang),
-                ty + off * math.sin(ang),
-                canopy_base_z + cr * (0.55 + 0.35 * sub),
-                cr * 0.68, cr * 0.66, cr * 0.65,
-                seed=2000 + idx * 13 + sub, subdivisions=1, roughness=0.15,
-            )
-        placed_count += 1
-
-    if placed_count > 0:
-        objs.append(_finalize_bmesh(bm_trunks, "FOL_Hillside_Trunks", foliage_collection, mat=mats["tree_trunk"]))
-        if len(bm_green.verts) > 0:
-            objs.append(_finalize_bmesh(bm_green, "FOL_Hillside_CanopyGreen", foliage_collection, mat=mats["tree_canopy"]))
-        else:
-            bm_green.free()
-        if len(bm_autumn.verts) > 0:
-            objs.append(_finalize_bmesh(bm_autumn, "FOL_Hillside_CanopyAutumn", foliage_collection, mat=mats["tree_canopy_autumn"]))
-        else:
-            bm_autumn.free()
+        _add_cylinder(bm_nb_tr, nx, ny, nz - 1.5, nz + trunk_h, r_bot=trunk_r * 1.25, r_top=trunk_r * 0.7, segs=8)
+        add_bounded_canopy(bm_nb_cn, nx, ny, nz + trunk_h * 0.85 + cr * 0.78, cr, cr * 0.96, cr * 0.92, seed=5000 + idx * 11)
+    if len(bm_nb_cn.verts) > 0:
+        objs.append(_finalize_bmesh(bm_nb_tr, "FOL_Backdrop_North_Trunks", foliage_collection, mat=mats["tree_trunk"]))
+        objs.append(_finalize_bmesh(bm_nb_cn, "FOL_Backdrop_North", foliage_collection, mat=mats["tree_canopy"]))
     else:
-        bm_trunks.free()
-        bm_green.free()
-        bm_autumn.free()
+        bm_nb_tr.free()
+        bm_nb_cn.free()
 
     return objs
 

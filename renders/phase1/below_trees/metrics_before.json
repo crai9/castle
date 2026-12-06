@@ -1,0 +1,514 @@
+{
+  "stage": "before",
+  "has_per_tree_objects": false,
+  "total_foliage_pixels_below": 271532,
+  "total_foliage_pixels_above": 0,
+  "trees_total": 24,
+  "trees_exact_within_uncertainty": 0,
+  "clusters_total": 5,
+  "clusters_exact_within_uncertainty": 0,
+  "trees": [
+    {
+      "id": "T01",
+      "mode": "merged_legacy",
+      "box_foliage_coverage": 1.0,
+      "status": "overlapped_by_merged_foliage"
+    },
+    {
+      "id": "T02",
+      "mode": "merged_legacy",
+      "box_foliage_coverage": 1.0,
+      "status": "overlapped_by_merged_foliage"
+    },
+    {
+      "id": "T03",
+      "mode": "merged_legacy",
+      "box_foliage_coverage": 0.503,
+      "status": "overlapped_by_merged_foliage"
+    },
+    {
+      "id": "T04",
+      "mode": "merged_legacy",
+      "box_foliage_coverage": 0.848,
+      "status": "overlapped_by_merged_foliage"
+    },
+    {
+      "id": "T05",
+      "mode": "merged_legacy",
+      "box_foliage_coverage": 0.484,
+      "status": "overlapped_by_merged_foliage"
+    },
+    {
+      "id": "T06",
+      "mode": "merged_legacy",
+      "box_foliage_coverage": 0.222,
+      "status": "overlapped_by_merged_foliage"
+    },
+    {
+      "id": "T07",
+      "mode": "merged_legacy",
+      "box_foliage_coverage": 0.166,
+      "status": "overlapped_by_merged_foliage"
+    },
+    {
+      "id": "T08",
+      "mode": "merged_legacy",
+      "box_foliage_coverage": 0.0,
+      "status": "missing"
+    },
+    {
+      "id": "T09",
+      "mode": "merged_legacy",
+      "box_foliage_coverage": 0.273,
+      "status": "overlapped_by_merged_foliage"
+    },
+    {
+      "id": "T10",
+      "mode": "merged_legacy",
+      "box_foliage_coverage": 0.0,
+      "status": "missing"
+    },
+    {
+      "id": "T11",
+      "mode": "merged_legacy",
+      "box_foliage_coverage": 0.0,
+      "status": "missing"
+    },
+    {
+      "id": "T12",
+      "mode": "merged_legacy",
+      "box_foliage_coverage": 0.0,
+      "status": "missing"
+    },
+    {
+      "id": "T13",
+      "mode": "merged_legacy",
+      "box_foliage_coverage": 0.268,
+      "status": "overlapped_by_merged_foliage"
+    },
+    {
+      "id": "T14",
+      "mode": "merged_legacy",
+      "box_foliage_coverage": 0.689,
+      "status": "overlapped_by_merged_foliage"
+    },
+    {
+      "id": "T15",
+      "mode": "merged_legacy",
+      "box_foliage_coverage": 0.808,
+      "status": "overlapped_by_merged_foliage"
+    },
+    {
+      "id": "T16",
+      "mode": "merged_legacy",
+      "box_foliage_coverage": 0.443,
+      "status": "overlapped_by_merged_foliage"
+    },
+    {
+      "id": "T17",
+      "mode": "merged_legacy",
+      "box_foliage_coverage": 0.056,
+      "status": "missing"
+    },
+    {
+      "id": "T18",
+      "mode": "merged_legacy",
+      "box_foliage_coverage": 0.177,
+      "status": "overlapped_by_merged_foliage"
+    },
+    {
+      "id": "T19",
+      "mode": "merged_legacy",
+      "box_foliage_coverage": 0.0,
+      "status": "missing"
+    },
+    {
+      "id": "T20",
+      "mode": "merged_legacy",
+      "box_foliage_coverage": 0.496,
+      "status": "overlapped_by_merged_foliage"
+    },
+    {
+      "id": "T21",
+      "mode": "merged_legacy",
+      "box_foliage_coverage": 0.172,
+      "status": "overlapped_by_merged_foliage"
+    },
+    {
+      "id": "T22",
+      "mode": "merged_legacy",
+      "box_foliage_coverage": 0.274,
+      "status": "overlapped_by_merged_foliage"
+    },
+    {
+      "id": "T23",
+      "mode": "merged_legacy",
+      "box_foliage_coverage": 0.0,
+      "status": "missing"
+    },
+    {
+      "id": "T24",
+      "mode": "merged_legacy",
+      "box_foliage_coverage": 0.0,
+      "status": "missing"
+    }
+  ],
+  "clusters": [
+    {
+      "id": "C01",
+      "count_status": "inseparable_cluster",
+      "uncertainty_px": 15,
+      "contour_points": 6,
+      "missing_points": 0,
+      "max_abs_dy_px": 145,
+      "mean_abs_dy_px": 72.2,
+      "exact_within_uncertainty": false,
+      "samples": [
+        {
+          "x": 0,
+          "ref_y": 355,
+          "mod_y": 500,
+          "dy": 145
+        },
+        {
+          "x": 35,
+          "ref_y": 455,
+          "mod_y": 510,
+          "dy": 55
+        },
+        {
+          "x": 60,
+          "ref_y": 445,
+          "mod_y": 511,
+          "dy": 66
+        },
+        {
+          "x": 100,
+          "ref_y": 425,
+          "mod_y": 502,
+          "dy": 77
+        },
+        {
+          "x": 140,
+          "ref_y": 465,
+          "mod_y": 508,
+          "dy": 43
+        },
+        {
+          "x": 165,
+          "ref_y": 465,
+          "mod_y": 512,
+          "dy": 47
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "count_status": "inseparable_cluster",
+      "uncertainty_px": 15,
+      "contour_points": 11,
+      "missing_points": 0,
+      "max_abs_dy_px": 127,
+      "mean_abs_dy_px": 75.6,
+      "exact_within_uncertainty": false,
+      "samples": [
+        {
+          "x": 165,
+          "ref_y": 465,
+          "mod_y": 512,
+          "dy": 47
+        },
+        {
+          "x": 210,
+          "ref_y": 428,
+          "mod_y": 537,
+          "dy": 109
+        },
+        {
+          "x": 280,
+          "ref_y": 402,
+          "mod_y": 529,
+          "dy": 127
+        },
+        {
+          "x": 355,
+          "ref_y": 395,
+          "mod_y": 369,
+          "dy": -26
+        },
+        {
+          "x": 410,
+          "ref_y": 405,
+          "mod_y": 368,
+          "dy": -37
+        },
+        {
+          "x": 460,
+          "ref_y": 448,
+          "mod_y": 350,
+          "dy": -98
+        },
+        {
+          "x": 545,
+          "ref_y": 445,
+          "mod_y": 407,
+          "dy": -38
+        },
+        {
+          "x": 605,
+          "ref_y": 440,
+          "mod_y": 473,
+          "dy": 33
+        },
+        {
+          "x": 670,
+          "ref_y": 452,
+          "mod_y": 359,
+          "dy": -93
+        },
+        {
+          "x": 750,
+          "ref_y": 460,
+          "mod_y": 351,
+          "dy": -109
+        },
+        {
+          "x": 785,
+          "ref_y": 465,
+          "mod_y": 350,
+          "dy": -115
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "count_status": "inseparable_cluster",
+      "uncertainty_px": 12,
+      "contour_points": 6,
+      "missing_points": 2,
+      "max_abs_dy_px": 45,
+      "mean_abs_dy_px": 28.2,
+      "exact_within_uncertainty": false,
+      "samples": [
+        {
+          "x": 520,
+          "ref_y": 360,
+          "mod_y": 390,
+          "dy": 30
+        },
+        {
+          "x": 580,
+          "ref_y": 350,
+          "mod_y": null,
+          "dy": null
+        },
+        {
+          "x": 635,
+          "ref_y": 345,
+          "mod_y": null,
+          "dy": null
+        },
+        {
+          "x": 675,
+          "ref_y": 290,
+          "mod_y": 320,
+          "dy": 30
+        },
+        {
+          "x": 715,
+          "ref_y": 295,
+          "mod_y": 303,
+          "dy": 8
+        },
+        {
+          "x": 735,
+          "ref_y": 340,
+          "mod_y": 295,
+          "dy": -45
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "count_status": "inseparable_cluster",
+      "uncertainty_px": 12,
+      "contour_points": 5,
+      "missing_points": 5,
+      "max_abs_dy_px": null,
+      "mean_abs_dy_px": null,
+      "exact_within_uncertainty": false,
+      "samples": [
+        {
+          "x": 1015,
+          "ref_y": 285,
+          "mod_y": null,
+          "dy": null
+        },
+        {
+          "x": 1045,
+          "ref_y": 268,
+          "mod_y": null,
+          "dy": null
+        },
+        {
+          "x": 1072,
+          "ref_y": 310,
+          "mod_y": null,
+          "dy": null
+        },
+        {
+          "x": 1100,
+          "ref_y": 340,
+          "mod_y": null,
+          "dy": null
+        },
+        {
+          "x": 1122,
+          "ref_y": 360,
+          "mod_y": null,
+          "dy": null
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "count_status": "inseparable_cluster",
+      "uncertainty_px": 15,
+      "contour_points": 14,
+      "missing_points": 5,
+      "max_abs_dy_px": 330,
+      "mean_abs_dy_px": 230.1,
+      "exact_within_uncertainty": false,
+      "samples": [
+        {
+          "x": 1145,
+          "ref_y": 585,
+          "mod_y": null,
+          "dy": null
+        },
+        {
+          "x": 1220,
+          "ref_y": 545,
+          "mod_y": null,
+          "dy": null
+        },
+        {
+          "x": 1285,
+          "ref_y": 520,
+          "mod_y": null,
+          "dy": null
+        },
+        {
+          "x": 1295,
+          "ref_y": 450,
+          "mod_y": null,
+          "dy": null
+        },
+        {
+          "x": 1315,
+          "ref_y": 380,
+          "mod_y": null,
+          "dy": null
+        },
+        {
+          "x": 1345,
+          "ref_y": 340,
+          "mod_y": 498,
+          "dy": 158
+        },
+        {
+          "x": 1370,
+          "ref_y": 260,
+          "mod_y": 438,
+          "dy": 178
+        },
+        {
+          "x": 1415,
+          "ref_y": 235,
+          "mod_y": 443,
+          "dy": 208
+        },
+        {
+          "x": 1465,
+          "ref_y": 210,
+          "mod_y": 405,
+          "dy": 195
+        },
+        {
+          "x": 1525,
+          "ref_y": 200,
+          "mod_y": 408,
+          "dy": 208
+        },
+        {
+          "x": 1565,
+          "ref_y": 200,
+          "mod_y": 410,
+          "dy": 210
+        },
+        {
+          "x": 1600,
+          "ref_y": 145,
+          "mod_y": 420,
+          "dy": 275
+        },
+        {
+          "x": 1655,
+          "ref_y": 95,
+          "mod_y": 425,
+          "dy": 330
+        },
+        {
+          "x": 1682,
+          "ref_y": 95,
+          "mod_y": 404,
+          "dy": 309
+        }
+      ]
+    }
+  ],
+  "clear_gaps": [
+    {
+      "id": "G01",
+      "label": "Sunken lawn interior and foreground terrace",
+      "foliage_pixels": 0,
+      "foliage_fraction": 0.0
+    },
+    {
+      "id": "G02",
+      "label": "Open lower rocky slope between T07/T08 and T10",
+      "foliage_pixels": 0,
+      "foliage_fraction": 0.0
+    },
+    {
+      "id": "G03",
+      "label": "Open mid-hillside rocky bank below 4 blind arches",
+      "foliage_pixels": 0,
+      "foliage_fraction": 0.0
+    },
+    {
+      "id": "G04",
+      "label": "Grand Staircase flights and top landing",
+      "foliage_pixels": 0,
+      "foliage_fraction": 0.0
+    },
+    {
+      "id": "G05",
+      "label": "Exposed bare rocky cliff below Hillside Gatehouse",
+      "foliage_pixels": 0,
+      "foliage_fraction": 0.0
+    },
+    {
+      "id": "G06",
+      "label": "Exposed bare rocky crag nose below Keep/Great Hall",
+      "foliage_pixels": 5256,
+      "foliage_fraction": 0.7351
+    },
+    {
+      "id": "G07",
+      "label": "Exposed bare cliff below Upper Crag Switchback Wall east end",
+      "foliage_pixels": 0,
+      "foliage_fraction": 0.0
+    }
+  ]
+}
