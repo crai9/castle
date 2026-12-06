@@ -1,0 +1,72 @@
+{
+  "checkout_commit": "cda358103005f5e35e6b95e390b504d7144472f5",
+  "platform": "macOS arm64, Blender 5.2.1 LTS, Metal",
+  "runs": {
+    "before": {
+      "scene_sha256": "e70f9a40d7fa4461f0fc6e1db7a54ee1e11f08ade478b8c8081e2ee363bca868",
+      "arrays": {
+        "v": "038b8f73a75d6ed3b3a5fd013e8a7533372b9983dd0d355a334fa0568d9a7225",
+        "f": "bb28c88e397a5f7089099a40eb3f66d80faea924d7fbbbc19b46e77a2f3af5ef",
+        "ids": "ab6fb7d8a1d1bb0ffce5431fcec84ff31742e7cef45cc97fba56fce3e9a73ace",
+        "names": "c65e0f9d50e1a38740aa04732a9b466fb0019b9b7ecab241e22e1d64f5f091cf"
+      },
+      "gates": {
+        "gate1_mesh_hygiene": true,
+        "gate2_walkthrough_and_stairs": true,
+        "gate3_interior_sockets": true,
+        "gate4_cameras_and_renders": true
+      },
+      "rgb": {
+        "above": {
+          "mean_absolute_channel_error": 5.801237984185826e-06,
+          "max_channel_error": 1,
+          "changed_pixels": 156,
+          "pixels": 9193440
+        },
+        "below": {
+          "mean_absolute_channel_error": 0.0,
+          "max_channel_error": 0,
+          "changed_pixels": 0,
+          "pixels": 1573605
+        }
+      },
+      "camera_matrices_exact": true,
+      "evaluated_geometry_exact": true,
+      "paired_measurements_exact": true,
+      "both_coverage_tables_exact": true
+    },
+    "after": {
+      "scene_sha256": "bcab82e530e88ee208a0e135c1f916d640c7fb7be750611c5751c6a134299e9b",
+      "arrays": {
+        "v": "c8ecf4b0af00714250b21b77523b0828e7aac163a04ab91258f63f8ab3a78ecb",
+        "f": "be6c7477cc034765f5e438a347838913ae65a6f59a56faccef27062443206000",
+        "ids": "b74497d0033cc77417558c01fecf50e1fd8591c50dd8af15d5f7b10536e069c7",
+        "names": "c65e0f9d50e1a38740aa04732a9b466fb0019b9b7ecab241e22e1d64f5f091cf"
+      },
+      "gates": {
+        "gate1_mesh_hygiene": true,
+        "gate2_walkthrough_and_stairs": true,
+        "gate3_interior_sockets": true,
+        "gate4_cameras_and_renders": true
+      },
+      "rgb": {
+        "above": {
+          "mean_absolute_channel_error": 1.131241406916236e-05,
+          "max_channel_error": 1,
+          "changed_pixels": 297,
+          "pixels": 9193440
+        },
+        "below": {
+          "mean_absolute_channel_error": 0.0,
+          "max_channel_error": 0,
+          "changed_pixels": 0,
+          "pixels": 1573605
+        }
+      },
+      "camera_matrices_exact": true,
+      "evaluated_geometry_exact": true,
+      "paired_measurements_exact": true,
+      "both_coverage_tables_exact": true
+    }
+  }
+}

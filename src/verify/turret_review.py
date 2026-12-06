@@ -22,8 +22,34 @@ def sheet(panels, cols, path):
     out.save(path)
 
 
+def pick_grid(out):
+    box = SPEC['crop']
+    ref = Image.open(ROOT/'reference/above.png')
+    im = ref.crop(tuple(box)).resize(((box[2]-box[0])*2,(box[3]-box[1])*2))
+    d = ImageDraw.Draw(im)
+    for x in range(1375,1780,25):
+        u = (x-box[0])*2
+        d.line((u,0,u,im.height),fill='#586963')
+        d.text((u+2,1),str(x))
+    for y in range(425,675,25):
+        v = (y-box[1])*2
+        d.line((0,v,im.width,v),fill='#586963')
+        d.text((2,v),str(y))
+    for key,color in [('crown','gold'),('rim','#ff80ec'),('gap_left','coral'),('gap_right','coral')]:
+        pts = [((x-box[0])*2,(y-box[1])*2) for x,y in FEATURES[key]['points']]
+        if len(pts)>1:
+            d.line(pts,fill=color,width=2)
+        x,y = pts[0]
+        d.ellipse((x-4,y-4,x+4,y+4),outline=color,width=2)
+        d.text((x-40,y+10),key,fill=color,stroke_width=2,stroke_fill='black')
+    d.line([(634,135),(638,332)],fill='coral',width=2)
+    d.text((640,195),'roof return',fill='coral',stroke_width=2,stroke_fill='black')
+    im.save(out/'picks.png')
+
+
 def make_review(base, after, out):
     out.mkdir(parents=True,exist_ok=True)
+    pick_grid(out)
     box = tuple(SPEC['crop'])
     ref = Image.open(ROOT/'reference/above.png').convert('RGB')
     panels,wide,lower = [],[],[]
