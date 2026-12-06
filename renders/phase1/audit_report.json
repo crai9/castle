@@ -1,20 +1,20 @@
 {
   "schema_version": "2.0.0",
   "overall_pass": true,
-  "timestamp_utc": "2026-12-06T18:50:36.377342+00:00",
+  "timestamp_utc": "2026-12-06T19:46:47.964693+00:00",
   "blender_version": "5.2.1",
-  "blend_file": "/Users/craig/Documents/Code/castle/build/castle_greybox.blend",
+  "blend_file": "/Users/craig/Documents/Code/castle/build/gate2/after/scene.blend",
   "raycaster": {
     "included_mesh_count": 48,
     "excluded_mesh_count": 31,
-    "total_bvh_triangles": 165570
+    "total_bvh_triangles": 165614
   },
   "gates": {
     "gate1_mesh_hygiene": {
       "passed": true,
       "mesh_object_count": 79,
-      "total_vertices": 90543,
-      "total_triangles": 170822,
+      "total_vertices": 90559,
+      "total_triangles": 170866,
       "scale_failures_count": 0,
       "scale_failures": [],
       "negative_determinant_objects": [],
@@ -138,7 +138,7 @@
           "expected_z": 60.6,
           "actual_z": 60.6,
           "delta_z": 0.0,
-          "surface": "STR_CampusPlateauSlabs"
+          "surface": "STR_AscentWalkway_Upper"
         },
         {
           "waypoint": "WP11_SouthCourtEntry",
@@ -857,7 +857,7 @@
       "renders": {
         "ref_above_greybox.png": {
           "exists": true,
-          "size_bytes": 10109804,
+          "size_bytes": 10131079,
           "size_px": [
             4280,
             2148
@@ -865,7 +865,7 @@
         },
         "ref_below_greybox.png": {
           "exists": true,
-          "size_bytes": 1817946,
+          "size_bytes": 1818292,
           "size_px": [
             1683,
             935
@@ -873,7 +873,7 @@
         },
         "ortho_top.png": {
           "exists": true,
-          "size_bytes": 2060930,
+          "size_bytes": 2060139,
           "size_px": [
             1280,
             1280
@@ -881,7 +881,7 @@
         },
         "ortho_south.png": {
           "exists": true,
-          "size_bytes": 1691448,
+          "size_bytes": 1691005,
           "size_px": [
             1600,
             900
@@ -889,7 +889,7 @@
         },
         "overlay_above.png": {
           "exists": true,
-          "size_bytes": 16485443,
+          "size_bytes": 16486013,
           "size_px": [
             4280,
             2148
@@ -905,7 +905,7 @@
         },
         "walkthrough_strip.png": {
           "exists": true,
-          "size_bytes": 1556277,
+          "size_bytes": 1556388,
           "size_px": [
             1936,
             732

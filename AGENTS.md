@@ -6,6 +6,7 @@ Build a modular, 1:1 human-explorable, photorealistic Gothic castle campus for *
 The project evolves incrementally: lock the full exterior campus layout first, detail one zone at a time starting with Hero Zone #1 (`Z01_GreatHall_Courtyards`), and reserve watertight exterior shells (`1.6m–2.0m` wall thickness) and portal sockets so full walkable interiors snap in later without rebuilding exteriors.
 
 ## Context Pointers (Load on Demand)
+- Before a Phase 1 modeling pass or Gate 2 review, read the [current checkpoint, frozen-camera measurements and reproduction command](docs/phase1_gate2.md).
 - **Before writing any `bpy` script or export code:** read `docs/blender_env.md` (probed Blender 5.2.1 APIs, Apple M3 Pro Metal GPU setup, UE5 axis/normal/collision/ORM/texel conventions).
 - **Before editing layout, building placement, or zone ownership:** read `docs/reference_reconciliation.md` and `specs/masterplan.json` (single source of truth for coordinates, terrain tiers, 32 structures, 9 interior sockets, 15 walkthrough waypoints, and reference cameras).
 - **Before creating modular assets, LODs, or baked PBR materials:** read `specs/kit_catalog.json` (shared tileable/trim-sheet material IDs, module dimensions, LOD0–LOD2 triangle budgets, `UCX_` collision specs).

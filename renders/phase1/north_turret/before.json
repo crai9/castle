@@ -1,0 +1,403 @@
+{
+  "commit": "33c38dd9856944f53baa1f1ddfb2cb46a3739ab0",
+  "inputs": {
+    "src/greybox/__init__.py": "9aa21e8c55d48252892b552955a7b2db93183b02c613af4414811a4699465f69",
+    "src/greybox/build_greybox.py": "90d24967ec129f8c48d91da8baefaa909e99e3e996ea316bb6acb7d4388161fe",
+    "src/greybox/campus_massing.py": "4a9e20fde2149ac9a9366ff83eb33ba8f03d73dc561ac1bdea628c54bdb4d8d2",
+    "src/greybox/plate_visibility.py": "ba334d4294eea6239ce9661394b1b0fe43202f8d5cc5b79d5138e5f18833275f",
+    "src/greybox/terrain_and_ascent.py": "3d9af166f55cd18cdea4d119e0b5062963e9ee54e4f26e1f7708b6ccc7ea1659",
+    "specs/masterplan.json": "008c3295cdade66181979ad957d5857f8727a2b408a41752c77da667389bfc8a"
+  },
+  "arrays": {
+    "v": "038b8f73a75d6ed3b3a5fd013e8a7533372b9983dd0d355a334fa0568d9a7225",
+    "f": "bb28c88e397a5f7089099a40eb3f66d80faea924d7fbbbc19b46e77a2f3af5ef",
+    "ids": "ab6fb7d8a1d1bb0ffce5431fcec84ff31742e7cef45cc97fba56fce3e9a73ace",
+    "names": "c65e0f9d50e1a38740aa04732a9b466fb0019b9b7ecab241e22e1d64f5f091cf"
+  },
+  "captures": {
+    "above": "3816ea3982890533cbb39b6184b1f9dca4c8198057167af60b5afea6cf530116",
+    "below": "578682216f7d98f0f20e8a6989a5d06ae0aaf712612df935016e83f00c0ff254"
+  },
+  "scene": "build/gate2/before/scene.blend",
+  "scene_sha256": "4e178fcedb1a88150eea19b956e2911b2051d7a857a1c3adbe17043dd00d2425",
+  "blender": "5.2.1",
+  "gates": {
+    "gate1_mesh_hygiene": true,
+    "gate2_walkthrough_and_stairs": true,
+    "gate3_interior_sockets": true,
+    "gate4_cameras_and_renders": true
+  },
+  "cameras": {
+    "above": {
+      "world": [
+        [
+          0.5564666986465454,
+          0.2459658682346344,
+          -0.7936280965805054,
+          -99.66976928710938
+        ],
+        [
+          -0.8308699131011963,
+          0.1647331416606903,
+          -0.5315244197845459,
+          -18.617820739746094
+        ],
+        [
+          -7.808401925046837e-09,
+          0.955177366733551,
+          0.29603415727615356,
+          101.04617309570312
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "view_projection": [
+        [
+          1.1711071729660034,
+          -1.748599886894226,
+          -6.27202183522968e-08,
+          84.16886901855469
+        ],
+        [
+          1.0314347743988037,
+          0.6907930374145508,
+          4.005446434020996,
+          -289.0711364746094
+        ],
+        [
+          0.7938398718833923,
+          0.5316662192344666,
+          -0.29611313343048096,
+          118.54133605957031
+        ],
+        [
+          0.7936282157897949,
+          0.5315244793891907,
+          -0.29603418707847595,
+          118.90968322753906
+        ]
+      ],
+      "resolution": [
+        4280,
+        2148
+      ],
+      "lens": 37.88174057006836
+    },
+    "below": {
+      "world": [
+        [
+          0.9988530874252319,
+          0.0073274970054626465,
+          0.047315552830696106,
+          3.884399890899658
+        ],
+        [
+          0.047879572957754135,
+          -0.15286459028720856,
+          -0.9870865941047668,
+          -202.42538452148438
+        ],
+        [
+          -1.8680366142831417e-09,
+          0.9882199764251709,
+          -0.1530401110649109,
+          6.178969860076904
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "view_projection": [
+        [
+          1.581097960472107,
+          0.07578922063112259,
+          -2.2113044728655495e-09,
+          9.20004653930664
+        ],
+        [
+          0.02087782882153988,
+          -0.4355485737323761,
+          2.8156800270080566,
+          -105.64519500732422
+        ],
+        [
+          -0.047328170388936996,
+          0.9873498678207397,
+          0.15308092534542084,
+          198.70257568359375
+        ],
+        [
+          -0.047315552830696106,
+          0.9870866537094116,
+          0.1530401110649109,
+          199.04954528808594
+        ]
+      ],
+      "resolution": [
+        1683,
+        935
+      ],
+      "lens": 28.49243927001953
+    }
+  },
+  "geometry": {
+    "FIG_Human_01": "67ed7d9572e224894aee555099486a7ac94a1331c9e02398d0b9a30e2ce457a7",
+    "FIG_Human_02": "1108522de092f8b22c5fc6d9ec47e1673eb461058b266f1f944ceeebdac3f1b8",
+    "FIG_Human_03": "19c9babe3a4e4fc6591c55380d7009dc240b0f445d09fb94937ede622ca7f82f",
+    "FIG_Human_04": "dc2fef711d621ce229fb3e5658dcd01ab608bfa98c248d2ac111a85794fda601",
+    "FIG_Human_05": "3b288e21dc8334cdff1cd830e4de9afc97d2740e12809c6e53c93fd86fac89e2",
+    "FIG_Human_06": "ecdcddcdacc92a1a766f323fa094987136906d0ca2f14ca357a7bd97a681c6ce",
+    "FIG_Human_07": "e252e2278f5fb5ddbefe374bb647dffea61c3c160d01da7d51285d49c0a7cd62",
+    "FIG_Human_08": "3c419956c81c9962b7e73a71f5147bdde7e7ba81d683e5663f1f2f35468192a3",
+    "FIG_Human_09": "9defde05396c6e29cda5649f18b08c9539ab9fd372e568c93932aec9fed3ad84",
+    "FIG_Human_10": "e4bc4a637bf4aa27c005767e46a7847fadca91728013d072331cc9a8f7d309ab",
+    "FIG_Human_11": "e08ada775570c2f92b612649deb31d907e23384fd7e76d0242f89b24a112f2a4",
+    "FIG_Human_12": "5989eb00483af64d0ba695dd2329285fe245b5de02d449928e5cc22d2c6f1afb",
+    "FIG_Human_13": "9f62c40f1871e4d6b32dd1ac37cdc866dc2616b66ca7ddc01a6d3765d4c73227",
+    "FIG_Human_14": "a3c292d5cfdeb27ec4025d6472518d19276794096db15ef8889b85d2df55c382",
+    "FIG_Human_15": "0405d07965162d51f2a04c0107041761ef7e1dcc714da4ab309c42e70a9be27f",
+    "FIG_Human_16": "2a82dcf3fff5972ec37fbb000274169b36d4e05d1367e98a77f4ed16a330cc44",
+    "FIG_Human_17": "5cd45e7f63b6f600c560e6ba3d74b76c975c7dfc2dbbe68ddf91c909a13423a0",
+    "FIG_Human_18": "a4879d96d2d1adbf0183db77b5746e097ee2f4629764ff6552488958ab543594",
+    "FIG_Human_19": "117c28b9c3282a8ccfe3600bea62e704aa9e6554d105d88b8564e5793d993ccd",
+    "FIG_Human_20": "39e934a5fc2efd2ffa2bd8bea4a1a8fe65b84da8375a2c4320ba9da201909f54",
+    "FIG_Human_21": "660d0c01027c19cea91dc0d62e44e256e39f6f999c182e35b76a8f36fccf7f4f",
+    "FIG_Human_22": "190fe682d2b505fa1afd8d9f6d8190baa5b6d434e477436fa5d68c82f303bb09",
+    "FIG_Human_23": "308887f4430bf64550e71c93d000dcf43a4179266355310f7e2ece4aa684467d",
+    "FIG_Human_24_Center": "9856163b9d4ad09ea70b4ca168e7b9cf4198669c3be2a0dfe06a0c876b3536a5",
+    "FOL_Hillside_CanopyAutumn": "ac4c69e124d72835219acb07babad88fc483023667cda66a480fdcb2faadedf9",
+    "FOL_Hillside_CanopyGreen": "bdd9f4753604595d57413eb4b2306c7d9fa4cd424b30eefca28e85863705749b",
+    "FOL_Hillside_Trunks": "0c9898b1002889db5ba216be8d1ca7633abfdd31eac6136ab8ab717ab18ba57a",
+    "STR_ArchedGalleryWing": "538e12faf13f1e337462b5c95df214fd3a65b4c1f52844f236814d34c49fa87c",
+    "STR_AscentParapets": "9559139cd25edc0c525f42c76b964b9ad88eff3cb4e225ea3860c5a5ef1f5885",
+    "STR_AscentWalkway_Lower": "33caa98b2a9aee73d98bd13efda7c8d867cfe09560560bc316f8f47de6da7235",
+    "STR_AscentWalkway_Mid": "79c84a5c22317409ea27eceae81f08718dfe7babf153be29eefb234beab15586",
+    "STR_AscentWalkway_Upper": "cf3f0107b1b9845e561c92409ace5dbaf7d7cb735b76987fe23154decf16ac6e",
+    "STR_BellTowerTurret": "99613554d3a970732e06b17b4a7138993b862e02db769e8232d56644cef30beb",
+    "STR_CampusPlateauSlabs": "091f2d1c71f3e175f89546b57444bc5e20e9d04becb5ab7e983667216ab97caf",
+    "STR_CliffsideArchedConnector": "b529a6887aa1e9ce3f80439be6c84addb2827c2c59ce124103ceb06341491b45",
+    "STR_ClockBellTower": "7b1ba3a7c1cde3e908be35639d2440e3e8098bf4970cfa61003b28ea16024df2",
+    "STR_CourtyardStairs": "85199676a96f92214085198dd97bfb768ad9806da5e190c81b712c9824a21c00",
+    "STR_CragWatchPavilion": "8f1f2657d6229ff89722ced09428dd823e40ce5984a6340576cd8327c1bf48e0",
+    "STR_CragWatchPavilion_Roof": "4359af81300e83060849064264fcbde5280d084cfa86fd78013861f9141dbb92",
+    "STR_EastConicalTower": "7d4891b32d132dc7bfdb28d9af3d2873d9fbe0f2ca6ddff6eafdd84af1651051",
+    "STR_EastCourtTurret": "804e5d16475da2da0abba9c28f6a4b71d760eab3dc4db438ee4f4cc639e4f14c",
+    "STR_EastGothicWing": "fa0fdc0e757471deb808769b92b569ee062eef650c3142d4f57d02a4040d5524",
+    "STR_EastSpireTower": "cdf56b4368857ed57a2ef175444af8938aa69073f03ad5446f7d127903621c0e",
+    "STR_FormalGardens": "82763c4a466f83825d4fb27db7d8cd98e47ffde352f7d255c41036eac35002ae",
+    "STR_GrandStaircase": "4ef0ca6d8c4ce725562a067c5cff46191103b6dfafbf317eaa4bda7ce6833261",
+    "STR_GrandStaircase_Balustrades": "b22c598d18bbe79e700d29b291d4ddf891264a4c6528c9484817d24def2d80e1",
+    "STR_GreatHall": "c8d12167ae0b80997fa56cc4fdc28a3f500dcd9e4ff924c4d148c0bd5d89bb22",
+    "STR_HillsideDrumBastion": "8a672e37c854d2a3d936227230ac776258c307ae6e2fd50cfd8efdfc338bf0b5",
+    "STR_HillsideDrumBastionEast": "2fb51580eb8ca8eda620985e71532998cf93063e581be29e1cb0b6238abca99e",
+    "STR_HillsideGatehouse": "d35d1153993bf2c0ed758037282108a7e84a22ebf7618f6485a12d67da5a7c25",
+    "STR_HillsideGatehouse_Roof": "70c62d316f2fdf281d8362b667798a5ac033aeef2fc167beb54ad8ba8ef5cf1d",
+    "STR_HollowRoundTurret": "d298a2455165a8deccaf88781fa745056f5bda5dfadf3310a73b403e8bffac18",
+    "STR_IvyCourtyardWing": "81d45212e2e7ae5a64db59d68a23aaf71e2c6f9ef156689b2e7fd73b4372509e",
+    "STR_IvyOctagonalTurret": "19ecac13d1bce1737fd2158aeec906d9b71102fdeda51214d98088ccdb7b89a7",
+    "STR_LionShieldBastion": "c9a2c65f84b544bffdedc4e877705da1b02314b1b804bb4dc203fcddf53843bf",
+    "STR_MachicolatedKeep": "ed691aeea08b47320818761eb0ac6ff45bc027d276c67eca690fdd11e34a37e4",
+    "STR_NWConnectingWing": "dced7395a188647ffdd1fc4211bf96b219d21e57b6a97b4c6eb432ba1feeff65",
+    "STR_NorthRoundTurret": "81be9c38382f885acccd9293657e5020a8338a2d9d9b4f893bb08d5fca20c848",
+    "STR_RetainingArcade": "71ba624582678b90251bfeea47eb1195f98dbb4a6f571784920d50ca78700701",
+    "STR_RoundGrandTower": "d707536a2ca74004285f79add9195e87fe7da310af201ecc1982474f59374220",
+    "STR_SkybridgeArch": "79dfce18a7849569db4157a1a4c525ae3b3429ec1fffabef30b49f827a086417",
+    "STR_SkylitCorridor": "3db9cd203c10fc84272064f4e7f00449a319e6a21c7871c32c0c1e7c50b260e2",
+    "STR_SunkenLawn": "3b63eebdd889d296eccb538ec0dd926d9fd0bb4488b3fce2e3969e30e8154585",
+    "STR_SunkenLawnLeftSteps": "e042b07b8cae8623ebc9cc5d8c339cc41a52921980dfce258d6ed26b751b89d9",
+    "STR_SunkenLawn_Hedges": "c8e139cf42aa6f7875b2fdd3bad201b31923e72a66f898701dc71305cc7845c4",
+    "STR_SunkenLawn_Walls": "af8b8d943394d5468aa006baf0713743fdd5169e09d251feb6d398d40becf11a",
+    "STR_TallGrandTower": "fd18f30afd60d6f0a0bf497167400242eb53c15cedd490af0bcfe2f05faa54e4",
+    "STR_UpperCragSwitchbackWall": "dfdb5576abeb58c8266c978a94a4f30cdf8c58d0691858521378180c289c2073",
+    "STR_WisteriaGateway": "0dd6a315d3a8047c172f43ef96e75b4d76461c06249d64c5f0c5d2d8cdd2efa1",
+    "TER_CragOutcrops": "40793fbe367b04dad7f7d75a2f228695ee35a46bc7c76fb894222131027d9cc1",
+    "TER_DistantValley": "c39cbaf90d18a235b3d02298a9389c364dd9621fee8335ce676837b9e4a061a5",
+    "TER_MainCliffCampus": "0e8f311a534951ffe597a3d9a4e97cbbde12b5dbc8ab81b1b3ce2c8083d26c1c"
+  },
+  "measurements": [
+    {
+      "status": "partly occluded",
+      "occluded_by": {
+        "STR_GreatHall": 199
+      },
+      "cropped_columns": 0,
+      "isolated_span": [
+        1051,
+        1552
+      ],
+      "visible_columns": 303,
+      "visible_span": [
+        1051,
+        1552
+      ],
+      "plate_to_model": {
+        "p95": 96.47986508309805,
+        "max": 114.35471131527551,
+        "delta": [
+          -114.0,
+          9.0
+        ],
+        "at_source_px": [
+          1663.0,
+          470.0
+        ]
+      },
+      "model_to_plate": {
+        "p95": 363.1881193590612,
+        "max": 383.01174916704576,
+        "delta": [
+          -383.0,
+          3.0
+        ],
+        "at_source_px": [
+          1051.0,
+          489.0
+        ]
+      },
+      "feature": "crown",
+      "structure": "STR_NorthRoundTurret"
+    },
+    {
+      "status": "partly occluded",
+      "occluded_by": {
+        "STR_GreatHall": 245
+      },
+      "cropped_columns": 0,
+      "isolated_span": [
+        1057,
+        1554
+      ],
+      "visible_columns": 253,
+      "visible_span": [
+        1057,
+        1554
+      ],
+      "plate_to_model": {
+        "p95": 112.80763144729816,
+        "max": 125.15989773086265,
+        "delta": [
+          -116.0,
+          47.0
+        ],
+        "at_source_px": [
+          1670.0,
+          587.0
+        ]
+      },
+      "model_to_plate": {
+        "p95": 375.4960207770219,
+        "max": 376.19675703014775,
+        "delta": [
+          -370.0,
+          68.0
+        ],
+        "at_source_px": [
+          1063.0,
+          652.0
+        ]
+      },
+      "feature": "rim",
+      "structure": "STR_NorthRoundTurret"
+    },
+    {
+      "status": "visible",
+      "plate_to_model": {
+        "p95": 1.0,
+        "max": 1.0,
+        "delta": [
+          1,
+          0
+        ],
+        "at_source_px": [
+          1397,
+          535
+        ]
+      },
+      "model_to_plate": {
+        "p95": 1.0,
+        "max": 1.0,
+        "delta": [
+          1,
+          0
+        ],
+        "at_source_px": [
+          1398,
+          535
+        ]
+      },
+      "feature": "gap_left",
+      "structure": "STR_GreatHall"
+    },
+    {
+      "status": "visible",
+      "plate_to_model": {
+        "p95": 12.0,
+        "max": 12.0,
+        "delta": [
+          12,
+          0
+        ],
+        "at_source_px": [
+          1716,
+          535
+        ]
+      },
+      "model_to_plate": {
+        "p95": 12.0,
+        "max": 12.0,
+        "delta": [
+          12,
+          0
+        ],
+        "at_source_px": [
+          1728,
+          535
+        ]
+      },
+      "feature": "gap_right",
+      "structure": "STR_GreatHall"
+    },
+    {
+      "status": "visible",
+      "world": [
+        -59.380001068115234,
+        16.770000457763672,
+        81.16999816894531
+      ],
+      "plate_to_model": {
+        "p95": 4.249025018387423,
+        "max": 4.249025018387423,
+        "delta": [
+          3.047717422866299,
+          2.9606810225418485
+        ],
+        "at_source_px": [
+          1582,
+          1329
+        ]
+      },
+      "model_to_plate": {
+        "p95": 4.249025018387423,
+        "max": 4.249025018387423,
+        "delta": [
+          3.047717422866299,
+          2.9606810225418485
+        ],
+        "at_source_px": [
+          1585.0477174228663,
+          1331.9606810225418
+        ]
+      },
+      "feature": "bay_cap_corner",
+      "structure": "STR_GreatHall"
+    }
+  ],
+  "deleted_cap": "absent"
+}
