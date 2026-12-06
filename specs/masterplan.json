@@ -116,7 +116,7 @@
             "bay_spacing_m": 4.8,
             "westwork_depth_m": 5.2,
             "west_window_lancets": 5,
-            "west_bay": {"projection_m": 2.30, "y_limits": [16.85, 22.55], "window_bearings_y": [17.63, 22.41], "sill_z": 70.98, "head_z": 79.00, "cap_eave_z": 81.17, "cap_ridge_z": 82.72},
+            "west_bay": {"projection_m": 2.30, "y_limits": [16.85, 22.55], "window_bearings_y": [17.63, 22.41], "sill_z": 70.98, "head_z": 79.11, "cap_eave_z": 81.17, "cap_ridge_z": 82.72},
             "gallery": {"front_x": -56.4, "depth_m": 2.30, "y_limits": [14.35, 26.49], "sill_z": 83.40, "crown_z": 86.35},
             "roof_section_y": [12.90, 17.35, 27.10],
             "side_oculus_windows_per_side": 2,

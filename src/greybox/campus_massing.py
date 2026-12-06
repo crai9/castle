@@ -771,16 +771,27 @@ def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
     cap = bay["cap_eave_z"]
     gh.add_box(front,x0,by0,by1,69.98,sill)
     window_lo, window_hi = bay["window_bearings_y"]
-    gh.recessed_arcade(front,.19,window_lo,window_hi,sill,head-.55,head,cap,5,"MAT_Greybox_Glass_Window")
+    gh.recessed_arcade(front,.19,window_lo,window_hi,sill,head-.55,head,cap-.68,5,"MAT_Greybox_Glass_Window")
     for a,b in ((by0,window_lo),(window_hi,by1)):
-        gh.add_box(front,front+.19,a,b,sill,cap)
+        gh.add_box(front,front+.19,a,b,sill,cap-.68)
+    gh.add_box(front-.06,front+.20,window_lo,window_hi,sill-.08,sill,mat="MAT_Greybox_Stone_Trim")
+    # South cheek has an arched window returning towards the gable.
     for y in (by0,by1-.12):
-        gh.add_box(front,x0,y,y+.12,sill,cap)
-        gh.add_box(front+.42,x0-.28,y-.03,y+.25,sill+.22,head-.3,mat="MAT_Greybox_Glass_Window")
-    # The return of the hipped cap remains visible on the south side.
-    gh.loft([(front-.08,by0-.08,cap),(x0+.18,by0-.08,cap),(x0+.18,by1+.08,cap),(front-.08,by1+.08,cap)],
-            [(x0-.65,by0+.67,bay["cap_ridge_z"]),(x0+.08,by0+.67,bay["cap_ridge_z"]),
-             (x0+.08,by1-.67,bay["cap_ridge_z"]),(x0-.65,by1-.67,bay["cap_ridge_z"])],
+        _add_arched_wall_y(gh.bm,front,x0,y,y+.12,sill,cap-.68,
+                           (front+x0)/2,x0-front-.52,head-.68,head+.06)
+        gh.add_box(front+.22,x0-.22,y+.13,y+.22,sill,head+.08,mat="MAT_Greybox_Glass_Window")
+
+    # Continuous bed and drip courses beneath both visible faces of the slate.
+    # The return dies into the gable just behind the last visible plate pick.
+    lip_x, lip_y = -59.32, 16.872
+    end_x, end_y = -57.13, 22.49
+    for offset,low,high in ((-.13,cap-.69,cap-.59),(-.04,cap-.59,cap-.47),
+                            (.07,cap-.47,cap-.14),(.04,cap-.14,cap)):
+        gh.add_box(lip_x+offset,x0+.02,lip_y+offset,end_y-offset,low,high,
+                   mat="MAT_Greybox_Stone_Trim")
+    gh.loft([(lip_x,lip_y,cap),(end_x,lip_y,cap),(end_x,end_y,cap),(lip_x,end_y,cap)],
+            [(x0-.65,18.13,bay["cap_ridge_z"]),(end_x-.02,18.13,bay["cap_ridge_z"]),
+             (end_x-.02,21.27,bay["cap_ridge_z"]),(x0-.65,21.27,bay["cap_ridge_z"])],
             "MAT_Greybox_Roof_Slate")
     # Low side-aisle entrance cheeks flanking the west gable (matching reference/above.png)
     gh.add_box(x0 - 1.2, x0, y0, 15.0, zb, 68.0, mat="MAT_Greybox_Stone_Warm")
@@ -820,6 +831,32 @@ def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
     # 6 Flying-Buttress Bays on BOTH South (Y=11) and North (Y=29) flanks
     # Shift pier #4 slightly east to -31.6 so SOCK_GreatHall_SouthCloisterDoor [-34.7, -32.3] is 100% clear!
     pier_xs = [-51.8, -47.0, -42.2, -37.4, -31.6, -27.3, -23.0]
+    def south_pier(px, terminal=False):
+        # The terminal pinnacle closes the first visible opening against the westwork.
+        # Preserve the load-bearing lower shaft and its audited outer arris.
+        stone = "MAT_Greybox_Stone_Warm"
+        trim = "MAT_Greybox_Stone_Trim"
+        gh.add_box(px-.48,px+.48,8.50,9.55,zb,79.24,mat=stone)
+        gh.add_box(px-.58,px+.58,8.38,9.67,zb,zb+3,mat=stone)
+        gh.add_box(px-.51,px+.51,8.44,9.39,79.24,79.44,mat=trim)
+        gh.add_box(px-.38,px+.38,8.37,8.97,79.44,79.91,mat=stone)
+        gh.add_box(px-.42,px+.42,8.30,8.99,79.91,80.07,mat=trim)
+        # Slender stepped pinnacle over the shoulder, set towards the outside face.
+        cy = 8.38
+        gh.add_box(px-.25,px+.25,cy-.23,cy+.23,80.07,80.85,mat=stone)
+        gh.add_cylinder(px,cy,80.85,82.48,.37,.045,segments=4,
+                        phase_rad=math.pi/4,mat=trim)
+        if terminal:
+            return
+        # A single closed transverse section. The concave intrados springs
+        # steeply from the pier and flattens at its bearing on the nave.
+        gh.add_box(px-.32,px+.32,11.04,12.98,79.35,81.62,mat=stone)
+        profile = [(8.55,79.48),(8.99,79.64),(9.08,79.81),(9.53,80.30),
+                   (9.88,80.58),(10.15,80.73),(10.55,80.90),(11.09,81.06),
+                   (11.45,81.08),(11.45,81.79),(11.01,81.59),(8.55,80.34)]
+        gh.west_section(px-.30,px+.30,profile,trim)
+
+    south_pier(-56.0,terminal=True)
     for side_sign, wall_y in ((-1.0, y0), (1.0, y1)):
         for px in pier_xs:
             pw = 0.72
@@ -829,6 +866,9 @@ def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
                 wall_y + (0.05 if side_sign < 0 else side_sign * 0.42),
                 zb, ze + 1.0, mat="MAT_Greybox_Stone_Trim",
             )
+            if side_sign < 0:
+                south_pier(px)
+                continue
             # Outboard flying-buttress pier projecting max 2.5m (Y >= 8.5m on south, >1.0m clear of WP13->WP14!)
             out_y0 = wall_y + side_sign * 1.45
             out_y1 = wall_y + side_sign * 2.50
@@ -874,12 +914,24 @@ def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
     for y in (sy,ny):
         gh.add_box(x0+2.3,x1,y-.15,y+.15,eave-.14,eave+.09,mat="MAT_Greybox_Stone_Trim")
     fx,fy = detail["central_fleche_center_xy"]
-    gh.add_cylinder(fx,fy,zr-1.9,90.15,1.72,1.52,segments=8,phase_rad=math.pi/8)
+    # The square stone saddle crosses both pitches. Its south arris follows
+    # the nave surface, leaving the original ridge continuous inside the seat.
+    footprint = [(fx-1.60,15.95),(fx+1.13,15.82),(fx+1.47,18.62),(fx-2.52,17.40)]
+    gh.loft([(x,y,84.6) for x,y in footprint],[(x,y,86.55+.47*(y-15.82)) for x,y in footprint],
+            "MAT_Greybox_Stone_Trim")
+    fx -= .10
+    fy += .03
+    rings = [(84.95,1.47),(86.48,1.48),(86.63,1.56),(89.96,1.48),
+             (90.05,1.68),(90.17,1.80),(90.28,1.80),(90.35,1.88),(90.45,1.88)]
+    for (lo,r0),(hi,r1) in zip(rings,rings[1:]):
+        gh.add_cylinder(fx,fy,lo,hi,r0,r1,segments=8,phase_rad=math.radians(34),
+                        mat="MAT_Greybox_Stone_Trim" if lo>=89.96 else "MAT_Greybox_Stone_Warm")
     for k in range(8):
-        phi = math.tau*k/8
-        gh.add_oriented_box((fx+1.53*math.cos(phi),fy+1.53*math.sin(phi),88.2),
-                            (.18,.65,2.9),rot_z=phi,mat="MAT_Greybox_Stone_Dark")
-    gh.add_cylinder(fx,fy,90.15,detail["central_fleche_tip_z"],1.88,0,segments=8,phase_rad=math.pi/8,mat="MAT_Greybox_Roof_Slate")
+        phi = math.tau*k/8 + math.radians(11.5)
+        gh.add_oriented_box((fx+1.41*math.cos(phi),fy+1.41*math.sin(phi),88.36),
+                            (.12,.52,2.84),rot_z=phi,mat="MAT_Greybox_Stone_Dark")
+    gh.add_cylinder(fx,fy,90.45,detail["central_fleche_tip_z"],1.87,0,segments=8,
+                    phase_rad=math.radians(34),mat="MAT_Greybox_Roof_Slate")
     objs.append(gh.finish(col))
 
     # 2. STR_IvyCourtyardWing: [-21, 8.5], 8x11m (X in [-25, -17], Y in [3, 14]), Z=64..78.5..80.5m

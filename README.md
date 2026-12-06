@@ -14,8 +14,8 @@ The aerial painting guides the Great Hall and courtyards. The lower painting gui
 | --- | --- |
 | ![Painted view from the sunken lawn toward the wooded ascent and castle skyline](reference/below.png) | ![Greybox from the lower reference camera showing the three stair flights and open skybridge](renders/phase1/ref_below_greybox.png) |
 
-![Close-up of the Great Hall west bay, with original mesh edges on the left and rebuilt edges on the right over the same painting](renders/phase1/comparison/west_bay_detail.jpg)
+![West bay with the current ledge and tall window edges projected over the aerial painting](renders/phase1/great_hall/west_after_edges.png)
 
-The cyan lines show the mesh over the aerial painting. Rebuilding the projecting bay brought the south corner of the five-light window sill from 243 pixels away to 7. The cap’s side return still needs work.
+The cyan mesh edges follow the painted ledge from the front eave around the corner. The combined eave and return error is 3.8 px p95. The reserved south buttress opening remains 16–20 px too wide at the three measured rows.
 
 [Aerial reference painting](reference/above.png) · [Eye-level walkthrough](renders/phase1/walkthrough_strip.png) · [Campus plan](renders/phase0_plan.png) · [Gate 2 review and rebuild instructions](docs/phase1_gate2.md)

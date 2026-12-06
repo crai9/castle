@@ -66,7 +66,16 @@ def check():
     for x,y in pair_features(a['measurements'],b['measurements']):
         assert x['structure'] in structures and x['feature'] in turret['features']
     assert {r['feature'] for r in a['measurements']}==set(turret['features'])
+    hall = 'renders/phase1/great_hall/'
+    start, end = [read(hall+n+'.json') for n in ('before','after')]
+    assert start['inputs']==b['inputs'] and start['changed_objects']==[]
+    assert end['changed_objects']==['STR_GreatHall'] and end['camera_lock']
+    picks = 'specs/phase1/great_hall.json'
+    assert start['traces_sha256']==end['traces_sha256']==hashlib.sha256((ROOT/picks).read_bytes()).hexdigest()
     for n,h in b['inputs'].items():
+        data=subprocess.check_output(['git','show',read(picks)['baseline_commit']+':'+n],cwd=ROOT)
+        assert hashlib.sha256(data).hexdigest()==h, f'Stale turret input {n}'
+    for n,h in end['inputs'].items():
         assert n in tracked and hashlib.sha256((ROOT/n).read_bytes()).hexdigest()==h, f'Stale generator input {n}'
     for n,h in a['inputs'].items():
         data=subprocess.check_output(['git','show',a['commit']+':'+n],cwd=ROOT)

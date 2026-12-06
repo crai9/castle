@@ -1,0 +1,254 @@
+{
+  "contours": {
+    "front eave": {
+      "p95": 4.0,
+      "maximum": 4.5,
+      "inside": true
+    },
+    "side return": {
+      "p95": 1.4,
+      "maximum": 1.5,
+      "inside": true
+    },
+    "return end": {
+      "p95": 1.9,
+      "maximum": 2.2,
+      "inside": true
+    },
+    "front cornice underside": {
+      "p95": 1.4,
+      "maximum": 1.7,
+      "inside": true
+    },
+    "return cornice underside": {
+      "p95": 1.4,
+      "maximum": 1.5,
+      "inside": true
+    },
+    "window head envelope": {
+      "p95": 15.5,
+      "maximum": 18.1,
+      "inside": true
+    },
+    "sill": {
+      "p95": 5.0,
+      "maximum": 5.6,
+      "inside": true
+    },
+    "arm upper": {
+      "p95": 6.1,
+      "maximum": 6.5,
+      "inside": true
+    },
+    "arm lower": {
+      "p95": 3.6,
+      "maximum": 3.9,
+      "inside": true
+    },
+    "pier shoulder": {
+      "p95": 6.5,
+      "maximum": 7.0,
+      "inside": true
+    },
+    "pier setback": {
+      "p95": 16.1,
+      "maximum": 19.0,
+      "inside": true
+    },
+    "opening west edge": {
+      "p95": 2.8,
+      "maximum": 3.1,
+      "inside": true
+    },
+    "repeat arm upper": {
+      "p95": 10.0,
+      "maximum": 10.2,
+      "inside": false
+    },
+    "repeat arm lower": {
+      "p95": 13.4,
+      "maximum": 14.9,
+      "inside": false
+    },
+    "repeat pier shoulder": {
+      "p95": 8.9,
+      "maximum": 9.6,
+      "inside": false
+    },
+    "repeat west edge": {
+      "p95": 2.9,
+      "maximum": 3.2,
+      "inside": true
+    },
+    "lip upper": {
+      "p95": 6.4,
+      "maximum": 7.5,
+      "inside": true
+    },
+    "lip lower": {
+      "p95": 3.1,
+      "maximum": 3.7,
+      "inside": true
+    },
+    "left roof edge above lip": {
+      "p95": 10.1,
+      "maximum": 10.2,
+      "inside": true
+    },
+    "right roof edge above lip": {
+      "p95": 1.8,
+      "maximum": 2.0,
+      "inside": true
+    },
+    "lantern left": {
+      "p95": 4.3,
+      "maximum": 5.9,
+      "inside": true
+    },
+    "lantern right": {
+      "p95": 9.9,
+      "maximum": 10.0,
+      "inside": true
+    },
+    "roof junction": {
+      "p95": 3.0,
+      "maximum": 4.2,
+      "inside": true
+    }
+  },
+  "opening_sections": {
+    "fit": [
+      {
+        "row": 1370,
+        "reference": [
+          2311,
+          2398
+        ],
+        "model": [
+          2314,
+          2397
+        ],
+        "width_error": -4,
+        "inside": true
+      },
+      {
+        "row": 1334,
+        "reference": [
+          2306,
+          2372
+        ],
+        "model": [
+          2307,
+          2371
+        ],
+        "width_error": -2,
+        "inside": true
+      },
+      {
+        "row": 1302,
+        "reference": [
+          2300,
+          2342
+        ],
+        "model": [
+          2301,
+          2339
+        ],
+        "width_error": -4,
+        "inside": true
+      }
+    ],
+    "reserved": [
+      {
+        "row": 1272,
+        "reference": [
+          2488,
+          2562
+        ],
+        "model": [
+          2485,
+          2577
+        ],
+        "width_error": 18,
+        "inside": false
+      },
+      {
+        "row": 1240,
+        "reference": [
+          2481,
+          2537
+        ],
+        "model": [
+          2479,
+          2555
+        ],
+        "width_error": 20,
+        "inside": false
+      },
+      {
+        "row": 1208,
+        "reference": [
+          2472,
+          2506
+        ],
+        "model": [
+          2473,
+          2523
+        ],
+        "width_error": 16,
+        "inside": false
+      }
+    ]
+  },
+  "changed_objects": [
+    "STR_GreatHall"
+  ],
+  "inputs": {
+    "src/greybox/__init__.py": "9aa21e8c55d48252892b552955a7b2db93183b02c613af4414811a4699465f69",
+    "src/greybox/build_greybox.py": "90d24967ec129f8c48d91da8baefaa909e99e3e996ea316bb6acb7d4388161fe",
+    "src/greybox/campus_massing.py": "ea26d57e8c8130b96ee307cfdeacbf57ab3e11f2000a6bc9a5e0afba1577d549",
+    "src/greybox/plate_visibility.py": "da814f6b136241dd3505735c1b63a8e2d2c47b06a32f1cceceaff4e58ab65cbc",
+    "src/greybox/terrain_and_ascent.py": "3d9af166f55cd18cdea4d119e0b5062963e9ee54e4f26e1f7708b6ccc7ea1659",
+    "specs/masterplan.json": "77ed55c85acbed3544a5e5aa36916688d16804c5579003bdd58c084e36ccd8b8"
+  },
+  "traces_sha256": "5d162a475daaaef333025098c90ae5cdd2658469d60a2405f2fff748c376b5ba",
+  "camera_lock": true,
+  "lip_ends": [
+    {
+      "reference": [
+        2109,
+        429
+      ],
+      "model": [
+        2109,
+        424
+      ],
+      "distance": 5.0
+    },
+    {
+      "reference": [
+        2360,
+        428
+      ],
+      "model": [
+        2359,
+        424
+      ],
+      "distance": 4.1
+    }
+  ],
+  "seat_corner": {
+    "p95": 1.0,
+    "maximum": 1.0,
+    "inside": true
+  },
+  "corner": 0.032,
+  "sill": 6.67,
+  "checked pier": 12.08,
+  "checkpoint_p95": {
+    "bay cap eave and side return": 3.8,
+    "five-light sill": 4.9,
+    "roof ridge east": 1.2,
+    "fleche shoulder": 3.2
+  }
+}

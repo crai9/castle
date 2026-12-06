@@ -1,71 +1,107 @@
-# Gate 2 visual review · north round turret
+# Gate 2 visual review · Great Hall
 
-**Phase 1 remains incomplete.** The turret now sits between the west spires. Its diameter and the underside of its projecting rim read much closer to the aerial painting. The crest still misses the preset contour limit in both directions. Please decide whether to retain this diameter and position as the next checkpoint, and whether the central notch and right-hand roof overlap read correctly enough to retain the upper profile.
+**All four automated gates pass. Visual approval is open.** The west ledge turns onto the south cheek, and the flèche lip and roof junction meet their marked bands. All three fitted opening widths meet their section limits. Applying the same profile at the next pier leaves too much daylight on the right at all three heights.
 
-![Reopened before and after through the aerial camera, with a reference overlay under each render](../renders/phase1/north_turret/crown.png)
+## Frozen review frames
 
-## What moved
+Each link opens a native-pixel crop from the 4280 × 2148 aerial frame. Cyan shows visible mesh edges. Yellow traces have a 9 px band and orange traces have a 24 px band. Magenta marks occlusion. Green bars show the plate opening widths and white bars show the model widths two pixels below for legibility. The lantern tip is outside the fit.
 
-The clean starting revision was `33c38dd9856944f53baa1f1ddfb2cb46a3739ab0`. The session before is a saved and reopened build of that revision. The much older original greybox and its 117.6 px held-out measurement remain available in the [historical comparison](phase1_gate2_history.md). Both checkpoint camera world and view-projection matrices are recorded at full precision in the [before record](../renders/phase1/north_turret/before.json) and [after record](../renders/phase1/north_turret/after.json).
+| Feature | Grid and target contours | Clean before / after | Edge overlay before / after |
+|---|---|---|---|
+| West bay | [Picks](../renders/phase1/great_hall/west_grid.png) | [Before](../renders/phase1/great_hall/west_before.png) · [After](../renders/phase1/great_hall/west_after.png) | [Before](../renders/phase1/great_hall/west_before_edges.png) · [After](../renders/phase1/great_hall/west_after_edges.png) |
+| South buttresses | [Picks](../renders/phase1/great_hall/south_grid.png) | [Before](../renders/phase1/great_hall/south_before.png) · [After](../renders/phase1/great_hall/south_after.png) | [Before](../renders/phase1/great_hall/south_before_edges.png) · [After](../renders/phase1/great_hall/south_after_edges.png) |
+| Flèche | [Picks](../renders/phase1/great_hall/lantern_grid.png) | [Before](../renders/phase1/great_hall/lantern_before.png) · [After](../renders/phase1/great_hall/lantern_after.png) | [Before](../renders/phase1/great_hall/lantern_before_edges.png) · [After](../renders/phase1/great_hall/lantern_after_edges.png) |
 
-The old crown extended past the left belfry on both sides. Its centre projected to x=1303, about 250 native pixels left of the painted drum centre. At y=535 the left belfry edge was just 1 px from its pick. The turret's position and diameter account for most of the miss. The turret moved 5.92 m east, retained its northing and base elevation, and its shaft radius fell from 3.50 to 1.78 m. The new parapet has eight shorter merlons and a flared stone course. Its peak is at 88.15 m. Depth along the aerial line of sight remains uncertain. Both belfries, the Hall bay and the skylit corridor retain their evaluated geometry. [Pre-edit diagnosis and tolerance](../renders/phase1/north_turret/fit.md) · [Enlarged native grid](../renders/phase1/north_turret/picks.png) · [Full overlap across the left spire](../renders/phase1/north_turret/overlap.png)
+The oblique solid renders isolate the Hall and expose the depth of the stepped cornice and the curved soffits. [Ledge return](../renders/phase1/great_hall/oblique_ledge.png) · [Buttress openings](../renders/phase1/great_hall/oblique_openings.png)
 
-## Measured through the saved cameras
+## Checkpoint measurements
 
-All distances use native aerial pixels. Each directed p95 samples the visible crest or rim of the evaluated mesh and the corresponding painted polyline. The reverse direction includes extra mesh outside the painted span. The checker identifies the crown by its merlons and deck surface, the rim by the widest circular course and the belfries by their square stages beneath the paired pyramids. Visibility comes from a full-scene depth test. The before crown has 199 columns behind the Hall. The after crown and rim are fully visible in the model and have zero cropped columns. The painted right tangent is less certain where it meets the stepped roof.
+The starting capture matches the archived turret checkpoint’s evaluated geometry for every object. The final comparison changes only STR_GreatHall. Both cameras match the saved world matrices, projection matrices, lenses and native frames. Hall placement, nave roof vertices and ridge height are unchanged.
 
-| Feature | Plate → mesh p95, before → after | Mesh → plate p95, before → after | Acceptance |
-|---|---:|---:|---|
-| Crown, fitted | 96.5 → 28.0 | 363.2 → 30.9 | ≤24 both ways · open |
-| Lower molding underside, reserved | 112.8 → 5.1 | 375.5 → 5.6 | ≤9 both ways · passes |
-| Left / right belfry edges at y=535 | 1 / 12 → 1 / 12 | 1 / 12 → 1 / 12 | ≤9 each · right edge open |
-| Hall cap front south corner | 4.25 → 4.25 | 4.25 → 4.25 | ≤9 · passes |
+| Existing measure | Before (px) | After (px) |
+|---|---:|---:|
+| bay cap eave and side return · owner-edge p95 | 43.2 | 3.8 |
+| five-light sill · owner-edge p95 | 5.6 | 4.9 |
+| roof ridge east · owner-edge p95 | 1.3 | 1.2 |
+| fleche shoulder · owner-edge p95 | 30.7 | 3.2 |
+| Cap front south corner · point distance | 4.25 | 0.03 |
+| West sill anchor · point distance | 6.67 | 6.67 |
+| Outer pier at y=2079 · point distance | 12.08 | 12.08 |
+| Shoulder lip left end · point distance (9 px band) | 13.0 | 5.0 |
+| Shoulder lip right end · point distance (9 px band) | 19.2 | 4.1 |
+| Front lantern seat at (2259,800) · nearest roof contact (9 px band) | 25.6 | 1.0 |
 
-The **worst crest miss** is 42.4 px at the right end of the modeled crown, (1669,512). Its nearest traced point is (1663,470), putting the model 6 px right and 42 px low. In the other direction the painted central notch at (1537,529) lies 32 px below and 1 px left of the nearest model crest. The model exposes a low end face beside the roof. The painting merges those forms. The reserved rim's largest local miss is 15.2 px at its right tangent even though its p95 passes.
+The legacy combined eave and return statistic samples the original polyline against detected Hall creases at approximately 5 px spacing. The separate face measurements below use the lower visible slate boundary. The sill point retains its original world bearing. A narrow sill course makes the continuous sill readable beneath the five front lights.
 
-On the historical trace, nearest visible owner-edge p95 improves from 117.6 to 18.0 px. The historical column at x=1549 regresses from 12 to 29 px low. The independent trace and old result stay archived. The crown is a fitted feature in this pass. The new named-contour measurements above govern the decision.
+## Reserved repeat
 
-The lower camera sees zero turret pixels in either scene. Every lower-view owner and inverse-depth pixel agrees across the edit. [Full lower views](../renders/phase1/north_turret/lower.jpg)
+The western test uses the flyer centred at x = −51.8 m. Its western neighbour’s pinnacle closes the opening in projection. The reserved opening uses the identical flyer 4.8 m east. The section starts at the foreground pier and ends at the first visible pixel of the flyer or its supporting pier. At baseline the paired crossings are absent at these heights.
 
-## Four reopened-file audits
+| Opening and height | Native row | Plate span | Model span | Width plate / model | Width error | Within both edge bands |
+|---|---:|---|---|---:|---:|---|
+| fit · shoulder | 1370 | 2311–2398 | 2314–2397 | 87 / 83 | -4 | Yes |
+| fit · midway | 1334 | 2306–2372 | 2307–2371 | 66 / 64 | -2 | Yes |
+| fit · below crown | 1302 | 2300–2342 | 2301–2339 | 42 / 38 | -4 | Yes |
+| reserved · shoulder | 1272 | 2488–2562 | 2485–2577 | 74 / 92 | +18 | No |
+| reserved · midway | 1240 | 2481–2537 | 2479–2555 | 56 / 76 | +20 | No |
+| reserved · below crown | 1208 | 2472–2506 | 2473–2523 | 34 / 50 | +16 | No |
 
-| Gate | Result |
-|---|---|
-| Mesh hygiene | Pass · 79 meshes, all 32 structures, zero scale, nonmanifold-solid or normal failures |
-| Walkthrough and stairs | Pass · 15 waypoints, 668 capsule samples, zero clearance or slope failures. All three stairs pass. |
-| Shells and sockets | Pass · 9/9 openings, seven reserved volumes, 27 wall probes within 1.6–2.0 m |
-| Camera and render lock | Pass · both reference poses, lenses and native frames, all required QA renders and the 1.65 m eye path |
+At the reserved shoulder, middle and upper sections the model’s right boundary lies 15, 18 and 17 px east of the paint respectively. The left boundary is within 3 px at all three rows. The held-out bay retains the repeated 3D profile.
 
-A disposable copy of each saved scene also passed the negative control. The checker found the real cap at its evaluated mesh corner, then returned `absent` with no distance after the eight cap vertices were removed and the copy reopened. [Detailed audit](../renders/phase1/audit_report.json)
+## Individual contour errors
 
-## Next unresolved features
+Distances are directed from evenly sampled plate polylines to visible component edges in the same crop. The slate eave uses the lower slate silhouette. The roof junction uses adjacent lantern and nave-roof pixels. Other measurements use detected edges and boundaries of the selected architectural solids, which can include adjacent creases on the same part. The maximum determines band membership. Occluded segments have no score.
 
-| Feature to review | Current error | Acceptance | Crop |
-|---|---:|---:|---|
-| Crown and stepped roof contact | 28.0 / 30.9 px directed p95, worst 42.4 px | ≤24 px both directions and visual agreement | [Crown and notch](../renders/phase1/north_turret/crown.png) |
-| Right belfry inner edge at y=535 | 12 px right | ≤9 px | [Marked spire gap](../renders/phase1/north_turret/picks.png) |
-| Aerial garden front walk edge | 85.1 px owner-edge p95 | ≤9 px on the clear paving boundary | [Garden](../renders/phase1/north_turret/garden.jpg) |
-| Lower left crag break | 32.0 px owner-edge p95 | ≤10 px on the soft rock boundary | [Crag](../renders/phase1/north_turret/crag.jpg) |
+| Contour | Band (px) | Before p95 | After p95 | After max | Inside |
+|---|---:|---:|---:|---:|---|
+| front eave | 9 | 5.9 | 4.0 | 4.5 | Yes |
+| side return | 9 | 2.8 | 1.4 | 1.5 | Yes |
+| return end | 24 | 2.6 | 1.9 | 2.2 | Yes |
+| front cornice underside | 9 | 104.8 | 1.4 | 1.7 | Yes |
+| return cornice underside | 9 | 54.9 | 1.4 | 1.5 | Yes |
+| window head envelope | 24 | 20.5 | 15.5 | 18.1 | Yes |
+| sill | 9 | 13.8 | 5.0 | 5.6 | Yes |
+| north finial overlap | occluded | — | — | — | — |
+| arm upper | 9 | 218.4 | 6.1 | 6.5 | Yes |
+| arm lower | 9 | 183.5 | 3.6 | 3.9 | Yes |
+| pier shoulder | 9 | 14.0 | 6.5 | 7.0 | Yes |
+| pier setback | 24 | 17.3 | 16.1 | 19.0 | Yes |
+| opening west edge | 24 | absent | 2.8 | 3.1 | Yes |
+| repeat arm upper | 9 | 204.0 | 10.0 | 10.2 | No |
+| repeat arm lower | 9 | 171.1 | 13.4 | 14.9 | No |
+| repeat pier shoulder | 9 | 16.1 | 8.9 | 9.6 | No |
+| repeat west edge | 24 | 128.3 | 2.9 | 3.2 | Yes |
+| arm behind shoulder | occluded | — | — | — | — |
+| lip upper | 9 | 21.6 | 6.4 | 7.5 | Yes |
+| lip lower | 24 | 8.7 | 3.1 | 3.7 | Yes |
+| left roof edge above lip | 24 | 7.7 | 10.1 | 10.2 | Yes |
+| right roof edge above lip | 9 | 2.0 | 1.8 | 2.0 | Yes |
+| lantern left | 24 | 2.5 | 4.3 | 5.9 | Yes |
+| lantern right | 24 | 3.9 | 9.9 | 10.0 | Yes |
+| roof junction | 9 | 28.7 | 3.0 | 4.2 | Yes |
+| rear seat | occluded | — | — | — | — |
 
-## Reproduce on the Blender-capable Mac
+## Reopened build
 
-Use a Git checkout with history through `33c38dd`, Blender 5.2.1, a C compiler and host Python 3.10+ with NumPy and Pillow 10.1+. Run from the repository root. Set `BLENDER` if the binary is outside the usual macOS Applications folder.
+Blender 5.2.1 passes mesh hygiene for 79 meshes and 32 structures, walkthrough and stairs for 15 waypoints and 668 capsule samples, shell and socket checks for 9/9 openings and seven interior volumes, and camera/render lock. Deleting the eight slate-cap vertices in a disposable copy makes the cap detector return absent after reopening. [Audit](../renders/phase1/audit_report.json) · [Before measurements](../renders/phase1/great_hall/before.json) · [After measurements](../renders/phase1/great_hall/after.json) · [Frozen contours and sections](../specs/phase1/great_hall.json)
+
+## Reproduce
+
+Use Blender 5.2.1 and host Python with NumPy and Pillow. From the repository root, rebuild the pinned before from tracked inputs, then regenerate and measure the current scene. The capture script reopens each saved build. The solid inspection cameras are transient.
 
 ```sh
-python3 src/verify/check_checkpoint.py
-python3 src/verify/reproduce_checkpoint.py
+blender=/Applications/Blender.app/Contents/MacOS/Blender
+root="$PWD"
+old="$root/build/hall/source"
+mkdir -p "$old" build/hall/before build/hall/after
+git archive 2f198bf src/greybox specs/masterplan.json | tar -x -C "$old"
+"$blender" -b --factory-startup --python-exit-code 1 -P "$old/src/greybox/build_greybox.py" -- --skip-renders --samples 8
+"$blender" -b "$old/build/castle_greybox.blend" --python-exit-code 1 -P src/verify/capture_phase1.py -- before "$root/build/hall/before"
+python3 src/verify/great_hall_review.py before build/hall/before
+
+"$blender" -b --factory-startup --python-exit-code 1 -P src/greybox/build_greybox.py -- --samples 8
+"$blender" -b build/castle_greybox.blend --python-exit-code 1 -P src/verify/audit_phase1.py -P src/verify/capture_phase1.py -P src/verify/great_hall_oblique.py -- after "$root/build/hall/after"
+python3 src/verify/great_hall_review.py after build/hall/after
 ```
 
-The reproduction command rebuilds the pinned before from tracked inputs, then builds the current tree. Each pass saves the scene, reopens it for the four-gate audit and two-camera capture, and runs the comparisons and cap-removal regression. After the before exists, use **one command per edit**.
-
-```sh
-python3 src/verify/gate2.py after
-```
-
-Each invocation prints the exact saved path and SHA-256, gate outcomes and feature-paired changes. The machine-readable record, full camera captures, evaluated meshes and annotated comparison images live under `build/gate2/before` or `build/gate2/after`. The current review sheets are in `build/gate2/after/review`. Blender also produces `build/castle_greybox.blend` and refreshes the standard Phase 1 renders. CI checks the tracked reproduction inputs, local Markdown links, structure and feature IDs, paired records and a fresh SVG generated from the masterplan.
-
-For a full-frame RGB comparison with a previous run, add `--compare-rgb /path/to/other/checkout/build/gate2` to the reproduction command. It checks deterministic data exactly and reports mean absolute RGB error, maximum channel error and changed pixels separately.
-
-### Clean-checkout result
-
-A fresh local clone at `cda3581` ran the documented commands on the Blender-capable Mac. The tracked-input check passed. For each scene, the evaluated vertex, triangle, owner and object-name arrays, camera matrices, five named measurements and both full owner-edge coverage tables reproduced exactly. Both disposable cap deletions returned `absent`. Across rebuilds the aerial RGB captures differed at 156 pixels before and 297 after out of 9,193,440 pixels per frame, by at most one 8-bit channel value. Both lower captures were pixel-identical. The saved Blender files have distinct SHA-256 identities per build. [Clean-run evidence](../renders/phase1/north_turret/reproduction.json)
+The turret crest, right belfry, garden and lower crag retain the previously recorded visual discrepancies. The previous reproduction command belongs to its pinned checkout. [Archived turret checkpoint](phase1_gate2_turret.md)

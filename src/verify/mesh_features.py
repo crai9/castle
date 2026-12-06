@@ -34,10 +34,13 @@ def bay_cap(scene):
     roofs = [v for _, _, v in components if len(v) == 6 and np.ptp(v[:, 0]) > np.ptp(v[:, 1])]
     if not roofs:
         return None
-    facade = min(max(roofs, key=lambda v: np.ptp(v[:, 0]))[:, 0])
+    nave = max(roofs, key=lambda v: np.ptp(v[:, 0]))
+    facade = nave[:, 0].min()
     candidates = []
     for faces, verts, v in components:
         if len(v) != 8 or v[:, 0].mean() >= facade:
+            continue
+        if not nave[:, 1].min() < v[:, 1].mean() < nave[:, 1].max():
             continue
         levels = np.unique(v[:, 2])
         if len(levels) != 2:
