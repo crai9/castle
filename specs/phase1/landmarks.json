@@ -1,0 +1,776 @@
+{
+ "above": [
+  {
+   "structure": "STR_GreatHall",
+   "feature": "north tip",
+   "px": [
+    1272,
+    27
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "original_xyz": [
+    -54.5,
+    27.8,
+    96.8
+   ],
+   "rebuilt_xyz": [
+    -54.5,
+    25.73,
+    96.8
+   ]
+  },
+  {
+   "structure": "STR_GreatHall",
+   "feature": "south tip",
+   "px": [
+    1824,
+    30
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "original_xyz": [
+    -54.5,
+    12.2,
+    96.8
+   ],
+   "rebuilt_xyz": [
+    -54.5,
+    16.34,
+    96.8
+   ]
+  },
+  {
+   "structure": "STR_GreatHall",
+   "feature": "ridge east end",
+   "px": [
+    2824,
+    467
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "original_xyz": [
+    -23,
+    20,
+    88.1
+   ],
+   "rebuilt_xyz": [
+    -23,
+    17.35,
+    86.95
+   ]
+  },
+  {
+   "structure": "STR_GreatHall",
+   "feature": "south eave east end",
+   "px": [
+    3029,
+    786
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "original_xyz": [
+    -23,
+    11,
+    80.25
+   ],
+   "rebuilt_xyz": [
+    -23,
+    12.9,
+    81.45
+   ]
+  },
+  {
+   "structure": "STR_GreatHall",
+   "feature": "bay cap front south corner",
+   "px": [
+    1582,
+    1329
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "original_xyz": null,
+   "rebuilt_xyz": [
+    -59.38,
+    16.77,
+    81.17
+   ],
+   "interpretation": "Cap absent on original planar window."
+  },
+  {
+   "structure": "STR_GreatHall",
+   "feature": "south window sill",
+   "px": [
+    1561,
+    2024
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "original_xyz": [
+    -57.14,
+    15.5,
+    69.8
+   ],
+   "rebuilt_xyz": [
+    -59.3,
+    17.73516,
+    70.98
+   ]
+  },
+  {
+   "structure": "STR_GreatHall",
+   "feature": "gallery south sill",
+   "px": [
+    1875,
+    1130
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "original_xyz": [
+    -56.4,
+    14.1,
+    79
+   ],
+   "rebuilt_xyz": [
+    -56.54,
+    14.19,
+    83.52
+   ]
+  },
+  {
+   "structure": "STR_GreatHall",
+   "feature": "gallery south return",
+   "px": [
+    1980,
+    1082
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "original_xyz": [
+    -52.6,
+    14.1,
+    79
+   ],
+   "rebuilt_xyz": [
+    -54.1,
+    14.19,
+    83.52
+   ]
+  },
+  {
+   "structure": "STR_GreatHall",
+   "feature": "flying pier outer line",
+   "px": [
+    2469,
+    2079
+   ],
+   "held_out": true,
+   "clarity": "clear",
+   "original_xyz": [
+    -51.32,
+    8.5,
+    69.89
+   ],
+   "rebuilt_xyz": [
+    -51.32,
+    8.5,
+    69.89
+   ],
+   "vertical_z_range": [
+    67,
+    79.8
+   ]
+  },
+  {
+   "structure": "STR_IvyCourtyardWing",
+   "feature": "upper wing outline at parapet column",
+   "px": [
+    3150,
+    735
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "visible_section": "top"
+  },
+  {
+   "structure": "STR_IvyOctagonalTurret",
+   "feature": "crown silhouette",
+   "px": [
+    3692,
+    509
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "visible_section": "top"
+  },
+  {
+   "structure": "STR_EastCourtTurret",
+   "feature": "crown silhouette",
+   "px": [
+    3930,
+    401
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "visible_section": "top"
+  },
+  {
+   "structure": "STR_MachicolatedKeep",
+   "feature": "west/south cornice corner",
+   "px": [
+    3138,
+    145
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "original_xyz": [
+    -20.4,
+    18.1,
+    94.5
+   ],
+   "rebuilt_xyz": [
+    -20.4,
+    12.1,
+    92.95
+   ]
+  },
+  {
+   "structure": "STR_SkylitCorridor",
+   "feature": "east exposed roof edge",
+   "px": [
+    2472,
+    413
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "visible_section": "top"
+  },
+  {
+   "structure": "STR_NorthRoundTurret",
+   "feature": "crown in spire gap",
+   "px": [
+    1549,
+    467
+   ],
+   "held_out": true,
+   "clarity": "clear",
+   "visible_section": "top"
+  },
+  {
+   "structure": "STR_NWConnectingWing",
+   "feature": "garden wing roof",
+   "px": [
+    781,
+    506
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "visible_section": "top"
+  },
+  {
+   "structure": "STR_FormalGardens",
+   "feature": "back enclosure",
+   "px": [
+    434,
+    1072
+   ],
+   "held_out": false,
+   "clarity": "soft",
+   "visible_section": "top"
+  },
+  {
+   "structure": "STR_HollowRoundTurret",
+   "feature": "highest rim",
+   "px": [
+    648,
+    1783
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "visible_section": "top"
+  },
+  {
+   "structure": "STR_CourtyardStairs",
+   "feature": "left string at midflight",
+   "px": [
+    3144,
+    1985
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "visible_section": "left"
+  },
+  {
+   "structure": "STR_LionShieldBastion",
+   "feature": "upper parapet",
+   "px": [
+    3496,
+    1705
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "visible_section": "top"
+  },
+  {
+   "structure": "STR_WisteriaGateway",
+   "feature": "exposed pier head",
+   "px": [
+    4138,
+    994
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "visible_section": "top"
+  }
+ ],
+ "below": [
+  {
+   "structure": "STR_SunkenLawn",
+   "feature": "northwest coping corner",
+   "px": [
+    454,
+    744
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "original_xyz": [
+    -22.5,
+    -124,
+    1.42
+   ],
+   "rebuilt_xyz": [
+    -22.5,
+    -124,
+    1.42
+   ]
+  },
+  {
+   "structure": "STR_SunkenLawn",
+   "feature": "northeast coping corner",
+   "px": [
+    1286,
+    751
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "original_xyz": [
+    25.5,
+    -124,
+    1.42
+   ],
+   "rebuilt_xyz": [
+    25.5,
+    -124,
+    1.42
+   ]
+  },
+  {
+   "structure": "STR_SunkenLawnLeftSteps",
+   "feature": "top of west string",
+   "px": [
+    591,
+    713
+   ],
+   "held_out": true,
+   "clarity": "clear",
+   "original_xyz": [
+    -14.6,
+    -120.56,
+    1.75
+   ],
+   "rebuilt_xyz": [
+    -14.6,
+    -120.56,
+    1.75
+   ]
+  },
+  {
+   "structure": "STR_GrandStaircase",
+   "feature": "landing west edge",
+   "px": [
+    1069,
+    614
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "original_xyz": [
+    14.5,
+    -100,
+    11.2
+   ],
+   "rebuilt_xyz": [
+    16.7,
+    -94,
+    11.2
+   ]
+  },
+  {
+   "structure": "STR_GrandStaircase",
+   "feature": "landing east edge",
+   "px": [
+    1110,
+    614
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "original_xyz": [
+    20.5,
+    -100,
+    11.2
+   ],
+   "rebuilt_xyz": [
+    20.35,
+    -94,
+    11.2
+   ]
+  },
+  {
+   "structure": "STR_GrandStaircase",
+   "feature": "west cheek at foot",
+   "px": [
+    1120,
+    767
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "original_xyz": [
+    14.5,
+    -124,
+    0
+   ],
+   "rebuilt_xyz": [
+    15.5,
+    -124,
+    0
+   ]
+  },
+  {
+   "structure": "STR_GrandStaircase",
+   "feature": "east cheek at foot",
+   "px": [
+    1161,
+    767
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "original_xyz": [
+    20.5,
+    -124,
+    0
+   ],
+   "rebuilt_xyz": [
+    18.5,
+    -124,
+    0
+   ]
+  },
+  {
+   "structure": "STR_RetainingArcade",
+   "feature": "first arch apex",
+   "px": [
+    890,
+    465
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "original_xyz": [
+    8,
+    -83.45,
+    22.45
+   ],
+   "rebuilt_xyz": [
+    2.6,
+    -81.05,
+    25.3
+   ]
+  },
+  {
+   "structure": "STR_RetainingArcade",
+   "feature": "third arch apex",
+   "px": [
+    947,
+    467
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "original_xyz": [
+    14,
+    -83.45,
+    22.45
+   ],
+   "rebuilt_xyz": [
+    7.8,
+    -81.05,
+    25.3
+   ]
+  },
+  {
+   "structure": "STR_CragWatchPavilion",
+   "feature": "roof tip",
+   "px": [
+    821,
+    369
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "original_xyz": [
+    -5,
+    -72,
+    34.5
+   ],
+   "rebuilt_xyz": [
+    -4.5,
+    -72,
+    36.45
+   ]
+  },
+  {
+   "structure": "STR_UpperCragSwitchbackWall",
+   "feature": "terrace crest",
+   "px": [
+    1149,
+    296
+   ],
+   "held_out": false,
+   "clarity": "soft",
+   "visible_section": "top"
+  },
+  {
+   "structure": "STR_HillsideGatehouse",
+   "feature": "door apex",
+   "px": [
+    1231,
+    418
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "original_xyz": [
+    35,
+    -79,
+    29.6
+   ],
+   "rebuilt_xyz": [
+    35,
+    -79,
+    29.6
+   ]
+  },
+  {
+   "structure": "STR_HillsideDrumBastion",
+   "feature": "corbeled drum crown",
+   "px": [
+    1267,
+    170
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "visible_section": "top"
+  },
+  {
+   "structure": "STR_HillsideDrumBastionEast",
+   "feature": "east drum crown",
+   "px": [
+    1324,
+    159
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "visible_section": "top"
+  },
+  {
+   "structure": "STR_CliffsideArchedConnector",
+   "feature": "arcade roof",
+   "px": [
+    879,
+    214
+   ],
+   "held_out": false,
+   "clarity": "soft",
+   "visible_section": "top"
+  },
+  {
+   "structure": "STR_RoundGrandTower",
+   "feature": "drum west shoulder",
+   "px": [
+    891,
+    92
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "visible_section": "left"
+  },
+  {
+   "structure": "STR_RoundGrandTower",
+   "feature": "east bartizan tip",
+   "px": [
+    956,
+    20
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "original_xyz": [
+    17.5,
+    23,
+    114.5
+   ],
+   "rebuilt_xyz": [
+    13.6,
+    24.5,
+    122.5
+   ]
+  },
+  {
+   "structure": "STR_SkybridgeArch",
+   "feature": "intrados crown",
+   "px": [
+    1014,
+    117
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "original_xyz": [
+    26.5,
+    24.8,
+    100
+   ],
+   "rebuilt_xyz": [
+    24.68,
+    23.81,
+    104.8
+   ]
+  },
+  {
+   "structure": "STR_TallGrandTower",
+   "feature": "west shaft",
+   "px": [
+    1052,
+    150
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "visible_section": "left"
+  },
+  {
+   "structure": "STR_TallGrandTower",
+   "feature": "east shaft",
+   "px": [
+    1143,
+    150
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "visible_section": "right"
+  },
+  {
+   "structure": "STR_ArchedGalleryWing",
+   "feature": "roof against lower tower",
+   "px": [
+    1181,
+    188
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "visible_section": "top"
+  },
+  {
+   "structure": "STR_ClockBellTower",
+   "feature": "clock face centre",
+   "px": [
+    1264,
+    90
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "original_xyz": [
+    65,
+    10.78,
+    103
+   ],
+   "rebuilt_xyz": [
+    65,
+    10.78,
+    103
+   ]
+  },
+  {
+   "structure": "STR_BellTowerTurret",
+   "feature": "cap tip",
+   "px": [
+    1236,
+    108
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "original_xyz": [
+    60.5,
+    10,
+    101.5
+   ],
+   "rebuilt_xyz": [
+    59.3,
+    10,
+    99.1
+   ]
+  },
+  {
+   "structure": "STR_EastConicalTower",
+   "feature": "cap tip",
+   "px": [
+    1391,
+    79
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "original_xyz": [
+    90,
+    20,
+    107.5
+   ],
+   "rebuilt_xyz": [
+    88.55,
+    20,
+    107.5
+   ]
+  },
+  {
+   "structure": "STR_EastGothicWing",
+   "feature": "cross-gable peak",
+   "px": [
+    1426,
+    130
+   ],
+   "held_out": false,
+   "clarity": "clear",
+   "original_xyz": [
+    97.75,
+    12.2,
+    96.5
+   ],
+   "rebuilt_xyz": [
+    92.36816324988142,
+    16.011275038547208,
+    97.05
+   ]
+  },
+  {
+   "structure": "STR_EastSpireTower",
+   "feature": "lantern spire tip",
+   "px": [
+    1574,
+    31
+   ],
+   "held_out": true,
+   "clarity": "clear",
+   "original_xyz": [
+    123,
+    20,
+    115
+   ],
+   "rebuilt_xyz": [
+    120.8,
+    20,
+    115
+   ]
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": "2.0.0",
+  "blend_path": "/Users/craig/Documents/Code/castle/build/castle_greybox.blend",
+  "engine": "BLENDER_EEVEE",
+  "samples": 8,
+  "mesh_count": 79,
+  "total_verts": 90543,
+  "total_polys": 102120,
+  "non_unit_scale_meshes": [],
+  "cameras": [
+    "CAM_ORTHO_SOUTH",
+    "CAM_ORTHO_TOP",
+    "CAM_PLAYER_EYE",
+    "CAM_REF_ABOVE",
+    "CAM_REF_BELOW"
+  ],
+  "total_seconds": 11.6,
+  "qa_outputs": {
+    "renders": {
+      "ref_above_greybox.png": {
+        "path": "/Users/craig/Documents/Code/castle/renders/phase1/ref_above_greybox.png",
+        "size": [
+          4280,
+          2148
+        ],
+        "seconds": 2.81
+      },
+      "ref_below_greybox.png": {
+        "path": "/Users/craig/Documents/Code/castle/renders/phase1/ref_below_greybox.png",
+        "size": [
+          1683,
+          935
+        ],
+        "seconds": 0.59
+      },
+      "ortho_top.png": {
+        "path": "/Users/craig/Documents/Code/castle/renders/phase1/ortho_top.png",
+        "size": [
+          1280,
+          1280
+        ],
+        "seconds": 0.54
+      },
+      "ortho_south.png": {
+        "path": "/Users/craig/Documents/Code/castle/renders/phase1/ortho_south.png",
+        "size": [
+          1600,
+          900
+        ],
+        "seconds": 0.45
+      }
+    },
+    "overlays": {
+      "overlay_above.png": {
+        "path": "/Users/craig/Documents/Code/castle/renders/phase1/overlay_above.png",
+        "size": [
+          4280,
+          2148
+        ],
+        "seconds": 2.38
+      },
+      "overlay_below.png": {
+        "path": "/Users/craig/Documents/Code/castle/renders/phase1/overlay_below.png",
+        "size": [
+          1683,
+          935
+        ],
+        "seconds": 0.44
+      }
+    },
+    "walkthrough": {
+      "walkthrough_strip.png": {
+        "path": "/Users/craig/Documents/Code/castle/renders/phase1/walkthrough_strip.png",
+        "size": [
+          1936,
+          732
+        ],
+        "seconds": 0.14
+      }
+    }
+  }
+}

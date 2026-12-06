@@ -1,0 +1,361 @@
+[
+ {
+  "structure": "STR_GreatHall",
+  "feature": "north tip",
+  "plate_px": [
+   1272,
+   27
+  ],
+  "held_out": false,
+  "method": "corresponding world point",
+  "status": "visible",
+  "model_px": [
+   1160.8,
+   2.3
+  ],
+  "delta_px": [
+   -111.2,
+   -24.7
+  ],
+  "distance_px": 113.9
+ },
+ {
+  "structure": "STR_GreatHall",
+  "feature": "south tip",
+  "plate_px": [
+   1824,
+   30
+  ],
+  "held_out": false,
+  "method": "corresponding world point",
+  "status": "visible",
+  "model_px": [
+   2100.4,
+   52.5
+  ],
+  "delta_px": [
+   276.4,
+   22.5
+  ],
+  "distance_px": 277.3
+ },
+ {
+  "structure": "STR_GreatHall",
+  "feature": "ridge east end",
+  "plate_px": [
+   2824,
+   467
+  ],
+  "held_out": false,
+  "method": "corresponding world point",
+  "status": "visible",
+  "model_px": [
+   2699.1,
+   394.6
+  ],
+  "delta_px": [
+   -124.9,
+   -72.4
+  ],
+  "distance_px": 144.4
+ },
+ {
+  "structure": "STR_GreatHall",
+  "feature": "south eave east end",
+  "plate_px": [
+   3029,
+   786
+  ],
+  "held_out": false,
+  "foreground_owner": "STR_GreatHall",
+  "method": "corresponding world point",
+  "status": "occluded",
+  "model_px": [
+   3122.7,
+   863.2
+  ],
+  "delta_px": [
+   93.7,
+   77.2
+  ],
+  "distance_px": 121.4
+ },
+ {
+  "structure": "STR_GreatHall",
+  "feature": "bay cap front south corner",
+  "plate_px": [
+   1582,
+   1329
+  ],
+  "held_out": false,
+  "method": "corresponding world point",
+  "status": "feature absent"
+ },
+ {
+  "structure": "STR_GreatHall",
+  "feature": "south window sill",
+  "plate_px": [
+   1561,
+   2024
+  ],
+  "held_out": false,
+  "method": "corresponding world point",
+  "status": "visible",
+  "model_px": [
+   1795.2,
+   2088.0
+  ],
+  "delta_px": [
+   234.2,
+   64.0
+  ],
+  "distance_px": 242.7
+ },
+ {
+  "structure": "STR_GreatHall",
+  "feature": "gallery south sill",
+  "plate_px": [
+   1875,
+   1130
+  ],
+  "held_out": false,
+  "method": "corresponding world point",
+  "status": "visible",
+  "model_px": [
+   1899.9,
+   1462.5
+  ],
+  "delta_px": [
+   24.9,
+   332.5
+  ],
+  "distance_px": 333.4
+ },
+ {
+  "structure": "STR_GreatHall",
+  "feature": "gallery south return",
+  "plate_px": [
+   1980,
+   1082
+  ],
+  "held_out": false,
+  "foreground_owner": "STR_GreatHall",
+  "method": "corresponding world point",
+  "status": "occluded",
+  "model_px": [
+   2067.1,
+   1374.7
+  ],
+  "delta_px": [
+   87.1,
+   292.7
+  ],
+  "distance_px": 305.4
+ },
+ {
+  "structure": "STR_GreatHall",
+  "feature": "flying pier outer line",
+  "plate_px": [
+   2469,
+   2079
+  ],
+  "held_out": true,
+  "method": "world vertical at plate row",
+  "status": "visible",
+  "model_px": [
+   2456.9,
+   2079.0
+  ],
+  "delta_px": [
+   -12.1,
+   -0.0
+  ],
+  "distance_px": 12.1
+ },
+ {
+  "structure": "STR_IvyCourtyardWing",
+  "feature": "upper wing outline at parapet column",
+  "plate_px": [
+   3150,
+   735
+  ],
+  "held_out": false,
+  "method": "visible owner top section",
+  "status": "visible",
+  "model_px": [
+   3150,
+   1271
+  ],
+  "delta_px": [
+   0,
+   536
+  ],
+  "distance_px": 536.0
+ },
+ {
+  "structure": "STR_IvyOctagonalTurret",
+  "feature": "crown silhouette",
+  "plate_px": [
+   3692,
+   509
+  ],
+  "held_out": false,
+  "method": "visible owner top section",
+  "status": "visible",
+  "model_px": [
+   3692,
+   442
+  ],
+  "delta_px": [
+   0,
+   -67
+  ],
+  "distance_px": 67.0
+ },
+ {
+  "structure": "STR_EastCourtTurret",
+  "feature": "crown silhouette",
+  "plate_px": [
+   3930,
+   401
+  ],
+  "held_out": false,
+  "method": "visible owner top section",
+  "status": "no visible crossing"
+ },
+ {
+  "structure": "STR_MachicolatedKeep",
+  "feature": "west/south cornice corner",
+  "plate_px": [
+   3138,
+   145
+  ],
+  "held_out": false,
+  "method": "corresponding world point",
+  "status": "visible",
+  "model_px": [
+   2866.2,
+   44.0
+  ],
+  "delta_px": [
+   -271.8,
+   -101.0
+  ],
+  "distance_px": 290.0
+ },
+ {
+  "structure": "STR_SkylitCorridor",
+  "feature": "east exposed roof edge",
+  "plate_px": [
+   2472,
+   413
+  ],
+  "held_out": false,
+  "method": "visible owner top section",
+  "status": "no visible crossing"
+ },
+ {
+  "structure": "STR_NorthRoundTurret",
+  "feature": "crown in spire gap",
+  "plate_px": [
+   1549,
+   467
+  ],
+  "held_out": true,
+  "method": "visible owner top section",
+  "status": "visible",
+  "model_px": [
+   1549,
+   479
+  ],
+  "delta_px": [
+   0,
+   12
+  ],
+  "distance_px": 12.0
+ },
+ {
+  "structure": "STR_NWConnectingWing",
+  "feature": "garden wing roof",
+  "plate_px": [
+   781,
+   506
+  ],
+  "held_out": false,
+  "method": "visible owner top section",
+  "status": "visible",
+  "model_px": [
+   781,
+   1152
+  ],
+  "delta_px": [
+   0,
+   646
+  ],
+  "distance_px": 646.0
+ },
+ {
+  "structure": "STR_FormalGardens",
+  "feature": "back enclosure",
+  "plate_px": [
+   434,
+   1072
+  ],
+  "held_out": false,
+  "method": "visible owner top section",
+  "status": "no visible crossing"
+ },
+ {
+  "structure": "STR_HollowRoundTurret",
+  "feature": "highest rim",
+  "plate_px": [
+   648,
+   1783
+  ],
+  "held_out": false,
+  "method": "visible owner top section",
+  "status": "no visible crossing"
+ },
+ {
+  "structure": "STR_CourtyardStairs",
+  "feature": "left string at midflight",
+  "plate_px": [
+   3144,
+   1985
+  ],
+  "held_out": false,
+  "method": "visible owner left section",
+  "status": "visible",
+  "model_px": [
+   3152,
+   1985
+  ],
+  "delta_px": [
+   8,
+   0
+  ],
+  "distance_px": 8.0
+ },
+ {
+  "structure": "STR_LionShieldBastion",
+  "feature": "upper parapet",
+  "plate_px": [
+   3496,
+   1705
+  ],
+  "held_out": false,
+  "method": "visible owner top section",
+  "status": "no visible crossing"
+ },
+ {
+  "structure": "STR_WisteriaGateway",
+  "feature": "exposed pier head",
+  "plate_px": [
+   4138,
+   994
+  ],
+  "held_out": false,
+  "method": "visible owner top section",
+  "status": "no visible crossing"
+ }
+]

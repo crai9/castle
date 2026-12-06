@@ -1,0 +1,768 @@
+[
+ {
+  "structure": "STR_GreatHall",
+  "feature": "north westwork spire",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   23.3,
+   -4.2
+  ],
+  "p95_sample_ref_px": [
+   1330.7,
+   356.2
+  ],
+  "mean_px": 8.7,
+  "p95_px": 23.7,
+  "start_to_nearest_edge_px": [
+   0,
+   -4
+  ]
+ },
+ {
+  "structure": "STR_GreatHall",
+  "feature": "south westwork spire",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   24.1,
+   -5.2
+  ],
+  "p95_sample_ref_px": [
+   1873.9,
+   409.2
+  ],
+  "mean_px": 7.1,
+  "p95_px": 25.0,
+  "start_to_nearest_edge_px": [
+   0,
+   -4
+  ]
+ },
+ {
+  "structure": "STR_GreatHall",
+  "feature": "gallery crown",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   -2.3,
+   -6.7
+  ],
+  "p95_sample_ref_px": [
+   1899.3,
+   909.7
+  ],
+  "mean_px": 3.7,
+  "p95_px": 7.1,
+  "start_to_nearest_edge_px": [
+   0,
+   1
+  ]
+ },
+ {
+  "structure": "STR_GreatHall",
+  "feature": "gallery sill",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   -1.8,
+   3.0
+  ],
+  "p95_sample_ref_px": [
+   1515.8,
+   1057.0
+  ],
+  "mean_px": 1.8,
+  "p95_px": 3.5,
+  "start_to_nearest_edge_px": [
+   -1,
+   0
+  ]
+ },
+ {
+  "structure": "STR_GreatHall",
+  "feature": "bay cap eave and side return",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   -41.3,
+   -12.3
+  ],
+  "p95_sample_ref_px": [
+   1635.4,
+   1305.4
+  ],
+  "mean_px": 10.1,
+  "p95_px": 43.2,
+  "start_to_nearest_edge_px": [
+   -1,
+   6
+  ]
+ },
+ {
+  "structure": "STR_GreatHall",
+  "feature": "bay cap ridge",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   -1.3,
+   0.8
+  ],
+  "p95_sample_ref_px": [
+   1441.3,
+   1125.2
+  ],
+  "mean_px": 0.9,
+  "p95_px": 1.6,
+  "start_to_nearest_edge_px": [
+   -1,
+   1
+  ]
+ },
+ {
+  "structure": "STR_GreatHall",
+  "feature": "five-light head",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   -16.8,
+   11.1
+  ],
+  "p95_sample_ref_px": [
+   1433.8,
+   1433.9
+  ],
+  "mean_px": 12.2,
+  "p95_px": 20.1,
+  "start_to_nearest_edge_px": [
+   -1,
+   0
+  ]
+ },
+ {
+  "structure": "STR_GreatHall",
+  "feature": "five-light sill",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   2.2,
+   -5.1
+  ],
+  "p95_sample_ref_px": [
+   1320.8,
+   1949.1
+  ],
+  "mean_px": 2.7,
+  "p95_px": 5.6,
+  "start_to_nearest_edge_px": [
+   3,
+   -5
+  ]
+ },
+ {
+  "structure": "STR_GreatHall",
+  "feature": "bay return",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   -27.7,
+   -17.5
+  ],
+  "p95_sample_ref_px": [
+   1660.7,
+   2038.4
+  ],
+  "mean_px": 13.4,
+  "p95_px": 32.7,
+  "start_to_nearest_edge_px": [
+   2,
+   0
+  ]
+ },
+ {
+  "structure": "STR_GreatHall",
+  "feature": "roof ridge east",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   0.4,
+   1.2
+  ],
+  "p95_sample_ref_px": [
+   2727.6,
+   497.8
+  ],
+  "mean_px": 0.9,
+  "p95_px": 1.3,
+  "start_to_nearest_edge_px": [
+   2,
+   0
+  ]
+ },
+ {
+  "structure": "STR_GreatHall",
+  "feature": "roof eave",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   10.5,
+   6.0
+  ],
+  "p95_sample_ref_px": [
+   3006.5,
+   797.0
+  ],
+  "mean_px": 2.7,
+  "p95_px": 13.8,
+  "start_to_nearest_edge_px": [
+   -38,
+   24
+  ]
+ },
+ {
+  "structure": "STR_GreatHall",
+  "feature": "fleche shoulder",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   30.3,
+   6.4
+  ],
+  "p95_sample_ref_px": [
+   2267.7,
+   455.6
+  ],
+  "mean_px": 12.3,
+  "p95_px": 30.7,
+  "start_to_nearest_edge_px": [
+   9,
+   1
+  ]
+ },
+ {
+  "structure": "STR_GreatHall",
+  "feature": "west cheek",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   -28.1,
+   3.9
+  ],
+  "p95_sample_ref_px": [
+   1084.1,
+   1256.1
+  ],
+  "mean_px": 26.6,
+  "p95_px": 28.4,
+  "start_to_nearest_edge_px": [
+   -19,
+   -9
+  ]
+ },
+ {
+  "structure": "STR_GreatHall",
+  "feature": "south flying pier outside edge",
+  "held_out": true,
+  "p95_sample_delta_px": [
+   -9.7,
+   0.4
+  ],
+  "p95_sample_ref_px": [
+   2468.7,
+   2100.6
+  ],
+  "mean_px": 3.5,
+  "p95_px": 9.7,
+  "start_to_nearest_edge_px": [
+   8,
+   0
+  ]
+ },
+ {
+  "structure": "STR_IvyCourtyardWing",
+  "feature": "parapet",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   -3.8,
+   35.5
+  ],
+  "p95_sample_ref_px": [
+   3183.8,
+   748.5
+  ],
+  "mean_px": 19.8,
+  "p95_px": 35.6,
+  "start_to_nearest_edge_px": [
+   19,
+   0
+  ]
+ },
+ {
+  "structure": "STR_IvyCourtyardWing",
+  "feature": "roof contour",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   -0.3,
+   -16.4
+  ],
+  "p95_sample_ref_px": [
+   3149.3,
+   676.4
+  ],
+  "mean_px": 8.6,
+  "p95_px": 16.4,
+  "start_to_nearest_edge_px": [
+   5,
+   0
+  ]
+ },
+ {
+  "structure": "STR_IvyOctagonalTurret",
+  "feature": "crown",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   -16.5,
+   -29.2
+  ],
+  "p95_sample_ref_px": [
+   3649.5,
+   639.2
+  ],
+  "mean_px": 11.5,
+  "p95_px": 33.6,
+  "start_to_nearest_edge_px": [
+   0,
+   -1
+  ]
+ },
+ {
+  "structure": "STR_IvyOctagonalTurret",
+  "feature": "west shaft",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   12.3,
+   -0.1
+  ],
+  "p95_sample_ref_px": [
+   3563.7,
+   695.1
+  ],
+  "mean_px": 7.1,
+  "p95_px": 12.3,
+  "start_to_nearest_edge_px": [
+   13,
+   3
+  ]
+ },
+ {
+  "structure": "STR_EastCourtTurret",
+  "feature": "crown",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   -10.4,
+   -0.2
+  ],
+  "p95_sample_ref_px": [
+   3901.4,
+   392.2
+  ],
+  "mean_px": 4.2,
+  "p95_px": 10.5,
+  "start_to_nearest_edge_px": [
+   -4,
+   0
+  ]
+ },
+ {
+  "structure": "STR_EastCourtTurret",
+  "feature": "shaft right",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   55.7,
+   4.0
+  ],
+  "p95_sample_ref_px": [
+   4004.3,
+   576.0
+  ],
+  "mean_px": 50.4,
+  "p95_px": 55.8,
+  "start_to_nearest_edge_px": [
+   7,
+   -18
+  ]
+ },
+ {
+  "structure": "STR_MachicolatedKeep",
+  "feature": "corbel line",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   3.6,
+   17.6
+  ],
+  "p95_sample_ref_px": [
+   3395.4,
+   75.4
+  ],
+  "mean_px": 9.3,
+  "p95_px": 18.1,
+  "start_to_nearest_edge_px": [
+   -13,
+   0
+  ]
+ },
+ {
+  "structure": "STR_MachicolatedKeep",
+  "feature": "west corner",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   0.1,
+   -29.8
+  ],
+  "p95_sample_ref_px": [
+   3102.9,
+   695.8
+  ],
+  "mean_px": 5.1,
+  "p95_px": 30.8,
+  "start_to_nearest_edge_px": [
+   0,
+   1
+  ]
+ },
+ {
+  "structure": "STR_SkylitCorridor",
+  "feature": "glazed ridge",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   0.3,
+   -6.7
+  ],
+  "p95_sample_ref_px": [
+   2118.7,
+   374.7
+  ],
+  "mean_px": 3.1,
+  "p95_px": 6.7,
+  "start_to_nearest_edge_px": [
+   0,
+   4
+  ]
+ },
+ {
+  "structure": "STR_SkylitCorridor",
+  "feature": "glazed ridge east",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   -57.0,
+   19.3
+  ],
+  "p95_sample_ref_px": [
+   2558.0,
+   423.7
+  ],
+  "mean_px": 17.3,
+  "p95_px": 59.7,
+  "start_to_nearest_edge_px": [
+   0,
+   -6
+  ]
+ },
+ {
+  "structure": "STR_NorthRoundTurret",
+  "feature": "crown",
+  "held_out": true,
+  "p95_sample_delta_px": [
+   -115.1,
+   15.2
+  ],
+  "p95_sample_ref_px": [
+   1665.1,
+   488.8
+  ],
+  "mean_px": 37.7,
+  "p95_px": 117.6,
+  "start_to_nearest_edge_px": [
+   2,
+   -26
+  ]
+ },
+ {
+  "structure": "STR_NorthRoundTurret",
+  "feature": "rim lower",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   -94.8,
+   7.4
+  ],
+  "p95_sample_ref_px": [
+   1647.8,
+   586.6
+  ],
+  "mean_px": 30.3,
+  "p95_px": 93.3,
+  "start_to_nearest_edge_px": [
+   25,
+   0
+  ]
+ },
+ {
+  "structure": "STR_NWConnectingWing",
+  "feature": "west roof",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   3.5,
+   -28.0
+  ],
+  "p95_sample_ref_px": [
+   798.5,
+   497.0
+  ],
+  "mean_px": 13.9,
+  "p95_px": 28.6,
+  "start_to_nearest_edge_px": [
+   20,
+   24
+  ]
+ },
+ {
+  "structure": "STR_NWConnectingWing",
+  "feature": "gable hip",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   -9.6,
+   43.8
+  ],
+  "p95_sample_ref_px": [
+   1005.6,
+   451.2
+  ],
+  "mean_px": 23.7,
+  "p95_px": 44.7,
+  "start_to_nearest_edge_px": [
+   7,
+   -34
+  ]
+ },
+ {
+  "structure": "STR_NWConnectingWing",
+  "feature": "apron",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   -69.5,
+   9.4
+  ],
+  "p95_sample_ref_px": [
+   1168.5,
+   835.6
+  ],
+  "mean_px": 17.6,
+  "p95_px": 72.5,
+  "start_to_nearest_edge_px": [
+   2,
+   -2
+  ]
+ },
+ {
+  "structure": "STR_FormalGardens",
+  "feature": "upper garden wall",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   -74.2,
+   13.0
+  ],
+  "p95_sample_ref_px": [
+   660.2,
+   1059.0
+  ],
+  "mean_px": 12.3,
+  "p95_px": 76.3,
+  "start_to_nearest_edge_px": [
+   1,
+   14
+  ]
+ },
+ {
+  "structure": "STR_FormalGardens",
+  "feature": "front walk edge",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   -76.0,
+   32.9
+  ],
+  "p95_sample_ref_px": [
+   968.0,
+   1393.1
+  ],
+  "mean_px": 9.7,
+  "p95_px": 85.1,
+  "start_to_nearest_edge_px": [
+   1,
+   0
+  ]
+ },
+ {
+  "structure": "STR_FormalGardens",
+  "feature": "west parapet",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   -43.7,
+   -17.2
+  ],
+  "p95_sample_ref_px": [
+   415.7,
+   1865.2
+  ],
+  "mean_px": 13.8,
+  "p95_px": 47.0,
+  "start_to_nearest_edge_px": [
+   7,
+   0
+  ]
+ },
+ {
+  "structure": "STR_HollowRoundTurret",
+  "feature": "open rim",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   -22.8,
+   7.6
+  ],
+  "p95_sample_ref_px": [
+   830.8,
+   1861.4
+  ],
+  "mean_px": 9.2,
+  "p95_px": 24.0,
+  "start_to_nearest_edge_px": [
+   -3,
+   -7
+  ]
+ },
+ {
+  "structure": "STR_CourtyardStairs",
+  "feature": "left cheek",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   -3.2,
+   -2.4
+  ],
+  "p95_sample_ref_px": [
+   3091.2,
+   2086.4
+  ],
+  "mean_px": 2.0,
+  "p95_px": 4.0,
+  "start_to_nearest_edge_px": [
+   -4,
+   -3
+  ]
+ },
+ {
+  "structure": "STR_CourtyardStairs",
+  "feature": "upper tread",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   -2.9,
+   7.1
+  ],
+  "p95_sample_ref_px": [
+   3353.9,
+   1877.9
+  ],
+  "mean_px": 4.0,
+  "p95_px": 7.9,
+  "start_to_nearest_edge_px": [
+   2,
+   2
+  ]
+ },
+ {
+  "structure": "STR_LionShieldBastion",
+  "feature": "front crown",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   44.0,
+   3.8
+  ],
+  "p95_sample_ref_px": [
+   3378.0,
+   1784.2
+  ],
+  "mean_px": 14.9,
+  "p95_px": 45.7,
+  "start_to_nearest_edge_px": [
+   64,
+   11
+  ]
+ },
+ {
+  "structure": "STR_LionShieldBastion",
+  "feature": "upper return",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   -5.1,
+   22.9
+  ],
+  "p95_sample_ref_px": [
+   3741.1,
+   1822.1
+  ],
+  "mean_px": 9.7,
+  "p95_px": 23.3,
+  "start_to_nearest_edge_px": [
+   -3,
+   5
+  ]
+ },
+ {
+  "structure": "STR_WisteriaGateway",
+  "feature": "crown",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   2.9,
+   -17.1
+  ],
+  "p95_sample_ref_px": [
+   4014.1,
+   1156.1
+  ],
+  "mean_px": 5.3,
+  "p95_px": 17.5,
+  "start_to_nearest_edge_px": [
+   -2,
+   0
+  ]
+ },
+ {
+  "structure": "STR_WisteriaGateway",
+  "feature": "arch opening",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   21.7,
+   -2.0
+  ],
+  "p95_sample_ref_px": [
+   3895.3,
+   1497.0
+  ],
+  "mean_px": 9.3,
+  "p95_px": 21.7,
+  "start_to_nearest_edge_px": [
+   -2,
+   0
+  ]
+ },
+ {
+  "structure": "STR_WisteriaGateway",
+  "feature": "east pier",
+  "held_out": false,
+  "p95_sample_delta_px": [
+   -20.2,
+   -1.7
+  ],
+  "p95_sample_ref_px": [
+   4120.2,
+   1552.7
+  ],
+  "mean_px": 8.5,
+  "p95_px": 20.5,
+  "start_to_nearest_edge_px": [
+   -9,
+   -4
+  ]
+ },
+ {
+  "structure": "STR_RoundGrandTower",
+  "feature": "belt",
+  "held_out": false,
+  "status": "no visible owner edge"
+ }
+]

@@ -1,0 +1,125 @@
+{
+  "bridge sky @ y=125": {
+    "plate": [
+      998,
+      1040
+    ],
+    "mesh": [
+      999,
+      1028
+    ]
+  },
+  "bridge sky @ y=140": {
+    "plate": [
+      998,
+      1052
+    ],
+    "mesh": [
+      999,
+      1048
+    ]
+  },
+  "bridge sky @ y=165": {
+    "plate": [
+      1000,
+      1052
+    ],
+    "mesh": [
+      1000,
+      1048
+    ]
+  },
+  "bridge sky @ y=190": {
+    "plate": [
+      999,
+      1052
+    ],
+    "mesh": [
+      1000,
+      1049
+    ]
+  },
+  "bridge sky @ y=220": {
+    "plate": [
+      1020,
+      1053
+    ],
+    "mesh": [
+      1001,
+      1050
+    ]
+  },
+  "bridge sky floor @ x=1016": {
+    "plate": 222,
+    "mesh": 236,
+    "held_out": true
+  },
+  "bridge sky floor @ x=1025": {
+    "plate": 232,
+    "mesh": 235,
+    "held_out": true
+  },
+  "bridge sky floor @ x=1035": {
+    "plate": 235,
+    "mesh": 233,
+    "held_out": true
+  },
+  "stair outer cheeks @ y=625": {
+    "plate": [
+      1065,
+      1120
+    ],
+    "mesh": [
+      1061,
+      1118
+    ]
+  },
+  "stair outer cheeks @ y=660": {
+    "plate": [
+      1068,
+      1128
+    ],
+    "mesh": [
+      1064,
+      1126
+    ]
+  },
+  "stair outer cheeks @ y=700": {
+    "plate": [
+      1070,
+      1138
+    ],
+    "mesh": [
+      1070,
+      1138
+    ]
+  },
+  "stair outer cheeks @ y=756": {
+    "plate": [
+      1120,
+      1160
+    ],
+    "mesh": [
+      1102,
+      1164
+    ]
+  },
+  "figure height front": {
+    "plate": 46,
+    "mesh": 52,
+    "object": "FIG_Human_18",
+    "held_out": true
+  },
+  "figure height rear": {
+    "plate": 30,
+    "mesh": 33,
+    "object": "FIG_Human_07",
+    "held_out": true
+  },
+  "figure height gold": {
+    "plate": 36,
+    "mesh": 39,
+    "object": "FIG_Human_24_Center",
+    "held_out": true
+  }
+}

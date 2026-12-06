@@ -1,0 +1,917 @@
+{
+  "schema_version": "2.0.0",
+  "overall_pass": true,
+  "timestamp_utc": "2026-12-06T18:50:36.377342+00:00",
+  "blender_version": "5.2.1",
+  "blend_file": "/Users/craig/Documents/Code/castle/build/castle_greybox.blend",
+  "raycaster": {
+    "included_mesh_count": 48,
+    "excluded_mesh_count": 31,
+    "total_bvh_triangles": 165570
+  },
+  "gates": {
+    "gate1_mesh_hygiene": {
+      "passed": true,
+      "mesh_object_count": 79,
+      "total_vertices": 90543,
+      "total_triangles": 170822,
+      "scale_failures_count": 0,
+      "scale_failures": [],
+      "negative_determinant_objects": [],
+      "empty_meshes": [],
+      "non_manifold_solid_edges_total": 0,
+      "non_manifold_all_edges_total": 0,
+      "non_manifold_solid_failures_count": 0,
+      "non_manifold_solid_failures": [],
+      "non_manifold_open_surface_notes": [],
+      "normal_failures_count": 0,
+      "normal_failures": [],
+      "required_collections": [
+        "Z01_GreatHall_Courtyards",
+        "Z02_SunkenLawn_CragAscent",
+        "Z03_GrandTowers_EastSkyline",
+        "Interior_Volumes"
+      ],
+      "collections_found": {
+        "Campus_Architecture": 39,
+        "Foliage_Greybox": 3,
+        "Interior_Volumes": 7,
+        "Lighting_Rig": 2,
+        "QA_Cameras": 5,
+        "Scale_References": 24,
+        "Terrain": 3,
+        "Terrain_And_Ascent": 48,
+        "Z01_GreatHall_Courtyards": 20,
+        "Z02_SunkenLawn_CragAscent": 18,
+        "Z03_GrandTowers_EastSkyline": 12
+      },
+      "missing_required_collections": [],
+      "empty_required_collections": [],
+      "root_loose_meshes": [],
+      "renderable_interior_volumes_warning": [],
+      "expected_structures_count": 32,
+      "missing_structures": [],
+      "banned_objects": [],
+      "banned_collections": []
+    },
+    "gate2_walkthrough_and_stairs": {
+      "passed": true,
+      "waypoints_checked": 15,
+      "samples_checked": 668,
+      "step_spacing_m": 0.5,
+      "ground_gaps_count": 0,
+      "ground_gaps": [],
+      "cliff_jumps_count": 0,
+      "cliff_jumps": [],
+      "slope_violations_count": 0,
+      "slope_violations": [],
+      "headroom_violations_count": 0,
+      "headroom_violations": [],
+      "lateral_violations_count": 0,
+      "lateral_violations": [],
+      "waypoint_ground_alignment": [
+        {
+          "waypoint": "WP01_LawnCenter",
+          "expected_z": 0.0,
+          "actual_z": 0.0,
+          "delta_z": 0.0,
+          "surface": "STR_SunkenLawn"
+        },
+        {
+          "waypoint": "WP02_GrandStairFoot",
+          "expected_z": 0.0,
+          "actual_z": 0.187,
+          "delta_z": 0.187,
+          "surface": "STR_GrandStaircase"
+        },
+        {
+          "waypoint": "WP03_GrandStairTop",
+          "expected_z": 11.2,
+          "actual_z": 11.2,
+          "delta_z": 0.0,
+          "surface": "STR_GrandStaircase"
+        },
+        {
+          "waypoint": "WP04_RetainingArcadeMid",
+          "expected_z": 17.5,
+          "actual_z": 17.5,
+          "delta_z": 0.0,
+          "surface": "STR_AscentWalkway_Lower"
+        },
+        {
+          "waypoint": "WP05_CragPavilionTurn",
+          "expected_z": 23.0,
+          "actual_z": 23.0,
+          "delta_z": 0.0,
+          "surface": "STR_AscentWalkway_Lower"
+        },
+        {
+          "waypoint": "WP06_GatehouseApproach",
+          "expected_z": 23.5,
+          "actual_z": 23.5,
+          "delta_z": 0.0,
+          "surface": "STR_AscentWalkway_Mid"
+        },
+        {
+          "waypoint": "WP07_HillsideGatehouse",
+          "expected_z": 24.0,
+          "actual_z": 24.0,
+          "delta_z": 0.0,
+          "surface": "STR_HillsideGatehouse"
+        },
+        {
+          "waypoint": "WP08_UpperSwitchbackE",
+          "expected_z": 36.0,
+          "actual_z": 36.0,
+          "delta_z": 0.0,
+          "surface": "STR_AscentWalkway_Upper"
+        },
+        {
+          "waypoint": "WP09_UpperSwitchbackW",
+          "expected_z": 48.5,
+          "actual_z": 48.5,
+          "delta_z": 0.0,
+          "surface": "STR_AscentWalkway_Upper"
+        },
+        {
+          "waypoint": "WP10_WisteriaGateway",
+          "expected_z": 60.6,
+          "actual_z": 60.6,
+          "delta_z": 0.0,
+          "surface": "STR_CampusPlateauSlabs"
+        },
+        {
+          "waypoint": "WP11_SouthCourtEntry",
+          "expected_z": 60.6,
+          "actual_z": 60.643,
+          "delta_z": 0.043,
+          "surface": "TER_MainCliffCampus"
+        },
+        {
+          "waypoint": "WP12_CourtyardStairFoot",
+          "expected_z": 60.6,
+          "actual_z": 60.6,
+          "delta_z": 0.0,
+          "surface": "STR_CampusPlateauSlabs"
+        },
+        {
+          "waypoint": "WP13_CourtyardStairTop",
+          "expected_z": 64.0,
+          "actual_z": 64.013,
+          "delta_z": 0.013,
+          "surface": "TER_MainCliffCampus"
+        },
+        {
+          "waypoint": "WP14_GreatHallSouthWalk",
+          "expected_z": 64.0,
+          "actual_z": 64.0,
+          "delta_z": 0.0,
+          "surface": "TER_MainCliffCampus"
+        },
+        {
+          "waypoint": "WP15_GreatHallWestPlaza",
+          "expected_z": 64.0,
+          "actual_z": 64.0,
+          "delta_z": 0.0,
+          "surface": "STR_CampusPlateauSlabs"
+        }
+      ],
+      "waypoint_z_warnings": [],
+      "stairs": {
+        "passed": true,
+        "details": {
+          "STR_CourtyardStairs": {
+            "passed": true,
+            "matched_objects": [
+              "STR_CourtyardStairs"
+            ],
+            "riser_count": 18,
+            "tread_count": 19,
+            "landing_count": 0,
+            "landing_depths_m": [],
+            "min_riser_m": 0.1889,
+            "max_riser_m": 0.1889,
+            "avg_riser_m": 0.1889,
+            "min_tread_m": 0.32,
+            "max_tread_m": 0.5,
+            "avg_tread_m": 0.33,
+            "expected_total_rise_m": 3.4,
+            "measured_total_rise_m": 3.4,
+            "riser_ok": true,
+            "tread_ok": true,
+            "total_rise_ok": true
+          },
+          "STR_GrandStaircase": {
+            "passed": true,
+            "matched_objects": [
+              "STR_GrandStaircase",
+              "STR_GrandStaircase_Balustrades"
+            ],
+            "riser_count": 60,
+            "tread_count": 59,
+            "landing_count": 2,
+            "landing_depths_m": [
+              4.78,
+              3.02
+            ],
+            "min_riser_m": 0.1867,
+            "max_riser_m": 0.1867,
+            "avg_riser_m": 0.1867,
+            "min_tread_m": 0.32,
+            "max_tread_m": 0.9,
+            "avg_tread_m": 0.3934,
+            "expected_total_rise_m": 11.2,
+            "measured_total_rise_m": 11.2,
+            "riser_ok": true,
+            "tread_ok": true,
+            "total_rise_ok": true
+          },
+          "STR_SunkenLawnLeftSteps": {
+            "passed": true,
+            "matched_objects": [
+              "STR_SunkenLawnLeftSteps"
+            ],
+            "riser_count": 7,
+            "tread_count": 8,
+            "landing_count": 0,
+            "landing_depths_m": [],
+            "min_riser_m": 0.1857,
+            "max_riser_m": 0.1857,
+            "avg_riser_m": 0.1857,
+            "min_tread_m": 0.32,
+            "max_tread_m": 0.83,
+            "avg_tread_m": 0.4063,
+            "expected_total_rise_m": 1.3,
+            "measured_total_rise_m": 1.3,
+            "riser_ok": true,
+            "tread_ok": true,
+            "total_rise_ok": true
+          }
+        }
+      }
+    },
+    "gate3_interior_sockets": {
+      "passed": true,
+      "sockets_checked": 9,
+      "sockets_passed": 9,
+      "interior_volumes_collection_present": true,
+      "interior_volumes_count": 7,
+      "sockets": [
+        {
+          "id": "SOCK_GreatHall_WestPortal",
+          "passed": true,
+          "opening_ok": true,
+          "wall_thickness_ok": true,
+          "interior_volume_ok": true,
+          "required_wh_m": [
+            3.6,
+            5.0
+          ],
+          "measured_wh_m": [
+            3.5,
+            5.1
+          ],
+          "center_clear": true,
+          "center_blocker": null,
+          "core_blocked_by": [],
+          "required_wall_thickness_m": 1.6,
+          "valid_wall_thicknesses_m": [
+            1.6,
+            1.6,
+            1.6
+          ],
+          "all_measured_thicknesses_m": [
+            1.6,
+            1.6,
+            1.6
+          ],
+          "wall_probes": {
+            "left_jamb": {
+              "found": true,
+              "thickness_m": 1.6
+            },
+            "right_jamb": {
+              "found": true,
+              "thickness_m": 1.6
+            },
+            "above_lintel": {
+              "found": true,
+              "thickness_m": 1.6
+            }
+          },
+          "interior_volume": {
+            "expected_id": "INT_GreatHall_Main",
+            "matched_object": "INT_GreatHall_Main",
+            "found": true,
+            "size_xyz": [
+              30.0,
+              14.4,
+              14.4
+            ],
+            "min_z": 64.1,
+            "dist_to_socket_m": 1.8,
+            "floor_delta_m": 0.1,
+            "hide_render": true
+          }
+        },
+        {
+          "id": "SOCK_GreatHall_SouthCloisterDoor",
+          "passed": true,
+          "opening_ok": true,
+          "wall_thickness_ok": true,
+          "interior_volume_ok": true,
+          "required_wh_m": [
+            2.4,
+            3.6
+          ],
+          "measured_wh_m": [
+            2.3,
+            3.7
+          ],
+          "center_clear": true,
+          "center_blocker": null,
+          "core_blocked_by": [],
+          "required_wall_thickness_m": 1.6,
+          "valid_wall_thicknesses_m": [
+            1.6,
+            1.94,
+            1.6
+          ],
+          "all_measured_thicknesses_m": [
+            1.6,
+            1.94,
+            1.6
+          ],
+          "wall_probes": {
+            "left_jamb": {
+              "found": true,
+              "thickness_m": 1.6
+            },
+            "right_jamb": {
+              "found": true,
+              "thickness_m": 1.94
+            },
+            "above_lintel": {
+              "found": true,
+              "thickness_m": 1.6
+            }
+          },
+          "interior_volume": {
+            "expected_id": "INT_GreatHall_Main",
+            "matched_object": "INT_GreatHall_Main",
+            "found": true,
+            "size_xyz": [
+              30.0,
+              14.4,
+              14.4
+            ],
+            "min_z": 64.1,
+            "dist_to_socket_m": 1.8,
+            "floor_delta_m": 0.1,
+            "hide_render": true
+          }
+        },
+        {
+          "id": "SOCK_GreatHall_EastKeepLink",
+          "passed": true,
+          "opening_ok": true,
+          "wall_thickness_ok": true,
+          "interior_volume_ok": true,
+          "required_wh_m": [
+            3.0,
+            4.2
+          ],
+          "measured_wh_m": [
+            2.9,
+            4.3
+          ],
+          "center_clear": true,
+          "center_blocker": null,
+          "core_blocked_by": [],
+          "required_wall_thickness_m": 2.0,
+          "valid_wall_thicknesses_m": [
+            2.0,
+            2.0,
+            2.0
+          ],
+          "all_measured_thicknesses_m": [
+            2.0,
+            2.0,
+            2.0
+          ],
+          "wall_probes": {
+            "left_jamb": {
+              "found": true,
+              "thickness_m": 2.0
+            },
+            "right_jamb": {
+              "found": true,
+              "thickness_m": 2.0
+            },
+            "above_lintel": {
+              "found": true,
+              "thickness_m": 2.0
+            }
+          },
+          "interior_volume": {
+            "expected_id": "INT_MachicolatedKeep_Ground",
+            "matched_object": "INT_MachicolatedKeep_Ground",
+            "found": true,
+            "size_xyz": [
+              11.6,
+              7.6,
+              28.3
+            ],
+            "min_z": 64.1,
+            "dist_to_socket_m": 5.7,
+            "floor_delta_m": 0.1,
+            "hide_render": true
+          }
+        },
+        {
+          "id": "SOCK_MachicolatedKeep_SouthEntry",
+          "passed": true,
+          "opening_ok": true,
+          "wall_thickness_ok": true,
+          "interior_volume_ok": true,
+          "required_wh_m": [
+            2.6,
+            3.8
+          ],
+          "measured_wh_m": [
+            2.5,
+            3.9
+          ],
+          "center_clear": true,
+          "center_blocker": null,
+          "core_blocked_by": [],
+          "required_wall_thickness_m": 2.0,
+          "valid_wall_thicknesses_m": [
+            2.0,
+            2.0,
+            2.0
+          ],
+          "all_measured_thicknesses_m": [
+            2.0,
+            2.0,
+            2.0
+          ],
+          "wall_probes": {
+            "left_jamb": {
+              "found": true,
+              "thickness_m": 2.0
+            },
+            "right_jamb": {
+              "found": true,
+              "thickness_m": 2.0
+            },
+            "above_lintel": {
+              "found": true,
+              "thickness_m": 2.0
+            }
+          },
+          "interior_volume": {
+            "expected_id": "INT_MachicolatedKeep_Ground",
+            "matched_object": "INT_MachicolatedKeep_Ground",
+            "found": true,
+            "size_xyz": [
+              11.6,
+              7.6,
+              28.3
+            ],
+            "min_z": 64.1,
+            "dist_to_socket_m": 2.2,
+            "floor_delta_m": 0.1,
+            "hide_render": true
+          }
+        },
+        {
+          "id": "SOCK_WisteriaGateway_Portal",
+          "passed": true,
+          "opening_ok": true,
+          "wall_thickness_ok": true,
+          "interior_volume_ok": true,
+          "required_wh_m": [
+            4.0,
+            4.6
+          ],
+          "measured_wh_m": [
+            4.0,
+            5.0
+          ],
+          "center_clear": true,
+          "center_blocker": null,
+          "core_blocked_by": [],
+          "required_wall_thickness_m": 1.6,
+          "valid_wall_thicknesses_m": [
+            1.6,
+            1.6,
+            1.6
+          ],
+          "all_measured_thicknesses_m": [
+            1.6,
+            1.6,
+            1.6
+          ],
+          "wall_probes": {
+            "left_jamb": {
+              "found": true,
+              "thickness_m": 1.6
+            },
+            "right_jamb": {
+              "found": true,
+              "thickness_m": 1.6
+            },
+            "above_lintel": {
+              "found": true,
+              "thickness_m": 1.6
+            }
+          },
+          "interior_volume": {
+            "expected_id": "INT_AscentTunnel_Upper",
+            "matched_object": "INT_AscentTunnel_Upper",
+            "found": true,
+            "size_xyz": [
+              3.6,
+              2.6,
+              4.4
+            ],
+            "min_z": 60.7,
+            "dist_to_socket_m": 0.1,
+            "floor_delta_m": 0.1,
+            "hide_render": true
+          }
+        },
+        {
+          "id": "SOCK_LionBastion_Guardroom",
+          "passed": true,
+          "opening_ok": true,
+          "wall_thickness_ok": true,
+          "interior_volume_ok": true,
+          "required_wh_m": [
+            1.8,
+            2.8
+          ],
+          "measured_wh_m": [
+            1.8,
+            2.9
+          ],
+          "center_clear": true,
+          "center_blocker": null,
+          "core_blocked_by": [],
+          "required_wall_thickness_m": 1.6,
+          "valid_wall_thicknesses_m": [
+            1.6,
+            1.6,
+            1.6
+          ],
+          "all_measured_thicknesses_m": [
+            1.6,
+            1.6,
+            1.6
+          ],
+          "wall_probes": {
+            "left_jamb": {
+              "found": true,
+              "thickness_m": 1.6
+            },
+            "right_jamb": {
+              "found": true,
+              "thickness_m": 1.6
+            },
+            "above_lintel": {
+              "found": true,
+              "thickness_m": 1.6
+            }
+          },
+          "interior_volume": {
+            "expected_id": "INT_LionBastion_Guardroom",
+            "matched_object": "INT_LionBastion_Guardroom",
+            "found": true,
+            "size_xyz": [
+              2.9,
+              2.9,
+              5.5
+            ],
+            "min_z": 60.7,
+            "dist_to_socket_m": 1.75,
+            "floor_delta_m": 0.1,
+            "hide_render": true
+          }
+        },
+        {
+          "id": "SOCK_HillsideGatehouse_Entry",
+          "passed": true,
+          "opening_ok": true,
+          "wall_thickness_ok": true,
+          "interior_volume_ok": true,
+          "required_wh_m": [
+            4.2,
+            5.4
+          ],
+          "measured_wh_m": [
+            4.1,
+            5.5
+          ],
+          "center_clear": true,
+          "center_blocker": null,
+          "core_blocked_by": [],
+          "required_wall_thickness_m": 2.0,
+          "valid_wall_thicknesses_m": [
+            2.0,
+            2.0,
+            2.0
+          ],
+          "all_measured_thicknesses_m": [
+            2.0,
+            2.0,
+            2.0
+          ],
+          "wall_probes": {
+            "left_jamb": {
+              "found": true,
+              "thickness_m": 2.0
+            },
+            "right_jamb": {
+              "found": true,
+              "thickness_m": 2.0
+            },
+            "above_lintel": {
+              "found": true,
+              "thickness_m": 2.0
+            }
+          },
+          "interior_volume": {
+            "expected_id": "INT_HillsideGatehouse_Passage",
+            "matched_object": "INT_HillsideGatehouse_Passage",
+            "found": true,
+            "size_xyz": [
+              4.0,
+              5.6,
+              4.9
+            ],
+            "min_z": 24.1,
+            "dist_to_socket_m": 2.2,
+            "floor_delta_m": 0.1,
+            "hide_render": true
+          }
+        },
+        {
+          "id": "SOCK_RoundGrandTower_Base",
+          "passed": true,
+          "opening_ok": true,
+          "wall_thickness_ok": true,
+          "interior_volume_ok": true,
+          "required_wh_m": [
+            2.4,
+            3.8
+          ],
+          "measured_wh_m": [
+            2.6,
+            4.1
+          ],
+          "center_clear": true,
+          "center_blocker": null,
+          "core_blocked_by": [],
+          "required_wall_thickness_m": 2.0,
+          "valid_wall_thicknesses_m": [
+            1.999,
+            1.999,
+            2.0
+          ],
+          "all_measured_thicknesses_m": [
+            1.999,
+            1.999,
+            2.0
+          ],
+          "wall_probes": {
+            "left_jamb": {
+              "found": true,
+              "thickness_m": 1.999
+            },
+            "right_jamb": {
+              "found": true,
+              "thickness_m": 1.999
+            },
+            "above_lintel": {
+              "found": true,
+              "thickness_m": 2.0
+            }
+          },
+          "interior_volume": {
+            "expected_id": "INT_RoundGrandTower_Spiral",
+            "matched_object": "INT_RoundGrandTower_Spiral",
+            "found": true,
+            "size_xyz": [
+              5.7,
+              5.7,
+              44.9
+            ],
+            "min_z": 64.1,
+            "dist_to_socket_m": 2.2,
+            "floor_delta_m": 0.1,
+            "hide_render": true
+          }
+        },
+        {
+          "id": "SOCK_ClockBellTower_Base",
+          "passed": true,
+          "opening_ok": true,
+          "wall_thickness_ok": true,
+          "interior_volume_ok": true,
+          "required_wh_m": [
+            2.2,
+            3.6
+          ],
+          "measured_wh_m": [
+            2.1,
+            3.7
+          ],
+          "center_clear": true,
+          "center_blocker": null,
+          "core_blocked_by": [],
+          "required_wall_thickness_m": 2.0,
+          "valid_wall_thicknesses_m": [
+            2.0,
+            2.0,
+            2.0
+          ],
+          "all_measured_thicknesses_m": [
+            2.0,
+            2.0,
+            2.0
+          ],
+          "wall_probes": {
+            "left_jamb": {
+              "found": true,
+              "thickness_m": 2.0
+            },
+            "right_jamb": {
+              "found": true,
+              "thickness_m": 2.0
+            },
+            "above_lintel": {
+              "found": true,
+              "thickness_m": 2.0
+            }
+          },
+          "interior_volume": {
+            "expected_id": "INT_ClockBellTower_BelfryStair",
+            "matched_object": "INT_ClockBellTower_BelfryStair",
+            "found": true,
+            "size_xyz": [
+              5.4,
+              5.4,
+              41.9
+            ],
+            "min_z": 64.1,
+            "dist_to_socket_m": 2.2,
+            "floor_delta_m": 0.1,
+            "hide_render": true
+          }
+        }
+      ]
+    },
+    "gate4_cameras_and_renders": {
+      "passed": true,
+      "required_cameras_count": 5,
+      "missing_cameras": [],
+      "banned_cameras": [],
+      "camera_issues": [],
+      "cameras": {
+        "CAM_REF_ABOVE": {
+          "exists": true,
+          "type": "PERSP",
+          "location": [
+            -99.67,
+            -18.618,
+            101.046
+          ],
+          "lens_mm": 37.88,
+          "ortho_scale": null,
+          "clip_start": 0.2,
+          "clip_end": 1500.0,
+          "rotation_error_rad": 0.0,
+          "spec_location_diff_m": 0.0,
+          "spec_lens_diff_mm": 0.0
+        },
+        "CAM_REF_BELOW": {
+          "exists": true,
+          "type": "PERSP",
+          "location": [
+            3.884,
+            -202.425,
+            6.179
+          ],
+          "lens_mm": 28.49,
+          "ortho_scale": null,
+          "clip_start": 0.2,
+          "clip_end": 1500.0,
+          "rotation_error_rad": 0.0,
+          "spec_location_diff_m": 0.0,
+          "spec_lens_diff_mm": 0.0
+        },
+        "CAM_ORTHO_TOP": {
+          "exists": true,
+          "type": "ORTHO",
+          "location": [
+            22.0,
+            -48.0,
+            260.0
+          ],
+          "lens_mm": null,
+          "ortho_scale": 260.0,
+          "clip_start": 0.5,
+          "clip_end": 1000.0
+        },
+        "CAM_ORTHO_SOUTH": {
+          "exists": true,
+          "type": "ORTHO",
+          "location": [
+            22.0,
+            -280.0,
+            72.0
+          ],
+          "lens_mm": null,
+          "ortho_scale": 260.0,
+          "clip_start": 0.5,
+          "clip_end": 1000.0
+        },
+        "CAM_PLAYER_EYE": {
+          "exists": true,
+          "type": "PERSP",
+          "location": [
+            1.5,
+            -140.0,
+            1.65
+          ],
+          "lens_mm": 28.0,
+          "ortho_scale": null,
+          "clip_start": 0.1,
+          "clip_end": 1000.0,
+          "max_waypoint_eye_error_m": 1.5497207641601562e-06
+        }
+      },
+      "missing_renders": [],
+      "stale_night_renders": [],
+      "renders": {
+        "ref_above_greybox.png": {
+          "exists": true,
+          "size_bytes": 10109804,
+          "size_px": [
+            4280,
+            2148
+          ]
+        },
+        "ref_below_greybox.png": {
+          "exists": true,
+          "size_bytes": 1817946,
+          "size_px": [
+            1683,
+            935
+          ]
+        },
+        "ortho_top.png": {
+          "exists": true,
+          "size_bytes": 2060930,
+          "size_px": [
+            1280,
+            1280
+          ]
+        },
+        "ortho_south.png": {
+          "exists": true,
+          "size_bytes": 1691448,
+          "size_px": [
+            1600,
+            900
+          ]
+        },
+        "overlay_above.png": {
+          "exists": true,
+          "size_bytes": 16485443,
+          "size_px": [
+            4280,
+            2148
+          ]
+        },
+        "overlay_below.png": {
+          "exists": true,
+          "size_bytes": 3244120,
+          "size_px": [
+            1683,
+            935
+          ]
+        },
+        "walkthrough_strip.png": {
+          "exists": true,
+          "size_bytes": 1556277,
+          "size_px": [
+            1936,
+            732
+          ]
+        }
+      }
+    }
+  }
+}

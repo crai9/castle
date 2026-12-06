@@ -1,8 +1,12 @@
 {
-  "schema_version": "1.0.0",
-  "project": "Gothic Hilltop Castle Campus",
+  "schema_version": "2.0.0",
+  "project": "Gothic Hilltop Castle Campus (Masterplan v2)",
   "target_engine": "Unreal Engine 5",
   "blender_version": "5.2.1 LTS",
+  "active_references": [
+    "reference/above.png",
+    "reference/below.png"
+  ],
   "coordinate_system": {
     "units": "meters",
     "ue_scale_factor": 100.0,
@@ -18,7 +22,7 @@
     "half_module_m": 2.0,
     "detail_snap_m": 1.0,
     "floor_to_floor_standard_m": 4.5,
-    "great_hall_clear_height_m": 16.0
+    "great_hall_clear_height_m": 15.0
   },
   "playable_metrics_ue": {
     "reference_human_height_m": 1.75,
@@ -38,62 +42,60 @@
     "upper_towers_roofs_px_per_cm": 5.12,
     "tolerance_percent": 15
   },
+  "crag_sections": [
+    {"y": -34.0, "crest_xz": [[-64,40.4],[-59,44.1],[-54,47.6],[-49,51.2],[-42,52.2],[-29,49.8],[-18,46.8],[-12,54.4],[-7,52.3],[-2,48.4],[6,56],[16,57.4],[27,52.9]], "south_run_m": 15, "north_run_m": 14},
+    {"y": -87.0, "crest_xz": [[-32,20.2],[-14,19.4],[-3,19.9],[4,21.6],[10,21.1],[19,19.7],[26,21.4]], "south_run_m": 8, "north_run_m": 5}
+  ],
   "terrain_tiers": [
     {
       "id": "T0_SunkenLawn",
       "elevation_z_m": 0.0,
-      "bounds_xy": [-36.0, -136.0, 36.0, -86.0],
-      "description": "Flat manicured grass court enclosed by 1.3m ashlar walls and 1.5m boxwood hedges."
+      "bounds_xy": [-32.0, -162.0, 34.0, -118.0],
+      "description": "Flat manicured grass court (48x39m interior) enclosed by 1.3m ashlar walls and 1.5m boxwood hedges with ~24 robed 1.75m figures."
     },
     {
       "id": "T1_LowerHillsideTerrace",
-      "elevation_z_m": 14.0,
-      "bounds_xy": [-26.0, -66.0, 26.0, -56.0],
-      "description": "Top landing of the Grand Staircase beneath the crag retaining arcade."
+      "elevation_z_m": 11.2,
+      "bounds_xy": [-28.0, -104.0, 30.0, -90.0],
+      "description": "Top landing of the monumental Grand Staircase beneath the mid-cliff retaining wall."
     },
     {
-      "id": "T2_CragSwitchback",
-      "elevation_z_m": 22.0,
-      "bounds_xy": [-24.0, -60.0, 10.0, -48.0],
-      "description": "Switchback terrace and circular Crag Watch Pavilion overlooking the lawn."
+      "id": "T2_CragRetainingTerrace",
+      "elevation_z_m": 24.0,
+      "bounds_xy": [-30.0, -86.0, 44.0, -64.0],
+      "description": "Mid-hillside shelf carrying the blind-arched Crag Retaining Wall, circular Crag Watch Pavilion, and Fortified Hillside Gatehouse."
     },
     {
-      "id": "T3_HillsideGatehouse",
-      "elevation_z_m": 30.0,
-      "bounds_xy": [14.0, -52.0, 44.0, -34.0],
-      "description": "Fortified hillside gatehouse and round drum bastion guarding upper ascent."
+      "id": "T3_UpperSwitchbackCrag",
+      "elevation_z_m": 36.0,
+      "bounds_xy": [-8.0, -60.0, 58.0, -24.0],
+      "description": "Upper rocky crag ledges supporting the stepped crenellated switchback walls, Stepped Double Drum Bastion, and climb-way toward the Wisteria Gateway."
     },
     {
       "id": "T4_LowerCourtyardTerrace",
-      "elevation_z_m": 40.6,
-      "bounds_xy": [-82.0, -38.0, -10.0, -16.0],
-      "description": "Formal cloister gardens, SW hollow turret, Lion-Shield Bastion, and Wisteria Gateway."
+      "elevation_z_m": 60.6,
+      "bounds_xy": [-85.0, -14.0, 2.0, 58.0],
+      "description": "Lower castle terrace (3.4m / 18 risers below upper plateau) supporting Formal Cloister Gardens, Hollow Round Turret, Lion-Shield Bastion, Courtyard Stairs foot, and Wisteria Gateway."
     },
     {
       "id": "T5_UpperCampusPlateau",
-      "elevation_z_m": 44.0,
-      "bounds_xy": [-88.0, -20.0, 90.0, 50.0],
-      "description": "Main castle plateau supporting Great Hall, Curved Rotunda, Twin Towers, Bell Tower, and East Cloister."
-    },
-    {
-      "id": "T6_CitadelHighCrag",
-      "elevation_z_m": 48.0,
-      "bounds_xy": [-58.0, 46.0, 18.0, 98.0],
-      "description": "Elevated NW citadel crag housing Conical Keep, Rose-Window Hall, and Domed Chapter House."
+      "elevation_z_m": 64.0,
+      "bounds_xy": [-64.0, -2.0, 132.0, 66.0],
+      "description": "Primary hilltop fortress plateau supporting the Great Hall, Machicolated Square Keep, NW Connecting Wing, Skylit Corridor, Round Grand Tower, Skybridge, Tall Grand Tower, Clock/Bell Tower, Arched Gallery, and East Gothic Wing."
     }
   ],
   "zones": [
     {
       "id": "Z01_GreatHall_Courtyards",
-      "name": "Great Hall, Formal Gardens & Courtyard Gate",
+      "name": "Great Hall, Machicolated Keep, Formal Gardens & Courtyard Gate",
       "milestone_priority": 1,
       "status": "hero_first",
       "reference_owner": "reference/above.png",
       "secondary_reference": "reference/below.png",
-      "plateau_z_m": 44.0,
-      "bounds_xyz": [-82.0, -38.0, 40.6, -12.0, 18.0, 80.0],
+      "plateau_z_m": 64.0,
+      "bounds_xyz": [-85.0, -13.0, 60.6, 5.0, 64.0, 104.0],
       "budgets": {
-        "lod0_max_tris": 450000,
+        "lod0_max_tris": 480000,
         "max_unique_materials": 10,
         "min_instancing_ratio": 3.5
       },
@@ -101,106 +103,272 @@
         {
           "id": "STR_GreatHall",
           "shape": "rect",
-          "center_xy": [-48.0, -4.0],
-          "size_xy": [34.0, 16.0],
-          "base_z": 44.0,
-          "eave_z": 60.0,
-          "ridge_z": 68.0,
-          "peak_z": 80.0,
-          "notes": "6 flying-buttress bays (4.8m each) + 5.2m twin-spire westwork (spires Z=78m), 9-arch upper gallery, 5-lancet west window, central ridge fleche (Z=80m)."
+          "center_xy": [-40.0, 20.0],
+          "size_xy": [34.0, 18.0],
+          "base_z": 64.0,
+          "eave_z": 81.45,
+          "ridge_z": 86.95,
+          "peak_z": 99.0,
+          "roof_type": "gable_slate_with_twin_spires_and_fleche",
+          "visible_in": ["above.png", "below.png"],
+          "architectural_features": {
+            "flying_buttress_bays": 6,
+            "bay_spacing_m": 4.8,
+            "westwork_depth_m": 5.2,
+            "west_window_lancets": 5,
+            "west_bay": {"projection_m": 2.30, "y_limits": [16.85, 22.55], "window_bearings_y": [17.63, 22.41], "sill_z": 70.98, "head_z": 79.00, "cap_eave_z": 81.17, "cap_ridge_z": 82.72},
+            "gallery": {"front_x": -56.4, "depth_m": 2.30, "y_limits": [14.35, 26.49], "sill_z": 83.40, "crown_z": 86.35},
+            "roof_section_y": [12.90, 17.35, 27.10],
+            "side_oculus_windows_per_side": 2,
+            "upper_gallery_arches": 9,
+            "twin_west_spire_tips_z": 96.8,
+            "twin_west_spire_centers_xy": [[-54.5, 16.34], [-54.5, 25.73]],
+            "central_fleche_center_xy": [-43.3, 17.35],
+            "central_fleche_tip_z": 99.0,
+            "wall_thickness_m": 1.6
+          },
+          "notes": "Hero centerpiece of above.png and upper-left skyline anchor of below.png. 6 flying-buttress bays with crocketed pinnacles, twin slender square western spires (9.39m apart, Z=96.8m), 9-arch upper gallery, 5-lancet perpendicular west window + paired circular cheek oculus windows, steep slate gable roof (Z=86.95m), and central octagonal ridge fleche (Z=99.0m)."
+        },
+        {
+          "id": "STR_IvyCourtyardWing",
+          "shape": "rect",
+          "center_xy": [-21.0, 8.5],
+          "size_xy": [8.0, 11.0],
+          "base_z": 64.0,
+          "eave_z": 81.0,
+          "ridge_z": 83.4,
+          "peak_z": 85.5,
+          "roof_type": "crenellated_parapet_recessed_slate",
+          "visible_in": ["above.png", "below.png"],
+          "architectural_features": {
+            "stories": 2,
+            "pointed_lancet_windows": 2,
+            "foliage_cover": "autumn red/orange Virginia creeper and green ivy",
+            "wall_thickness_m": 1.6
+          },
+          "notes": "2-story ivy-draped Gothic courtyard wing connecting the east end of the Great Hall cleanly south to STR_IvyOctagonalTurret without obstructing STR_MachicolatedKeep's south Gothic lancets."
+        },
+        {
+          "id": "STR_IvyOctagonalTurret",
+          "shape": "octagon",
+          "center_xy": [-20.8, 2.1],
+          "radius": 2.45,
+          "base_z": 64.0,
+          "eave_z": 85.7,
+          "peak_z": 87.2,
+          "roof_type": "crenellated_flat",
+          "visible_in": ["above.png", "below.png"],
+          "architectural_features": {
+            "sides": 8,
+            "corbeled_parapet": true,
+            "lancet_slits": true,
+            "foliage_cover": "climbing green ivy and autumn creeper"
+          },
+          "notes": "Octagonal corner turret at the SE end of the Ivy Courtyard Wing. The aerial crown and visible shaft govern placement."
+        },
+        {
+          "id": "STR_EastCourtTurret",
+          "shape": "circle",
+          "center_xy": [8.0, 4.48],
+          "radius": 3.20,
+          "base_z": 64.0,
+          "eave_z": 83.65,
+          "peak_z": 85.15,
+          "roof_type": "crenellated_flat",
+          "visible_in": ["above.png", "below.png"],
+          "architectural_features": {
+            "corbeled_parapet": true,
+            "crenellated_crown": true
+          },
+          "notes": "Rear crenellated courtyard turret. Its position along the aerial viewing direction clears the lower-plate connector."
         },
         {
           "id": "STR_MachicolatedKeep",
           "shape": "rect",
-          "center_xy": [-23.0, 4.0],
-          "size_xy": [16.0, 16.0],
-          "base_z": 44.0,
-          "eave_z": 72.0,
-          "peak_z": 76.0,
-          "notes": "Heavy square keep with corbeled machicolations and crenellations directly NE of Great Hall."
+          "center_xy": [-11.5, 19.0],
+          "size_xy": [16.0, 12.0],
+          "base_z": 64.0,
+          "eave_z": 94.95,
+          "peak_z": 101.95,
+          "roof_type": "machicolated_crenellated_with_corner_pinnacles",
+          "visible_in": ["above.png", "below.png"],
+          "architectural_features": {
+            "deep_corbeled_machicolations": true,
+            "corner_pinnacles": 4,
+            "corner_pinnacle_tip_z": 101.95,
+            "south_tall_gothic_lancets": 3,
+            "west_blind_arcade_band": true,
+            "wall_thickness_m": 2.0
+          },
+          "notes": "Heavy square Gothic keep directly NE of Great Hall. Deeply corbeled machicolated cornice (Z=94.95m), crenellated parapet with 4 slender corner pinnacles (Z=101.95m locking u=0.456/0.509 in below.png), unobstructed south Gothic lancet windows, and west blind arcade (above.png)."
         },
         {
           "id": "STR_SkylitCorridor",
           "shape": "rect",
-          "center_xy": [-44.0, 12.0],
-          "size_xy": [30.0, 6.0],
-          "base_z": 44.0,
-          "eave_z": 54.0,
-          "peak_z": 57.5,
-          "notes": "Glazed ridge corridor linking Machicolated Keep behind Great Hall toward Curved Rotunda."
+          "center_xy": [-17.2, 39.0],
+          "size_xy": [6.0, 24.0],
+          "base_z": 64.0,
+          "eave_z": 83.0,
+          "ridge_z": 86.5,
+          "ridge_axis": "Y",
+          "peak_z": 86.5,
+          "roof_type": "skylight_glazed_ridge",
+          "visible_in": ["above.png"],
+          "architectural_features": {
+            "crenellated_parapet_walls": true,
+            "continuous_glazed_ridge_skylight": true,
+            "wall_thickness_m": 1.6
+          },
+          "notes": "Long crenellated stone gallery directly north of the Great Hall nave with continuous pitched blue-teal glazed skylight ridge (Z=86.5m) running into Machicolated Keep."
+        },
+        {
+          "id": "STR_NorthRoundTurret",
+          "shape": "circle",
+          "center_xy": [-48.5, 31.5],
+          "radius": 3.5,
+          "base_z": 64.0,
+          "eave_z": 87.5,
+          "peak_z": 89.0,
+          "roof_type": "crenellated_flat",
+          "visible_in": ["above.png"],
+          "architectural_features": {
+            "corbeled_parapet": true,
+            "crenellated_merlons": 12
+          },
+          "notes": "Cylindrical crenellated stone watch turret directly behind the Great Hall's west-center, centered precisely between the Great Hall's twin west spires in above.png."
+        },
+        {
+          "id": "STR_NWConnectingWing",
+          "shape": "rect",
+          "center_xy": [-33.0, 58.0],
+          "size_xy": [14.0, 9.0],
+          "base_z": 64.0,
+          "eave_z": 81.5,
+          "ridge_z": 86.0,
+          "peak_z": 86.0,
+          "roof_type": "gable_slate",
+          "visible_in": ["above.png"],
+          "architectural_features": {
+            "stories": 2,
+            "upper_arched_windows": 4,
+            "lower_crenellated_terrace_apron": true,
+            "terminates_cleanly_nw": true,
+            "wall_thickness_m": 1.6
+          },
+          "notes": "2-story Gothic stone connecting wing cleanly behind the formal gardens and Great Hall westwork (u=0.19–0.28 in above.png), with slate gable roof and lower crenellated garden terrace, terminating cleanly on the NW edge (no rotunda)."
         },
         {
           "id": "STR_FormalGardens",
           "shape": "rect",
-          "center_xy": [-67.0, -25.0],
-          "size_xy": [24.0, 18.0],
-          "base_z": 40.6,
-          "eave_z": 42.2,
-          "peak_z": 43.0,
-          "notes": "Terraced formal cloister gardens with clipped hedges, topiaries, stone walkways, and balustrades."
+          "center_xy": [-52.0, 53.0],
+          "size_xy": [22.0, 34.0],
+          "base_z": 64.0,
+          "eave_z": 66.0,
+          "peak_z": 67.0,
+          "roof_type": "tiered_terrace",
+          "visible_in": ["above.png", "below.png"],
+          "architectural_features": {
+            "front_terrace_world_xy": [[-54.90, 68.30], [-49.93, 52.84], [-36.24, 53.61], [-41.21, 69.07]],
+            "front_walk_z": 65.4,
+            "west_parapet_world_xy": [[-63.75,33.6],[-67.65,70.5]],
+            "west_parapet_z": 70.25,
+            "rear_enclosure_world_xy": [[-40,89],[-34.6,84.65],[-32.57,76.98],[-27.78,74.53]],
+            "clipped_boxwood_hedges": true,
+            "sculpted_topiaries": true,
+            "stone_walkways": true,
+            "crenellated_sw_cliff_retaining_wall": true,
+            "nw_garden_enclosure_wall": true
+          },
+          "notes": "The stated size bounds the garden core. The raised front walk turns behind the hollow turret. The rear enclosure follows the four surveyed wall points. Hidden terrace returns continue on the same level."
         },
         {
           "id": "STR_HollowRoundTurret",
           "shape": "circle",
-          "center_xy": [-69.0, -34.0],
+          "center_xy": [-63.8, 30.7],
           "radius": 3.8,
-          "base_z": 40.6,
-          "eave_z": 48.0,
-          "peak_z": 49.2,
-          "notes": "Low hollow crenellated round turret with arrow slits overlooking the SW cliff."
+          "base_z": 60.6,
+          "eave_z": 71.0,
+          "peak_z": 72.0,
+          "roof_type": "hollow_crenellated_ring",
+          "visible_in": ["above.png", "below.png"],
+          "architectural_features": {
+            "hollow_open_center": true,
+            "corbeled_parapet": true,
+            "arrow_slits": 8
+          },
+          "notes": "Low hollow crenellated cylindrical watch turret anchored at the SW foreground cliff rim of above.png and forming the far-left rounded bastion edge in below.png."
         },
         {
           "id": "STR_CourtyardStairs",
           "shape": "rect",
-          "center_xy": [-36.0, -20.5],
-          "size_xy": [4.4, 7.0],
-          "base_z": 40.6,
-          "eave_z": 44.0,
-          "peak_z": 45.2,
-          "notes": "18-riser stone staircase ascending from lower garden/gate terrace (40.6m) to Great Hall level (44.0m)."
+          "center_xy": [-31.4, 3.7],
+          "size_xy": [5.76, 4.6],
+          "base_z": 60.6,
+          "eave_z": 64.0,
+          "peak_z": 65.2,
+          "roof_type": "staircase",
+          "visible_in": ["above.png"],
+          "architectural_features": {
+            "ascent_axis": "X",
+            "riser_count": 18,
+            "riser_height_m": 0.189,
+            "tread_depth_m": 0.32,
+            "pierced_gothic_balustrades": true
+          },
+          "notes": "18-riser stone staircase with carved Gothic pierced balustrades ascending north from Lower Courtyard Terrace (Y=-2.0m, Z=60.6m) to Great Hall south terrace (Y=+5.0m, Z=64.0m)."
         },
         {
           "id": "STR_LionShieldBastion",
           "shape": "rect",
-          "center_xy": [-26.0, -27.0],
-          "size_xy": [9.0, 9.0],
-          "base_z": 40.6,
-          "eave_z": 50.0,
-          "peak_z": 51.2,
-          "notes": "Crenellated bastion with heraldic red lion shield overlooking the SE stair and entry court."
-        },
-        {
-          "id": "STR_IvyOctagonalTurret",
-          "shape": "circle",
-          "center_xy": [-20.0, -13.0],
-          "radius": 3.2,
-          "base_z": 44.0,
-          "eave_z": 64.0,
-          "peak_z": 66.0,
-          "notes": "Crenellated octagonal corner turret with climbing autumn Virginia creeper and green ivy."
+          "center_xy": [-31.0, -2.45],
+          "size_xy": [6.4, 6.4],
+          "base_z": 60.6,
+          "eave_z": 68.0,
+          "peak_z": 69.0,
+          "roof_type": "two_tier_crenellated",
+          "visible_in": ["above.png", "below.png"],
+          "architectural_features": {
+            "tiers": 2,
+            "heraldic_red_lion_shield_face": "SW",
+            "lower_se_parapet_wing_length_m": 6.0,
+            "wall_thickness_m": 1.6
+          },
+          "notes": "Two-tier crenellated square bastion guarding the SE entry court in above.png, displaying the carved blue-and-red heraldic lion shield on its upper SW merlon and extending a lower crenellated parapet terrace wing to the right."
         },
         {
           "id": "STR_WisteriaGateway",
           "shape": "rect",
-          "center_xy": [-16.0, -21.0],
-          "size_xy": [6.0, 6.0],
-          "base_z": 40.6,
-          "eave_z": 48.0,
-          "peak_z": 49.2,
-          "notes": "Wisteria-draped arched gateway (4.0m W x 4.6m H) receiving the ascent path from Z02 Hillside Gatehouse."
+          "center_xy": [-6.5, 3.5],
+          "size_xy": [7.5, 5.5],
+          "base_z": 60.6,
+          "eave_z": 69.5,
+          "peak_z": 75.5,
+          "roof_type": "crenellated_gate_with_flanking_piers",
+          "visible_in": ["above.png", "below.png"],
+          "architectural_features": {
+            "arch_opening_wh_m": [4.0, 4.6],
+            "wisteria_vine_drapery": true,
+            "visible_west_arch": {"front_x": -12.4, "center_y": -0.10, "width": 3.90, "spring_z": 67.0, "apex_z": 68.75, "wall_top": 73.8},
+            "crenellated_wall_walk": true,
+            "flanking_east_square_pier_xy": [-2.4, -3.15],
+            "flanking_east_square_pier_size_m": [1.2, 1.4],
+            "flanking_east_square_pier_peak_z": 75.5,
+            "wall_thickness_m": 1.6
+          },
+          "notes": "Wisteria-draped arched courtyard gateway (4.0m W x 4.6m H) crowned by crenellated parapet and flanked on its outer SE corner by a tall slender crenellated square pier turret (Z=75.5m, cleanly east of Machicolated Keep in below.png so Keep south lancets remain unobstructed)."
         }
       ]
     },
     {
       "id": "Z02_SunkenLawn_CragAscent",
-      "name": "Sunken Lawn, Grand Staircase & Hillside Ascent",
+      "name": "Sunken Lawn, Grand Staircase & Crag Hillside Ascent",
       "milestone_priority": 2,
       "status": "greybox_until_z01_approved",
       "reference_owner": "reference/below.png",
       "plateau_z_m": 0.0,
-      "bounds_xyz": [-40.0, -136.0, 0.0, 48.0, -34.0, 56.0],
+      "bounds_xyz": [-34.0, -162.0, 0.0, 62.0, -46.0, 62.0],
       "budgets": {
-        "lod0_max_tris": 300000,
+        "lod0_max_tris": 320000,
         "max_unique_materials": 8,
         "min_instancing_ratio": 3.0
       },
@@ -208,259 +376,379 @@
         {
           "id": "STR_SunkenLawn",
           "shape": "rect",
-          "center_xy": [0.0, -108.0],
-          "size_xy": [48.0, 32.0],
+          "center_xy": [1.5, -143.5],
+          "size_xy": [48.0, 39.0],
           "base_z": 0.0,
           "eave_z": 1.3,
           "peak_z": 2.8,
-          "notes": "Manicured sunken grass court with 1.3m ashlar walls, 1.5m boxwood hedges, and symmetrical steps."
+          "roof_type": "open_court",
+          "visible_in": ["below.png"],
+          "architectural_features": {
+            "ashlar_retaining_wall_h_m": 1.3,
+            "clipped_boxwood_hedge_h_m": 1.5,
+            "robed_scale_figures": 24,
+            "figure_height_m": 1.75,
+            "figure_ring_diameter_m": 21.0,
+            "west_garden_opening": true
+          },
+          "notes": "Manicured rectangular sunken grass court (48x39m at datum Z=0.0m) enclosed by 1.3m ashlar walls, 1.5m boxwood hedges, corner hedge piers, west stepped garden opening, and a ring of 24 robed 1.75m figures (23 dark-robed + 1 gold-robed center)."
+        },
+        {
+          "id": "STR_SunkenLawnLeftSteps",
+          "shape": "rect",
+          "center_xy": [-13.0, -122.88],
+          "size_xy": [2.8, 2.24],
+          "base_z": 0.0,
+          "eave_z": 1.3,
+          "peak_z": 1.8,
+          "roof_type": "staircase",
+          "visible_in": ["below.png"],
+          "architectural_features": {
+            "riser_count": 7,
+            "riser_height_m": 0.186,
+            "tread_depth_m": 0.32,
+            "flanking_boxwood_piers": true
+          },
+          "notes": "Left-hand recessed stone lawn steps on the NW rim of the Sunken Lawn ascending 1.3m from lawn datum through the north hedge opening."
         },
         {
           "id": "STR_GrandStaircase",
           "shape": "rect",
-          "center_xy": [14.0, -77.5],
-          "size_xy": [6.0, 27.0],
+          "center_xy": [17.0, -109.0],
+          "size_xy": [3.0, 30.0],
           "base_z": 0.0,
-          "eave_z": 14.0,
-          "peak_z": 15.2,
-          "notes": "Monumental 76-riser stone staircase (0.184m rise / 0.30m tread + 2 landings) ascending north."
+          "eave_z": 11.2,
+          "peak_z": 12.4,
+          "roof_type": "staircase",
+          "visible_in": ["below.png"],
+          "architectural_features": {
+            "riser_count": 60,
+            "riser_height_m": 0.187,
+            "tread_depth_m": 0.32,
+            "upper_tread_m": 0.39,
+            "east_extension_by_flight_m": [0.0, 0.70, 0.65],
+            "flights": [[7, -124.0, 17.0], [26, -117.3, 16.1], [27, -104.53, 17.2]],
+            "arrival_xy": [18.2, -94.0],
+            "intermediate_landings": 2,
+            "stepped_ashlar_cheek_walls": true,
+            "stone_finial_piers": 4
+          },
+          "notes": "Three flights. The short entry flight breaks the north lawn wall. A lateral landing behind the hedge feeds the two upper flights."
         },
         {
           "id": "STR_RetainingArcade",
-          "shape": "rect",
-          "center_xy": [0.0, -60.0],
-          "size_xy": [32.0, 5.0],
+          "shape": "polyline",
+          "points_xy": [[-25.0, -78.0], [-6.0, -82.0], [6.5, -80.2], [28.0, -82.0], [36.0, -79.0]],
+          "center_xy": [6.0, -82.0],
+          "size_xy": [62.0, 5.0],
+          "thickness_m": 2.4,
           "base_z": 14.0,
-          "eave_z": 24.0,
-          "peak_z": 25.2,
-          "notes": "Terraced cliff retaining wall with recessed blind semicircular stone arches supporting the switchback path."
+          "eave_z": 25.85,
+          "peak_z": 26.62,
+          "roof_type": "arched_retaining_wall",
+          "visible_in": ["below.png"],
+          "architectural_features": {
+            "recessed_blind_semicircular_arches": 4,
+            "blind_arcade_center_xy": [6.5, -80.2],
+            "parapet_coping": true,
+            "walkway_width_m": 3.5
+          },
+          "notes": "Curved/terraced mid-hillside ashlar retaining wall sweeping beneath the Crag Watch Pavilion with 4 prominent recessed blind semicircular arches centered at X=+6.5m, leading east to the Hillside Gatehouse."
         },
         {
           "id": "STR_CragWatchPavilion",
           "shape": "circle",
-          "center_xy": [-14.0, -56.0],
-          "radius": 2.8,
-          "base_z": 22.0,
-          "eave_z": 26.5,
-          "peak_z": 31.0,
-          "notes": "Small circular roofed stone pavilion perched on the mid-cliff crag outcrop."
+          "center_xy": [-4.5, -72.0],
+          "radius": 3.2,
+          "base_z": 24.0,
+          "eave_z": 34.05,
+          "peak_z": 36.45,
+          "roof_type": "conical_slate",
+          "visible_in": ["below.png"],
+          "architectural_features": {
+            "lookout_arched_windows": 8,
+            "conical_slate_roof": true
+          },
+          "notes": "Small circular stone watch pavilion with arched lookout arcade and conical slate roof perched left-of-center on the mid-cliff crag above STR_RetainingArcade."
+        },
+        {
+          "id": "STR_UpperCragSwitchbackWall",
+          "shape": "rect",
+          "center_xy": [31.0, -54.0],
+          "size_xy": [12.0, 2.0],
+          "base_z": 34.0,
+          "eave_z": 48.3,
+          "peak_z": 49.5,
+          "roof_type": "crenellated_wall",
+          "visible_in": ["below.png"],
+          "architectural_features": {
+            "crenellated_parapet": true,
+            "wall_thickness_m": 2.0,
+            "secondary_west_ledge_wall": true
+          },
+          "notes": "Stepped crenellated upper cliff switchback retaining wall perched on the rocky outcrop above the Retaining Arcade and west of the Drum Bastion."
         },
         {
           "id": "STR_HillsideGatehouse",
           "shape": "rect",
-          "center_xy": [24.0, -44.0],
-          "size_xy": [10.0, 10.0],
-          "base_z": 30.0,
-          "eave_z": 39.0,
-          "peak_z": 44.0,
-          "notes": "Fortified pointed-arch hillside gatehouse (4.2m W x 5.4m H portal)."
+          "center_xy": [35.0, -74.0],
+          "size_xy": [11.0, 10.0],
+          "base_z": 22.0,
+          "eave_z": 28.5,
+          "ridge_z": 37.5,
+          "peak_z": 37.5,
+          "roof_type": "gable_stepped_parapet",
+          "visible_in": ["below.png"],
+          "architectural_features": {
+            "pointed_arch_portal_wh_m": [4.2, 5.4],
+            "gabled_stepped_parapet": true,
+            "flanking_lancet_windows": 2,
+            "wall_thickness_m": 2.0
+          },
+          "notes": "Fortified pointed-arch hillside gatehouse mid-right on the crag, with dark Gothic doorway (4.2m W x 5.4m H) and steep gabled parapet (Z=28.5–37.5m) stepping up eastward into the Stepped Round Drum Bastion."
         },
         {
           "id": "STR_HillsideDrumBastion",
           "shape": "circle",
-          "center_xy": [36.0, -42.0],
-          "radius": 5.5,
+          "center_xy": [42.6, -62.0],
+          "radius": 4.8,
+          "base_z": 24.0,
+          "eave_z": 55.5,
+          "peak_z": 57.5,
+          "roof_type": "machicolated_crenellated",
+          "visible_in": ["below.png"],
+          "architectural_features": {
+            "deep_corbeled_machicolations": true,
+            "crenellated_drum_parapet": true,
+            "narrow_loop_windows": true,
+            "wall_thickness_m": 2.0
+          },
+          "notes": "Primary tall machicolated cylindrical drum bastion rising directly above and immediately east of the Hillside Gatehouse."
+        },
+        {
+          "id": "STR_HillsideDrumBastionEast",
+          "shape": "circle",
+          "center_xy": [50.5, -59.0],
+          "radius": 3.45,
           "base_z": 30.0,
-          "eave_z": 52.0,
-          "peak_z": 54.0,
-          "notes": "Massive round crenellated drum bastion flanking the Hillside Gatehouse to the east."
+          "eave_z": 58.0,
+          "peak_z": 60.0,
+          "roof_type": "machicolated_crenellated",
+          "visible_in": ["below.png"],
+          "architectural_features": {
+            "attached_to_primary_drum": true,
+            "corbeled_parapet": true,
+            "south_recessed_arched_gallery": true,
+            "wall_thickness_m": 2.0
+          },
+          "notes": "Secondary attached round crenellated bastion projecting immediately from the east/right flank of STR_HillsideDrumBastion."
         }
       ]
     },
     {
-      "id": "Z03_TwinTowers_BellTower_Skyline",
-      "name": "Twin Bridged Towers, Bell Tower & South Gallery",
+      "id": "Z03_GrandTowers_EastSkyline",
+      "name": "Twin Bridged Grand Towers, Open Clock/Bell Tower & East Gothic Wing",
       "milestone_priority": 3,
       "status": "greybox_until_z02_approved",
       "reference_owner": "reference/below.png",
-      "plateau_z_m": 44.0,
-      "bounds_xyz": [-14.0, -24.0, 44.0, 88.0, 26.0, 106.0],
+      "secondary_reference": "reference/above.png",
+      "plateau_z_m": 64.0,
+      "bounds_xyz": [-4.0, 6.0, 64.0, 130.0, 42.0, 144.0],
       "budgets": {
-        "lod0_max_tris": 400000,
+        "lod0_max_tris": 440000,
         "max_unique_materials": 8,
         "min_instancing_ratio": 4.0
       },
       "structures": [
         {
+          "id": "STR_CliffsideArchedConnector",
+          "shape": "rect",
+          "center_xy": [-0.55, 22.1],
+          "size_xy": [6.3, 6.2],
+          "base_z": 64.0,
+          "eave_z": 83.0,
+          "peak_z": 85.0,
+          "roof_type": "crenellated_flat",
+          "visible_in": ["below.png"],
+          "architectural_features": {
+            "triple_arched_openings": 3,
+            "front_cliff_parapet_turret_xy": [9.5, 16.0],
+            "front_cliff_parapet_turret_r": 3.2,
+            "front_cliff_parapet_turret_peak_z": 76.7,
+            "wall_thickness_m": 2.0
+          },
+          "notes": "Recessed 2-story arched stone connector wing linking STR_MachicolatedKeep to STR_RoundGrandTower, fronted on the cliff rim by a low crenellated cylindrical parapet turret."
+        },
+        {
           "id": "STR_RoundGrandTower",
           "shape": "circle",
-          "center_xy": [-2.0, 6.0],
-          "radius": 7.5,
-          "base_z": 44.0,
-          "eave_z": 82.0,
-          "peak_z": 96.0,
-          "notes": "Colossal cylindrical main tower with machicolated parapet and steep conical slate spire."
+          "center_xy": [7.2, 26.0],
+          "radius": 5.05,
+          "base_z": 64.0,
+          "eave_z": 115.6,
+          "peak_z": 141.0,
+          "roof_type": "conical_slate_with_bartizans",
+          "visible_in": ["below.png", "above.png"],
+          "architectural_features": {
+            "stories": 6,
+            "corbeled_machicolation_ring": true,
+            "steep_conical_slate_spire": true,
+            "clinging_bartizan_turrets": [
+              {"center_xy": [13.6, 24.5], "radius": 1.75, "base_z": 64.0, "eave_z": 117.0, "peak_z": 122.5},
+              {"center_xy": [17.6, 28.5], "radius": 3.9, "base_z": 64.0, "eave_z": 106.0, "peak_z": 112.0}
+            ],
+            "wall_thickness_m": 2.0
+          },
+          "notes": "Colossal cylindrical main tower in the center of below.png and upper-right background of above.png, with stacked arched lancet stories, machicolated ring, two asymmetrically placed conical-capped bartizans, and a steep conical slate spire."
         },
         {
           "id": "STR_SkybridgeArch",
           "shape": "rect",
-          "center_xy": [9.5, 9.0],
-          "size_xy": [12.0, 4.2],
-          "base_z": 67.0,
-          "eave_z": 72.0,
-          "peak_z": 75.5,
-          "notes": "High-altitude stone skybridge arch connecting Round Grand Tower to Octagonal Astronomy Tower."
+          "center_xy": [24.5, 26.0],
+          "size_xy": [19.4, 4.4],
+          "base_z": 104.8,
+          "eave_z": 109.0,
+          "peak_z": 110.1,
+          "roof_type": "bridge_arch",
+          "visible_in": ["below.png"],
+          "architectural_features": {
+            "clear_span_m": 16.2,
+            "arch_spring_z": 99.5,
+            "arch_soffit_crown_z": 104.8,
+            "walkway_deck_z": 109.0,
+            "crenellated_parapet_z": 110.1
+          },
+          "notes": "Monumental high-altitude flying stone skybridge arch spanning a wide open void directly from STR_RoundGrandTower to STR_TallGrandTower."
         },
         {
-          "id": "STR_AstronomyTower",
-          "shape": "circle",
-          "center_xy": [21.0, 12.0],
-          "radius": 6.5,
-          "base_z": 44.0,
-          "eave_z": 98.0,
-          "peak_z": 104.0,
-          "notes": "Tallest octagonal/polygonal landmark tower on the southern skyline."
-        },
-        {
-          "id": "STR_ClockBellTower",
-          "shape": "rect",
-          "center_xy": [40.0, -14.0],
-          "size_xy": [9.6, 9.6],
-          "base_z": 44.0,
-          "eave_z": 86.0,
-          "peak_z": 92.0,
-          "notes": "Tall square clock/belfry tower with open arched bell chamber and bronze bell."
+          "id": "STR_TallGrandTower",
+          "shape": "octagon",
+          "center_xy": [39.7, 28.0],
+          "radius": 8.6,
+          "base_z": 64.0,
+          "eave_z": 138.0,
+          "peak_z": 142.0,
+          "roof_type": "crenellated_flat",
+          "visible_in": ["below.png", "above.png"],
+          "architectural_features": {
+            "sides": 8,
+            "full_height_vertical_buttress_strips": 8,
+            "horizontal_stringcourses": 5,
+            "recessed_twin_lancet_bays": true,
+            "wall_thickness_m": 2.0
+          },
+          "notes": "Tallest landmark peak in below.png (rising cleanly past the top frame edge) and visible at the far upper-right edge (u=0.92–0.99) of above.png; articulated with vertical buttress pilasters and tall recessed Gothic lancet windows."
         },
         {
           "id": "STR_ArchedGalleryWing",
           "shape": "rect",
-          "center_xy": [44.0, -4.0],
-          "size_xy": [36.0, 10.0],
-          "base_z": 44.0,
-          "eave_z": 56.0,
-          "peak_z": 62.0,
-          "notes": "Multi-bay gothic arched gallery wing linking the central towers to the eastern turrets."
+          "center_xy": [47.5, 17.0],
+          "size_xy": [21.0, 7.0],
+          "plan_yaw_deg": -18.4,
+          "base_z": 64.0,
+          "eave_z": 84.7,
+          "ridge_z": 87.5,
+          "peak_z": 87.5,
+          "roof_type": "gable_slate",
+          "visible_in": ["below.png"],
+          "architectural_features": {
+            "gothic_clerestory_bays": 7,
+            "crenellated_lower_cliff_bastion": true,
+            "wall_thickness_m": 1.6
+          },
+          "notes": "Long elevated 7-bay Gothic arched gallery wing with slate gable roof (ridge Z=87.5m) running eastward from STR_TallGrandTower behind STR_ClockBellTower atop a crenellated cliff retaining base."
+        },
+        {
+          "id": "STR_ClockBellTower",
+          "shape": "rect",
+          "center_xy": [65.0, 16.0],
+          "size_xy": [9.8, 9.8],
+          "base_z": 64.0,
+          "eave_z": 118.5,
+          "peak_z": 120.0,
+          "roof_type": "open_belfry",
+          "visible_in": ["below.png"],
+          "architectural_features": {
+            "circular_clock_face_z": 103.0,
+            "circular_clock_diameter_m": 3.6,
+            "open_gothic_bell_arch_z_range": [107.0, 117.0],
+            "hanging_bronze_bell": true,
+            "top_balustrade_cornice": true,
+            "wall_thickness_m": 2.0
+          },
+          "notes": "Slender tall square open Clock & Belfry Tower rising right of the Arched Gallery, featuring a carved circular clock face below and a tall open Gothic pointed-arch bell chamber housing a visible bronze bell."
+        },
+        {
+          "id": "STR_BellTowerTurret",
+          "shape": "circle",
+          "center_xy": [59.3, 10.0],
+          "radius": 3.0,
+          "base_z": 64.0,
+          "eave_z": 91.0,
+          "peak_z": 99.1,
+          "roof_type": "conical_slate",
+          "visible_in": ["below.png"],
+          "architectural_features": {
+            "attached_to_clock_tower_sw": true,
+            "steep_conical_slate_roof": true
+          },
+          "notes": "Smaller cylindrical conical-roofed stair turret directly attached to the lower-left (SW) front flank of STR_ClockBellTower, peaking right below the circular clock face."
+        },
+        {
+          "id": "STR_EastConicalTower",
+          "shape": "circle",
+          "center_xy": [88.55, 20.0],
+          "radius": 4.0,
+          "base_z": 64.0,
+          "eave_z": 96.0,
+          "peak_z": 107.5,
+          "roof_type": "conical_slate",
+          "visible_in": ["below.png"],
+          "architectural_features": {
+            "steep_conical_slate_roof": true,
+            "narrow_lancet_windows": true,
+            "wall_thickness_m": 1.6
+          },
+          "notes": "Conical-roofed round flanking tower anchoring the western end of the East Gothic Wing on the far-right skyline of below.png."
         },
         {
           "id": "STR_EastGothicWing",
           "shape": "rect",
-          "center_xy": [74.0, -2.0],
-          "size_xy": [24.0, 14.0],
-          "base_z": 44.0,
-          "eave_z": 58.0,
-          "peak_z": 74.0,
-          "notes": "Secondary eastern gothic wing flanked by conical-roofed stair turrets."
-        }
-      ]
-    },
-    {
-      "id": "Z04_CurvedRotunda_NorthWing",
-      "name": "Curved Multi-Story Library Rotunda",
-      "milestone_priority": 4,
-      "status": "greybox_until_z03_approved",
-      "reference_owner": "reference/above.png",
-      "plateau_z_m": 44.0,
-      "bounds_xyz": [-88.0, 14.0, 44.0, -34.0, 52.0, 72.0],
-      "budgets": {
-        "lod0_max_tris": 280000,
-        "max_unique_materials": 7,
-        "min_instancing_ratio": 4.0
-      },
-      "structures": [
-        {
-          "id": "STR_CurvedLibraryRotunda",
-          "shape": "arc",
-          "center_xy": [-62.0, 40.0],
-          "outer_radius": 26.0,
-          "inner_radius": 17.5,
-          "start_angle_deg": 200.0,
-          "end_angle_deg": 345.0,
-          "base_z": 44.0,
-          "eave_z": 66.0,
-          "peak_z": 68.5,
-          "notes": "Sweeping curved 3-story arched-window drum over deep ground-level vaulted loggia arches, draped in ivy."
-        }
-      ]
-    },
-    {
-      "id": "Z05_NightCitadel_Keep",
-      "name": "NW Conical Citadel Keep, Rose-Window Hall & Domed Chapel",
-      "milestone_priority": 5,
-      "status": "greybox_until_z04_approved",
-      "reference_owner": "reference/night.png",
-      "plateau_z_m": 48.0,
-      "bounds_xyz": [-60.0, 46.0, 48.0, 10.0, 96.0, 110.0],
-      "budgets": {
-        "lod0_max_tris": 380000,
-        "max_unique_materials": 8,
-        "min_instancing_ratio": 3.5
-      },
-      "structures": [
-        {
-          "id": "STR_ConicalCitadelKeep",
-          "shape": "circle",
-          "center_xy": [-14.0, 64.0],
-          "radius": 9.0,
-          "base_z": 48.0,
-          "eave_z": 90.0,
-          "peak_z": 108.0,
-          "notes": "Massive cylindrical keep with clinging bartizan stair turrets, illuminated machicolations, and steep conical slate roof."
+          "center_xy": [106.0, 20.0],
+          "size_xy": [26.0, 14.0],
+          "plan_yaw_deg": -17.0,
+          "base_z": 64.0,
+          "eave_z": 84.5,
+          "ridge_z": 92.5,
+          "peak_z": 97.05,
+          "roof_type": "gable_slate_with_cross_gable",
+          "visible_in": ["below.png"],
+          "architectural_features": {
+            "stories": 2,
+            "west_cross_gable_peak_z": 97.05,
+            "west_cross_gable_local_center_x": 94.13,
+            "east_clerestory_arched_bays": 4,
+            "wall_thickness_m": 1.6
+          },
+          "notes": "2-story arched Gothic east wing with slate gable roof and tall west cross-gable bay spanning between STR_EastConicalTower and STR_EastSpireTower."
         },
         {
-          "id": "STR_RoseWindowHall",
-          "shape": "rect",
-          "center_xy": [-32.0, 58.0],
-          "size_xy": [20.0, 14.0],
-          "base_z": 48.0,
-          "eave_z": 66.0,
-          "peak_z": 76.0,
-          "notes": "Tall gothic chapel hall featuring a prominent 5.6m glowing circular rose window facing NW."
-        },
-        {
-          "id": "STR_DomedChapterHouse",
-          "shape": "circle",
-          "center_xy": [-44.0, 74.0],
-          "radius": 6.5,
-          "base_z": 48.0,
-          "eave_z": 58.0,
-          "peak_z": 66.5,
-          "notes": "Octagonal domed chapter house / chapel in the NW foreground court."
-        },
-        {
-          "id": "STR_CitadelArchBridge",
-          "shape": "rect",
-          "center_xy": [-54.0, 62.0],
-          "size_xy": [8.0, 14.0],
-          "base_z": 48.0,
-          "eave_z": 60.0,
-          "peak_z": 64.0,
-          "notes": "Bridged stone archway and flanking slender bell/stair turret framing the NW citadel entry."
-        }
-      ]
-    },
-    {
-      "id": "Z06_EastWings_Perimeter",
-      "name": "Inferred East Cloister, North Curtain Wall & Postern Gate",
-      "milestone_priority": 6,
-      "status": "inferred_watertight_enclosure",
-      "reference_owner": "inferred",
-      "plateau_z_m": 44.0,
-      "bounds_xyz": [10.0, 12.0, 44.0, 88.0, 74.0, 64.0],
-      "budgets": {
-        "lod0_max_tris": 220000,
-        "max_unique_materials": 7,
-        "min_instancing_ratio": 4.5
-      },
-      "structures": [
-        {
-          "id": "STR_EastCloisterQuad",
-          "shape": "rect",
-          "center_xy": [54.0, 30.0],
-          "size_xy": [40.0, 32.0],
-          "base_z": 44.0,
-          "eave_z": 56.0,
-          "peak_z": 61.0,
-          "notes": "Inferred watertight gothic cloister quadrangle enclosing an open garth courtyard."
-        },
-        {
-          "id": "STR_NorthCurtainWall",
-          "shape": "polyline",
-          "points_xy": [[0.0, 66.0], [42.0, 66.0], [78.0, 48.0], [84.0, 10.0]],
-          "thickness_m": 2.0,
-          "base_z": 44.0,
-          "eave_z": 56.0,
-          "peak_z": 57.5,
-          "notes": "Inferred 2.0m-thick crenellated northern perimeter curtain wall with wall-walk and postern gate at (+42, +66)."
+          "id": "STR_EastSpireTower",
+          "shape": "octagon",
+          "center_xy": [120.8, 20.0],
+          "radius": 4.6,
+          "base_z": 64.0,
+          "eave_z": 99.0,
+          "peak_z": 115.0,
+          "roof_type": "octagonal_spire_with_lantern",
+          "visible_in": ["below.png"],
+          "architectural_features": {
+            "sides": 8,
+            "arched_lantern_cupola_tier": true,
+            "steep_octagonal_slate_spire": true,
+            "wall_thickness_m": 1.6
+          },
+          "notes": "Tall octagonal/round spire tower with arched lantern cupola tier terminating the far-right eastern skyline of below.png."
         }
       ]
     }
@@ -470,143 +758,141 @@
       "id": "SOCK_GreatHall_WestPortal",
       "zone_id": "Z01_GreatHall_Courtyards",
       "interior_volume_id": "INT_GreatHall_Main",
-      "position_xyz": [-65.0, -4.0, 44.0],
+      "position_xyz": [-57.0, 20.0, 64.0],
       "normal_xy": [-1.0, 0.0],
       "opening_wh_m": [3.6, 5.0],
       "wall_thickness_m": 1.6,
-      "floor_z_m": 44.0,
+      "floor_z_m": 64.0,
       "notes": "Main ceremonial double-door entrance into the Great Hall nave."
     },
     {
       "id": "SOCK_GreatHall_SouthCloisterDoor",
       "zone_id": "Z01_GreatHall_Courtyards",
       "interior_volume_id": "INT_GreatHall_Main",
-      "position_xyz": [-37.0, -12.0, 44.0],
+      "position_xyz": [-33.5, 11.0, 64.0],
       "normal_xy": [0.0, -1.0],
       "opening_wh_m": [2.4, 3.6],
       "wall_thickness_m": 1.6,
-      "floor_z_m": 44.0,
-      "notes": "Courtyard side portal directly atop STR_CourtyardStairs."
+      "floor_z_m": 64.0,
+      "notes": "Courtyard side portal directly aligned north of STR_CourtyardStairs."
     },
     {
       "id": "SOCK_GreatHall_EastKeepLink",
       "zone_id": "Z01_GreatHall_Courtyards",
       "interior_volume_id": "INT_MachicolatedKeep_Ground",
-      "position_xyz": [-31.0, -4.0, 44.0],
+      "position_xyz": [-23.0, 20.0, 64.0],
       "normal_xy": [1.0, 0.0],
       "opening_wh_m": [3.0, 4.2],
       "wall_thickness_m": 2.0,
-      "floor_z_m": 44.0,
-      "notes": "Internal high-table passage connecting Great Hall east end to Machicolated Keep."
+      "floor_z_m": 64.0,
+      "notes": "Internal high-table passage connecting Great Hall east end toward Machicolated Keep."
+    },
+    {
+      "id": "SOCK_MachicolatedKeep_SouthEntry",
+      "zone_id": "Z01_GreatHall_Courtyards",
+      "interior_volume_id": "INT_MachicolatedKeep_Ground",
+      "position_xyz": [-11.5, 13.0, 64.0],
+      "normal_xy": [0.0, -1.0],
+      "opening_wh_m": [2.6, 3.8],
+      "wall_thickness_m": 2.0,
+      "floor_z_m": 64.0,
+      "notes": "Keep courtyard entrance on the south face of STR_MachicolatedKeep."
     },
     {
       "id": "SOCK_WisteriaGateway_Portal",
       "zone_id": "Z01_GreatHall_Courtyards",
       "interior_volume_id": "INT_AscentTunnel_Upper",
-      "position_xyz": [-16.0, -21.0, 40.6],
+      "position_xyz": [-6.5, 3.5, 60.6],
       "normal_xy": [0.0, -1.0],
       "opening_wh_m": [4.0, 4.6],
       "wall_thickness_m": 1.6,
-      "floor_z_m": 40.6,
-      "notes": "Open vaulted passage receiving the player climb-way from Z02."
+      "floor_z_m": 60.6,
+      "notes": "Open vaulted passage receiving the player climb-way from Z02 Hillside Gatehouse."
     },
     {
       "id": "SOCK_LionBastion_Guardroom",
       "zone_id": "Z01_GreatHall_Courtyards",
       "interior_volume_id": "INT_LionBastion_Guardroom",
-      "position_xyz": [-26.0, -22.5, 40.6],
-      "normal_xy": [0.0, 1.0],
+      "position_xyz": [-34.2, -2.45, 60.6],
+      "normal_xy": [-1.0, 0.0],
       "opening_wh_m": [1.8, 2.8],
       "wall_thickness_m": 1.6,
-      "floor_z_m": 40.6,
-      "notes": "Guardroom doorway and parapet stair socket inside Lion-Shield Bastion."
+      "floor_z_m": 60.6,
+      "notes": "Guardroom doorway and parapet stair socket on north courtyard face of Lion-Shield Bastion."
     },
     {
       "id": "SOCK_HillsideGatehouse_Entry",
       "zone_id": "Z02_SunkenLawn_CragAscent",
       "interior_volume_id": "INT_HillsideGatehouse_Passage",
-      "position_xyz": [24.0, -49.0, 30.0],
+      "position_xyz": [35.0, -79.0, 24.0],
       "normal_xy": [0.0, -1.0],
       "opening_wh_m": [4.2, 5.4],
       "wall_thickness_m": 2.0,
-      "floor_z_m": 30.0,
-      "notes": "Fortified pointed-arch gatehouse portal entering the upper climb-way."
+      "floor_z_m": 24.0,
+      "notes": "Fortified pointed-arch gatehouse portal entering the upper crag climb-way."
     },
     {
       "id": "SOCK_RoundGrandTower_Base",
-      "zone_id": "Z03_TwinTowers_BellTower_Skyline",
+      "zone_id": "Z03_GrandTowers_EastSkyline",
       "interior_volume_id": "INT_RoundGrandTower_Spiral",
-      "position_xyz": [-2.0, -1.5, 44.0],
+      "position_xyz": [7.2, 20.95, 64.0],
       "normal_xy": [0.0, -1.0],
       "opening_wh_m": [2.4, 3.8],
       "wall_thickness_m": 2.0,
-      "floor_z_m": 44.0,
-      "notes": "Grand spiral stairwell access rising to the Z=72m Skybridge Arch."
+      "floor_z_m": 64.0,
+      "notes": "Grand spiral stairwell access rising to the Z=106m Skybridge Arch."
     },
     {
-      "id": "SOCK_CurvedRotunda_Loggia",
-      "zone_id": "Z04_CurvedRotunda_NorthWing",
-      "interior_volume_id": "INT_CurvedRotunda_Library",
-      "position_xyz": [-54.0, 21.0, 44.0],
-      "normal_xy": [0.3, -0.95],
-      "opening_wh_m": [3.8, 4.8],
-      "wall_thickness_m": 1.6,
-      "floor_z_m": 44.0,
-      "notes": "Vaulted ground-floor loggia entrance into the curved multi-story library."
-    },
-    {
-      "id": "SOCK_CitadelKeep_MainDoor",
-      "zone_id": "Z05_NightCitadel_Keep",
-      "interior_volume_id": "INT_CitadelKeep_Vault",
-      "position_xyz": [-23.0, 64.0, 48.0],
-      "normal_xy": [-1.0, 0.0],
-      "opening_wh_m": [3.0, 4.4],
+      "id": "SOCK_ClockBellTower_Base",
+      "zone_id": "Z03_GrandTowers_EastSkyline",
+      "interior_volume_id": "INT_ClockBellTower_BelfryStair",
+      "position_xyz": [65.0, 11.1, 64.0],
+      "normal_xy": [0.0, -1.0],
+      "opening_wh_m": [2.2, 3.6],
       "wall_thickness_m": 2.0,
-      "floor_z_m": 48.0,
-      "notes": "Primary citadel keep doorway facing the Rose-Window Hall courtyard."
+      "floor_z_m": 64.0,
+      "notes": "Belfry stair access connecting the Arched Gallery and attached conical stair turret up to the Clock & Bell chamber."
     }
   ],
   "playable_walkthrough_path": [
-    {"label": "WP01_LawnCenter", "xyz": [0.0, -108.0, 0.0]},
-    {"label": "WP02_GrandStairFoot", "xyz": [14.0, -91.0, 0.0]},
-    {"label": "WP03_GrandStairTop", "xyz": [14.0, -64.0, 14.0]},
-    {"label": "WP04_RetainingArcadeMid", "xyz": [0.0, -59.0, 18.5]},
-    {"label": "WP05_CragPavilionTurn", "xyz": [-11.0, -55.0, 22.0]},
-    {"label": "WP06_SwitchbackClimb", "xyz": [8.0, -49.0, 26.5]},
-    {"label": "WP07_HillsideGatehouse", "xyz": [24.0, -44.0, 30.0]},
-    {"label": "WP08_InferredClimbMid", "xyz": [4.0, -34.0, 36.0]},
-    {"label": "WP09_WisteriaGateway", "xyz": [-16.0, -21.0, 40.6]},
-    {"label": "WP10_LionBastionCourt", "xyz": [-34.0, -24.0, 40.6]},
-    {"label": "WP11_CourtyardStairTop", "xyz": [-36.0, -15.5, 44.0]},
-    {"label": "WP12_GreatHallWestPlaza", "xyz": [-70.0, -4.0, 44.0]}
+    {"label": "WP01_LawnCenter", "xyz": [1.5, -140.0, 0.0]},
+    {"label": "WP02_GrandStairFoot", "xyz": [17.0, -124.0, 0.0]},
+    {"label": "WP03_GrandStairTop", "xyz": [18.2, -94.0, 11.2]},
+    {"label": "WP04_RetainingArcadeMid", "xyz": [4.0, -85.0, 17.5]},
+    {"label": "WP05_CragPavilionTurn", "xyz": [-5.0, -76.0, 23.0]},
+    {"label": "WP06_GatehouseApproach", "xyz": [20.0, -78.0, 23.5]},
+    {"label": "WP07_HillsideGatehouse", "xyz": [35.0, -74.0, 24.0]},
+    {"label": "WP08_UpperSwitchbackE", "xyz": [28.0, -52.0, 36.0]},
+    {"label": "WP09_UpperSwitchbackW", "xyz": [4.0, -24.0, 48.5]},
+    {"label": "WP10_WisteriaGateway", "xyz": [-6.5, 3.5, 60.6]},
+    {"label": "WP11_SouthCourtEntry", "xyz": [-37.0, -12.2, 60.6]},
+    {"label": "WP12_CourtyardStairFoot", "xyz": [-35.4, 2.0, 60.6]},
+    {"label": "WP13_CourtyardStairTop", "xyz": [-25.7, 7.05, 64.0]},
+    {"label": "WP14_GreatHallSouthWalk", "xyz": [-60.0, 8.0, 64.0]},
+    {"label": "WP15_GreatHallWestPlaza", "xyz": [-61.5, 20.0, 64.0]}
   ],
   "reference_cameras": [
     {
       "id": "CAM_REF_ABOVE",
       "reference_image": "reference/above.png",
-      "location_xyz": [-84.0, -52.0, 78.0],
-      "target_xyz": [-44.0, -2.0, 52.0],
-      "lens_mm": 42.0,
-      "aspect_ratio": 1.99,
+      "location_xyz": [-99.66977, -18.61782, 101.04617],
+      "target_xyz": [-33.79865, 25.49871, 76.47532],
+      "lens_mm": 37.88174,
+      "sensor_width_mm": 36.0,
+      "resolution_px": [4280, 2148],
+      "aspect_ratio": 1.99255121,
       "lighting_preset": "LIGHT_GOLDEN_HOUR"
     },
     {
       "id": "CAM_REF_BELOW",
       "reference_image": "reference/below.png",
-      "location_xyz": [2.0, -142.0, 2.2],
-      "target_xyz": [4.0, -8.0, 38.0],
-      "lens_mm": 38.0,
+      "location_xyz": [3.88440, -202.42539, 6.17897],
+      "target_xyz": [-5.34213, -9.94350, 36.02176],
+      "lens_mm": 28.49244,
+      "sensor_width_mm": 36.0,
+      "resolution_px": [1683, 935],
       "aspect_ratio": 1.80,
       "lighting_preset": "LIGHT_OVERCAST_DAY"
-    },
-    {
-      "id": "CAM_REF_NIGHT",
-      "reference_image": "reference/night.png",
-      "location_xyz": [-78.0, 116.0, 52.0],
-      "target_xyz": [-18.0, 56.0, 68.0],
-      "lens_mm": 50.0,
-      "aspect_ratio": 1.93,
-      "lighting_preset": "LIGHT_NIGHT_MIST"
     }
   ],
   "lighting_presets": [
@@ -627,15 +913,6 @@
       "sun_temp_k": 6500,
       "sky_model": "OVERCAST_DIFFUSE",
       "fog_density": 0.0018
-    },
-    {
-      "id": "LIGHT_NIGHT_MIST",
-      "reference_image": "reference/night.png",
-      "moon_elevation_deg": 28.0,
-      "moon_azimuth_deg": 310.0,
-      "moon_temp_k": 8200,
-      "interior_window_emissive_k": 2400,
-      "fog_density": 0.012
     }
   ]
 }

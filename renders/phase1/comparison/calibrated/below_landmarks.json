@@ -1,0 +1,506 @@
+[
+ {
+  "structure": "STR_SunkenLawn",
+  "feature": "northwest coping corner",
+  "plate_px": [
+   454,
+   744
+  ],
+  "held_out": false,
+  "method": "corresponding world point",
+  "status": "visible",
+  "model_px": [
+   455.2,
+   756.1
+  ],
+  "delta_px": [
+   1.2,
+   12.1
+  ],
+  "distance_px": 12.2
+ },
+ {
+  "structure": "STR_SunkenLawn",
+  "feature": "northeast coping corner",
+  "plate_px": [
+   1286,
+   751
+  ],
+  "held_out": false,
+  "method": "corresponding world point",
+  "status": "visible",
+  "model_px": [
+   1287.7,
+   758.6
+  ],
+  "delta_px": [
+   1.7,
+   7.6
+  ],
+  "distance_px": 7.8
+ },
+ {
+  "structure": "STR_SunkenLawnLeftSteps",
+  "feature": "top of west string",
+  "plate_px": [
+   591,
+   713
+  ],
+  "held_out": true,
+  "method": "corresponding world point",
+  "status": "visible",
+  "model_px": [
+   602.4,
+   747.5
+  ],
+  "delta_px": [
+   11.4,
+   34.5
+  ],
+  "distance_px": 36.3
+ },
+ {
+  "structure": "STR_GrandStaircase",
+  "feature": "landing west edge",
+  "plate_px": [
+   1069,
+   614
+  ],
+  "held_out": false,
+  "foreground_owner": "STR_GrandStaircase_Balustrades",
+  "method": "corresponding world point",
+  "status": "occluded",
+  "model_px": [
+   1045.3,
+   607.0
+  ],
+  "delta_px": [
+   -23.7,
+   -7.0
+  ],
+  "distance_px": 24.7
+ },
+ {
+  "structure": "STR_GrandStaircase",
+  "feature": "landing east edge",
+  "plate_px": [
+   1110,
+   614
+  ],
+  "held_out": false,
+  "method": "corresponding world point",
+  "status": "visible",
+  "model_px": [
+   1124.8,
+   606.8
+  ],
+  "delta_px": [
+   14.8,
+   -7.2
+  ],
+  "distance_px": 16.5
+ },
+ {
+  "structure": "STR_GrandStaircase",
+  "feature": "west cheek at foot",
+  "plate_px": [
+   1120,
+   767
+  ],
+  "held_out": false,
+  "method": "corresponding world point",
+  "status": "visible",
+  "model_px": [
+   1093.3,
+   783.4
+  ],
+  "delta_px": [
+   -26.7,
+   16.4
+  ],
+  "distance_px": 31.4
+ },
+ {
+  "structure": "STR_GrandStaircase",
+  "feature": "east cheek at foot",
+  "plate_px": [
+   1161,
+   767
+  ],
+  "held_out": false,
+  "method": "corresponding world point",
+  "status": "visible",
+  "model_px": [
+   1199.7,
+   783.8
+  ],
+  "delta_px": [
+   38.7,
+   16.8
+  ],
+  "distance_px": 42.2
+ },
+ {
+  "structure": "STR_RetainingArcade",
+  "feature": "first arch apex",
+  "plate_px": [
+   890,
+   465
+  ],
+  "held_out": false,
+  "method": "corresponding world point",
+  "status": "visible",
+  "model_px": [
+   950.6,
+   490.6
+  ],
+  "delta_px": [
+   60.6,
+   25.6
+  ],
+  "distance_px": 65.8
+ },
+ {
+  "structure": "STR_RetainingArcade",
+  "feature": "third arch apex",
+  "plate_px": [
+   947,
+   467
+  ],
+  "held_out": false,
+  "foreground_owner": "TER_MainCliffCampus",
+  "method": "corresponding world point",
+  "status": "occluded",
+  "model_px": [
+   1017.7,
+   490.2
+  ],
+  "delta_px": [
+   70.7,
+   23.2
+  ],
+  "distance_px": 74.4
+ },
+ {
+  "structure": "STR_CragWatchPavilion",
+  "feature": "roof tip",
+  "plate_px": [
+   821,
+   369
+  ],
+  "held_out": false,
+  "method": "corresponding world point",
+  "status": "visible",
+  "model_px": [
+   815.3,
+   387.8
+  ],
+  "delta_px": [
+   -5.7,
+   18.8
+  ],
+  "distance_px": 19.7
+ },
+ {
+  "structure": "STR_UpperCragSwitchbackWall",
+  "feature": "terrace crest",
+  "plate_px": [
+   1149,
+   296
+  ],
+  "held_out": false,
+  "method": "visible owner top section",
+  "status": "visible",
+  "model_px": [
+   1149,
+   326
+  ],
+  "delta_px": [
+   0,
+   30
+  ],
+  "distance_px": 30.0
+ },
+ {
+  "structure": "STR_HillsideGatehouse",
+  "feature": "door apex",
+  "plate_px": [
+   1231,
+   418
+  ],
+  "held_out": false,
+  "method": "corresponding world point",
+  "status": "visible",
+  "model_px": [
+   1239.0,
+   419.1
+  ],
+  "delta_px": [
+   8.0,
+   1.1
+  ],
+  "distance_px": 8.1
+ },
+ {
+  "structure": "STR_HillsideDrumBastion",
+  "feature": "corbeled drum crown",
+  "plate_px": [
+   1267,
+   170
+  ],
+  "held_out": false,
+  "method": "visible owner top section",
+  "status": "visible",
+  "model_px": [
+   1267,
+   175
+  ],
+  "delta_px": [
+   0,
+   5
+  ],
+  "distance_px": 5.0
+ },
+ {
+  "structure": "STR_HillsideDrumBastionEast",
+  "feature": "east drum crown",
+  "plate_px": [
+   1324,
+   159
+  ],
+  "held_out": false,
+  "method": "visible owner top section",
+  "status": "no visible crossing"
+ },
+ {
+  "structure": "STR_CliffsideArchedConnector",
+  "feature": "arcade roof",
+  "plate_px": [
+   879,
+   214
+  ],
+  "held_out": false,
+  "method": "visible owner top section",
+  "status": "no visible crossing"
+ },
+ {
+  "structure": "STR_RoundGrandTower",
+  "feature": "drum west shoulder",
+  "plate_px": [
+   891,
+   92
+  ],
+  "held_out": false,
+  "method": "visible owner left section",
+  "status": "visible",
+  "model_px": [
+   889,
+   92
+  ],
+  "delta_px": [
+   -2,
+   0
+  ],
+  "distance_px": 2.0
+ },
+ {
+  "structure": "STR_RoundGrandTower",
+  "feature": "east bartizan tip",
+  "plate_px": [
+   956,
+   20
+  ],
+  "held_out": false,
+  "method": "corresponding world point",
+  "status": "visible",
+  "model_px": [
+   977.8,
+   61.5
+  ],
+  "delta_px": [
+   21.8,
+   41.5
+  ],
+  "distance_px": 46.8
+ },
+ {
+  "structure": "STR_SkybridgeArch",
+  "feature": "intrados crown",
+  "plate_px": [
+   1014,
+   117
+  ],
+  "held_out": false,
+  "method": "corresponding world point",
+  "status": "visible",
+  "model_px": [
+   1029.1,
+   141.5
+  ],
+  "delta_px": [
+   15.1,
+   24.5
+  ],
+  "distance_px": 28.8
+ },
+ {
+  "structure": "STR_TallGrandTower",
+  "feature": "west shaft",
+  "plate_px": [
+   1052,
+   150
+  ],
+  "held_out": false,
+  "method": "visible owner left section",
+  "status": "visible",
+  "model_px": [
+   1064,
+   150
+  ],
+  "delta_px": [
+   12,
+   0
+  ],
+  "distance_px": 12.0
+ },
+ {
+  "structure": "STR_TallGrandTower",
+  "feature": "east shaft",
+  "plate_px": [
+   1143,
+   150
+  ],
+  "held_out": false,
+  "method": "visible owner right section",
+  "status": "visible",
+  "model_px": [
+   1165,
+   150
+  ],
+  "delta_px": [
+   22,
+   0
+  ],
+  "distance_px": 22.0
+ },
+ {
+  "structure": "STR_ArchedGalleryWing",
+  "feature": "roof against lower tower",
+  "plate_px": [
+   1181,
+   188
+  ],
+  "held_out": false,
+  "method": "visible owner top section",
+  "status": "visible",
+  "model_px": [
+   1181,
+   205
+  ],
+  "delta_px": [
+   0,
+   17
+  ],
+  "distance_px": 17.0
+ },
+ {
+  "structure": "STR_ClockBellTower",
+  "feature": "clock face centre",
+  "plate_px": [
+   1264,
+   90
+  ],
+  "held_out": false,
+  "method": "corresponding world point",
+  "status": "visible",
+  "model_px": [
+   1268.3,
+   86.9
+  ],
+  "delta_px": [
+   4.3,
+   -3.1
+  ],
+  "distance_px": 5.3
+ },
+ {
+  "structure": "STR_BellTowerTurret",
+  "feature": "cap tip",
+  "plate_px": [
+   1236,
+   108
+  ],
+  "held_out": false,
+  "method": "corresponding world point",
+  "status": "visible",
+  "model_px": [
+   1242.6,
+   94.0
+  ],
+  "delta_px": [
+   6.6,
+   -14.0
+  ],
+  "distance_px": 15.5
+ },
+ {
+  "structure": "STR_EastConicalTower",
+  "feature": "cap tip",
+  "plate_px": [
+   1391,
+   79
+  ],
+  "held_out": false,
+  "method": "corresponding world point",
+  "status": "visible",
+  "model_px": [
+   1398.9,
+   82.5
+  ],
+  "delta_px": [
+   7.9,
+   3.5
+  ],
+  "distance_px": 8.7
+ },
+ {
+  "structure": "STR_EastGothicWing",
+  "feature": "cross-gable peak",
+  "plate_px": [
+   1426,
+   130
+  ],
+  "held_out": false,
+  "method": "corresponding world point",
+  "status": "visible",
+  "model_px": [
+   1467.9,
+   123.5
+  ],
+  "delta_px": [
+   41.9,
+   -6.5
+  ],
+  "distance_px": 42.4
+ },
+ {
+  "structure": "STR_EastSpireTower",
+  "feature": "lantern spire tip",
+  "plate_px": [
+   1574,
+   31
+  ],
+  "held_out": true,
+  "method": "corresponding world point",
+  "status": "visible",
+  "model_px": [
+   1590.4,
+   37.6
+  ],
+  "delta_px": [
+   16.4,
+   6.6
+  ],
+  "distance_px": 17.7
+ }
+]

@@ -1,0 +1,2467 @@
+{
+ "above": {
+  "size": [
+   4280,
+   2148
+  ],
+  "tolerance_px": {
+   "clear": 9,
+   "soft": 24
+  },
+  "features": [
+   {
+    "structure": "STR_GreatHall",
+    "feature": "north westwork spire",
+    "points": [
+     [
+      1206,
+      422
+     ],
+     [
+      1272,
+      27
+     ],
+     [
+      1344,
+      431
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_GreatHall",
+    "feature": " south westwork spire",
+    "points": [
+     [
+      1751,
+      497
+     ],
+     [
+      1824,
+      30
+     ],
+     [
+      1887,
+      509
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_GreatHall",
+    "feature": "gallery crown",
+    "points": [
+     [
+      1188,
+      780
+     ],
+     [
+      1875,
+      919
+     ],
+     [
+      1977,
+      880
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_GreatHall",
+    "feature": "gallery sill",
+    "points": [
+     [
+      1191,
+      991
+     ],
+     [
+      1875,
+      1130
+     ],
+     [
+      1980,
+      1082
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_GreatHall",
+    "feature": "bay cap eave and side return",
+    "points": [
+     [
+      1293,
+      1250
+     ],
+     [
+      1582,
+      1329
+     ],
+     [
+      1679,
+      1286
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_GreatHall",
+    "feature": "bay cap ridge",
+    "points": [
+     [
+      1411,
+      1118
+     ],
+     [
+      1588,
+      1160
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_GreatHall",
+    "feature": "five-light head",
+    "points": [
+     [
+      1281,
+      1434
+     ],
+     [
+      1305,
+      1401
+     ],
+     [
+      1528,
+      1458
+     ],
+     [
+      1552,
+      1500
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_GreatHall",
+    "feature": "five-light sill",
+    "points": [
+     [
+      1311,
+      1946
+     ],
+     [
+      1561,
+      2024
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_GreatHall",
+    "feature": "bay return",
+    "points": [
+     [
+      1582,
+      1335
+     ],
+     [
+      1610,
+      2082
+     ],
+     [
+      1688,
+      2015
+     ],
+     [
+      1685,
+      1455
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_GreatHall",
+    "feature": "roof ridge east",
+    "points": [
+     [
+      2342,
+      621
+     ],
+     [
+      2824,
+      467
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_GreatHall",
+    "feature": "roof eave",
+    "points": [
+     [
+      1992,
+      1292
+     ],
+     [
+      3029,
+      786
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_GreatHall",
+    "feature": "fleche shoulder",
+    "points": [
+     [
+      2128,
+      437
+     ],
+     [
+      2233,
+      464
+     ],
+     [
+      2357,
+      434
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_GreatHall",
+    "feature": "fleche crop",
+    "points": [
+     [
+      2197,
+      0
+     ],
+     [
+      2267,
+      0
+     ]
+    ],
+    "status": "cropped",
+    "held_out": false
+   },
+   {
+    "structure": "STR_GreatHall",
+    "feature": "west cheek",
+    "points": [
+     [
+      1082,
+      1226
+     ],
+     [
+      1121,
+      1793
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_GreatHall",
+    "feature": "south flying pier outside edge",
+    "points": [
+     [
+      2463,
+      1449
+     ],
+     [
+      2469,
+      2136
+     ]
+    ],
+    "status": "visible",
+    "held_out": true
+   },
+   {
+    "structure": "STR_IvyCourtyardWing",
+    "feature": "parapet",
+    "points": [
+     [
+      3105,
+      732
+     ],
+     [
+      3548,
+      825
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_IvyCourtyardWing",
+    "feature": "roof contour",
+    "points": [
+     [
+      3120,
+      714
+     ],
+     [
+      3195,
+      618
+     ],
+     [
+      3297,
+      596
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_IvyCourtyardWing",
+    "feature": "east return behind ivy turret",
+    "points": [
+     [
+      3554,
+      841
+     ],
+     [
+      3502,
+      1461
+     ]
+    ],
+    "status": "occluded",
+    "held_out": false
+   },
+   {
+    "structure": "STR_IvyOctagonalTurret",
+    "feature": "crown",
+    "points": [
+     [
+      3557,
+      515
+     ],
+     [
+      3629,
+      494
+     ],
+     [
+      3807,
+      530
+     ],
+     [
+      3831,
+      612
+     ],
+     [
+      3783,
+      654
+     ],
+     [
+      3593,
+      633
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_IvyOctagonalTurret",
+    "feature": "west shaft",
+    "points": [
+     [
+      3566,
+      660
+     ],
+     [
+      3508,
+      1552
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_EastCourtTurret",
+    "feature": "crown",
+    "points": [
+     [
+      3843,
+      410
+     ],
+     [
+      3912,
+      389
+     ],
+     [
+      4036,
+      410
+     ],
+     [
+      4057,
+      467
+     ],
+     [
+      4021,
+      500
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_EastCourtTurret",
+    "feature": "shaft right",
+    "points": [
+     [
+      4012,
+      506
+     ],
+     [
+      3948,
+      1091
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_MachicolatedKeep",
+    "feature": "corbel line",
+    "points": [
+     [
+      2559,
+      96
+     ],
+     [
+      3138,
+      145
+     ],
+     [
+      3430,
+      66
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_MachicolatedKeep",
+    "feature": "west corner",
+    "points": [
+     [
+      3138,
+      142
+     ],
+     [
+      3101,
+      726
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_MachicolatedKeep",
+    "feature": "cropped crown",
+    "points": [
+     [
+      2544,
+      0
+     ],
+     [
+      3454,
+      0
+     ]
+    ],
+    "status": "cropped",
+    "held_out": false
+   },
+   {
+    "structure": "STR_SkylitCorridor",
+    "feature": "glazed ridge",
+    "points": [
+     [
+      1905,
+      343
+     ],
+     [
+      2134,
+      377
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_SkylitCorridor",
+    "feature": "glazed ridge east",
+    "points": [
+     [
+      2357,
+      398
+     ],
+     [
+      2568,
+      425
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_SkylitCorridor",
+    "feature": "hidden behind fleche",
+    "points": [
+     [
+      2137,
+      377
+     ],
+     [
+      2348,
+      398
+     ]
+    ],
+    "status": "occluded",
+    "held_out": false
+   },
+   {
+    "structure": "STR_NorthRoundTurret",
+    "feature": "crown",
+    "points": [
+     [
+      1408,
+      476
+     ],
+     [
+      1471,
+      458
+     ],
+     [
+      1628,
+      467
+     ],
+     [
+      1679,
+      497
+     ]
+    ],
+    "status": "visible",
+    "held_out": true
+   },
+   {
+    "structure": "STR_NorthRoundTurret",
+    "feature": "rim lower",
+    "points": [
+     [
+      1420,
+      581
+     ],
+     [
+      1561,
+      609
+     ],
+     [
+      1658,
+      584
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_NWConnectingWing",
+    "feature": "west roof",
+    "points": [
+     [
+      663,
+      524
+     ],
+     [
+      919,
+      473
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_NWConnectingWing",
+    "feature": "gable hip",
+    "points": [
+     [
+      925,
+      521
+     ],
+     [
+      1067,
+      398
+     ],
+     [
+      1163,
+      488
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_NWConnectingWing",
+    "feature": "apron",
+    "points": [
+     [
+      847,
+      747
+     ],
+     [
+      1188,
+      841
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_FormalGardens",
+    "feature": "upper garden wall",
+    "points": [
+     [
+      0,
+      1076
+     ],
+     [
+      226,
+      1054
+     ],
+     [
+      476,
+      1085
+     ],
+     [
+      696,
+      1054
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_FormalGardens",
+    "feature": "front walk edge",
+    "points": [
+     [
+      0,
+      1521
+     ],
+     [
+      518,
+      1588
+     ],
+     [
+      1019,
+      1371
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_FormalGardens",
+    "feature": "west parapet",
+    "points": [
+     [
+      0,
+      1738
+     ],
+     [
+      464,
+      1880
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_HollowRoundTurret",
+    "feature": "open rim",
+    "points": [
+     [
+      446,
+      1883
+     ],
+     [
+      506,
+      1832
+     ],
+     [
+      633,
+      1780
+     ],
+     [
+      760,
+      1786
+     ],
+     [
+      838,
+      1829
+     ],
+     [
+      826,
+      1883
+     ],
+     [
+      723,
+      1937
+     ],
+     [
+      567,
+      1967
+     ],
+     [
+      476,
+      1940
+     ],
+     [
+      446,
+      1883
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_HollowRoundTurret",
+    "feature": "cropped drum",
+    "points": [
+     [
+      485,
+      1946
+     ],
+     [
+      491,
+      2145
+     ]
+    ],
+    "status": "cropped",
+    "held_out": false
+   },
+   {
+    "structure": "STR_CourtyardStairs",
+    "feature": "left cheek",
+    "points": [
+     [
+      3089,
+      2091
+     ],
+     [
+      3207,
+      1847
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_CourtyardStairs",
+    "feature": "upper tread",
+    "points": [
+     [
+      3207,
+      1847
+     ],
+     [
+      3364,
+      1880
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_CourtyardStairs",
+    "feature": "right cheek behind bastion",
+    "points": [
+     [
+      3364,
+      1880
+     ],
+     [
+      3276,
+      2136
+     ]
+    ],
+    "status": "occluded",
+    "held_out": false
+   },
+   {
+    "structure": "STR_LionShieldBastion",
+    "feature": "front crown",
+    "points": [
+     [
+      3358,
+      1777
+     ],
+     [
+      3478,
+      1820
+     ],
+     [
+      3539,
+      1774
+     ],
+     [
+      3629,
+      1802
+     ],
+     [
+      3719,
+      1835
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_LionShieldBastion",
+    "feature": "upper return",
+    "points": [
+     [
+      3719,
+      1835
+     ],
+     [
+      3900,
+      1729
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_LionShieldBastion",
+    "feature": "base crop",
+    "points": [
+     [
+      3346,
+      2142
+     ],
+     [
+      3740,
+      2142
+     ]
+    ],
+    "status": "cropped",
+    "held_out": false
+   },
+   {
+    "structure": "STR_WisteriaGateway",
+    "feature": "crown",
+    "points": [
+     [
+      3789,
+      1097
+     ],
+     [
+      4063,
+      1169
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_WisteriaGateway",
+    "feature": "arch opening",
+    "points": [
+     [
+      3734,
+      1470
+     ],
+     [
+      3756,
+      1422
+     ],
+     [
+      3804,
+      1398
+     ],
+     [
+      3849,
+      1401
+     ],
+     [
+      3900,
+      1440
+     ],
+     [
+      3888,
+      1585
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_WisteriaGateway",
+    "feature": "east pier",
+    "points": [
+     [
+      4105,
+      997
+     ],
+     [
+      4171,
+      988
+     ],
+     [
+      4117,
+      1588
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_RoundGrandTower",
+    "feature": "drum crop",
+    "points": [
+     [
+      3517,
+      0
+     ],
+     [
+      3478,
+      295
+     ],
+     [
+      3442,
+      455
+     ]
+    ],
+    "status": "cropped",
+    "held_out": false
+   },
+   {
+    "structure": "STR_RoundGrandTower",
+    "feature": "belt",
+    "points": [
+     [
+      3475,
+      325
+     ],
+     [
+      3656,
+      340
+     ],
+     [
+      3831,
+      304
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_TallGrandTower",
+    "feature": "south pilaster crop",
+    "points": [
+     [
+      4202,
+      0
+     ],
+     [
+      4162,
+      380
+     ],
+     [
+      4141,
+      518
+     ]
+    ],
+    "status": "cropped",
+    "held_out": false
+   },
+   {
+    "structure": "GAP_Court",
+    "feature": "paved landing between hall and shield",
+    "points": [
+     [
+      3038,
+      1796
+     ],
+     [
+      3204,
+      1723
+     ],
+     [
+      3315,
+      1750
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "GAP_Court",
+    "feature": "westwork over garden wall",
+    "points": [
+     [
+      1070,
+      1232
+     ],
+     [
+      1076,
+      1780
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   }
+  ]
+ },
+ "below": {
+  "size": [
+   1683,
+   935
+  ],
+  "tolerance_px": {
+   "clear": 4,
+   "soft": 10
+  },
+  "features": [
+   {
+    "structure": "STR_SunkenLawn",
+    "feature": "back wall",
+    "points": [
+     [
+      454.0,
+      744.0
+     ],
+     [
+      1286.0,
+      751.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_SunkenLawn",
+    "feature": "east wall",
+    "points": [
+     [
+      1286.0,
+      751.0
+     ],
+     [
+      1644.0,
+      854.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_SunkenLawn",
+    "feature": "west wall",
+    "points": [
+     [
+      0.0,
+      789.0
+     ],
+     [
+      452.0,
+      744.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_SunkenLawn",
+    "feature": "foreground hedge",
+    "points": [
+     [
+      352.0,
+      850.0
+     ],
+     [
+      980.0,
+      858.0
+     ],
+     [
+      1621.0,
+      866.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_SunkenLawn",
+    "feature": "hedge gap",
+    "points": [
+     [
+      320.0,
+      863.0
+     ],
+     [
+      350.0,
+      865.0
+     ]
+    ],
+    "status": "occluded",
+    "held_out": false
+   },
+   {
+    "structure": "STR_SunkenLawnLeftSteps",
+    "feature": "west string",
+    "points": [
+     [
+      564.0,
+      756.0
+     ],
+     [
+      591.0,
+      713.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": true
+   },
+   {
+    "structure": "STR_SunkenLawnLeftSteps",
+    "feature": "east edge",
+    "points": [
+     [
+      598.0,
+      756.0
+     ],
+     [
+      599.0,
+      716.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_GrandStaircase",
+    "feature": "lower left cheek",
+    "points": [
+     [
+      1120.0,
+      767.0
+     ],
+     [
+      1121.0,
+      723.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_GrandStaircase",
+    "feature": "lower right cheek",
+    "points": [
+     [
+      1161.0,
+      767.0
+     ],
+     [
+      1150.0,
+      716.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_GrandStaircase",
+    "feature": "upper left cheek",
+    "points": [
+     [
+      1072.0,
+      710.0
+     ],
+     [
+      1065.0,
+      601.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_GrandStaircase",
+    "feature": "upper right cheek",
+    "points": [
+     [
+      1140.0,
+      717.0
+     ],
+     [
+      1116.0,
+      601.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_GrandStaircase",
+    "feature": "upper landing",
+    "points": [
+     [
+      1069.0,
+      614.0
+     ],
+     [
+      1110.0,
+      614.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_GrandStaircase",
+    "feature": "junction behind hedge",
+    "points": [
+     [
+      1073.0,
+      712.0
+     ],
+     [
+      1119.0,
+      728.0
+     ]
+    ],
+    "status": "occluded",
+    "held_out": false
+   },
+   {
+    "structure": "STR_RetainingArcade",
+    "feature": "coping west",
+    "points": [
+     [
+      504.0,
+      432.0
+     ],
+     [
+      682.0,
+      412.0
+     ],
+     [
+      744.0,
+      405.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_RetainingArcade",
+    "feature": "central coping",
+    "points": [
+     [
+      636.0,
+      454.0
+     ],
+     [
+      801.0,
+      441.0
+     ],
+     [
+      826.0,
+      453.0
+     ],
+     [
+      982.0,
+      450.0
+     ],
+     [
+      1137.0,
+      463.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_RetainingArcade",
+    "feature": "arch crowns",
+    "points": [
+     [
+      878.0,
+      476.0
+     ],
+     [
+      887.0,
+      466.0
+     ],
+     [
+      894.0,
+      465.0
+     ],
+     [
+      902.0,
+      470.0
+     ],
+     [
+      905.0,
+      478.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_RetainingArcade",
+    "feature": "third arch",
+    "points": [
+     [
+      935.0,
+      480.0
+     ],
+     [
+      939.0,
+      471.0
+     ],
+     [
+      947.0,
+      467.0
+     ],
+     [
+      955.0,
+      470.0
+     ],
+     [
+      960.0,
+      478.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_CragWatchPavilion",
+    "feature": "roof",
+    "points": [
+     [
+      786.0,
+      391.0
+     ],
+     [
+      821.0,
+      369.0
+     ],
+     [
+      853.0,
+      388.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_CragWatchPavilion",
+    "feature": "lookout sill",
+    "points": [
+     [
+      792.0,
+      405.0
+     ],
+     [
+      848.0,
+      405.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_UpperCragSwitchbackWall",
+    "feature": "crenellated ledge",
+    "points": [
+     [
+      1099.0,
+      307.0
+     ],
+     [
+      1154.0,
+      295.0
+     ],
+     [
+      1166.0,
+      298.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_UpperCragSwitchbackWall",
+    "feature": "return behind tree",
+    "points": [
+     [
+      1166.0,
+      298.0
+     ],
+     [
+      1203.0,
+      301.0
+     ]
+    ],
+    "status": "occluded",
+    "held_out": false
+   },
+   {
+    "structure": "STR_HillsideGatehouse",
+    "feature": "roof",
+    "points": [
+     [
+      1161.0,
+      408.0
+     ],
+     [
+      1203.0,
+      379.0
+     ],
+     [
+      1242.0,
+      351.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_HillsideGatehouse",
+    "feature": "portal",
+    "points": [
+     [
+      1217.0,
+      474.0
+     ],
+     [
+      1217.0,
+      441.0
+     ],
+     [
+      1222.0,
+      426.0
+     ],
+     [
+      1231.0,
+      418.0
+     ],
+     [
+      1240.0,
+      426.0
+     ],
+     [
+      1244.0,
+      443.0
+     ],
+     [
+      1244.0,
+      467.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_HillsideGatehouse",
+    "feature": "west door",
+    "points": [
+     [
+      1177.0,
+      452.0
+     ],
+     [
+      1178.0,
+      432.0
+     ],
+     [
+      1185.0,
+      422.0
+     ],
+     [
+      1190.0,
+      431.0
+     ],
+     [
+      1191.0,
+      453.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_HillsideDrumBastion",
+    "feature": "crown",
+    "points": [
+     [
+      1216.0,
+      193.0
+     ],
+     [
+      1224.0,
+      182.0
+     ],
+     [
+      1240.0,
+      174.0
+     ],
+     [
+      1266.0,
+      168.0
+     ],
+     [
+      1295.0,
+      175.0
+     ],
+     [
+      1305.0,
+      185.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_HillsideDrumBastion",
+    "feature": "shaft left",
+    "points": [
+     [
+      1217.0,
+      211.0
+     ],
+     [
+      1219.0,
+      363.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_HillsideDrumBastionEast",
+    "feature": "crown",
+    "points": [
+     [
+      1295.0,
+      168.0
+     ],
+     [
+      1303.0,
+      161.0
+     ],
+     [
+      1325.0,
+      158.0
+     ],
+     [
+      1344.0,
+      165.0
+     ],
+     [
+      1346.0,
+      181.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_HillsideDrumBastionEast",
+    "feature": "shaft right",
+    "points": [
+     [
+      1350.0,
+      197.0
+     ],
+     [
+      1351.0,
+      269.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_CliffsideArchedConnector",
+    "feature": "arcade",
+    "points": [
+     [
+      856.0,
+      229.0
+     ],
+     [
+      890.0,
+      225.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_CliffsideArchedConnector",
+    "feature": "arch mouth",
+    "points": [
+     [
+      868.0,
+      253.0
+     ],
+     [
+      870.0,
+      242.0
+     ],
+     [
+      876.0,
+      235.0
+     ],
+     [
+      882.0,
+      239.0
+     ],
+     [
+      883.0,
+      246.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_RoundGrandTower",
+    "feature": "left drum",
+    "points": [
+     [
+      893.0,
+      102.0
+     ],
+     [
+      895.0,
+      214.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_RoundGrandTower",
+    "feature": "shoulder",
+    "points": [
+     [
+      890.0,
+      98.0
+     ],
+     [
+      890.0,
+      68.0
+     ],
+     [
+      902.0,
+      59.0
+     ],
+     [
+      934.0,
+      53.0
+     ],
+     [
+      950.0,
+      56.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_RoundGrandTower",
+    "feature": "east bartizan",
+    "points": [
+     [
+      950.0,
+      54.0
+     ],
+     [
+      949.0,
+      30.0
+     ],
+     [
+      956.0,
+      20.0
+     ],
+     [
+      964.0,
+      33.0
+     ],
+     [
+      968.0,
+      56.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_RoundGrandTower",
+    "feature": "main cone crop",
+    "points": [
+     [
+      899.0,
+      49.0
+     ],
+     [
+      905.0,
+      0.0
+     ]
+    ],
+    "status": "cropped",
+    "held_out": false
+   },
+   {
+    "structure": "STR_SkybridgeArch",
+    "feature": "deck",
+    "points": [
+     [
+      969.0,
+      91.0
+     ],
+     [
+      1051.0,
+      88.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_SkybridgeArch",
+    "feature": "soffit",
+    "points": [
+     [
+      970.0,
+      144.0
+     ],
+     [
+      980.0,
+      132.0
+     ],
+     [
+      993.0,
+      123.0
+     ],
+     [
+      1008.0,
+      118.0
+     ],
+     [
+      1020.0,
+      117.0
+     ],
+     [
+      1037.0,
+      122.0
+     ],
+     [
+      1051.0,
+      132.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_SkybridgeArch",
+    "feature": "opening left",
+    "points": [
+     [
+      999.0,
+      129.0
+     ],
+     [
+      1000.0,
+      208.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false,
+    "edge_owner": "STR_RoundGrandTower"
+   },
+   {
+    "structure": "STR_SkybridgeArch",
+    "feature": "opening right",
+    "points": [
+     [
+      1052.0,
+      133.0
+     ],
+     [
+      1052.0,
+      228.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false,
+    "edge_owner": "STR_TallGrandTower"
+   },
+   {
+    "structure": "STR_TallGrandTower",
+    "feature": "west shoulder",
+    "points": [
+     [
+      1051.0,
+      0.0
+     ],
+     [
+      1052.0,
+      222.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_TallGrandTower",
+    "feature": "east shoulder",
+    "points": [
+     [
+      1136.0,
+      0.0
+     ],
+     [
+      1145.0,
+      177.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_TallGrandTower",
+    "feature": "crown beyond frame",
+    "points": [
+     [
+      1052.0,
+      0.0
+     ],
+     [
+      1137.0,
+      0.0
+     ]
+    ],
+    "status": "cropped",
+    "held_out": false
+   },
+   {
+    "structure": "STR_ArchedGalleryWing",
+    "feature": "upper eave",
+    "points": [
+     [
+      1104.0,
+      215.0
+     ],
+     [
+      1218.0,
+      189.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_ArchedGalleryWing",
+    "feature": "lower course",
+    "points": [
+     [
+      1104.0,
+      256.0
+     ],
+     [
+      1219.0,
+      227.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_ClockBellTower",
+    "feature": "belfry floor",
+    "points": [
+     [
+      1217.0,
+      68.0
+     ],
+     [
+      1255.0,
+      63.0
+     ],
+     [
+      1288.0,
+      70.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_ClockBellTower",
+    "feature": "clock centre",
+    "points": [
+     [
+      1264.0,
+      90.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_ClockBellTower",
+    "feature": "belfry crop",
+    "points": [
+     [
+      1220.0,
+      0.0
+     ],
+     [
+      1284.0,
+      0.0
+     ]
+    ],
+    "status": "cropped",
+    "held_out": false
+   },
+   {
+    "structure": "STR_BellTowerTurret",
+    "feature": "cap",
+    "points": [
+     [
+      1220.0,
+      147.0
+     ],
+     [
+      1236.0,
+      108.0
+     ],
+     [
+      1251.0,
+      149.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_EastConicalTower",
+    "feature": "spire",
+    "points": [
+     [
+      1373.0,
+      125.0
+     ],
+     [
+      1391.0,
+      79.0
+     ],
+     [
+      1410.0,
+      120.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_EastConicalTower",
+    "feature": "shaft",
+    "points": [
+     [
+      1375.0,
+      131.0
+     ],
+     [
+      1377.0,
+      206.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_EastGothicWing",
+    "feature": "cross gable",
+    "points": [
+     [
+      1412.0,
+      150.0
+     ],
+     [
+      1426.0,
+      130.0
+     ],
+     [
+      1441.0,
+      149.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_EastGothicWing",
+    "feature": "long eave",
+    "points": [
+     [
+      1460.0,
+      171.0
+     ],
+     [
+      1557.0,
+      152.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_EastSpireTower",
+    "feature": "tip",
+    "points": [
+     [
+      1574.0,
+      31.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": true
+   },
+   {
+    "structure": "STR_EastSpireTower",
+    "feature": "lantern shoulder",
+    "points": [
+     [
+      1559.0,
+      81.0
+     ],
+     [
+      1580.0,
+      72.0
+     ],
+     [
+      1594.0,
+      82.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_GreatHall",
+    "feature": "west tips",
+    "points": [
+     [
+      567.0,
+      180.0
+     ],
+     [
+      575.0,
+      141.0
+     ],
+     [
+      583.0,
+      182.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_GreatHall",
+    "feature": "ridge and fleche",
+    "points": [
+     [
+      597.0,
+      202.0
+     ],
+     [
+      655.0,
+      198.0
+     ],
+     [
+      669.0,
+      134.0
+     ],
+     [
+      678.0,
+      180.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_IvyCourtyardWing",
+    "feature": "upper wall",
+    "points": [
+     [
+      663.0,
+      228.0
+     ],
+     [
+      731.0,
+      201.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_IvyOctagonalTurret",
+    "feature": "crown",
+    "points": [
+     [
+      731.0,
+      195.0
+     ],
+     [
+      746.0,
+      182.0
+     ],
+     [
+      763.0,
+      184.0
+     ],
+     [
+      778.0,
+      198.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_EastCourtTurret",
+    "feature": "possible crown behind connector",
+    "points": [
+     [
+      870.0,
+      207.0
+     ],
+     [
+      890.0,
+      205.0
+     ]
+    ],
+    "status": "inferred",
+    "held_out": false
+   },
+   {
+    "structure": "STR_MachicolatedKeep",
+    "feature": "pinnacles",
+    "points": [
+     [
+      766.0,
+      133.0
+     ],
+     [
+      770.0,
+      95.0
+     ],
+     [
+      776.0,
+      133.0
+     ],
+     [
+      849.0,
+      128.0
+     ],
+     [
+      855.0,
+      87.0
+     ],
+     [
+      862.0,
+      133.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_FormalGardens",
+    "feature": "rim behind vegetation",
+    "points": [
+     [
+      506.0,
+      302.0
+     ],
+     [
+      552.0,
+      285.0
+     ]
+    ],
+    "status": "occluded",
+    "held_out": false
+   },
+   {
+    "structure": "STR_HollowRoundTurret",
+    "feature": "west rim candidate",
+    "points": [
+     [
+      541.0,
+      290.0
+     ],
+     [
+      558.0,
+      282.0
+     ],
+     [
+      582.0,
+      287.0
+     ]
+    ],
+    "status": "inferred",
+    "held_out": false
+   },
+   {
+    "structure": "STR_LionShieldBastion",
+    "feature": "lower parapet",
+    "points": [
+     [
+      551.0,
+      301.0
+     ],
+     [
+      598.0,
+      302.0
+     ]
+    ],
+    "status": "inferred",
+    "held_out": false
+   },
+   {
+    "structure": "STR_WisteriaGateway",
+    "feature": "pier below keep",
+    "points": [
+     [
+      860.0,
+      215.0
+     ],
+     [
+      867.0,
+      207.0
+     ]
+    ],
+    "status": "inferred",
+    "held_out": false
+   },
+   {
+    "structure": "TER_MainCliffCampus",
+    "feature": "left crag break",
+    "points": [
+     [
+      395.0,
+      412.0
+     ],
+     [
+      422.0,
+      382.0
+     ],
+     [
+      465.0,
+      355.0
+     ],
+     [
+      489.0,
+      351.0
+     ],
+     [
+      501.0,
+      328.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "TER_MainCliffCampus",
+    "feature": "crag below keep",
+    "points": [
+     [
+      736.0,
+      363.0
+     ],
+     [
+      751.0,
+      322.0
+     ],
+     [
+      786.0,
+      301.0
+     ],
+     [
+      813.0,
+      316.0
+     ],
+     [
+      837.0,
+      318.0
+     ],
+     [
+      855.0,
+      345.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "TER_MainCliffCampus",
+    "feature": "arcade talus",
+    "points": [
+     [
+      875.0,
+      498.0
+     ],
+     [
+      904.0,
+      523.0
+     ],
+     [
+      943.0,
+      540.0
+     ],
+     [
+      958.0,
+      586.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "TER_MainCliffCampus",
+    "feature": "foot behind canopy",
+    "points": [
+     [
+      454.0,
+      699.0
+     ],
+     [
+      671.0,
+      709.0
+     ],
+     [
+      867.0,
+      706.0
+     ]
+    ],
+    "status": "occluded",
+    "held_out": false
+   },
+   {
+    "structure": "GAP_Skybridge",
+    "feature": "sky aperture floor",
+    "points": [
+     [
+      999.0,
+      227.0
+     ],
+     [
+      1013.0,
+      232.0
+     ],
+     [
+      1028.0,
+      230.0
+     ],
+     [
+      1051.0,
+      221.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "FIG_Human",
+    "feature": "front row",
+    "points": [
+     [
+      729.0,
+      803.0
+     ],
+     [
+      730.0,
+      849.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "FIG_Human",
+    "feature": "rear row",
+    "points": [
+     [
+      685.0,
+      760.0
+     ],
+     [
+      686.0,
+      790.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "FIG_Human",
+    "feature": "gold centre",
+    "points": [
+     [
+      764.0,
+      776.0
+     ],
+     [
+      764.0,
+      812.0
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   }
+  ]
+ },
+ "notes": {
+  "origin": "upper-left of unscaled PNG; open polylines. Crop lines represent frame contact only. Occluded and inferred lines are never fitting targets.",
+  "held_out": "Asterisks in the source transcriptions were reserved before fitting. Also reserve skybridge sky floor and front/rear figure heights for scale validation.",
+  "occlusion": {
+   "above": [
+    "West bay overlaps west wall; its south return is visible. Gallery lies in front of nave. Fleche and spires interrupt skylight.",
+    "Ivy turret covers wing and left jamb of gateway. Lion bastion masks stair east cheek and lower gate. Hollow turret cuts foreground garden rim."
+   ],
+   "below": [
+    "Foreground hedge interrupts the stair at its dogleg. Four arches sit behind the path and shrubs.",
+    "Vegetation hides the gatehouse foot and tower bases. Tall and round towers mask bridge ends. Low shoulder on left cuts into clear sky beneath arch.",
+    "Keep covers most of connector. Drum bastions overlap clock tower shaft."
+   ]
+  }
+ }
+}
