@@ -57,14 +57,14 @@ The camera stations and dimensions in the earlier reference reconciliation descr
 
 ## Reproduction
 
-Run from the repository root with Blender 5.2.1, a C compiler, and a host Python with NumPy and Pillow. The original scene supplied for this audit is preserved locally at `build/phase1_before.blend`. The generator writes the rebuilt scene and standard QA images. The comparison commands use the preserved original to reproduce both before views.
+Run from the repository root with Blender 5.2.1, a C compiler, and a host Python with NumPy and Pillow. The original scene supplied for this audit is versioned as the [baseline fixture](../fixtures/phase1/original_greybox.blend). The generator writes the rebuilt scene and standard QA images. The comparison commands use the preserved original to reproduce both before views.
 
 ```sh
 BLENDER=/Applications/Blender.app/Contents/MacOS/Blender
 "$BLENDER" --background --factory-startup --python-exit-code 1 --python src/greybox/build_greybox.py -- --samples 8
 "$BLENDER" --background build/castle_greybox.blend --python-exit-code 1 --python src/verify/audit_phase1.py
-"$BLENDER" --background build/phase1_before.blend --python-exit-code 1 --python src/verify/capture_phase1.py -- baseline
-"$BLENDER" --background build/phase1_before.blend --python-exit-code 1 --python src/verify/capture_phase1.py -- calibrated
+"$BLENDER" --background fixtures/phase1/original_greybox.blend --python-exit-code 1 --python src/verify/capture_phase1.py -- baseline
+"$BLENDER" --background fixtures/phase1/original_greybox.blend --python-exit-code 1 --python src/verify/capture_phase1.py -- calibrated
 "$BLENDER" --background build/castle_greybox.blend --python-exit-code 1 --python src/verify/capture_phase1.py -- rebuilt
 python3 src/verify/plate_grids.py
 python3 src/verify/compare_plates.py baseline calibrated rebuilt
