@@ -1,16 +1,23 @@
 #!/usr/bin/env python3
-"""Generate Phase 0 2D architectural schematic plan (2000x2000 SVG) from specs/masterplan.json (v2)."""
+"""Generate 2D architectural schematic plan (2000x2000 SVG) synced to build/castle_greybox.blend.
+
+Reads specs/masterplan.json plus exact evaluated XY/XZ silhouettes extracted from
+build/castle_greybox.blend (specs/phase1/blender_plan_geometry.json via
+src/extract_blender_plan.py). Falls back to coarse masterplan.json primitives if
+the extracted Blender geometry file is absent.
+"""
 
 import argparse
 import json
 import math
 import subprocess
-from tempfile import TemporaryDirectory
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 SPEC_PATH = ROOT / "specs" / "masterplan.json"
+BLENDER_GEOM_PATH = ROOT / "specs" / "phase1" / "blender_plan_geometry.json"
 OUT_SVG = ROOT / "renders" / "phase0_plan.svg"
 
 ZONE_COLORS = {
@@ -51,41 +58,42 @@ SHORT_LABELS = {
     "STR_BellTowerTurret": "Bell\nTurret",
     "STR_EastConicalTower": "E. Conical",
     "STR_EastGothicWing": "East Gothic\nWing",
-    "STR_EastSpireTower": "East Spire"
+    "STR_EastSpireTower": "East Spire",
 }
 
 # Custom pixel offsets (dx, dy) to keep dense clusters crisp and readable
 LABEL_OFFSETS = {
     "STR_HollowRoundTurret": (-34, 14),
-    "STR_FormalGardens": (-14, -4),
-    "STR_NWConnectingWing": (0, -24),
-    "STR_NorthRoundTurret": (-30, -22),
-    "STR_SkylitCorridor": (8, -22),
+    "STR_FormalGardens": (-24, -14),
+    "STR_NWConnectingWing": (28, -28),
+    "STR_NorthRoundTurret": (-28, -22),
+    "STR_SkylitCorridor": (12, -32),
     "STR_MachicolatedKeep": (0, -34),
     "STR_IvyCourtyardWing": (-24, 0),
-    "STR_IvyOctagonalTurret": (-26, 12),
-    "STR_EastCourtTurret": (22, -6),
-    "STR_CourtyardStairs": (-30, 8),
-    "STR_LionShieldBastion": (-6, 26),
-    "STR_WisteriaGateway": (24, 22),
-    "STR_CliffsideArchedConnector": (4, 24),
-    "STR_RoundGrandTower": (-4, -38),
-    "STR_SkybridgeArch": (0, -24),
-    "STR_TallGrandTower": (4, -38),
-    "STR_ArchedGalleryWing": (6, -24),
-    "STR_ClockBellTower": (20, 26),
-    "STR_BellTowerTurret": (-24, 18),
+    "STR_IvyOctagonalTurret": (-28, 12),
+    "STR_EastCourtTurret": (26, -2),
+    "STR_CourtyardStairs": (-32, 6),
+    "STR_LionShieldBastion": (-10, 26),
+    "STR_WisteriaGateway": (24, 24),
+    "STR_CliffsideArchedConnector": (0, 34),
+    "STR_RoundGrandTower": (2, -46),
+    "STR_SkybridgeArch": (0, -26),
+    "STR_TallGrandTower": (4, -40),
+    "STR_ArchedGalleryWing": (8, -28),
+    "STR_ClockBellTower": (24, 28),
+    "STR_BellTowerTurret": (-24, 20),
     "STR_EastConicalTower": (-4, -30),
     "STR_EastGothicWing": (0, 0),
     "STR_EastSpireTower": (6, -32),
-    "STR_SunkenLawnLeftSteps": (-26, -12),
-    "STR_GrandStaircase": (36, 0),
-    "STR_RetainingArcade": (-24, 18),
-    "STR_CragWatchPavilion": (-36, -8),
-    "STR_UpperCragSwitchbackWall": (0, -14),
-    "STR_HillsideGatehouse": (-20, 24),
-    "STR_HillsideDrumBastion": (-2, -24),
-    "STR_HillsideDrumBastionEast": (28, 6),
+    "STR_SunkenLawn": (0, 2),
+    "STR_SunkenLawnLeftSteps": (-28, -14),
+    "STR_GrandStaircase": (38, 0),
+    "STR_RetainingArcade": (-28, 22),
+    "STR_CragWatchPavilion": (-36, -12),
+    "STR_UpperCragSwitchbackWall": (0, -16),
+    "STR_HillsideGatehouse": (-24, 30),
+    "STR_HillsideDrumBastion": (-4, -26),
+    "STR_HillsideDrumBastionEast": (30, 6),
 }
 
 
@@ -97,15 +105,28 @@ def octagon_points(cx, cy, r, to_px):
     return " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
 
 
+def loops_to_path_d(loops, to_px):
+    parts = []
+    for loop in loops:
+        if len(loop) < 3:
+            continue
+        coords = [to_px(u, v) for u, v in loop]
+        seg = f"M {coords[0][0]:.1f},{coords[0][1]:.1f}"
+        seg += "".join(f" L {x:.1f},{y:.1f}" for x, y in coords[1:])
+        parts.append(seg + " Z")
+    return " ".join(parts)
+
+
 def render_svg(output=OUT_SVG):
     data = json.loads(SPEC_PATH.read_text())
+    geom = json.loads(BLENDER_GEOM_PATH.read_text()) if BLENDER_GEOM_PATH.is_file() else None
     structures = {s["id"]: s for z in data["zones"] for s in z["structures"]}
     W, H = 2000, 2000
 
     # Top-left panel: Top-down campus plan (1220 x 1220)
     plan_x0, plan_y0, plan_w, plan_h = 40, 100, 1220, 1220
     wx_min, wx_max = -100.0, 140.0
-    wy_min, wy_max = -206.0, 80.0
+    wy_min, wy_max = -206.0, 96.0
     scale = min((plan_w - 76) / (wx_max - wx_min), (plan_h - 94) / (wy_max - wy_min))
     ox = plan_x0 + 50 + ((plan_w - 76) - (wx_max - wx_min) * scale) / 2.0
     oy = plan_y0 + 50 + ((plan_h - 94) - (wy_max - wy_min) * scale) / 2.0
@@ -135,12 +156,13 @@ def render_svg(output=OUT_SVG):
     svg.append(
         """<defs>
         <style>
-          .title { font: 700 26px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #0f172a; }
-          .subtitle { font: 400 14.5px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #475569; }
+          .title { font: 700 25px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #0f172a; }
+          .subtitle { font: 400 14px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #475569; }
+          .warn-txt { font: 600 12.5px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #991b1b; }
           .panel-title { font: 700 16.5px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #0f172a; }
           .grid-lbl { font: 500 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #64748b; }
           .struct-lbl { font: 600 10.5px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #0f172a; text-anchor: middle; stroke: #ffffff; stroke-width: 3px; paint-order: stroke; }
-          .elev-lbl { font: 600 11.5px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #0f172a; text-anchor: middle; }
+          .elev-lbl { font: 600 11.5px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #0f172a; text-anchor: middle; stroke: #ffffff; stroke-width: 3px; paint-order: stroke; }
           .cam-lbl { font: 700 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
           .legend-hd { font: 700 14px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #0f172a; }
           .legend-txt { font: 400 12.5px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #334155; }
@@ -156,10 +178,10 @@ def render_svg(output=OUT_SVG):
 
     # Header
     svg.append(
-        '<text x="40" y="46" class="title">PHASE 0 MASTERPLAN v2 — GOTHIC HILLTOP CASTLE CAMPUS (STRICT 2-REFERENCE SPEC)</text>'
+        '<text x="40" y="44" class="title">CAMPUS MASTERPLAN SCHEMATIC — SYNCED SNAPSHOT OF build/castle_greybox.blend</text>'
     )
     svg.append(
-        '<text x="40" y="72" class="subtitle">Generated from specs/masterplan.json (v2.0.0)  |  32 structures · Phase 1 in progress  |  above.png &amp; below.png ONLY  |  1 unit = 1m = 100 UE cm  |  Datum Z=0m: Sunken Lawn</text>'
+        '<text x="40" y="68" class="subtitle">Derived from build/castle_greybox.blend &amp; specs/masterplan.json  |  32 structures · Phase 1 in progress  |  Non-authoritative schematic (see warning panel)</text>'
     )
 
     # ================= PANEL 1: TOP-DOWN CAMPUS PLAN =================
@@ -167,7 +189,7 @@ def render_svg(output=OUT_SVG):
         f'<rect x="{plan_x0}" y="{plan_y0}" width="{plan_w}" height="{plan_h}" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>'
     )
     svg.append(
-        f'<text x="{plan_x0 + 20}" y="{plan_y0 + 30}" class="panel-title">TOP-DOWN CAMPUS PLAN (NORTH = +Y, 20m METRIC GRID, 32 STRUCTURES)</text>'
+        f'<text x="{plan_x0 + 20}" y="{plan_y0 + 30}" class="panel-title">TOP-DOWN CAMPUS PLAN — BLENDER FOOTPRINTS (NORTH = +Y, 20m GRID, 32 STRUCTURES)</text>'
     )
 
     # Grid lines
@@ -195,10 +217,32 @@ def render_svg(output=OUT_SVG):
         p1 = to_plan(bx1, by0)
         svg.append(
             f'<rect x="{p0[0]:.1f}" y="{p0[1]:.1f}" width="{p1[0]-p0[0]:.1f}" height="{p1[1]-p0[1]:.1f}" '
-            f'rx="8" fill="{tier_fills[idx % len(tier_fills)]}" fill-opacity="0.30" stroke="#cbd5e1" stroke-dasharray="5,4" stroke-width="0.9"/>'
+            f'rx="8" fill="{tier_fills[idx % len(tier_fills)]}" fill-opacity="0.25" stroke="#cbd5e1" stroke-dasharray="5,4" stroke-width="0.9"/>'
         )
 
-    # Zone bounding boxes + structures (collect labels for crisp top pass)
+    # Auxiliary Blender plateau slab & ascent walkways (drawn beneath buildings)
+    if geom is not None:
+        aux = geom.get("auxiliary", {})
+        if "STR_CampusPlateauSlabs" in aux:
+            d_str = loops_to_path_d(aux["STR_CampusPlateauSlabs"]["plan_xy"], to_plan)
+            if d_str:
+                svg.append(
+                    f'<path d="{d_str}" fill="#f1f5f9" fill-opacity="0.72" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4,3" fill-rule="evenodd"/>'
+                )
+        if "STR_AscentWalkway" in aux:
+            d_str = loops_to_path_d(aux["STR_AscentWalkway"]["plan_xy"], to_plan)
+            if d_str:
+                svg.append(
+                    f'<path d="{d_str}" fill="#e2e8f0" fill-opacity="0.88" stroke="#64748b" stroke-width="1.2" fill-rule="evenodd"/>'
+                )
+        if "STR_AscentParapets" in aux:
+            d_str = loops_to_path_d(aux["STR_AscentParapets"]["plan_xy"], to_plan)
+            if d_str:
+                svg.append(
+                    f'<path d="{d_str}" fill="#cbd5e1" fill-opacity="0.90" stroke="#475569" stroke-width="1.0" fill-rule="evenodd"/>'
+                )
+
+    # Zone bounding boxes + exact Blender structure footprints
     deferred_labels = []
     for z in data["zones"]:
         zid = z["id"]
@@ -207,10 +251,10 @@ def render_svg(output=OUT_SVG):
         zp0 = to_plan(bx0, by1)
         zp1 = to_plan(bx1, by0)
         dash = ' stroke-dasharray="8,4"' if zid != "Z01_GreatHall_Courtyards" else ""
-        sw = "2.5" if zid == "Z01_GreatHall_Courtyards" else "1.6"
+        sw = "2.2" if zid == "Z01_GreatHall_Courtyards" else "1.5"
         svg.append(
             f'<rect x="{zp0[0]:.1f}" y="{zp0[1]:.1f}" width="{zp1[0]-zp0[0]:.1f}" height="{zp1[1]-zp0[1]:.1f}" '
-            f'rx="8" fill="{fill}" fill-opacity="0.22" stroke="{stroke}" stroke-width="{sw}"{dash}/>'
+            f'rx="8" fill="{fill}" fill-opacity="0.14" stroke="{stroke}" stroke-width="{sw}"{dash}/>'
         )
         svg.append(
             f'<text x="{zp1[0] - 6:.1f}" y="{zp0[1] + 14:.1f}" class="grid-lbl" text-anchor="end" style="fill:{stroke};font-weight:700">{zid.split("_")[0]} (Z={z["plateau_z_m"]:g}m)</text>'
@@ -218,40 +262,59 @@ def render_svg(output=OUT_SVG):
 
         for s in z["structures"]:
             sid = s["id"]
-            shape = s["shape"]
-            if shape == "rect":
-                cx, cy = s["center_xy"]
-                sx, sy = s["size_xy"]
-                p0 = to_plan(cx - sx / 2, cy + sy / 2)
-                p1 = to_plan(cx + sx / 2, cy - sy / 2)
-                lx, ly = to_plan(cx, cy)
-                yaw = -s.get("plan_yaw_deg", 0)
-                rotation = f' transform="rotate({yaw:g} {lx:.1f} {ly:.1f})"' if yaw else ""
+            g_entry = geom["structures"].get(sid) if geom is not None else None
+            if g_entry is not None and g_entry.get("plan_xy"):
+                d_str = loops_to_path_d(g_entry["plan_xy"], to_plan)
+                opacity = "0.65" if sid == "STR_SunkenLawn" else "0.92"
                 svg.append(
-                    f'<rect x="{p0[0]:.1f}" y="{p0[1]:.1f}" width="{p1[0]-p0[0]:.1f}" height="{p1[1]-p0[1]:.1f}" '
-                    f'fill="{fill}" stroke="{stroke}" stroke-width="1.8"{rotation}/>'
+                    f'<path d="{d_str}" fill="{fill}" fill-opacity="{opacity}" stroke="{stroke}" stroke-width="1.6" stroke-linejoin="round" fill-rule="evenodd"/>'
                 )
-            elif shape == "circle":
-                cx, cy = s["center_xy"]
-                r_px = s["radius"] * scale
-                lx, ly = to_plan(cx, cy)
-                svg.append(
-                    f'<circle cx="{lx:.1f}" cy="{ly:.1f}" r="{r_px:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="1.8"/>'
-                )
-            elif shape == "octagon":
-                cx, cy = s["center_xy"]
-                pts = octagon_points(cx, cy, s["radius"], to_plan)
-                svg.append(
-                    f'<polygon points="{pts}" fill="{fill}" stroke="{stroke}" stroke-width="1.8"/>'
-                )
-                lx, ly = to_plan(cx, cy)
-            elif shape == "polyline":
-                pts = [to_plan(px, py) for px, py in s["points_xy"]]
-                pstr = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
-                svg.append(
-                    f'<polyline points="{pstr}" fill="none" stroke="{stroke}" stroke-width="{max(4.0, s["thickness_m"]*scale):.1f}" stroke-linecap="round" stroke-linejoin="round"/>'
-                )
-                lx, ly = to_plan(s["center_xy"][0], s["center_xy"][1])
+                if sid == "STR_SunkenLawn" and geom is not None and "STR_SunkenLawn_Border" in geom.get("auxiliary", {}):
+                    bd_str = loops_to_path_d(geom["auxiliary"]["STR_SunkenLawn_Border"]["plan_xy"], to_plan)
+                    if bd_str:
+                        svg.append(
+                            f'<path d="{bd_str}" fill="#86efac" fill-opacity="0.75" stroke="{stroke}" stroke-width="1.3" fill-rule="evenodd"/>'
+                        )
+                # Anchor label to canonical spec center for readability (or Blender center for shifted enclosures)
+                if sid in ("STR_FormalGardens", "STR_NWConnectingWing", "STR_WisteriaGateway", "STR_RetainingArcade", "STR_UpperCragSwitchbackWall"):
+                    lx, ly = to_plan(g_entry["center_xyz"][0], g_entry["center_xyz"][1])
+                else:
+                    lx, ly = to_plan(s["center_xy"][0], s["center_xy"][1])
+            else:
+                shape = s["shape"]
+                if shape == "rect":
+                    cx, cy = s["center_xy"]
+                    sx, sy = s["size_xy"]
+                    p0 = to_plan(cx - sx / 2, cy + sy / 2)
+                    p1 = to_plan(cx + sx / 2, cy - sy / 2)
+                    lx, ly = to_plan(cx, cy)
+                    yaw = -s.get("plan_yaw_deg", 0)
+                    rotation = f' transform="rotate({yaw:g} {lx:.1f} {ly:.1f})"' if yaw else ""
+                    svg.append(
+                        f'<rect x="{p0[0]:.1f}" y="{p0[1]:.1f}" width="{p1[0]-p0[0]:.1f}" height="{p1[1]-p0[1]:.1f}" '
+                        f'fill="{fill}" stroke="{stroke}" stroke-width="1.8"{rotation}/>'
+                    )
+                elif shape == "circle":
+                    cx, cy = s["center_xy"]
+                    r_px = s["radius"] * scale
+                    lx, ly = to_plan(cx, cy)
+                    svg.append(
+                        f'<circle cx="{lx:.1f}" cy="{ly:.1f}" r="{r_px:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="1.8"/>'
+                    )
+                elif shape == "octagon":
+                    cx, cy = s["center_xy"]
+                    pts = octagon_points(cx, cy, s["radius"], to_plan)
+                    svg.append(
+                        f'<polygon points="{pts}" fill="{fill}" stroke="{stroke}" stroke-width="1.8"/>'
+                    )
+                    lx, ly = to_plan(cx, cy)
+                elif shape == "polyline":
+                    pts = [to_plan(px, py) for px, py in s["points_xy"]]
+                    pstr = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+                    svg.append(
+                        f'<polyline points="{pstr}" fill="none" stroke="{stroke}" stroke-width="{max(4.0, s["thickness_m"]*scale):.1f}" stroke-linecap="round" stroke-linejoin="round"/>'
+                    )
+                    lx, ly = to_plan(s["center_xy"][0], s["center_xy"][1])
 
             dx, dy = LABEL_OFFSETS.get(sid, (0, 0))
             deferred_labels.append((sid, lx + dx, ly + dy))
@@ -267,11 +330,11 @@ def render_svg(output=OUT_SVG):
     wp_pts = [to_plan(w["xyz"][0], w["xyz"][1]) for w in data["playable_walkthrough_path"]]
     pstr = " ".join(f"{x:.1f},{y:.1f}" for x, y in wp_pts)
     svg.append(
-        f'<polyline points="{pstr}" fill="none" stroke="#059669" stroke-width="3.0" stroke-dasharray="7,4" marker-end="url(#arrow-path)"/>'
+        f'<polyline points="{pstr}" fill="none" stroke="#059669" stroke-width="2.6" stroke-dasharray="7,4" marker-end="url(#arrow-path)"/>'
     )
-    wp_tag_offsets = {0: (-46, -14), 2: (10, -10), 6: (10, -14), 9: (10, -12), 14: (-44, -10)}
+    wp_tag_offsets = {0: (-46, -14), 2: (10, -10), 6: (10, -14), 9: (10, -12), 14: (-38, 16)}
     for idx, (w, (px, py)) in enumerate(zip(data["playable_walkthrough_path"], wp_pts)):
-        svg.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="3.8" fill="#059669" stroke="#ffffff" stroke-width="1.4"/>')
+        svg.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="3.6" fill="#059669" stroke="#ffffff" stroke-width="1.3"/>')
         if idx in wp_tag_offsets:
             tdx, tdy = wp_tag_offsets[idx]
             svg.append(
@@ -282,10 +345,10 @@ def render_svg(output=OUT_SVG):
     for sock in data["interior_sockets"]:
         sx, sy, _ = sock["position_xyz"]
         px, py = to_plan(sx, sy)
-        r = 5.5
+        r = 5.2
         svg.append(
             f'<polygon points="{px:.1f},{py-r:.1f} {px+r:.1f},{py:.1f} {px:.1f},{py+r:.1f} {px-r:.1f},{py:.1f}" '
-            f'fill="#06b6d4" stroke="#0e7490" stroke-width="1.4"/>'
+            f'fill="#06b6d4" stroke="#0e7490" stroke-width="1.3"/>'
         )
 
     # Locked Reference Cameras + FOV Cones (2 daylight cameras ONLY)
@@ -302,7 +365,7 @@ def render_svg(output=OUT_SVG):
         cpx, cpy = to_plan(cx, cy)
         tpx, tpy = to_plan(tx, ty)
         ang = math.atan2(tpy - cpy, tpx - cpx)
-        cone_len = 145.0
+        cone_len = 135.0
         half_fov = math.atan(cam["sensor_width_mm"] / (2 * cam["lens_mm"]))
         x1 = cpx + cone_len * math.cos(ang - half_fov)
         y1 = cpy + cone_len * math.sin(ang - half_fov)
@@ -310,15 +373,15 @@ def render_svg(output=OUT_SVG):
         y2 = cpy + cone_len * math.sin(ang + half_fov)
         svg.append(
             f'<polygon points="{cpx:.1f},{cpy:.1f} {x1:.1f},{y1:.1f} {x2:.1f},{y2:.1f}" '
-            f'fill="{ccol}" fill-opacity="0.14" stroke="{ccol}" stroke-width="1.4" stroke-dasharray="4,3"/>'
+            f'fill="{ccol}" fill-opacity="0.13" stroke="{ccol}" stroke-width="1.4" stroke-dasharray="4,3"/>'
         )
-        svg.append(f'<circle cx="{cpx:.1f}" cy="{cpy:.1f}" r="6.8" fill="{ccol}" stroke="#ffffff" stroke-width="2"/>')
+        svg.append(f'<circle cx="{cpx:.1f}" cy="{cpy:.1f}" r="6.5" fill="{ccol}" stroke="#ffffff" stroke-width="2"/>')
         ldx, ldy = cam_lbl_offsets[cid]
         svg.append(
             f'<text x="{cpx + ldx:.1f}" y="{cpy + ldy:.1f}" class="cam-lbl" style="fill:{ccol}">{cid} (Z={cz:g}m, {cam["lens_mm"]:g}mm)</text>'
         )
 
-    # Compass Rose & Scale Bar (bottom-right clear space inside Plan, clear of X-axis ticks)
+    # Compass Rose & Scale Bar (bottom-right clear space inside Plan)
     crx, cry = plan_x0 + plan_w - 64, plan_y0 + plan_h - 156
     svg.append(f'<circle cx="{crx}" cy="{cry}" r="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>')
     svg.append(f'<polygon points="{crx},{cry-20} {crx+7},{cry} {crx},{cry-5} {crx-7},{cry}" fill="#0f172a"/>')
@@ -333,15 +396,30 @@ def render_svg(output=OUT_SVG):
     svg.append(f'<text x="{sbx + sb_len:.1f}" y="{sby - 5:.1f}" class="grid-lbl" text-anchor="end">50m</text>')
     svg.append(f'<text x="{sbx + sb_len/2:.1f}" y="{sby + 22:.1f}" class="grid-lbl" text-anchor="middle">Scale (5,000 UE cm)</text>')
 
-    # ================= PANEL 2: LEGEND, RECONCILIATION & UNREAL CONTRACT =================
+    # ================= PANEL 2: LEGEND, STALE NOTICE & UNREAL CONTRACT =================
     svg.append(
         f'<rect x="{leg_x0}" y="{leg_y0}" width="{leg_w}" height="{leg_h}" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>'
     )
+
+    # Prominent Non-Authoritative / Stale Reference Warning Box
+    y_cur = leg_y0 + 18
+    svg.append(f'<rect x="{leg_x0 + 20}" y="{y_cur}" width="{leg_w - 40}" height="106" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.6"/>')
+    svg.append(f'<text x="{leg_x0 + 36}" y="{y_cur + 24}" class="warn-txt">NON-AUTHORITATIVE SCHEMATIC — DO NOT RELY ON THIS PLAN ALONE</text>')
+    warn_lines = [
+        "Synced snapshot of build/castle_greybox.blend, but Phase 1 geometry",
+        "iterates directly in src/greybox/ and this 2D diagram can go stale.",
+        "Authoritative source of truth: build/castle_greybox.blend",
+        "(see renders/phase1/ortho_top.png &amp; renders/phase1/ortho_south.png).",
+    ]
+    for i, wl in enumerate(warn_lines):
+        svg.append(f'<text x="{leg_x0 + 36}" y="{y_cur + 44 + i * 16.5}" class="mono" style="fill:#7f1d1d">{wl}</text>')
+
+    y_cur += 132
     svg.append(
-        f'<text x="{leg_x0 + 22}" y="{leg_y0 + 32}" class="panel-title">ZONE OWNERSHIP &amp; 3-MILESTONE BUILD ORDER</text>'
+        f'<text x="{leg_x0 + 22}" y="{y_cur}" class="panel-title">ZONE OWNERSHIP &amp; 3-MILESTONE BUILD ORDER</text>'
     )
 
-    y_cur = leg_y0 + 66
+    y_cur += 32
     for z in data["zones"]:
         zid = z["id"]
         stroke, fill, tag = ZONE_COLORS[zid]
@@ -352,30 +430,33 @@ def render_svg(output=OUT_SVG):
         svg.append(
             f'<text x="{leg_x0 + 50}" y="{y_cur + 35}" class="grid-lbl">{tag}  |  Base Z={z["plateau_z_m"]:g}m  |  LOD0 ≤ {z["budgets"]["lod0_max_tris"]:,} tris</text>'
         )
-        y_cur += 68
+        y_cur += 64
 
     # Map Symbols
-    y_cur += 12
+    y_cur += 8
     svg.append(f'<line x1="{leg_x0 + 20}" y1="{y_cur - 10}" x2="{leg_x0 + leg_w - 20}" y2="{y_cur - 10}" stroke="#e2e8f0" stroke-width="1.2"/>')
     svg.append(f'<text x="{leg_x0 + 22}" y="{y_cur + 12}" class="panel-title">MAP SYMBOLS &amp; DUAL-CAMERA LOCK</text>')
-    y_cur += 36
+    y_cur += 34
     svg.append(f'<line x1="{leg_x0 + 24}" y1="{y_cur}" x2="{leg_x0 + 64}" y2="{y_cur}" stroke="#059669" stroke-width="3.0" stroke-dasharray="6,4"/>')
     svg.append(f'<text x="{leg_x0 + 74}" y="{y_cur + 4}" class="legend-txt">1:1 Walkable Path (Lawn 0m → Gate 24m → Great Hall 64m, 15 waypoints)</text>')
-    y_cur += 28
+    y_cur += 25
+    svg.append(f'<rect x="{leg_x0 + 28}" y="{y_cur - 6}" width="32" height="10" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>')
+    svg.append(f'<text x="{leg_x0 + 74}" y="{y_cur + 4}" class="legend-txt">Built Blender Ascent Walkways &amp; Campus Plateau Slabs</text>')
+    y_cur += 25
     px, py = leg_x0 + 44, y_cur
     svg.append(f'<polygon points="{px},{py-6} {px+6},{py} {px},{py+6} {px-6},{py}" fill="#06b6d4" stroke="#0e7490" stroke-width="1.4"/>')
     svg.append(f'<text x="{leg_x0 + 74}" y="{y_cur + 4}" class="legend-txt">Reserved Watertight Interior Sockets ({len(data["interior_sockets"])} portals)</text>')
-    y_cur += 28
+    y_cur += 25
     svg.append(f'<circle cx="{leg_x0 + 44}" cy="{y_cur}" r="6" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>')
     svg.append(f'<text x="{leg_x0 + 74}" y="{y_cur + 4}" class="legend-txt">Locked Reference QA Cameras (CAM_REF_ABOVE &amp; CAM_REF_BELOW)</text>')
 
     # Dual-Camera Photogrammetry Verification Box
-    y_cur += 32
-    svg.append(f'<rect x="{leg_x0 + 22}" y="{y_cur}" width="{leg_w - 44}" height="312" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>')
+    y_cur += 26
+    svg.append(f'<rect x="{leg_x0 + 22}" y="{y_cur}" width="{leg_w - 44}" height="248" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>')
     svg.append(f'<text x="{leg_x0 + 38}" y="{y_cur + 24}" class="legend-hd">PHASE 1 REFERENCE CAMERAS</text>')
     rec_lines = []
     for cam in data["reference_cameras"]:
-        w,h = cam["resolution_px"]
+        w, h = cam["resolution_px"]
         location = ", ".join(f"{v:.2f}" for v in cam["location_xyz"])
         target = ", ".join(f"{v:.2f}" for v in cam["target_xyz"])
         rec_lines.extend([
@@ -390,10 +471,10 @@ def render_svg(output=OUT_SVG):
         "For measured residuals and held-out features see docs/phase1_gate2.md.",
     ])
     for i, rl in enumerate(rec_lines):
-        svg.append(f'<text x="{leg_x0 + 38}" y="{y_cur + 48 + i * 16.5}" class="mono">{escape(rl)}</text>')
+        svg.append(f'<text x="{leg_x0 + 38}" y="{y_cur + 46 + i * 16.5}" class="mono">{escape(rl)}</text>')
 
     # Unreal Engine Contract Box
-    y_cur += 332
+    y_cur += 266
     svg.append(f'<rect x="{leg_x0 + 22}" y="{y_cur}" width="{leg_w - 44}" height="296" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>')
     svg.append(f'<text x="{leg_x0 + 38}" y="{y_cur + 26}" class="legend-hd">UNREAL ENGINE 5 &amp; BLENDER 5.2.1 CONTRACT</text>')
     ue_lines = [
@@ -420,7 +501,7 @@ def render_svg(output=OUT_SVG):
         f'<rect x="{elev_x0}" y="{elev_y0}" width="{elev_w}" height="{elev_h}" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>'
     )
     svg.append(
-        f'<text x="{elev_x0 + 22}" y="{elev_y0 + 32}" class="panel-title">SOUTH SKYLINE ELEVATION PROFILE — LOOKING NORTH (+Y), WEST (-X) TO EAST (+X), Z = 0m TO 145m</text>'
+        f'<text x="{elev_x0 + 22}" y="{elev_y0 + 32}" class="panel-title">SOUTH SKYLINE ELEVATION — BLENDER SILHOUETTES LOOKING NORTH (+Y), WEST (-X) TO EAST (+X), Z = 0m TO 145m</text>'
     )
 
     # Z grid lines
@@ -444,12 +525,16 @@ def render_svg(output=OUT_SVG):
         svg.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#94a3b8" stroke-dasharray="4,4" stroke-width="0.9"/>')
         svg.append(f'<text x="{x2 + 6:.1f}" y="{y1 + 4:.1f}" class="grid-lbl">{dlbl}</text>')
 
-    # Rocky hillside terrain profile
-    hill_pts = [
-        (-86, 0), (-78, 60.6), (-62, 64), (128, 64), (134, 24), (134, 0), (-86, 0)
-    ]
+    # Rocky hillside terrain profile (from Blender terrain mesh when available)
+    if geom is not None and geom.get("terrain_south_profile_xz"):
+        prof = geom["terrain_south_profile_xz"]
+        hill_pts = [(prof[0][0], 0.0), *[(p[0], p[1]) for p in prof], (prof[-1][0], 0.0)]
+    else:
+        hill_pts = [
+            (-86, 0), (-78, 60.6), (-62, 64), (128, 64), (134, 24), (134, 0), (-86, 0)
+        ]
     hstr = " ".join(f"{to_elev(x, z)[0]:.1f},{to_elev(x, z)[1]:.1f}" for x, z in hill_pts)
-    svg.append(f'<polygon points="{hstr}" fill="#e2e8f0" fill-opacity="0.72" stroke="#94a3b8" stroke-width="1.4"/>')
+    svg.append(f'<polygon points="{hstr}" fill="#e2e8f0" fill-opacity="0.72" stroke="#94a3b8" stroke-width="1.3"/>')
 
     # Structures back-to-front (largest +Y first)
     elev_items = []
@@ -457,30 +542,34 @@ def render_svg(output=OUT_SVG):
         zid = z["id"]
         stroke, fill, _ = ZONE_COLORS[zid]
         for s in z["structures"]:
-            cx, cy = s["center_xy"]
-            if s["shape"] in ("rect", "polyline"):
-                hw = s["size_xy"][0] / 2.0
-            else:
-                hw = s["radius"]
-            elev_items.append((cy, zid, stroke, fill, s, cx, hw))
+            sid = s["id"]
+            g_entry = geom["structures"].get(sid) if geom is not None else None
+            cy = g_entry["center_xyz"][1] if g_entry is not None else s["center_xy"][1]
+            elev_items.append((cy, zid, stroke, fill, s, g_entry))
 
     elev_items.sort(key=lambda it: -it[0])
-    for cy, zid, stroke, fill, s, cx, hw in elev_items:
-        base_z = s["base_z"]
-        eave_z = s["eave_z"]
-        peak_z = s["peak_z"]
-        xL, yB = to_elev(cx - hw, base_z)
-        xR, yE = to_elev(cx + hw, eave_z)
-        xC, yP = to_elev(cx, peak_z)
-        svg.append(
-            f'<rect x="{xL:.1f}" y="{yE:.1f}" width="{xR-xL:.1f}" height="{yB-yE:.1f}" '
-            f'fill="{fill}" fill-opacity="0.88" stroke="{stroke}" stroke-width="1.5"/>'
-        )
-        if peak_z > eave_z + 1.5:
+    for cy, zid, stroke, fill, s, g_entry in elev_items:
+        if g_entry is not None and g_entry.get("elev_xz"):
+            d_str = loops_to_path_d(g_entry["elev_xz"], to_elev)
             svg.append(
-                f'<polygon points="{xL:.1f},{yE:.1f} {xC:.1f},{yP:.1f} {xR:.1f},{yE:.1f}" '
-                f'fill="{stroke}" fill-opacity="0.22" stroke="{stroke}" stroke-width="1.4"/>'
+                f'<path d="{d_str}" fill="{fill}" fill-opacity="0.88" stroke="{stroke}" stroke-width="1.4" stroke-linejoin="round" fill-rule="evenodd"/>'
             )
+        else:
+            cx = s["center_xy"][0]
+            hw = s["size_xy"][0] / 2.0 if s["shape"] in ("rect", "polyline") else s["radius"]
+            base_z, eave_z, peak_z = s["base_z"], s["eave_z"], s["peak_z"]
+            xL, yB = to_elev(cx - hw, base_z)
+            xR, yE = to_elev(cx + hw, eave_z)
+            xC, yP = to_elev(cx, peak_z)
+            svg.append(
+                f'<rect x="{xL:.1f}" y="{yE:.1f}" width="{xR-xL:.1f}" height="{yB-yE:.1f}" '
+                f'fill="{fill}" fill-opacity="0.88" stroke="{stroke}" stroke-width="1.5"/>'
+            )
+            if peak_z > eave_z + 1.5:
+                svg.append(
+                    f'<polygon points="{xL:.1f},{yE:.1f} {xC:.1f},{yP:.1f} {xR:.1f},{yE:.1f}" '
+                    f'fill="{stroke}" fill-opacity="0.22" stroke="{stroke}" stroke-width="1.4"/>'
+                )
 
     # Clean non-overlapping elevation callouts
     elevation_ids = (
@@ -489,16 +578,21 @@ def render_svg(output=OUT_SVG):
         "EastGothicWing", "EastSpireTower", "SunkenLawn", "CragWatchPavilion",
         "HillsideDrumBastionEast",
     )
+    elev_x_offsets = {
+        "RoundGrandTower": -4.0,
+        "HillsideDrumBastionEast": 4.0,
+    }
     for name in elevation_ids:
         sid = "STR_" + name
         structure = structures[sid]
-        wx = structure["center_xy"][0]
-        peak = structure["peak_z"]
-        wz = peak + 4
+        g_entry = geom["structures"].get(sid) if geom is not None else None
+        wx = structure["center_xy"][0] + elev_x_offsets.get(name, 0.0)
+        peak = g_entry["bbox_xyz"][5] if g_entry is not None else structure["peak_z"]
+        wz = peak + 4.0
         txt = f'{SHORT_LABELS[sid].replace(chr(10), " ")}\n{peak:g} m'
         if name == "SunkenLawn":
-            sx, sy = structure["size_xy"]
-            txt = f"Sunken Lawn {sx:g} × {sy:g} m"
+            txt = "Sunken Lawn 48 × 39 m (Z=0m)"
+            wz = 6.0
         px, py = to_elev(wx, wz)
         lines = txt.split("\n")
         for i, ln in enumerate(lines):

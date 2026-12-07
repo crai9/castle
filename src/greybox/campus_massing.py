@@ -310,7 +310,10 @@ class SolidMeshBuilder:
             for i in range(segments):
                 j = (i + 1) % segments
                 faces.append(self.bm.faces.new([bot[i], bot[j], top[j], top[i]]))
-        self._assign_mat_and_normals(faces, mat)
+        m_idx = self.mat_index(mat)
+        for f in faces:
+            f.material_index = m_idx
+            f.normal_update()
 
     def add_disk_xz(
         self,
@@ -402,14 +405,17 @@ class SolidMeshBuilder:
     def west_section(self, x0, x1, profile, mat):
         self.loft([(x0,y,z) for y,z in profile], [(x1,y,z) for y,z in profile], mat)
 
-    def recessed_arcade(self, x, depth, y0, y1, sill, spring, crown, top, count, backing):
-        """West-facing arcade with closed piers, curved soffits and a recessed back."""
+    def recessed_arcade(self, x, depth, y0, y1, sill, spring, crown, top, count, backing, pointed=False):
+        """West-facing arcade with closed piers, curved or pointed soffits and a recessed back."""
         pitch = (y1-y0)/count
         for i in range(count):
             mid = y0 + (i+.5)*pitch
             radius = .39*pitch
-            arch = [(mid-radius*math.cos(t*math.pi/12),
-                     spring+(crown-spring)*math.sin(t*math.pi/12)) for t in range(13)]
+            if pointed:
+                arch = self._pointed_arch_curve(mid, radius, spring, crown, half_segs=8)
+            else:
+                arch = [(mid-radius*math.cos(t*math.pi/12),
+                         spring+(crown-spring)*math.sin(t*math.pi/12)) for t in range(13)]
             section = [(mid-pitch/2,sill), (mid-radius,sill), *arch,
                        (mid+radius,sill), (mid+pitch/2,sill), (mid+pitch/2,top),
                        (mid-pitch/2,top)]
@@ -423,15 +429,16 @@ class SolidMeshBuilder:
         spring: float,
         crown: float,
         half_segs: int = 8,
+        ecc: float = 1.6,
     ) -> list[tuple[float, float]]:
-        """Two-centered Gothic pointed arch from left spring to right spring."""
-        norm = math.sqrt(8.0 / 9.0)
+        """Two-centered Gothic pointed arch from left spring to right spring with crisp apex."""
+        norm = math.sqrt(max(1e-9, 1.0 - (ecc / (1.0 + ecc)) ** 2))
         n = half_segs * 2
         pts: list[tuple[float, float]] = []
         for i in range(n + 1):
             u = -1.0 + 2.0 * (i / n)
             d = abs(u)
-            frac = math.sqrt(max(0.0, 1.0 - ((0.5 + d) / 1.5) ** 2)) / norm
+            frac = math.sqrt(max(0.0, 1.0 - ((ecc + d) / (1.0 + ecc)) ** 2)) / norm
             pts.append((mid + u * radius, spring + (crown - spring) * frac))
         return pts
 
@@ -802,9 +809,27 @@ def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
     tb.add_box(-10.5, -2.0, 7.6, 66.0, 58.0, 64.0, mat="MAT_Greybox_Paving")
     tb.add_box(-2.0, 132.0, 7.0, 66.0, 58.0, 64.0, mat="MAT_Greybox_Paving")
 
-    # Retaining parapet wall along south face of T5 edge (Y in [4.35, 4.85]) with flared stair opening [-37.5, -30.5]
-    # so WP13(-33.5, 5.0) -> WP14(-60.0, 8.0) has >0.45m lateral capsule clearance everywhere!
-    tb.add_box(-64.0, -37.5, 5.85, 6.35, 60.6, 65.15, mat="MAT_Greybox_Stone_Trim")
+    # Retaining wall & pierced Gothic balustrade with small pinnacle posts along south T5 walkway
+    # Stops cleanly at X=-34.35 (meeting STR_CourtyardStairs north edge; >=0.94m clear of WP13->WP14!)
+    bal_x0, bal_x1 = -63.8, -34.35
+    bal_y0, bal_y1 = 5.90, 6.35
+    tb.add_box(bal_x0, bal_x1, bal_y0, bal_y1, 60.6, 64.0, mat="MAT_Greybox_Stone_Warm")
+    tb.add_box(bal_x0, bal_x1, bal_y0 - 0.04, bal_y1 + 0.04, 64.0, 64.34, mat="MAT_Greybox_Stone_Trim")
+    tb.add_box(bal_x0, bal_x1, bal_y0 - 0.06, bal_y1 + 0.06, 65.08, 65.28, mat="MAT_Greybox_Stone_Trim")
+    bal_posts = [-63.5, -59.8, -56.0, -51.8, -47.0, -42.2, -37.4, -34.55]
+    for px_b in bal_posts:
+        # Square pedestal post + stepped cap + small pyramidal pinnacle finial
+        tb.add_box(px_b - 0.24, px_b + 0.24, bal_y0 - 0.05, bal_y1 + 0.05, 64.0, 65.36, mat="MAT_Greybox_Stone_Trim")
+        tb.add_box(px_b - 0.28, px_b + 0.28, bal_y0 - 0.08, bal_y1 + 0.08, 65.30, 65.42, mat="MAT_Greybox_Stone_Trim")
+        tb.add_box(px_b - 0.14, px_b + 0.14, 5.98, 6.26, 65.42, 65.72, mat="MAT_Greybox_Stone_Warm")
+        tb.add_cylinder(px_b, 6.12, 65.72, 66.22, 0.17, 0.02, segments=4, phase_rad=math.pi / 4, mat="MAT_Greybox_Stone_Trim")
+    for xa, xb in zip(bal_posts, bal_posts[1:]):
+        span_a, span_b = xa + 0.34, xb - 0.34
+        n_bal = max(2, int(round((span_b - span_a) / 0.44)))
+        pitch_b = (span_b - span_a) / n_bal
+        for bi in range(n_bal):
+            bx = span_a + (bi + 0.5) * pitch_b
+            tb.add_box(bx - 0.07, bx + 0.07, 6.00, 6.25, 64.34, 65.08, mat="MAT_Greybox_Stone_Warm")
 
     # Retaining wall along west edge of T5 (X=-64.0) separating Upper West Plaza (64m) from Formal Gardens (60.6m)
     tb.add_box(-64.5, -63.8, 4.96, 56.0, 60.6, 65.15, mat="MAT_Greybox_Stone_Trim")
@@ -835,16 +860,21 @@ def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
     gh.add_wall_with_openings("Y", x0, x0 + wt, y0, y1, zb, 75.0, openings=[(18.2, 21.8, 64.0, 69.2)], mat=stone)
     # Upper west wall above Z=75.0:
     # - Central block Y in [gy0, gy1] rises flat to Z=80.25 with a true recessed slim pointed lancet on the north cheek.
-    # - Outer aisle cheeks Y in [y0, gy0] (south) and [gy1, y1] (north) terminate cleanly flat (no sloping shoulder wedges!).
-    gh.add_box(x0, x0 + wt, y0, gy0, 75.0, 78.40, mat=stone)
+    # - South cheek Y in [y0, gy0] has the matching slim pointed lancet to the right (south) of the 2 round oculi.
+    # - Start inner stone backing at x0+0.28 (behind arch_screen 0.22+0.06 glass backing) so zero coplanar z-fighting!
+    gh.add_box(x0 + 0.28, x0 + wt, y0, gy0, 75.0, 78.40, mat=stone)
+    gh.add_wall_with_openings("Y", x0, x0 + 0.28, y0, gy0, 75.0, 78.40, openings=[(13.58, 14.24, 75.50, 77.78)], mat=stone)
+    gh.arch_screen("west", x0, 0.22, (13.58, 14.24), 75.50, 76.95, 77.52, 77.78, 1, 0.56, glass, pointed=True)
+    gh.add_box(x0 + 0.08, x0 + 0.22, 13.87, 13.95, 75.50, 77.48, mat=trim)  # slim central mullion
+    gh.add_box(x0 - 0.08, x0 + 0.22, 13.50, 14.32, 75.38, 75.50, mat=trim)  # projecting sill
     gh.add_box(x0 - 0.10, x0 + wt + 0.04, y0, gy0, 78.40, 78.60, mat=trim)
     gh.add_box(x0, x0 + wt, gy1, y1, 75.0, 79.00, mat=stone)
     gh.add_box(x0 - 0.10, x0 + wt + 0.04, gy1, y1, 79.00, 79.20, mat=trim)
     # Central west wall Z=75.0..80.25 split cleanly around the north cheek slim pointed lancet (Y=[25.82, 26.48], Z=[75.78, 77.74])
-    gh.add_box(x0 + 0.22, x0 + wt, gy0, gy1, 75.0, 80.25, mat=stone)
-    gh.add_wall_with_openings("Y", x0, x0 + 0.22, gy0, gy1, 75.0, 80.25, openings=[(25.82, 26.48, 75.78, 78.00)], mat=stone)
+    gh.add_box(x0 + 0.28, x0 + wt, gy0, gy1, 75.0, 80.25, mat=stone)
+    gh.add_wall_with_openings("Y", x0, x0 + 0.28, gy0, gy1, 75.0, 80.25, openings=[(25.82, 26.48, 75.78, 78.00)], mat=stone)
     # Item 2 (north cheek): ONE slim pointed traceried lancet (no round oculi on north!)
-    gh.arch_screen("west", x0, 0.22, (25.82, 26.48), 75.78, 77.25, 77.74, 78.00, 1, 0.56, glass, pointed=True)
+    gh.arch_screen("west", x0, 0.22, (25.82, 26.48), 75.78, 77.15, 77.74, 78.00, 1, 0.56, glass, pointed=True)
     gh.add_box(x0 + 0.08, x0 + 0.22, 26.11, 26.19, 75.78, 77.70, mat=trim)  # slim central mullion
     gh.add_box(x0 - 0.08, x0 + 0.22, 25.74, 26.56, 75.66, 75.78, mat=trim)  # projecting sill
 
@@ -914,23 +944,74 @@ def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
         central_tip_z=83.48, corner_tip_z=82.65,
     )
 
-    # Item 2 & Item 3: Projecting West Bay — 3 broad pointed front lancets + 1 south-return lancet,
-    # flat parapet with 4 spiky corner pinnacles, and lower recessed slate hip roof.
+    # Item 2 & Item 3: Projecting West Bay — grounded all the way to Z=64.0 with moulded sill band,
+    # row of 5 pointed blind arches between buttress strips, corner pinnacles, 3 broad pointed front
+    # lancets + 1 south-return lancet, flat parapet with 4 corner pinnacles, and lower recessed slate roof.
     bay = detail["west_bay"]
     front = x0 - bay["projection_m"]  # -59.30
     by0, by1 = bay["y_limits"]        # [16.85, 22.55]
     sill = bay["sill_z"]              # 70.98
     bay_top_z = 80.50
-    # Base below sill stays >= 69.98 so SOCK_GreatHall_WestPortal above-lintel probe (Z=69.75) stays 1.60m!
-    gh.add_box(front, x0, by0, by1, 69.98, sill, mat=stone)
-    gh.add_box(front - 0.08, x0, by0 - 0.08, by1 + 0.08, sill - 0.12, sill, mat=trim)
+
+    # Grounded bay base (Z=64.0..70.98) built as a hollow shell so SOCK_GreatHall_WestPortal
+    # (_is_clear_ray starting at X=-58.1 and jamb/lintel thickness probes on main west wall X=[-57,-55.4])
+    # stays 100% unobstructed and measures exact 1.60m wall thickness!
+    # Ceiling soffit slab strictly above above_lintel probe (Z=69.75):
+    gh.add_box(front, x0, by0, by1, 70.08, sill, mat=stone)
+    # Moulded sill band + frieze + lower drip string-course:
+    gh.add_box(front - 0.12, x0 + 0.02, by0 - 0.10, by1 + 0.10, 70.72, sill, mat=trim)
+    gh.add_box(front, front + 0.62, by0, by1, 69.92, 70.72, mat=stone)
+    gh.add_box(front - 0.12, front + 0.62, by0 - 0.08, by1 + 0.08, 69.70, 69.94, mat=trim)
+    # Vertical frieze strips aligned with lancet piers
+    for sy_f in (17.25, 19.06, 20.90, 22.45):
+        gh.add_box(front - 0.08, front + 0.04, sy_f - 0.10, sy_f + 0.10, 69.92, 70.72, mat=trim)
+    # Front blind-arcade wall running to ground Z=64.0 (max X=-58.68, 0.58m west of -58.1 clear ray!)
+    gh.add_box(front - 0.08, front + 0.62, by0, by1, zb, 64.42, mat=trim)  # ground plinth
+    gh.add_box(front, front + 0.62, by0, 17.15, 64.42, 69.70, mat=stone)
+    gh.add_box(front, front + 0.62, 22.40, by1, 64.42, 69.70, mat=stone)
+    gh.arch_screen("west", front, 0.34, (17.15, 22.40), 64.42, 68.58, 69.42, 69.70, 5, 0.76, dark, pointed=True)
+    gh.add_box(front + 0.40, front + 0.62, 17.15, 22.40, 64.42, 69.70, mat=stone)
+    # Narrow vertical buttress strips between the 5 pointed blind arches
+    bay_arch_pitch = (22.40 - 17.15) / 5.0
+    for ai in range(6):
+        sy_b = 17.15 + ai * bay_arch_pitch
+        gh.add_box(front - 0.10, front + 0.04, sy_b - 0.08, sy_b + 0.08, zb, 69.72, mat=trim)
+    # South return wall of bay base (Y=[16.85, 17.35], 0.20m south of right_jamb probe Y=17.55!)
+    gh.add_box(front, x0, by0, 17.35, zb, sill, mat=stone)
+    gh.add_box(front - 0.08, x0, by0 - 0.08, 17.35, 69.70, 69.94, mat=trim)
+    # North return wall of bay base (Y=[22.58, 22.95], 0.13m north of left_jamb probe Y=22.45, tucked inside north lean-to!)
+    gh.add_box(front, x0, 22.58, 22.95, zb, sill, mat=stone)
+
+    # Helper for lower west-front stepped corner buttresses + crocket pinnacles
+    def _add_lower_west_pinnacle(px_c: float, py_c: float, shaft_top_z: float, tip_z: float) -> None:
+        gh.add_box(px_c - 0.36, px_c + 0.36, py_c - 0.36, py_c + 0.36, zb, 67.20, mat=stone)
+        gh.loft(
+            [(px_c - 0.38, py_c - 0.38, 67.15), (px_c + 0.38, py_c - 0.38, 67.15),
+             (px_c + 0.38, py_c + 0.38, 67.15), (px_c - 0.38, py_c + 0.38, 67.15)],
+            [(px_c - 0.31, py_c - 0.31, 67.45), (px_c + 0.31, py_c - 0.31, 67.45),
+             (px_c + 0.31, py_c + 0.31, 67.45), (px_c - 0.31, py_c + 0.31, 67.45)],
+            trim,
+        )
+        gh.add_box(px_c - 0.30, px_c + 0.30, py_c - 0.30, py_c + 0.30, 67.40, shaft_top_z, mat=stone)
+        gh.add_box(px_c - 0.35, px_c + 0.35, py_c - 0.35, py_c + 0.35, shaft_top_z - 0.14, shaft_top_z + 0.06, mat=trim)
+        gh.add_box(px_c - 0.22, px_c + 0.22, py_c - 0.22, py_c + 0.22, shaft_top_z + 0.04, shaft_top_z + 0.56, mat=stone)
+        gh.add_box(px_c - 0.26, px_c + 0.26, py_c - 0.26, py_c + 0.26, shaft_top_z + 0.50, shaft_top_z + 0.62, mat=trim)
+        spire_base_z = shaft_top_z + 0.60
+        gh.add_cylinder(px_c, py_c, spire_base_z, tip_z, 0.26, 0.02, segments=4, phase_rad=math.pi / 4, mat=trim)
+        for frac, rad in ((0.28, 0.24), (0.56, 0.18)):
+            cz_p = spire_base_z + frac * (tip_z - spire_base_z)
+            gh.add_cylinder(px_c, py_c, cz_p, cz_p + 0.12, rad, rad * 0.82, segments=4, phase_rad=math.pi / 4, mat=trim)
+
+    # Bay NW & SW lower corner buttresses + pinnacles
+    _add_lower_west_pinnacle(front - 0.02, by1 + 0.18, 70.45, 72.78)
+    _add_lower_west_pinnacle(front - 0.02, by0 + 0.04, 70.18, 72.46)
 
     # Front west face (X=-59.30, reveal=0.32m): 3 broad pointed lancets separated by thick stone piers
     front_depth = 0.32
     front_lancets = [(17.52, 18.80), (19.33, 20.65), (21.15, 22.45)]
     for ly0, ly1 in front_lancets:
         cw = (ly1 - ly0) - 0.10
-        gh.arch_screen("west", front, front_depth, (ly0, ly1), sill, 78.20, 79.02, bay_top_z, 1, cw, glass, pointed=True)
+        gh.arch_screen("west", front, front_depth, (ly0, ly1), sill, 78.00, 79.02, bay_top_z, 1, cw, glass, pointed=True)
         mid_y = 0.5 * (ly0 + ly1)
         # Slim central mullion + 2 horizontal transoms (6-light Gothic perpendicular tracery)
         gh.add_box(front + 0.14, front + front_depth, mid_y - 0.06, mid_y + 0.06, sill, 78.98, mat=trim)
@@ -944,7 +1025,7 @@ def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
     ret_depth = 0.30
     gh.add_box(front, -58.98, by0, by0 + ret_depth, sill, bay_top_z, mat=stone)
     gh.add_box(-57.52, x0, by0, by0 + ret_depth, sill, bay_top_z, mat=stone)
-    gh.arch_screen("south", by0, ret_depth, (-58.98, -57.52), sill, 78.20, 79.00, bay_top_z, 1, 1.34, glass, pointed=True)
+    gh.arch_screen("south", by0, ret_depth, (-58.98, -57.52), sill, 77.98, 79.00, bay_top_z, 1, 1.34, glass, pointed=True)
     gh.add_box(-58.31, -58.19, by0 + 0.14, by0 + ret_depth, sill, 78.96, mat=trim)  # slim central mullion
     for tz in (73.60, 76.20):
         gh.add_box(-58.98, -57.52, by0 + 0.14, by0 + ret_depth, tz - 0.07, tz + 0.07, mat=trim)
@@ -977,11 +1058,48 @@ def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
         slate,
     )
 
-    # Low side-aisle entrance cheeks flanking the west gable (matching reference/above.png)
-    gh.add_box(x0 - 1.2, x0, y0, 15.0, zb, 68.0, mat=stone)
-    gh.add_gable_roof(x0 - 1.2, x0, y0, 15.0, 68.0, 69.3, ridge_axis="X", mat=slate)
-    gh.add_box(x0 - 1.2, x0, 25.0, y1, zb, 68.0, mat=stone)
-    gh.add_gable_roof(x0 - 1.2, x0, 25.0, y1, 68.0, 69.3, ridge_axis="X", mat=slate)
+    # Low slate lean-to side roofs flanking the west window bay (matching reference/above.png):
+    # - North lean-to (Y=[22.90, 28.45]): rests on a wall of 3 pointed blind arches with pinnacles at both ends.
+    # - South lean-to (Y=[10.95, 16.85]): runs under the 2 round oculi right past the SW turret, with pinnacles at both ends.
+    lt_front = -59.05  # >=1.0m east of WP14(-60.0,8.0)->WP15(-61.5,20.0)
+    # North lean-to
+    n_lt_y0, n_lt_y1 = 22.90, 28.45
+    n_eave_z, n_ridge_z = 69.72, 71.05
+    gh.add_box(lt_front - 0.06, x0, n_lt_y0, n_lt_y1, zb, 64.42, mat=trim)
+    gh.add_box(lt_front + 0.42, x0, n_lt_y0, n_lt_y1, 64.42, n_eave_z, mat=stone)
+    gh.arch_screen("west", lt_front, 0.34, (23.15, 28.05), 64.42, 68.42, 69.32, n_eave_z, 3, 1.08, dark, pointed=True)
+    gh.add_box(lt_front, lt_front + 0.44, n_lt_y0, 23.15, 64.42, n_eave_z, mat=stone)
+    gh.add_box(lt_front, lt_front + 0.44, 28.05, n_lt_y1, 64.42, n_eave_z, mat=stone)
+    for bi in range(4):
+        sy_nb = 23.15 + bi * ((28.05 - 23.15) / 3.0)
+        gh.add_box(lt_front - 0.09, lt_front + 0.05, sy_nb - 0.09, sy_nb + 0.09, zb, n_eave_z, mat=trim)
+    gh.add_box(lt_front - 0.14, lt_front + 0.44, n_lt_y0 - 0.05, n_lt_y1 + 0.08, n_eave_z - 0.16, n_eave_z + 0.04, mat=trim)
+    # North lean-to sloped stone gable backing + slate roof slab
+    n_roof_prof = [(lt_front, n_eave_z - 0.04), (x0, n_eave_z - 0.04), (x0, n_ridge_z - 0.14), (lt_front, n_eave_z + 0.02)]
+    gh.loft([(x, n_lt_y0, z) for x, z in n_roof_prof], [(x, n_lt_y1, z) for x, z in n_roof_prof], stone)
+    n_slate_prof = [(lt_front - 0.08, n_eave_z), (x0, n_ridge_z - 0.16), (x0, n_ridge_z), (lt_front - 0.08, n_eave_z + 0.16)]
+    gh.loft([(x, n_lt_y0 + 0.06, z) for x, z in n_slate_prof], [(x, n_lt_y1 - 0.06, z) for x, z in n_slate_prof], slate)
+    # North lean-to north-end stepped buttress + pinnacle (south end uses bay NW pinnacle!)
+    _add_lower_west_pinnacle(lt_front - 0.02, n_lt_y1, 70.45, 72.82)
+
+    # South lean-to (runs under the 2 round oculi right past the SW turret; stays strictly south of Y=16.85!)
+    s_lt_y0, s_lt_y1 = 10.60, 16.85
+    s_eave_z, s_ridge_z = 69.52, 70.88
+    gh.add_box(lt_front - 0.06, x0, s_lt_y0, s_lt_y1, zb, 64.42, mat=trim)
+    gh.add_box(lt_front + 0.42, x0, s_lt_y0, s_lt_y1, 64.42, s_eave_z, mat=stone)
+    gh.arch_screen("west", lt_front, 0.34, (11.10, 16.45), 64.42, 68.22, 69.12, s_eave_z, 3, 1.08, dark, pointed=True)
+    gh.add_box(lt_front, lt_front + 0.44, s_lt_y0, 11.10, 64.42, s_eave_z, mat=stone)
+    gh.add_box(lt_front, lt_front + 0.44, 16.45, s_lt_y1, 64.42, s_eave_z, mat=stone)
+    for bi in range(4):
+        sy_sb = 11.10 + bi * ((16.45 - 11.10) / 3.0)
+        gh.add_box(lt_front - 0.09, lt_front + 0.05, sy_sb - 0.09, sy_sb + 0.09, zb, s_eave_z, mat=trim)
+    gh.add_box(lt_front - 0.14, lt_front + 0.44, s_lt_y0 - 0.08, s_lt_y1 + 0.05, s_eave_z - 0.16, s_eave_z + 0.04, mat=trim)
+    s_roof_prof = [(lt_front, s_eave_z - 0.04), (x0, s_eave_z - 0.04), (x0, s_ridge_z - 0.14), (lt_front, s_eave_z + 0.02)]
+    gh.loft([(x, s_lt_y0, z) for x, z in s_roof_prof], [(x, s_lt_y1, z) for x, z in s_roof_prof], stone)
+    s_slate_prof = [(lt_front - 0.08, s_eave_z), (x0, s_ridge_z - 0.16), (x0, s_ridge_z), (lt_front - 0.08, s_eave_z + 0.16)]
+    gh.loft([(x, s_lt_y0 + 0.06, z) for x, z in s_slate_prof], [(x, s_lt_y1 - 0.06, z) for x, z in s_slate_prof], slate)
+    # South lean-to south-end stepped buttress + pinnacle aligned with reference/above.png!
+    _add_lower_west_pinnacle(lt_front - 0.02, 11.45, 70.25, 72.62)
 
     aisle = detail["south_aisle"]
     aisle_eave = aisle["eave_z"]
@@ -993,21 +1111,21 @@ def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
     gh.add_wall_with_openings("Y", x1 - ewt, x1, y0, y1, zb, ze, openings=[(18.5, 21.5, 64.0, 68.4)], mat=stone)
 
     # Item 1 & Item 3: Vertical upper westwork block (Y in [14.35, 26.49], Z=79.4..83.40 — NO sloping wedges!)
-    # with flanking blind arches underneath the 9-arch gallery on X=-56.50.
+    # with flanking POINTED blind arches underneath the 9-arch gallery on X=-56.50.
     gh.add_box(-56.50, x0 + 3.1, gy0, gy1, ze - 0.05, 80.25, mat=stone)
     gh.add_box(-56.66, x0 + 3.1, gy0 - 0.14, gy1 + 0.14, 80.25, 80.55, mat=trim)  # blind-arch sill cornice
-    gh.arch_screen("west", -56.50, 0.42, (14.70, 17.08), 80.55, 82.05, 82.48, 83.16, 2, 0.72, dark)
-    gh.arch_screen("west", -56.50, 0.42, (23.85, 26.25), 80.55, 82.05, 82.48, 83.16, 2, 0.72, dark)
+    gh.arch_screen("west", -56.50, 0.42, (14.70, 17.08), 80.55, 81.90, 82.52, 83.16, 2, 0.72, dark, pointed=True)
+    gh.arch_screen("west", -56.50, 0.42, (23.85, 26.25), 80.55, 81.90, 82.52, 83.16, 2, 0.72, dark, pointed=True)
     for pa, pb in ((gy0, 14.70), (17.08, 23.85), (26.25, gy1)):
         gh.add_box(-56.50, x0 + 3.1, pa, pb, 80.55, 83.16, mat=stone)
     gh.add_box(-56.02, x0 + 3.1, gy0, gy1, 80.55, 83.16, mat=stone)
 
-    # 9-arch upper westwork gallery & 3-arch south return (preserved coordinates)
+    # 9-arch pointed upper westwork gallery & 3-arch pointed south return (preserved coordinates)
     gh.add_box(gx - 0.14, gx + gallery["depth_m"], gy0 - 0.16, gy1 + 0.16, gs - 0.24, gs + 0.12, mat=trim)
-    gh.recessed_arcade(gx, 0.55, gy0, gy1, gs + 0.12, gc - 0.82, gc - 0.24, gc, 9, dark)
+    gh.recessed_arcade(gx, 0.55, gy0, gy1, gs + 0.12, gc - 0.96, gc - 0.24, gc, 9, dark, pointed=True)
     gh.add_box(gx + 0.68, gx + gallery["depth_m"], gy0 + 0.32, gy1, gs, gc, mat=stone)
-    gh.arch_screen("south", gy0 - 0.12, 0.42, (gx, gx + 1.92), gs + 0.12, gc - 0.86,
-                   gc - 0.64, gc, 3, 0.39, dark, center_scale=0.875, center_offset=-0.06)
+    gh.arch_screen("south", gy0 - 0.12, 0.42, (gx, gx + 1.92), gs + 0.12, gc - 0.96,
+                   gc - 0.56, gc, 3, 0.39, dark, center_scale=0.875, center_offset=-0.06, pointed=True)
 
     # Item 2 (south cheek only): Keep 2 stacked round oculus windows (north cheek oculi removed!)
     for cy, cz, outer_r in ((15.85, 77.85, 0.78), (15.82, 75.20, 0.68)):
@@ -1026,15 +1144,23 @@ def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
         foot = 88.35 if sy < 20 else 88.57
         neck = 88.95 if sy < 20 else 89.04
         for wide, low, high, count, clear, apex, rise in [
-                (1.20, gc, foot, 2, 0.49, 87.72, 0.28),
-                (0.96, neck, 91.25, 1, 0.76, 90.29, 0.49)]:
+                (1.20, gc, foot, 2, 0.49, 87.72, 0.38),
+                (0.96, neck, 91.25, 1, 0.76, 90.29, 0.58)]:
             depth = 0.38
             gh.add_box(sx - wide + depth + 0.06, sx + wide, sy - wide + depth + 0.06, sy + wide, low, high, mat=stone)
             gh.add_box(sx - wide, sx + wide, sy - wide, sy + wide, low, low + 0.06, mat=trim)
             for axis, face, center in [("west", sx - wide, sy), ("south", sy - wide, sx)]:
+                c_off = (0.12 if axis == "west" else -0.07) if count == 1 else 0.0
                 gh.arch_screen(axis, face, depth, (center - wide + 0.15, center + wide - 0.15),
                                low + 0.06, apex - rise, apex, high, count, clear, dark, center_scale=0.71,
-                               center_offset=(0.12 if axis == "west" else -0.07) if count == 1 else 0)
+                               center_offset=c_off, pointed=True)
+                if count == 1:
+                    # Slim central mullion in upper belfry pointed opening (matching reference/above.png)
+                    mid_m = center + c_off
+                    if axis == "west":
+                        gh.add_box(face + 0.16, face + depth, mid_m - 0.05, mid_m + 0.05, low + 0.06, apex - 0.04, mat=trim)
+                    else:
+                        gh.add_box(mid_m - 0.05, mid_m + 0.05, face + 0.16, face + depth, low + 0.06, apex - 0.04, mat=trim)
             gh.add_box(sx - wide, sx - wide + 0.15, sy - wide, sy - wide + 0.15, low, high, mat=stone)
             gh.add_box(sx - wide, sx - wide + depth + 0.06, sy + wide - 0.15, sy + wide, low, high, mat=stone)
             gh.add_box(sx + wide - 0.15, sx + wide, sy - wide, sy - wide + depth + 0.06, low, high, mat=stone)
@@ -1052,71 +1178,96 @@ def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
                 gh.add_box(pcx - 0.20, pcx + 0.20, pcy - 0.20, pcy + 0.20, 92.18, 92.30, mat=trim)
                 gh.add_cylinder(pcx, pcy, 92.25, 93.50, 0.20, 0.02, segments=4, phase_rad=math.pi / 4, mat=trim)
 
-    # Item 5: Wide stepped square buttress piers, clustered pinnacles & straight sloping flyers
+    # Stepped Gothic buttress piers (3 clear inward weathering setbacks with sloped ledges),
+    # clustered pinnacles, curved quarter-arch flying buttresses, and projecting nave parapet stone blocks.
     pier_xs = [-51.8, -47.0, -42.2, -37.4, -31.6, -27.3, -23.0]
     south_pier_xs = [-56.0, *pier_xs]
 
     def _add_clustered_pinnacle(px: float, cy: float) -> None:
-        gh.add_box(px - 0.46, px + 0.46, cy - 0.38, cy + 0.44, 79.10, 79.55, mat=trim)
-        gh.add_box(px - 0.50, px + 0.50, cy - 0.42, cy + 0.48, 79.45, 79.58, mat=trim)
-        gh.add_box(px - 0.25, px + 0.25, cy - 0.25, cy + 0.25, 79.55, 80.50, mat=stone)
-        gh.add_box(px - 0.29, px + 0.29, cy - 0.29, cy + 0.29, 80.42, 80.54, mat=trim)
-        gh.add_cylinder(px, cy, 80.50, 82.45, 0.29, 0.03, segments=4, phase_rad=math.pi / 4, mat=trim)
-        for cz_c, cr_c in ((80.95, 0.24), (81.45, 0.18), (81.90, 0.12)):
-            gh.add_cylinder(px, cy, cz_c, cz_c + 0.08, cr_c, cr_c * 0.82, segments=4, phase_rad=math.pi / 4, mat=trim)
-        for ox in (-0.32, 0.32):
-            for oy in (-0.30, 0.32):
+        gh.add_box(px - 0.42, px + 0.42, cy - 0.36, cy + 0.38, 79.10, 79.55, mat=trim)
+        gh.add_box(px - 0.46, px + 0.46, cy - 0.40, cy + 0.42, 79.45, 79.58, mat=trim)
+        gh.add_box(px - 0.24, px + 0.24, cy - 0.24, cy + 0.24, 79.55, 80.50, mat=stone)
+        gh.add_box(px - 0.28, px + 0.28, cy - 0.28, cy + 0.28, 80.42, 80.54, mat=trim)
+        gh.add_cylinder(px, cy, 80.50, 82.45, 0.28, 0.03, segments=4, phase_rad=math.pi / 4, mat=trim)
+        for cz_c, cr_c in ((80.95, 0.24), (81.45, 0.19)):
+            gh.add_cylinder(px, cy, cz_c, cz_c + 0.12, cr_c, cr_c * 0.82, segments=4, phase_rad=math.pi / 4, mat=trim)
+        for ox in (-0.30, 0.30):
+            for oy in (-0.28, 0.28):
                 scx, scy = px + ox, cy + oy
-                gh.add_box(scx - 0.10, scx + 0.10, scy - 0.10, scy + 0.10, 79.55, 80.25, mat=stone)
-                gh.add_cylinder(scx, scy, 80.25, 81.10, 0.13, 0.02, segments=4, phase_rad=math.pi / 4, mat=trim)
+                gh.add_box(scx - 0.09, scx + 0.09, scy - 0.09, scy + 0.09, 79.55, 80.25, mat=stone)
+                gh.add_cylinder(scx, scy, 80.25, 81.10, 0.12, 0.02, segments=4, phase_rad=math.pi / 4, mat=trim)
+
+    def _add_weathered_setback(px: float, z0_s: float, z1_s: float,
+                               hw0: float, y0_lo: float, y1_lo: float,
+                               hw1: float, y0_hi: float, y1_hi: float) -> None:
+        # Subtle overhang drip lip + crisp pitched weathering slope stepping cleanly inward
+        gh.add_box(px - hw0 - 0.04, px + hw0 + 0.04, y0_lo - 0.04, y1_lo + 0.04, z0_s - 0.10, z0_s + 0.04, mat=trim)
+        gh.loft(
+            [(px - hw0 - 0.03, y0_lo - 0.03, z0_s + 0.04), (px + hw0 + 0.03, y0_lo - 0.03, z0_s + 0.04),
+             (px + hw0 + 0.03, y1_lo + 0.03, z0_s + 0.04), (px - hw0 - 0.03, y1_lo + 0.03, z0_s + 0.04)],
+            [(px - hw1, y0_hi, z1_s), (px + hw1, y0_hi, z1_s),
+             (px + hw1, y1_hi, z1_s), (px - hw1, y1_hi, z1_s)],
+            trim,
+        )
 
     def south_pier(px: float) -> None:
-        # Wide stepped square pier compact in Y (Y=[8.32, 9.00]) so it matches painted width (~70-80px),
-        # never occludes south aisle windows, and keeps >=0.43m clearance from WP13->WP14!
-        gh.add_box(px - 0.48, px + 0.48, 8.32, 9.00, zb, 71.60, mat=stone)
-        gh.loft(
-            [(px - 0.50, 8.30, 71.50), (px + 0.50, 8.30, 71.50), (px + 0.50, 9.02, 71.50), (px - 0.50, 9.02, 71.50)],
-            [(px - 0.46, 8.35, 71.82), (px + 0.46, 8.35, 71.82), (px + 0.46, 8.95, 71.82), (px - 0.46, 8.95, 71.82)],
-            trim,
-        )
-        gh.add_box(px - 0.45, px + 0.45, 8.35, 8.95, 71.60, 76.50, mat=stone)
-        gh.loft(
-            [(px - 0.47, 8.33, 76.40), (px + 0.47, 8.33, 76.40), (px + 0.47, 8.97, 76.40), (px - 0.47, 8.97, 76.40)],
-            [(px - 0.43, 8.38, 76.72), (px + 0.43, 8.38, 76.72), (px + 0.43, 8.95, 76.72), (px - 0.43, 8.95, 76.72)],
-            trim,
-        )
-        gh.add_box(px - 0.42, px + 0.42, 8.38, 8.95, 76.50, 79.30, mat=stone)
-        _add_clustered_pinnacle(px, 8.52)
-        # Straight sloping flying buttress landing on a crisp stone pilaster/ledge at the nave wall (ALL south piers incl. -56.0)
+        # Chunky ground base tapering through 3 bold sloped weathering setbacks up to a slim pinnacle shaft,
+        # keeping Y_min >= 8.32 (>=0.43m clear of WP13->WP14) and Y_max <= 9.28 (zero south aisle window occlusion!).
+        # Ground plinth (Z=64.0..65.60)
+        gh.add_box(px - 0.62, px + 0.62, 8.32, 9.35, zb, 65.60, mat=stone)
+        _add_weathered_setback(px, 65.60, 66.05, 0.62, 8.32, 9.35, 0.56, 8.36, 9.25)
+        # Tier 1 (Z=66.05..71.10)
+        gh.add_box(px - 0.56, px + 0.56, 8.36, 9.25, 66.05, 71.10, mat=stone)
+        _add_weathered_setback(px, 71.10, 71.68, 0.56, 8.36, 9.25, 0.46, 8.48, 9.15)
+        # Tier 2 (Z=71.68..75.40)
+        gh.add_box(px - 0.46, px + 0.46, 8.48, 9.15, 71.68, 75.40, mat=stone)
+        _add_weathered_setback(px, 75.40, 75.95, 0.46, 8.48, 9.15, 0.36, 8.60, 9.05)
+        # Tier 3 slim upper pier shaft (Z=75.95..79.25)
+        gh.add_box(px - 0.36, px + 0.36, 8.60, 9.05, 75.95, 79.25, mat=stone)
+        # Slim engaged wall-pilaster on aisle wall behind each standard pier
+        # (start above Z=67.5 at px=-31.6 so SOCK_GreatHall_SouthCloisterDoor right_jamb probe at Z=65.5 reads exact 1.60m!)
+        if px != -56.0:
+            z_pil_lo = 67.5 if px == -31.6 else zb
+            gh.add_box(px - 0.30, px + 0.30, 10.30, 10.66, z_pil_lo, aisle_eave, mat=trim)
+        _add_clustered_pinnacle(px, 8.74)
+
+        # Curved quarter-arch flying buttress (sloping straight top + concave arched underside!)
+        # landing on a clean nave-wall bearing pilaster, plus projecting stone block at the nave parapet!
         if px == -56.0:
-            # First flyer (west of -54.50 nave parapet) tucks cleanly back to Y=14.35 with lower ledge Z_top=81.15
-            gh.add_box(px - 0.34, px + 0.34, 11.30, gy0, 78.10, 81.15, mat=stone)
-            gh.add_box(px - 0.38, px + 0.38, 11.24, gy0, 80.95, 81.15, mat=trim)
-            strut_profile = [(8.60, 79.40), (11.35, 80.52), (11.35, 81.15), (8.60, 80.12)]
+            # First flyer (west of -54.50 nave parapet) tucks cleanly back to Y=gy0 (14.35)
+            gh.add_box(px - 0.28, px + 0.28, 11.20, gy0, 79.20, 81.02, mat=stone)
+            profile = [
+                (8.62, 79.05), (9.02, 79.26), (9.32, 79.56), (9.72, 79.92),
+                (10.18, 80.22), (10.68, 80.42), (11.25, 80.50),
+                (11.25, 81.15), (8.62, 79.98),
+            ]
         else:
-            gh.add_box(px - 0.34, px + 0.34, 11.30, 12.70, 78.10, 81.45, mat=stone)
-            gh.add_box(px - 0.38, px + 0.38, 11.24, 12.70, 81.25, 81.50, mat=trim)
-            strut_profile = [(8.60, 79.40), (11.35, 80.82), (11.35, 81.50), (8.60, 80.12)]
-        gh.west_section(px - 0.30, px + 0.30, strut_profile, trim)
+            gh.add_box(px - 0.28, px + 0.28, 11.35, 12.68, 79.35, 81.02, mat=stone)
+            profile = [(y, aisle_eave + h) for y, h in aisle["flyer_section_yh"]]
+            # Short stone block (upper-flyer stub / drainage corbel) sticking out of the nave parapet
+            # directly aligned with the painted projecting blocks in reference/above.png!
+            bx_blk = px - 1.05
+            gh.add_box(bx_blk - 0.18, bx_blk + 0.18, 11.20, 12.65, 80.78, 81.10, mat=trim)
+        gh.west_section(px - 0.28, px + 0.28, profile, trim)
 
     for px in south_pier_xs:
         south_pier(px)
 
-    # North side piers, clustered pinnacles & straight sloping flyers (start at pier_xs[1:] so nothing peeks behind NW turret!)
+    # North side stepped piers, clustered pinnacles, curved flyers & nave parapet blocks
+    # (start at pier_xs[1:] so nothing peeks behind NW turret!)
     for px in pier_xs[1:]:
-        gh.add_box(px - 0.48, px + 0.48, 30.80, 31.48, zb, 71.60, mat=stone)
-        gh.loft(
-            [(px - 0.50, 30.78, 71.50), (px + 0.50, 30.78, 71.50), (px + 0.50, 31.50, 71.50), (px - 0.50, 31.50, 71.50)],
-            [(px - 0.46, 30.85, 71.82), (px + 0.46, 30.85, 71.82), (px + 0.46, 31.45, 71.82), (px - 0.46, 31.45, 71.82)],
-            trim,
-        )
-        gh.add_box(px - 0.45, px + 0.45, 30.85, 31.45, 71.60, 76.50, mat=stone)
-        gh.add_box(px - 0.42, px + 0.42, 30.85, 31.42, 76.50, 79.30, mat=stone)
-        _add_clustered_pinnacle(px, 31.28)
-        gh.add_box(px - 0.34, px + 0.34, 27.30, 28.70, 78.10, 81.45, mat=stone)
-        gh.add_box(px - 0.38, px + 0.38, 27.30, 28.76, 81.25, 81.50, mat=trim)
-        north_strut = [(31.20, 79.40), (31.20, 80.12), (28.65, 81.50), (28.65, 80.82)]
-        gh.west_section(px - 0.30, px + 0.30, north_strut, trim)
+        gh.add_box(px - 0.62, px + 0.62, 30.65, 31.68, zb, 65.60, mat=stone)
+        _add_weathered_setback(px, 65.60, 66.05, 0.62, 30.65, 31.68, 0.56, 30.75, 31.64)
+        gh.add_box(px - 0.56, px + 0.56, 30.75, 31.64, 66.05, 71.10, mat=stone)
+        _add_weathered_setback(px, 71.10, 71.68, 0.56, 30.75, 31.64, 0.46, 30.85, 31.52)
+        gh.add_box(px - 0.46, px + 0.46, 30.85, 31.52, 71.68, 75.40, mat=stone)
+        _add_weathered_setback(px, 75.40, 75.95, 0.46, 30.85, 31.52, 0.36, 30.95, 31.40)
+        gh.add_box(px - 0.36, px + 0.36, 30.95, 31.40, 75.95, 79.25, mat=stone)
+        _add_clustered_pinnacle(px, 31.26)
+        gh.add_box(px - 0.28, px + 0.28, 27.32, 28.65, 79.35, 81.02, mat=stone)
+        north_profile = [(40.0 - y, aisle_eave + h) for y, h in reversed(aisle["flyer_section_yh"])]
+        gh.west_section(px - 0.28, px + 0.28, north_profile, trim)
+        gh.add_box(px - 1.23, px - 0.87, 27.35, 28.80, 80.78, 81.10, mat=trim)
 
     # South aisle roof, nave upper wall, pointed aisle windows (Item 7) & south aisle battlements (Item 4)
     face = aisle["wall_y"]
@@ -1158,28 +1309,43 @@ def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
             merlon_h=0.67, parapet_t=0.47, count_x=3, merlon_w=0.72, sides=("S",), mat=trim,
         )
 
-    # Item 8: South cloister doorway gabled arched porch immediately west of SOCK_GreatHall_SouthCloisterDoor
-    # X=[-36.90, -35.60] stays 0.25m clear of socket left-jamb probe (-35.35); Y=[8.35, 10.60] stays 1.0m clear of WP13->WP14!
-    px0_p, px1_p = -36.90, -35.60
-    slope_p = (70.25 - 69.25) / (10.60 - 8.35)
-    z_top_p = lambda y: 69.25 + slope_p * (y - 8.35)
-    # South pier (Y=[8.35, 8.92]) and north pier (Y=[10.48, 10.60]) following gable slope
-    gh.west_section(px0_p, px1_p, [(8.35, zb), (8.92, zb), (8.92, z_top_p(8.92)), (8.35, z_top_p(8.35))], stone)
-    gh.add_box(px0_p - 0.05, px1_p + 0.05, 8.30, 8.97, zb, zb + 0.45, mat=trim)
-    gh.add_box(px0_p - 0.05, px1_p + 0.05, 8.30, 8.97, 67.02, 67.16, mat=trim)  # impost molding
-    gh.west_section(px0_p, px1_p, [(10.48, zb), (10.60, zb), (10.60, z_top_p(10.60)), (10.48, z_top_p(10.48))], stone)
-    # Open pointed-arch spandrel & pitched gable wall (clear span Y=[8.92, 10.48], spring=67.10, crown=68.25)
-    porch_curve = gh._pointed_arch_curve(9.70, 0.78, 67.10, 68.25, half_segs=8)
-    porch_spandrel = [*porch_curve, (10.48, z_top_p(10.48)), (8.92, z_top_p(8.92))]
-    gh.west_section(px0_p, px1_p, porch_spandrel, stone)
-    # Sloped gable stone coping & subtle corner/apex finials
+    # Projecting south cloister gabled arched porch with its own stout outer pier and open pointed arch!
+    # Positioned strictly WEST of pier X=-37.4 (X=[-38.60, -37.45]) so pier -37.4 never occludes the open archway,
+    # keeping >0.41m east of bay [-42.2,-37.4] windows, >2.1m west of SOCK_GreatHall_SouthCloisterDoor probe (-35.35),
+    # and Y_out=7.88 staying 0.47m clear of WP13->WP14 (Y=7.41)!
+    px0_p, px1_p = -38.60, -37.45
+    py_out_p, py_in_p = 7.88, 10.60
+    slope_p = (70.55 - 69.05) / (py_in_p - py_out_p)
+    z_top_p = lambda y: 69.05 + slope_p * (y - py_out_p)
+    # Stout projecting outer pier (Y=[7.88, 8.52]) with plinth base, impost molding & capital cornice
+    gh.west_section(px0_p, px1_p, [(py_out_p, zb), (8.52, zb), (8.52, z_top_p(8.52)), (py_out_p, z_top_p(py_out_p))], stone)
+    gh.add_box(px0_p - 0.08, px1_p + 0.08, py_out_p - 0.06, 8.58, zb, zb + 0.52, mat=trim)
+    gh.add_box(px0_p - 0.07, px1_p + 0.07, py_out_p - 0.05, 8.57, 66.85, 67.02, mat=trim)  # impost molding
+    gh.add_box(px0_p - 0.08, px1_p + 0.08, py_out_p - 0.06, 8.58, 68.88, 69.05, mat=trim)  # pier cornice
+    # Inner wall pier (Y=[10.42, 10.60])
+    gh.west_section(px0_p, px1_p, [(10.42, zb), (py_in_p, zb), (py_in_p, z_top_p(py_in_p)), (10.42, z_top_p(10.42))], stone)
+    # Open pointed archway spanning Y=[8.52, 10.42] (1.90m clear open passage!) with recessed dark vault soffit
+    porch_curve = gh._pointed_arch_curve(9.47, 0.95, 66.95, 68.32, half_segs=8)
+    porch_spandrel = [*porch_curve, (10.42, z_top_p(10.42)), (8.52, z_top_p(8.52))]
+    # Front (west) and rear (east) stone arch frames with deeper recessed vaulted ceiling between them
+    gh.west_section(px0_p, px0_p + 0.36, porch_spandrel, stone)
+    gh.west_section(px1_p - 0.36, px1_p, porch_spandrel, stone)
     gh.west_section(
-        px0_p - 0.06, px1_p + 0.06,
-        [(8.28, z_top_p(8.28)), (10.60, z_top_p(10.60)), (10.60, z_top_p(10.60) + 0.22), (8.28, z_top_p(8.28) + 0.22)],
+        px0_p + 0.36, px1_p - 0.36,
+        [(8.52, 68.42), (10.42, 68.42), (10.42, z_top_p(10.42)), (8.52, z_top_p(8.52))],
+        dark,
+    )
+    # Crisp pitched gable coping + apex & outer corner finials
+    gh.west_section(
+        px0_p - 0.09, px1_p + 0.09,
+        [(py_out_p - 0.08, z_top_p(py_out_p - 0.08)), (py_in_p, z_top_p(py_in_p)),
+         (py_in_p, z_top_p(py_in_p) + 0.24), (py_out_p - 0.08, z_top_p(py_out_p - 0.08) + 0.24)],
         trim,
     )
-    gh.add_box(-36.40, -36.10, 8.32, 8.60, z_top_p(8.46) + 0.20, z_top_p(8.46) + 0.52, mat=trim)
-    gh.add_box(-36.40, -36.10, 10.28, 10.56, z_top_p(10.42) + 0.20, z_top_p(10.42) + 0.56, mat=trim)
+    for fx_f, fy_f, fh_f in ((-38.02, py_out_p + 0.16, 0.65), (-38.02, py_in_p - 0.22, 0.72)):
+        zb_f = z_top_p(fy_f) + 0.22
+        gh.add_box(fx_f - 0.16, fx_f + 0.16, fy_f - 0.16, fy_f + 0.16, zb_f, zb_f + 0.28, mat=trim)
+        gh.add_cylinder(fx_f, fy_f, zb_f + 0.26, zb_f + fh_f, 0.18, 0.02, segments=4, phase_rad=math.pi / 4, mat=trim)
 
     # Tall pointed lancet window recesses in all 6 north bays (Item 7)
     for b_i in range(6):
@@ -1209,25 +1375,55 @@ def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
     # Slate nave roof tucked cleanly behind parapet walls, keeping ridge strictly locked at (ridge_y=17.35, zr=86.95)
     roof_section = [(13.15, 80.95), (26.85, 80.95), (ridge_y, zr)]
     gh.west_section(-54.10, x1, roof_section, slate)
-    fx,fy = detail["central_fleche_center_xy"]
-    # The square stone saddle crosses both pitches. Its south arris follows
-    # the nave surface, leaving the original ridge continuous inside the seat.
-    footprint = [(fx-1.60,15.95),(fx+1.13,15.82),(fx+1.47,18.62),(fx-2.52,17.40)]
-    gh.loft([(x,y,84.6) for x,y in footprint],[(x,y,86.55+.47*(y-15.82)) for x,y in footprint],
-            "MAT_Greybox_Stone_Trim")
-    fx -= .10
-    fy += .03
-    rings = [(84.95,1.47),(86.48,1.48),(86.63,1.56),(89.96,1.48),
-             (90.05,1.68),(90.17,1.80),(90.28,1.80),(90.35,1.88),(90.45,1.88)]
-    for (lo,r0),(hi,r1) in zip(rings,rings[1:]):
-        gh.add_cylinder(fx,fy,lo,hi,r0,r1,segments=8,phase_rad=math.radians(34),
-                        mat="MAT_Greybox_Stone_Trim" if lo>=89.96 else "MAT_Greybox_Stone_Warm")
+    fx, fy = detail["central_fleche_center_xy"]
+    fx -= 0.10
+    fy += 0.03
+    # Eight-sided lantern stage merging cleanly into the pitched slate roof (NO plain square block!):
+    # Lower octagonal base shaft extends cleanly into the roof ridge (Z=83.80..86.50) with a moulded corbel sill ring.
+    oct_phase = math.radians(34.0)
+    gh.add_cylinder(fx, fy, 83.80, 86.25, 1.48, 1.48, segments=8, phase_rad=oct_phase, mat=stone)
+    gh.add_cylinder(fx, fy, 86.25, 86.48, 1.48, 1.62, segments=8, phase_rad=oct_phase, mat=trim)
+    gh.add_cylinder(fx, fy, 86.48, 86.66, 1.62, 1.62, segments=8, phase_rad=oct_phase, mat=trim)
+    # Inner octagonal dark-glass core behind the 8 recessed pointed Gothic lantern windows
+    gh.add_cylinder(fx, fy, 86.64, 89.96, 1.18, 1.18, segments=8, phase_rad=oct_phase, mat=glass)
+    # 8 corner buttress ribs sitting cleanly atop the moulded sill collar + 8 true recessed pointed-arch windows
     for k in range(8):
-        phi = math.tau*k/8 + math.radians(11.5)
-        gh.add_oriented_box((fx+1.41*math.cos(phi),fy+1.41*math.sin(phi),88.36),
-                            (.12,.52,2.84),rot_z=phi,mat="MAT_Greybox_Stone_Dark")
-    gh.add_cylinder(fx,fy,90.45,detail["central_fleche_tip_z"],1.87,0,segments=8,
-                    phase_rad=math.radians(34),mat="MAT_Greybox_Roof_Slate")
+        phi_v = math.tau * k / 8.0 + oct_phase
+        vx_c, vy_c = fx + 1.44 * math.cos(phi_v), fy + 1.44 * math.sin(phi_v)
+        gh.add_oriented_box((vx_c, vy_c, 88.32), (0.26, 0.26, 3.36), rot_z=phi_v, mat=trim)
+
+        phi_f = math.tau * k / 8.0 + oct_phase + math.pi / 8.0
+        nx_f, ny_f = math.cos(phi_f), math.sin(phi_f)
+        tx_f, ty_f = -ny_f, nx_f
+        r_out = 1.38  # apothem of r=1.49 octagon = 1.49 * cos(22.5 deg) = 1.377
+        r_in = 1.16
+        hw_f = 0.56   # half face width
+        win_hw = 0.36
+        sill_f, spring_f, crown_f, top_f = 87.15, 88.85, 89.58, 89.98
+        curve_f = gh._pointed_arch_curve(0.0, win_hw, spring_f, crown_f, half_segs=6)
+        # Build closed recessed pointed-arch surround: sill panel, left/right jambs, pointed arch spandrel, central mullion
+        def _face_ring(rad: float, pts2d: list[tuple[float, float]]) -> list[tuple[float, float, float]]:
+            return [(fx + rad * nx_f + u * tx_f, fy + rad * ny_f + u * ty_f, z) for u, z in pts2d]
+
+        # Lower sill spandrel
+        sill_pts = [(-hw_f, 86.65), (hw_f, 86.65), (hw_f, sill_f), (-hw_f, sill_f)]
+        gh.loft(_face_ring(r_out, sill_pts), _face_ring(r_in, sill_pts), stone)
+        # Left & right stone jambs
+        for ja, jb in ((-hw_f, -win_hw), (win_hw, hw_f)):
+            j_pts = [(ja, sill_f), (jb, sill_f), (jb, top_f), (ja, top_f)]
+            gh.loft(_face_ring(r_out, j_pts), _face_ring(r_in, j_pts), stone)
+        # Pointed Gothic arch spandrel above window
+        sp_pts = [*curve_f, (win_hw, top_f), (-win_hw, top_f)]
+        gh.loft(_face_ring(r_out, sp_pts), _face_ring(r_in, sp_pts), stone)
+        # Slim central mullion + transom inside window recess
+        m_pts = [(-0.045, sill_f), (0.045, sill_f), (0.045, crown_f - 0.04), (-0.045, crown_f - 0.04)]
+        gh.loft(_face_ring(r_out - 0.08, m_pts), _face_ring(r_in, m_pts), trim)
+    # Moulded octagonal cornice & locked slate spire (Z=89.96..99.0m)
+    rings = [(89.96, 1.48), (90.05, 1.68), (90.17, 1.80), (90.28, 1.80), (90.35, 1.88), (90.45, 1.88)]
+    for (lo, r0), (hi, r1) in zip(rings, rings[1:]):
+        gh.add_cylinder(fx, fy, lo, hi, r0, r1, segments=8, phase_rad=oct_phase, mat=trim)
+    gh.add_cylinder(fx, fy, 90.45, detail["central_fleche_tip_z"], 1.87, 0.0, segments=8,
+                    phase_rad=oct_phase, mat=slate)
     objs.append(gh.finish(col))
 
     # 2. STR_IvyCourtyardWing: [-21, 8.5], 8x11m (X in [-25, -17], Y in [3, 14]), Z=64..78.5..80.5m
