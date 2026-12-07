@@ -115,18 +115,19 @@
             "flying_buttress_bays": 6,
             "bay_spacing_m": 4.8,
             "westwork_depth_m": 5.2,
-            "west_window_lancets": 5,
-            "west_bay": {"projection_m": 2.30, "y_limits": [16.85, 22.55], "window_bearings_y": [17.63, 22.41], "sill_z": 70.98, "head_z": 79.11, "cap_eave_z": 81.17, "cap_ridge_z": 82.72},
+            "west_window_lancets": 3,
+            "west_bay": {"projection_m": 2.30, "y_limits": [16.85, 22.55], "window_bearings_y": [17.52, 22.45], "sill_z": 70.98, "head_z": 79.02, "cap_eave_z": 80.82, "cap_ridge_z": 82.55},
             "gallery": {"front_x": -56.4, "depth_m": 2.30, "y_limits": [14.35, 26.49], "sill_z": 83.40, "crown_z": 86.35},
             "west_parapet_crest_z": 87.56,
             "south_aisle": {
               "wall_y": 10.60, "eave_y": 10.57, "eave_z": 76.47,
               "nave_y": 12.65, "junction_z": 78.22,
-              "tiers_sill_head_rise": [[67.26,71.76,0.76],[72.91,74.58,0.77]],
-              "flyer_section_yh": [[8.55,2.72],[8.98,2.86],[9.17,3.07],[9.43,3.359],[9.82,3.76],[10.28,4.139],[10.72,4.36],[11.14,4.46],[11.45,4.49],[11.45,5.18],[11.01,4.96],[8.55,3.62]]
+              "tiers_sill_head_rise": [[67.26,71.76,0.90],[72.91,74.58,0.82]],
+              "flyer_section_yh": [[8.60,2.93],[11.35,4.35],[11.35,5.03],[8.60,3.65]]
             },
             "roof_section_y": [12.90, 17.35, 27.10],
-            "side_oculus_windows_per_side": 2,
+            "side_oculus_windows_south": 2,
+            "side_lancet_windows_north": 1,
             "upper_gallery_arches": 9,
             "twin_west_spire_tips_z": 96.8,
             "twin_west_spire_centers_xy": [[-54.5, 16.34], [-54.5, 25.73]],
@@ -134,7 +135,7 @@
             "central_fleche_tip_z": 99.0,
             "wall_thickness_m": 1.6
           },
-          "notes": "Hero centerpiece of above.png and upper-left skyline anchor of below.png. 6 flying-buttress bays with crocketed pinnacles, twin slender square western spires (9.39m apart, Z=96.8m), 9-arch upper gallery, 5-lancet perpendicular west window + paired circular cheek oculus windows, steep slate gable roof (Z=86.95m), and central octagonal ridge fleche (Z=99.0m)."
+          "notes": "Hero centerpiece of above.png and upper-left skyline anchor of below.png. 6 flying-buttress bays with wide stepped square piers, clustered pinnacles, straight sloping flyers, and crenellated nave/aisle parapets; NW & SW 2-stage open-lancet corner turrets with spire clusters; twin slender square western spires (9.39m apart, Z=96.8m) with base corner pinnacles; 9-arch upper gallery over flanking blind arches; projecting west bay with flat parapet, 4 corner pinnacles, recessed slate hip roof, and 3 broad pointed front lancets + 1 south-return lancet (4 total); paired circular south cheek oculi and single slim pointed north cheek lancet; steep slate gable roof (Z=86.95m), central octagonal ridge fleche (Z=99.0m), and gabled arched south cloister porch."
         },
         {
           "id": "STR_IvyCourtyardWing",

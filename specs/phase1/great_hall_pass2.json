@@ -1,0 +1,292 @@
+{
+  "spec_version": "1.0.0",
+  "zone": "Z01_GreatHall_Courtyards",
+  "structure": "STR_GreatHall",
+  "authoritative_plate": "reference/above.png",
+  "frame_px": [4280, 2148],
+  "secondary_plate": "reference/below.png",
+  "secondary_frame_px": [1683, 935],
+  "crops": {
+    "00_overview": [850, 100, 3250, 2148],
+    "01a_nw_turret": [920, 580, 1520, 1920],
+    "01b_sw_turret": [1580, 760, 2220, 2148],
+    "02_bay_windows": [1100, 1180, 1850, 2148],
+    "03_bay_top_blind_arches": [1040, 820, 2060, 1460],
+    "04_05_07_south_bays": [1920, 820, 2760, 2148],
+    "04_05_nave_aisle_flyers": [1950, 680, 3080, 1520],
+    "06_west_spires": [1120, 150, 2040, 880],
+    "08_south_cloister_porch": [2400, 1300, 3250, 2148]
+  },
+  "checklist_measurements": {
+    "item_1_westwork_corner_turrets_and_flat_tops": {
+      "summary": "Replace diagonal westwork shoulder wedges with slender square corner turrets at NW and SW front corners (rising from Z=64.0 with 2 stacked open pointed-lancet stages and clustered spire top), plus vertical central westwork block and flat/clean aisle-top walls between turrets.",
+      "remove_sloping_wedges": {
+        "old_code": "gh.west_section(x0, x0+3.1, [(y0, ze-.05), (y1, ze-.05), (gy1, gs), (gy0, gs)])",
+        "replacement": "Central upper westwork block stays strictly vertical on Y in [14.35, 26.49] from Z=79.40 up to gallery sill Z=83.40. Outside Y in [14.35, 26.49] (between central block and NW/SW turrets), cap the lower west wall cleanly at flat/low coping Z=79.0..79.4 (north) and Z=78.4..79.2 (south) with zero diagonal wedges rising to Z=83.40."
+      },
+      "nw_turret": {
+        "center_xy": [-56.60, 28.70],
+        "shaft_width_m": 1.12,
+        "base_z": 64.0,
+        "shaft_stepped_levels_z": [
+          {"z_range": [64.0, 75.0], "half_width_m": 0.62},
+          {"z_range": [75.0, 79.6], "half_width_m": 0.56}
+        ],
+        "open_lancet_stages": [
+          {"stage": 1, "z_range": [79.60, 80.80], "half_width_m": 0.54, "arch_style": "pointed_open_4_faces", "sill_z": 79.70, "crown_z": 80.58},
+          {"stage": 2, "z_range": [80.80, 81.95], "half_width_m": 0.50, "arch_style": "pointed_open_4_faces", "sill_z": 80.90, "crown_z": 81.72}
+        ],
+        "spire_cluster": {
+          "base_z": 81.95,
+          "central_spire_tip_z": 83.60,
+          "central_spire_radius_m": 0.32,
+          "corner_spirelets_count": 4,
+          "corner_offset_m": 0.36,
+          "corner_spirelet_tip_z": 82.75
+        },
+        "ref_px": {"tip": [1070, 952], "spire_base": [1070, 1062], "stg2_bot": [1070, 1138], "stg1_bot": [1070, 1215]}
+      },
+      "sw_turret": {
+        "center_xy": [-57.15, 11.20],
+        "shaft_width_m": 1.12,
+        "base_z": 64.0,
+        "shaft_stepped_levels_z": [
+          {"z_range": [64.0, 75.0], "half_width_m": 0.62},
+          {"z_range": [75.0, 79.8], "half_width_m": 0.56}
+        ],
+        "open_lancet_stages": [
+          {"stage": 1, "z_range": [79.80, 80.85], "half_width_m": 0.54, "arch_style": "pointed_open_4_faces", "sill_z": 79.90, "crown_z": 80.65},
+          {"stage": 2, "z_range": [80.85, 81.85], "half_width_m": 0.50, "arch_style": "pointed_open_4_faces", "sill_z": 80.95, "crown_z": 81.65}
+        ],
+        "spire_cluster": {
+          "base_z": 81.85,
+          "central_spire_tip_z": 83.48,
+          "central_spire_radius_m": 0.32,
+          "corner_spirelets_count": 4,
+          "corner_offset_m": 0.36,
+          "corner_spirelet_tip_z": 82.65
+        },
+        "ref_px": {"tip": [2048, 1192], "spire_base": [2048, 1315], "stg2_bot": [2048, 1388], "stg1_bot": [2048, 1465]},
+        "walkthrough_clearance_note": "WP14(-60.0,8.0)->WP15(-61.5,20.0) passes at X=-60.4 at Y=11.2; turret X_min=-57.77 leaves >2.6m clearance."
+      }
+    },
+    "item_2_west_window_lancets_and_cheeks": {
+      "verified_grid_recount": {
+        "front_face_lancets": 3,
+        "south_return_lancets": 1,
+        "total_bay_lancets": 4,
+        "masterplan_update_needed": "Update STR_GreatHall.architectural_features.west_window_lancets from 5 to 3 (and note 4 total with south return; each broad lancet has 1 slim central mullion + 2 transoms -> 6 sub-lights, NOT 5 thin slits)."
+      },
+      "front_face_west": {
+        "face_x": -59.30,
+        "reveal_depth_m": 0.32,
+        "arch_style": "pointed_gothic",
+        "sill_z": 70.98,
+        "spring_z": 78.20,
+        "crown_z": 79.02,
+        "top_spandrel_z": 80.50,
+        "lancet_y_spans": [
+          {"id": "L1_north", "y_range": [21.15, 22.45], "center_y": 21.80, "clear_w_m": 1.30, "ref_apex_px": [1308, 1408]},
+          {"id": "L2_center", "y_range": [19.33, 20.65], "center_y": 19.99, "clear_w_m": 1.32, "ref_apex_px": [1406, 1435]},
+          {"id": "L3_south", "y_range": [17.52, 18.80], "center_y": 18.16, "clear_w_m": 1.28, "ref_apex_px": [1508, 1466]}
+        ],
+        "inter_lancet_piers_y": [[20.65, 21.15], [18.80, 19.33]],
+        "pier_width_m": 0.51,
+        "internal_mullion_transoms": {"center_mullion_w_m": 0.12, "transom_z": [73.6, 76.2]}
+      },
+      "south_return_face": {
+        "face_y": 16.85,
+        "x_range": [-58.98, -57.52],
+        "center_x": -58.25,
+        "clear_w_m": 1.46,
+        "arch_style": "pointed_gothic",
+        "sill_z": 70.98,
+        "spring_z": 78.20,
+        "crown_z": 79.00,
+        "ref_apex_px": [1648, 1465]
+      },
+      "north_cheek_wall": {
+        "face_x": -57.0,
+        "remove_round_windows": true,
+        "single_slim_pointed_lancet": {
+          "center_y": 26.15,
+          "y_range": [25.82, 26.48],
+          "clear_w_m": 0.66,
+          "sill_z": 75.78,
+          "spring_z": 77.25,
+          "crown_z": 77.74,
+          "reveal_depth_m": 0.22,
+          "ref_px": {"top": [1200, 1380], "bot": [1212, 1508]}
+        }
+      },
+      "south_cheek_wall": {
+        "face_x": -57.0,
+        "keep_two_round_oculi": true,
+        "upper_oculus": {"cy": 15.85, "cz": 77.85, "outer_r_m": 0.78, "ref_px": [1765, 1530]},
+        "lower_oculus": {"cy": 15.82, "cz": 75.20, "outer_r_m": 0.68, "ref_px": [1775, 1715]}
+      }
+    },
+    "item_3_bay_top_parapet_pinnacles_roof_and_blind_arches": {
+      "cornice_z_range": [80.50, 80.82],
+      "flat_parapet": {
+        "x_range": [-59.32, -57.0],
+        "y_range": [16.87, 22.55],
+        "z_range": [80.82, 81.38],
+        "wall_thickness_m": 0.32,
+        "coping_z_range": [81.32, 81.46],
+        "ref_px": {"front_nw": [1255, 1230], "front_sw": [1572, 1320]}
+      },
+      "four_corner_pinnacles": {
+        "base_z": 81.38,
+        "pedestal_top_z": 82.05,
+        "pedestal_w_m": 0.44,
+        "tip_z": 83.35,
+        "centers_xy": [
+          {"id": "front_nw", "xy": [-59.22, 22.45], "ref_tip_px": [1246, 1082]},
+          {"id": "front_sw", "xy": [-59.22, 17.02], "ref_tip_px": [1566, 1165]},
+          {"id": "rear_nw", "xy": [-57.20, 22.55], "ref_tip_px": [1346, 1045]},
+          {"id": "rear_sw", "xy": [-57.20, 17.25], "ref_tip_px": [1656, 1130]}
+        ]
+      },
+      "recessed_lower_slate_roof": {
+        "base_x_range": [-58.95, -57.0],
+        "base_y_range": [17.22, 22.20],
+        "eave_z": 81.18,
+        "ridge_x_range": [-57.55, -57.0],
+        "ridge_y_range": [18.40, 21.35],
+        "ridge_z": 82.55,
+        "ref_ridge_px": [[1410, 1118], [1580, 1158]]
+      },
+      "flanking_blind_arches_under_gallery": {
+        "face_x": -56.50,
+        "depth_m": 0.42,
+        "lower_cornice_z_range": [80.25, 80.55],
+        "sill_z": 80.55,
+        "spring_z": 82.05,
+        "crown_z": 82.48,
+        "top_z": 83.16,
+        "south_pair": {"count": 2, "y_range": [14.70, 17.08], "clear_w_m": 0.72, "ref_crowns_px": [[1742, 1178], [1812, 1195]]},
+        "north_pair": {"count": 2, "y_range": [23.85, 26.25], "clear_w_m": 0.72, "ref_crown1_px": [1230, 1055]}
+      }
+    },
+    "item_4_nave_and_aisle_battlements": {
+      "nave_roof_edge_battlements": {
+        "x_range": [-54.50, -23.00],
+        "south_y_range": [12.60, 13.15],
+        "north_y_range": [26.85, 27.40],
+        "parapet_base_z": 80.40,
+        "embrasure_z": 80.95,
+        "merlon_top_z": 81.55,
+        "merlon_h_m": 0.60,
+        "pitch_m": 1.60,
+        "merlon_w_m": 0.90,
+        "note": "Keep nave slate ridge strictly locked at Z=86.95 (ridge_p95=1.2px); tuck slate eave cleanly behind Z=80.95..81.55 battlements so merlon tops align directly with reference roof-edge crenellations.",
+        "ref_px": {"x_neg50": [2261, 1166], "x_neg45": [2444, 1076], "x_neg35": [2751, 925]}
+      },
+      "south_aisle_battlements": {
+        "y_range": [10.48, 10.95],
+        "x_spans_between_piers": "Every bay between adjacent south piers ([-56.0, -51.8], [-51.8, -47.0], [-47.0, -42.2], [-42.2, -37.4], [-37.4, -31.6], [-31.6, -27.3], [-27.3, -23.0]) plus short west bay from SW turret [-57.0, -56.0]",
+        "cornice_z_range": [76.47, 76.68],
+        "parapet_wall_z_range": [76.68, 77.18],
+        "merlon_z_range": [77.18, 77.85],
+        "merlons_per_bay": 3,
+        "merlon_w_m": 0.72,
+        "ref_px": {"bay1_x_neg54": [2227, 1543], "bay2_x_neg49_5": [2404, 1436]}
+      }
+    },
+    "item_5_buttress_piers_clustered_pinnacles_and_straight_flyers": {
+      "pier_x_stations": [-56.0, -51.8, -47.0, -42.2, -37.4, -31.6, -27.3, -23.0],
+      "walkthrough_clearance_rule": "WP13(-25.7,7.05)->WP14(-60.0,8.0) passes at Y=7.89 at X=-56.0 and Y=7.77 at X=-51.8. Keep all pier masonry at Y >= 8.38m at ground/head height (Z=64.0..66.5) so lateral capsule clearance >= 0.49m > 0.34m.",
+      "wide_stepped_square_piers": {
+        "remove_oversized_ground_block_and_chamfer_toothpick": true,
+        "tiers": [
+          {"z_range": [64.0, 71.6], "half_w_x_m": 0.48, "y_range": [8.32, 9.00], "note": "Clean wide square pier running straight to Z=64.0 ground slab with no protruding ground block base; compact Y prevents occluding south aisle windows under CAM_REF_ABOVE."},
+          {"z_range": [71.6, 76.5], "half_w_x_m": 0.45, "y_range": [8.35, 8.95], "note": "Stepped weathering setback at mid-height (with sloped stone cap at Z=71.5..71.8)."},
+          {"z_range": [76.5, 79.3], "half_w_x_m": 0.42, "y_range": [8.38, 8.95], "note": "Upper buttress pier rising past aisle battlements to flyer shoulder."}
+        ]
+      },
+      "clustered_pinnacles": {
+        "center_y": 8.42,
+        "plinth_z_range": [79.10, 79.55],
+        "plinth_half_w_m": 0.48,
+        "central_spire": {
+          "shaft_z_range": [79.55, 80.50],
+          "shaft_half_w_m": 0.26,
+          "spire_z_range": [80.50, 82.45],
+          "spire_r_bot_m": 0.30,
+          "spire_r_top_m": 0.03,
+          "crocket_rings_z": [80.95, 81.45, 81.90]
+        },
+        "four_corner_spirelets": {
+          "offset_xy_m": 0.34,
+          "shaft_z_range": [79.55, 80.25],
+          "shaft_half_w_m": 0.11,
+          "tip_z": 81.10
+        },
+        "ref_tips_px": {"-56.0": [2292, 1295], "-51.8": [2472, 1202], "-47.0": [2638, 1115], "-42.2": [2800, 1038]}
+      },
+      "straight_sloping_flying_buttresses": {
+        "include_first_pier_neg56": true,
+        "half_w_x_m": 0.30,
+        "nave_wall_stone_ledge_pilaster": {
+          "half_w_x_m": 0.42,
+          "y_range": [11.30, 12.70],
+          "z_range": [78.10, 81.45],
+          "cap_ledge_z_range": [81.25, 81.50]
+        },
+        "straight_strut_profile_yz": [
+          [8.60, 79.40],
+          [11.35, 80.82],
+          [11.35, 81.50],
+          [8.60, 80.12]
+        ],
+        "note": "Straight sloping quadrilateral strut (no deep curved arch) spanning from pier shoulder Y=8.60 to nave wall stone ledge Y=11.35, applied on ALL south piers including -56.0 (and mirrored cleanly on north piers).",
+        "ref_px": {
+          "-56.0_outer_inner": [[2275, 1460], [2092, 1315]],
+          "-51.8_outer_inner": [[2445, 1358], [2272, 1223]],
+          "-47.0_outer_inner": [[2620, 1255], [2453, 1132]]
+        }
+      }
+    },
+    "item_6_west_spire_base_pinnacles": {
+      "spire_centers_xy": [[-54.5, 16.34], [-54.5, 25.73]],
+      "count_per_spire": 4,
+      "corner_offset_xy_m": 0.78,
+      "base_z": 91.20,
+      "pedestal_top_z": 92.25,
+      "pedestal_w_m": 0.34,
+      "tip_z": 93.50,
+      "spire_r_bot_m": 0.20,
+      "ref_px": {"N_nw_tip": [1200, 252], "N_sw_tip": [1272, 272], "S_nw_tip": [1732, 318], "S_sw_tip": [1815, 342]}
+    },
+    "item_7_pointed_aisle_windows": {
+      "arch_style": "pointed_two_centered_gothic",
+      "formula_note": "For half-width R and d = abs(u)/R in [0,1]: frac(d) = sqrt(max(0, 1 - ((0.5 + d)/1.5)^2)) / sqrt(8/9), z(u) = spring + (crown - spring) * frac(d). Apply to all south aisle lower & upper windows AND all north aisle windows.",
+      "preserve_south_aisle_sills_and_heads": [[67.26, 71.76, 0.90], [72.91, 74.58, 0.82]],
+      "preserve_door_bay_lower_sill_z": 68.85
+    },
+    "item_8_south_cloister_doorway_arched_porch": {
+      "orientation_note": "In reference/above.png, the gabled arched stone porch spans north-south across the cloister walkway from the south aisle wall (Y=10.60) to the balustrade edge (Y=8.35) immediately west of SOCK_GreatHall_SouthCloisterDoor (X=-33.5), with its sunlit gabled arch face facing west (-X)!",
+      "x_range": [-36.90, -35.60],
+      "y_range": [8.35, 10.60],
+      "base_z": 64.0,
+      "arch_opening_y_range": [8.92, 10.48],
+      "arch_clear_width_m": 1.56,
+      "arch_spring_z": 67.10,
+      "arch_crown_z": 68.25,
+      "gable_wall_top_yz": [[10.60, 70.25], [8.35, 69.25]],
+      "south_pier_y_range": [8.35, 8.92],
+      "coping_thickness_m": 0.22,
+      "socket_and_walkthrough_safety": {
+        "socket_id": "SOCK_GreatHall_SouthCloisterDoor",
+        "socket_opening_x": [-34.7, -32.3],
+        "socket_left_jamb_thickness_probe_x": -35.35,
+        "porch_max_x": -35.60,
+        "margin_from_probe_m": 0.25,
+        "wp13_wp14_y_at_x_neg36_5": 7.35,
+        "margin_from_walkthrough_m": 1.00
+      },
+      "ref_px": {"gable_apex": [2795, 1622], "gable_s_eave": [2910, 1705], "arch_crown": [2825, 1732], "s_pier_base": [2890, 1940]}
+    }
+  }
+}

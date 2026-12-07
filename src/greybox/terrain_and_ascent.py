@@ -1151,10 +1151,16 @@ def _build_retaining_arcade_and_ramps(
 
     # --- 3. Upper Switchback Climb-Way: WP07 (24m) -> WP08 (36m) -> WP09 (48.5m) -> WP10 (60.6m) ---
     # Taper west (left) edge slightly at s=0 (WP07) so it never encroaches on WP06->WP07 at the 87 deg turn.
+    # Start 0.12m back under the Z=24.0 gatehouse floor so the vertical start cap never ties at WP07.
+    p78_start = (
+        p78_bot[0] - 0.005 * (wp8[0] - p78_bot[0]),
+        p78_bot[1] - 0.005 * (wp8[1] - p78_bot[1]),
+        p78_bot[2] - 0.005 * (wp8[2] - p78_bot[2]),
+    )
     bm_up = bmesh.new()
     _add_polyline_ribbon(
         bm_up,
-        [p78_bot, wp8, wp9, wp10],
+        [p78_start, wp8, wp9, wp10],
         w_left_fn=lambda s, L: min(2.2, 0.45 + 0.70 * s),
         w_right_fn=lambda s, L: 2.2,
         depth_fn=lambda s, L: 8.5,
