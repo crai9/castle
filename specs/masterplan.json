@@ -594,36 +594,105 @@
           "id": "STR_NWConnectingWing",
           "shape": "rect",
           "center_xy": [
-            -33.0,
-            53.0
+            -20.0,
+            71.0
           ],
           "size_xy": [
-            14.0,
-            19.2
+            15.0,
+            27.5
           ],
           "base_z": 64.0,
-          "eave_z": 81.5,
-          "ridge_z": 86.0,
-          "peak_z": 86.0,
+          "eave_z": 76.5,
+          "ridge_z": 79.5,
+          "peak_z": 83.2,
           "roof_type": "gable_slate",
           "visible_in": [
             "above.png"
           ],
           "architectural_features": {
             "stories": 2,
-            "upper_arched_windows": 4,
-            "lower_crenellated_terrace_apron": true,
+            "upper_arched_windows": 6,
             "terminates_cleanly_nw": true,
-            "wall_thickness_m": 1.6
+            "wall_thickness_m": 1.6,
+            "garden_range": {
+              "front_parapet_start_xyz": [
+                -24.24,
+                71.87,
+                74.6
+              ],
+              "front_parapet_end_xyz": [
+                -26.4,
+                57.5,
+                74.6
+              ],
+              "depth_m": 6.5,
+              "parapet_wall_z": 74.0,
+              "merlon_h_m": 0.85,
+              "window_count": 6,
+              "window_z_range": [
+                69.5,
+                72.8
+              ]
+            },
+            "west_roof": {
+              "x_range": [
+                -22.7,
+                -13.37
+              ],
+              "y_range": [
+                76.3,
+                84.5
+              ],
+              "eave_z": 76.5,
+              "ridge_z": 79.5
+            },
+            "gable_hip": {
+              "x_range": [
+                -18.51,
+                -10.2
+              ],
+              "y_range": [
+                64.8,
+                74.84
+              ],
+              "eave_z": 80.35,
+              "peak_xyz": [
+                -18.13,
+                69.47,
+                83.2
+              ]
+            },
+            "slate_leanto": {
+              "ridge_start_xyz": [
+                -24.2,
+                71.8,
+                70.6
+              ],
+              "ridge_end_xyz": [
+                -25.4,
+                64.2,
+                70.6
+              ],
+              "eave_start_xyz": [
+                -26.2,
+                72.8,
+                69.1
+              ],
+              "eave_end_xyz": [
+                -27.4,
+                65.2,
+                69.1
+              ]
+            }
           },
-          "notes": "2-story Gothic stone connecting wing cleanly behind the formal gardens and Great Hall westwork (u=0.19\u20130.28 in above.png), with slate gable roof and lower crenellated garden terrace, terminating cleanly on the NW edge (no rotunda).",
+          "notes": "2-story Gothic stone connecting wing relocated along CAM_REF_ABOVE rays behind the formal gardens and rear tree band, with a crenellated windowed garden range, E-W slate gable roof, SE hipped cross-block, and front slate lean-to.",
           "blender_bounds_xyz": [
-            -40.0,
-            43.4,
+            -28.0,
+            57.5,
             64.0,
-            -26.0,
-            62.6,
-            86.0
+            -13.37,
+            84.5,
+            83.2
           ]
         },
         {
@@ -665,6 +734,68 @@
               ]
             ],
             "front_walk_z": 65.4,
+            "terrace_levels_z": {
+              "upper_terrace_z": 65.4,
+              "mid_walk_z": 65.1,
+              "sunken_court_z": 64.0,
+              "lower_walk_z": 63.6
+            },
+            "retaining_wall_world_xy": [
+              [
+                -57.5,
+                72.2
+              ],
+              [
+                -54.18,
+                63.36
+              ],
+              [
+                -50.37,
+                53.35
+              ]
+            ],
+            "retaining_wall_top_z": 65.92,
+            "retaining_wall_arch_xy": [
+              -53.52,
+              62.2
+            ],
+            "l_planter_world_xy": [
+              [
+                -43.5,
+                50.24
+              ],
+              [
+                -49.67,
+                50.1
+              ],
+              [
+                -50.28,
+                43.0
+              ],
+              [
+                -52.92,
+                41.78
+              ]
+            ],
+            "l_planter_top_z": 65.35,
+            "retaining_stair": {
+              "x_top": -49.65,
+              "y_center": 52.1,
+              "width_m": 2.1,
+              "risers": 8,
+              "tread_m": 0.36,
+              "z_top": 65.1,
+              "z_bot": 63.6
+            },
+            "hall_transition_stair": {
+              "x_center": -41.6,
+              "y_top": 50.2,
+              "width_m": 2.4,
+              "risers": 6,
+              "tread_m": 0.32,
+              "z_top": 65.1,
+              "z_bot": 64.0
+            },
             "west_parapet_world_xy": [
               [
                 -63.75,
@@ -692,8 +823,140 @@
               [
                 -27.78,
                 74.53
+              ],
+              [
+                -26.98,
+                68.11
               ]
             ],
+            "rear_wall_top_z": 66.55,
+            "rear_wall_arch_xy": [
+              -33.8,
+              81.5
+            ],
+            "rear_corner_turret": {
+              "center_xy": [
+                -39.4,
+                87.9
+              ],
+              "radius_m": 2.55,
+              "parapet_z": 69.95,
+              "merlon_h_m": 0.72
+            },
+            "rear_gate_block": {
+              "center_xy": [
+                -37.6,
+                84.7
+              ],
+              "size_xy": [
+                5.8,
+                4.6
+              ],
+              "top_z": 67.0,
+              "door_xy": [
+                -38.7,
+                83.1
+              ]
+            },
+            "hedge_arch_wall": {
+              "x_range": [
+                -50.2,
+                -32.2
+              ],
+              "y_range": [
+                57.2,
+                60.0
+              ],
+              "base_h_m": 2.0,
+              "arch_x_range": [
+                -41.2,
+                -39.2
+              ],
+              "arch_clear_h_m": 2.45,
+              "arch_peak_h_m": 3.35,
+              "shoulder_w_m": 1.1
+            },
+            "hedge_nw_kerb_world_xy": [
+              [
+                -50.2,
+                60.25
+              ],
+              [
+                -32.2,
+                60.25
+              ]
+            ],
+            "topiaries": [
+              {"id": "T1_far_left", "xy": [-45.54, 75.62], "r": 1.3, "h": 1.5, "lobes": [[0.0, 0.0, 0.0, 1.0], [0.55, 0.3, -0.15, 0.72]]},
+              {"id": "T2_left_mid", "xy": [-46.87, 70.10], "r": 1.65, "h": 1.8, "lobes": [[0.0, 0.0, 0.0, 1.0], [-0.65, 0.45, -0.15, 0.75], [0.65, -0.35, -0.2, 0.70]]},
+              {"id": "T3_left_center", "xy": [-45.11, 65.27], "r": 1.65, "h": 1.75, "lobes": [[0.0, 0.0, 0.0, 1.0], [0.6, 0.4, -0.15, 0.72], [-0.55, -0.3, -0.2, 0.68]]},
+              {"id": "T4_center_kerb", "xy": [-43.3, 63.3], "r": 1.35, "h": 1.5, "lobes": [[0.0, 0.0, 0.0, 1.0], [0.5, 0.25, -0.15, 0.70]]},
+              {"id": "T5_large_arch", "xy": [-39.44, 71.30], "r": 2.10, "h": 2.5, "lobes": [[0.0, 0.0, 0.0, 1.0], [-0.9, 0.55, -0.2, 0.76], [0.95, 0.35, -0.25, 0.72], [0.15, -0.55, -0.3, 0.68]]},
+              {"id": "T6_center_dome", "xy": [-37.6, 65.1], "r": 1.75, "h": 2.1, "lobes": [[0.0, 0.0, 0.0, 1.0], [-0.5, 0.3, -0.2, 0.72], [0.6, -0.3, -0.2, 0.70]]},
+              {"id": "T7_rear_left_cone", "xy": [-40.17, 75.73], "r": 1.50, "h": 2.5, "lobes": [[0.0, 0.0, 0.0, 1.0], [0.0, 0.0, 0.85, 0.68], [0.45, -0.45, -0.3, 0.65]]},
+              {"id": "T8_rear_right_tall", "xy": [-33.6, 65.2], "r": 2.05, "h": 2.8, "lobes": [[0.0, 0.0, 0.0, 1.0], [0.0, 0.1, 0.95, 0.72], [-0.75, -0.4, -0.25, 0.74], [0.65, 0.4, -0.25, 0.70]]}
+            ],
+            "garden_paths_world_xy": [
+              [[-34.2, 79.8], [-36.6, 68.2], [-40.2, 68.2], [-44.5, 68.2], [-52.4, 67.2]],
+              [[-40.2, 68.2], [-40.2, 54.6]],
+              [[-52.4, 67.2], [-52.0, 61.2], [-48.6, 54.7]],
+              [[-38.5, 81.8], [-44.5, 76.5], [-52.4, 67.2]],
+              [[-36.6, 68.2], [-31.8, 69.0]]
+            ],
+            "garden_trees": [
+              {"id": "GT_band_1", "xy": [-35.5, 92.0], "base_z": 64.5, "rx": 3.5, "rz": 3.4, "cbot": 1.4},
+              {"id": "GT_band_2", "xy": [-32.0, 89.2], "base_z": 64.5, "rx": 3.8, "rz": 3.6, "cbot": 1.6},
+              {"id": "GT_band_3", "xy": [-29.0, 86.2], "base_z": 64.5, "rx": 3.6, "rz": 3.5, "cbot": 1.5},
+              {"id": "GT_band_4", "xy": [-26.5, 83.2], "base_z": 64.5, "rx": 3.4, "rz": 3.3, "cbot": 1.4},
+              {"id": "GT_band_5", "xy": [-24.5, 80.2], "base_z": 64.5, "rx": 3.2, "rz": 3.2, "cbot": 1.4},
+              {"id": "GT_accent_rear_east", "xy": [-28.6, 76.8], "base_z": 64.8, "rx": 2.9, "rz": 3.8, "cbot": 1.8},
+              {"id": "GT_accent_hall_side", "xy": [-29.2, 62.5], "base_z": 64.0, "rx": 2.9, "rz": 3.2, "cbot": 1.5}
+            ],
+            "lower_shrubs": [
+              {"xy": [-52.0, 49.4], "r": 1.35, "h": 1.65},
+              {"xy": [-51.8, 47.2], "r": 1.55, "h": 1.85},
+              {"xy": [-51.4, 45.2], "r": 1.45, "h": 1.70},
+              {"xy": [-53.2, 46.8], "r": 1.20, "h": 1.45}
+            ],
+            "scale_markers": {
+              "lamp_posts": [
+                {"id": "L1_upper_W", "xyz": [-45.21, 66.10, 65.44]},
+                {"id": "L2_upper_C", "xyz": [-39.36, 66.60, 65.44]},
+                {"id": "L3_upper_E", "xyz": [-34.95, 62.45, 65.44]},
+                {"id": "L4_mid_walk", "xyz": [-41.95, 50.65, 65.10]},
+                {"id": "L5_hall_walk", "xyz": [-36.31, 55.74, 65.10]},
+                {"id": "L6_curtain_W", "xyz": [-64.20, 46.20, 63.60]},
+                {"id": "L7_curtain_C", "xyz": [-63.20, 41.67, 63.60]}
+              ],
+              "benches": [
+                {"id": "B1_rear_wall", "xyz": [-33.01, 71.35, 65.48], "rot_deg": -20.0},
+                {"id": "B2_hall_walk", "xyz": [-37.60, 54.85, 65.10], "rot_deg": 0.0}
+              ],
+              "plinths": [
+                {"id": "P1_hedge_arch_W", "xyz": [-41.65, 56.25, 65.40]},
+                {"id": "P2_upper_W", "xyz": [-42.02, 73.01, 65.48]},
+                {"id": "P3_mid_walk", "xyz": [-44.04, 54.85, 65.10]}
+              ],
+              "flower_borders": [
+                {"a_xy": [-48.50, 56.50], "b_xy": [-42.20, 56.50], "z": 65.40, "w": 0.90, "h": 0.42},
+                {"a_xy": [-38.20, 56.50], "b_xy": [-32.80, 56.50], "z": 65.40, "w": 0.90, "h": 0.42}
+              ]
+            },
+            "garden_side_wall_world_xy": [
+              [
+                -26.98,
+                68.11
+              ],
+              [
+                -32.17,
+                63.07
+              ],
+              [
+                -31.88,
+                56.79
+              ]
+            ],
+            "garden_side_wall_top_z": 66.8,
             "clipped_boxwood_hedges": true,
             "sculpted_topiaries": true,
             "stone_walkways": true,
@@ -1964,6 +2227,102 @@
         -61.5,
         20.0,
         64.0
+      ]
+    },
+    {
+      "label": "WP16_HallTurretGap",
+      "xyz": [
+        -60.05,
+        28.2,
+        64.0
+      ]
+    },
+    {
+      "label": "WP16b_HallTurretMid",
+      "xyz": [
+        -59.35,
+        30.2,
+        64.0
+      ]
+    },
+    {
+      "label": "WP17_HallNorthPassage",
+      "xyz": [
+        -58.0,
+        34.0,
+        64.0
+      ]
+    },
+    {
+      "label": "WP18_GardenLowerWalkSouth",
+      "xyz": [
+        -55.8,
+        38.5,
+        63.6
+      ]
+    },
+    {
+      "label": "WP19_GardenStairFoot",
+      "xyz": [
+        -54.0,
+        52.1,
+        63.6
+      ]
+    },
+    {
+      "label": "WP20_GardenMidPromenade",
+      "xyz": [
+        -48.2,
+        52.1,
+        65.1
+      ]
+    },
+    {
+      "label": "WP20b_GardenMidArchApproach",
+      "xyz": [
+        -40.2,
+        52.4,
+        65.1
+      ]
+    },
+    {
+      "label": "WP21_GardenHedgeArchSouth",
+      "xyz": [
+        -40.2,
+        55.6,
+        65.44
+      ]
+    },
+    {
+      "label": "WP22_GardenHedgeArchNorth",
+      "xyz": [
+        -40.2,
+        62.2,
+        65.44
+      ]
+    },
+    {
+      "label": "WP23_GardenUpperCenterPath",
+      "xyz": [
+        -40.2,
+        68.2,
+        65.44
+      ]
+    },
+    {
+      "label": "WP24_GardenUpperTopiaryPath",
+      "xyz": [
+        -44.5,
+        68.2,
+        65.44
+      ]
+    },
+    {
+      "label": "WP25_GardenUpperEastPath",
+      "xyz": [
+        -36.6,
+        68.2,
+        65.44
       ]
     }
   ],

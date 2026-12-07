@@ -1,0 +1,108 @@
+{
+  "plate": "reference/above.png",
+  "frame": [4280, 2148],
+  "bands_px": {
+    "clear": 9,
+    "soft": 20,
+    "soft_wide": 24
+  },
+  "crop_registration": {
+    "enhanced_crop": "reference/garden-above-crop.png",
+    "crop_size": [1190, 1322],
+    "global_ncc": 0.92308,
+    "x0": 7.6,
+    "y0": 646.65,
+    "sx": 1.1265,
+    "sy": 1.1257,
+    "native_bbox": [7, 646, 1349, 2135],
+    "local_drift_median_px": 0.0,
+    "local_drift_p95_px": 1.41,
+    "local_drift_max_px": 3.16
+  },
+  "solved_elevations_m": {
+    "upper_terrace_z": 65.4,
+    "mid_walk_z": 65.1,
+    "sunken_court_z": 64.0,
+    "lower_walk_z": 63.6,
+    "hall_west_plaza_z": 64.0,
+    "rear_wall_top_z": 67.7,
+    "rear_wall_merlon_z": 68.4,
+    "garden_side_wall_top_z": 66.8
+  },
+  "crops": {
+    "wing_and_rear": [0, 350, 1360, 1300],
+    "terrace_and_hedge": [0, 1000, 1360, 2148],
+    "full_garden": [0, 380, 1360, 2148]
+  },
+  "below_rim_crop": [360, 210, 740, 490],
+  "locked_neighbors": [
+    "STR_GreatHall",
+    "STR_HollowRoundTurret",
+    "STR_NorthRoundTurret",
+    "STR_CourtyardStairs",
+    "STR_LionShieldBastion",
+    "STR_MachicolatedKeep"
+  ],
+  "traces": {
+    "wing_west_roof": {
+      "owner": "STR_NWConnectingWing",
+      "band": "clear",
+      "points": [[663, 524], [919, 473]]
+    },
+    "wing_gable_hip": {
+      "owner": "STR_NWConnectingWing",
+      "band": "clear",
+      "points": [[925, 521], [1067, 398], [1163, 488]]
+    },
+    "wing_range_parapet": {
+      "owner": "STR_NWConnectingWing",
+      "band": "clear",
+      "points": [[847, 747], [1188, 841]]
+    },
+    "wing_slate_leanto": {
+      "owner": "STR_NWConnectingWing",
+      "band": "soft",
+      "points": [[770, 910], [945, 965], [905, 1005], [745, 948]]
+    },
+    "garden_upper_rear_wall": {
+      "owner": "STR_FormalGardens",
+      "band": "clear",
+      "points": [[0, 1076], [226, 1054], [476, 1085], [696, 1054]]
+    },
+    "garden_rear_corner_turret": {
+      "owner": "STR_FormalGardens",
+      "band": "soft",
+      "points": [[10, 915], [65, 902], [112, 922], [108, 1015]]
+    },
+    "garden_side_wall": {
+      "owner": "STR_FormalGardens",
+      "band": "soft",
+      "points": [[890, 1095], [865, 1185], [1060, 1230]]
+    },
+    "garden_retaining_wall": {
+      "owner": "STR_FormalGardens",
+      "band": "clear",
+      "points": [[0, 1522], [485, 1572], [515, 1605]]
+    },
+    "garden_l_planter": {
+      "owner": "STR_FormalGardens",
+      "band": "soft",
+      "points": [[865, 1510], [620, 1615], [845, 1715]]
+    },
+    "garden_hedge_front": {
+      "owner": "STR_FormalGardens",
+      "band": "soft",
+      "points": [[270, 1525], [485, 1515], [745, 1405], [750, 1345], [1020, 1290]]
+    },
+    "garden_west_parapet": {
+      "owner": "STR_FormalGardens",
+      "band": "clear",
+      "points": [[0, 1738], [464, 1880]]
+    },
+    "hollow_turret_rim": {
+      "owner": "STR_HollowRoundTurret",
+      "band": "clear",
+      "points": [[446, 1883], [506, 1832], [633, 1780], [760, 1786], [838, 1829], [826, 1883], [723, 1937], [567, 1967], [476, 1940], [446, 1883]]
+    }
+  }
+}

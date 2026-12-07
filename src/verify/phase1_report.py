@@ -18,7 +18,7 @@ DIAGNOSIS = {
     "MachicolatedKeep": "Narrow the footprint across its depth and move the south cornice. The diagonal return still has a different slope.",
     "SkylitCorridor": "Turn the long glazed roof across the nave. Part of the far section disappears behind the flèche.",
     "NorthRoundTurret": "The drum between the spires has a recognizable crown height. Its exposed width and overlap with the spire bases are weaker.",
-    "NWConnectingWing": "Move the wing behind the garden. The apron is too simple where the planting obscures its base.",
+    "NWConnectingWing": "Relocated behind the formal gardens along CAM_REF_ABOVE rays with a crenellated windowed garden range, E-W slate roof, SE hipped block, and front slate lean-to.",
     "FormalGardens": "Rebuild the angled front walk and outer rear boundary. The core terrace and outer enclosure have different plan directions.",
     "HollowRoundTurret": "Move the hollow drum into the foreground and change its elevation. The plate crops its base.",
     "CourtyardStairs": "Turn the flight east and reposition its landings. The bastion masks its east cheek.",

@@ -1,20 +1,20 @@
 {
   "schema_version": "2.0.0",
   "overall_pass": true,
-  "timestamp_utc": "2026-12-07T11:00:59.923850+00:00",
+  "timestamp_utc": "2026-12-07T12:51:17.451670+00:00",
   "blender_version": "5.2.1",
   "blend_file": "/Users/craig/Documents/Code/castle/build/castle_greybox.blend",
   "raycaster": {
-    "included_mesh_count": 104,
+    "included_mesh_count": 107,
     "excluded_mesh_count": 31,
-    "total_bvh_triangles": 147258
+    "total_bvh_triangles": 151846
   },
   "gates": {
     "gate1_mesh_hygiene": {
       "passed": true,
-      "mesh_object_count": 135,
-      "total_vertices": 81365,
-      "total_triangles": 152510,
+      "mesh_object_count": 138,
+      "total_vertices": 83945,
+      "total_triangles": 157098,
       "scale_failures_count": 0,
       "scale_failures": [],
       "negative_determinant_objects": [],
@@ -33,15 +33,15 @@
         "Interior_Volumes"
       ],
       "collections_found": {
-        "Campus_Architecture": 39,
-        "Foliage_Greybox": 59,
+        "Campus_Architecture": 40,
+        "Foliage_Greybox": 61,
         "Interior_Volumes": 7,
         "Lighting_Rig": 2,
         "QA_Cameras": 5,
         "Scale_References": 24,
         "Terrain": 3,
-        "Terrain_And_Ascent": 104,
-        "Z01_GreatHall_Courtyards": 20,
+        "Terrain_And_Ascent": 106,
+        "Z01_GreatHall_Courtyards": 21,
         "Z02_SunkenLawn_CragAscent": 18,
         "Z03_GrandTowers_EastSkyline": 12
       },
@@ -56,8 +56,8 @@
     },
     "gate2_walkthrough_and_stairs": {
       "passed": true,
-      "waypoints_checked": 15,
-      "samples_checked": 668,
+      "waypoints_checked": 27,
+      "samples_checked": 825,
       "step_spacing_m": 0.5,
       "ground_gaps_count": 0,
       "ground_gaps": [],
@@ -89,7 +89,7 @@
           "expected_z": 11.2,
           "actual_z": 11.2,
           "delta_z": 0.0,
-          "surface": "STR_GrandStaircase"
+          "surface": "STR_AscentWalkway_Lower"
         },
         {
           "waypoint": "WP04_RetainingArcadeMid",
@@ -138,7 +138,7 @@
           "expected_z": 60.6,
           "actual_z": 60.6,
           "delta_z": 0.0,
-          "surface": "STR_AscentWalkway_Upper"
+          "surface": "STR_CampusPlateauSlabs"
         },
         {
           "waypoint": "WP11_SouthCourtEntry",
@@ -174,6 +174,90 @@
           "actual_z": 64.0,
           "delta_z": 0.0,
           "surface": "STR_CampusPlateauSlabs"
+        },
+        {
+          "waypoint": "WP16_HallTurretGap",
+          "expected_z": 64.0,
+          "actual_z": 64.0,
+          "delta_z": 0.0,
+          "surface": "TER_MainCliffCampus"
+        },
+        {
+          "waypoint": "WP16b_HallTurretMid",
+          "expected_z": 64.0,
+          "actual_z": 64.0,
+          "delta_z": 0.0,
+          "surface": "TER_MainCliffCampus"
+        },
+        {
+          "waypoint": "WP17_HallNorthPassage",
+          "expected_z": 64.0,
+          "actual_z": 64.0,
+          "delta_z": 0.0,
+          "surface": "STR_CampusPlateauSlabs"
+        },
+        {
+          "waypoint": "WP18_GardenLowerWalkSouth",
+          "expected_z": 63.6,
+          "actual_z": 64.0,
+          "delta_z": 0.4,
+          "surface": "STR_CampusPlateauSlabs"
+        },
+        {
+          "waypoint": "WP19_GardenStairFoot",
+          "expected_z": 63.6,
+          "actual_z": 64.0,
+          "delta_z": 0.4,
+          "surface": "STR_CampusPlateauSlabs"
+        },
+        {
+          "waypoint": "WP20_GardenMidPromenade",
+          "expected_z": 65.1,
+          "actual_z": 65.1,
+          "delta_z": 0.0,
+          "surface": "STR_FormalGardens"
+        },
+        {
+          "waypoint": "WP20b_GardenMidArchApproach",
+          "expected_z": 65.1,
+          "actual_z": 65.1,
+          "delta_z": 0.0,
+          "surface": "STR_FormalGardens"
+        },
+        {
+          "waypoint": "WP21_GardenHedgeArchSouth",
+          "expected_z": 65.44,
+          "actual_z": 65.44,
+          "delta_z": 0.0,
+          "surface": "STR_FormalGardens"
+        },
+        {
+          "waypoint": "WP22_GardenHedgeArchNorth",
+          "expected_z": 65.44,
+          "actual_z": 65.44,
+          "delta_z": 0.0,
+          "surface": "STR_FormalGardens"
+        },
+        {
+          "waypoint": "WP23_GardenUpperCenterPath",
+          "expected_z": 65.44,
+          "actual_z": 65.44,
+          "delta_z": 0.0,
+          "surface": "STR_FormalGardens"
+        },
+        {
+          "waypoint": "WP24_GardenUpperTopiaryPath",
+          "expected_z": 65.44,
+          "actual_z": 65.44,
+          "delta_z": 0.0,
+          "surface": "STR_FormalGardens"
+        },
+        {
+          "waypoint": "WP25_GardenUpperEastPath",
+          "expected_z": 65.44,
+          "actual_z": 65.44,
+          "delta_z": 0.0,
+          "surface": "STR_FormalGardens"
         }
       ],
       "waypoint_z_warnings": [],
@@ -849,7 +933,7 @@
           "ortho_scale": null,
           "clip_start": 0.1,
           "clip_end": 1000.0,
-          "max_waypoint_eye_error_m": 1.5497207641601562e-06
+          "max_waypoint_eye_error_m": 6.079673767089844e-06
         }
       },
       "missing_renders": [],
@@ -857,7 +941,7 @@
       "renders": {
         "ref_above_greybox.png": {
           "exists": true,
-          "size_bytes": 10493690,
+          "size_bytes": 10651606,
           "size_px": [
             4280,
             2148
@@ -865,7 +949,7 @@
         },
         "ref_below_greybox.png": {
           "exists": true,
-          "size_bytes": 1829794,
+          "size_bytes": 1829489,
           "size_px": [
             1683,
             935
@@ -873,7 +957,7 @@
         },
         "ortho_top.png": {
           "exists": true,
-          "size_bytes": 1996501,
+          "size_bytes": 2003720,
           "size_px": [
             1280,
             1280
@@ -881,7 +965,7 @@
         },
         "ortho_south.png": {
           "exists": true,
-          "size_bytes": 1759051,
+          "size_bytes": 1759117,
           "size_px": [
             1600,
             900
@@ -889,7 +973,7 @@
         },
         "overlay_above.png": {
           "exists": true,
-          "size_bytes": 16612418,
+          "size_bytes": 16673498,
           "size_px": [
             4280,
             2148
@@ -905,7 +989,7 @@
         },
         "walkthrough_strip.png": {
           "exists": true,
-          "size_bytes": 1576912,
+          "size_bytes": 1576998,
           "size_px": [
             1936,
             732

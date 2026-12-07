@@ -185,7 +185,7 @@
           "lod2_tris": 300,
           "collision": "UCX_box_2",
           "materials": ["M_Stone_Limestone_Ashlar_A", "M_Roof_Slate_Tile", "M_Gothic_Stone_Trim", "M_Glass_Leaded_Gothic"],
-          "notes": "2-story Gothic NW connecting wing module (14x9m total, Z=86m ridge) with slate gable roof and lower crenellated garden terrace apron (instanced 4x)."
+          "notes": "2-story Gothic NW connecting wing module relocated behind the formal gardens along CAM_REF_ABOVE rays, with crenellated windowed garden range, E-W slate gable roof, SE hipped cross-block, and front slate lean-to."
         }
       ]
     },

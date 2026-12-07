@@ -97,6 +97,16 @@ MATERIAL_SPECS: dict[str, dict[str, Any]] = {
         "roughness": 0.84,
         "metallic": 0.0,
     },
+    "MAT_Greybox_Lawn": {
+        "color": (0.24, 0.36, 0.14, 1.0),
+        "roughness": 0.92,
+        "metallic": 0.0,
+    },
+    "MAT_Greybox_Flower_Border": {
+        "color": (0.78, 0.72, 0.42, 1.0),
+        "roughness": 0.88,
+        "metallic": 0.0,
+    },
     "MAT_Interior_Volume": {
         "color": (0.0, 0.85, 0.95, 1.0),
         "roughness": 0.5,
@@ -1545,74 +1555,359 @@ def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
                                     start, start + .56 * 360 / count, segments=4, mat=trim)
     objs.append(nrt.finish(col))
 
-    # 8. STR_NWConnectingWing: [-51, 58], 14x9m (X in [-58, -44], Y in [53.5, 62.5]), Z=64..81.5..86m
-    # 2-story Gothic wing terminating cleanly on NW edge (ZERO rotunda!)
+    # 8. STR_NWConnectingWing: Relocated behind Formal Gardens along CAM_REF_ABOVE rays (data-driven)
+    nw_spec = _get_structure_spec(spec, "STR_NWConnectingWing")
+    nw_feat = nw_spec["architectural_features"]
     nww = SolidMeshBuilder("STR_NWConnectingWing")
-    nww.add_box(-58,-44,53.5,62.5,64,80.9)
-    nww.add_gable_roof(-58,-44,53.4,62.6,80.9,84.15,ridge_axis="Y")
-    nww.add_box(-49.5,-44,53.1,58,80.9,82.2)
-    nww.loft([(-49.5,53.1,82.2),(-44,53.1,82.2),(-44,58,82.2),(-49.5,58,82.2)],
-             [(-47.3,55.2,86),(-46.4,55.2,86),(-46.4,56.0,86),(-47.3,56.0,86)],"MAT_Greybox_Roof_Slate")
-    # 4 upper arched windows on south facade (Y=53.5) facing above.png
-    for wx in (-56.0, -52.7, -49.3, -46.0):
-        nww.add_box(wx - 0.85, wx + 0.85, 53.35, 53.58, 73.0, 79.2, mat="MAT_Greybox_Glass_Window")
-        nww.add_box(wx - 0.85, wx + 0.85, 53.35, 53.58, 66.0, 71.0, mat="MAT_Greybox_Glass_Window")
-    # Lower crenellated garden terrace apron along south side (Y in [49.5, 53.5], Z=64..72.5m)
-    nww.add_box(-58.0, -54.5, 43.4, 54.0, 64.0, 79.25, mat="MAT_Greybox_Stone_Warm")
-    nww.add_crenellations_rect(-58.0, -54.5, 43.4, 54.0, 79.25, merlon_h=1.1, parapet_t=0.55, pitch=2.1, mat="MAT_Greybox_Stone_Trim")
-    nw = nww.finish(col)
-    nw.location.x = _get_structure_spec(spec, "STR_NWConnectingWing")["center_xy"][0] + 51
-    objs.append(nw)
+    # 8a. Main E-W body & west gable roof (fits wing_west_roof trace behind garden)
+    wr = nw_feat["west_roof"]
+    wx0, wx1 = wr["x_range"]
+    wy0, wy1 = wr["y_range"]
+    nww.add_box(wx0, wx1, wy0, wy1, nw_spec["base_z"], wr["eave_z"])
+    nww.add_gable_roof(wx0, wx1, wy0 - 0.1, wy1 + 0.1, wr["eave_z"], wr["ridge_z"], ridge_axis="X")
+    # 8b. SE hipped cross-gable block (fits wing_gable_hip trace)
+    gh = nw_feat["gable_hip"]
+    hx0, hx1 = gh["x_range"]
+    hy0, hy1 = gh["y_range"]
+    heave = gh["eave_z"]
+    px, py, pz = gh["peak_xyz"]
+    nww.add_box(hx0, hx1, hy0, hy1, nw_spec["base_z"], heave)
+    nww.loft(
+        [(hx0, hy0, heave), (hx1, hy0, heave), (hx1, hy1, heave), (hx0, hy1, heave)],
+        [(px - 0.35, py - 0.35, pz), (px + 0.35, py - 0.35, pz), (px + 0.35, py + 0.35, pz), (px - 0.35, py + 0.35, pz)],
+        "MAT_Greybox_Roof_Slate",
+    )
+    # 8c. Windowed crenellated garden range (fits wing_range_parapet trace)
+    gr = nw_feat["garden_range"]
+    rs = gr["front_parapet_start_xyz"]
+    re = gr["front_parapet_end_xyz"]
+    rdx, rdy = re[0] - rs[0], re[1] - rs[1]
+    rlen = math.hypot(rdx, rdy)
+    rphi = math.atan2(rdy, rdx)
+    # Inward (+east) normal of the front face
+    nx_in, ny_in = -rdy / rlen, rdx / rlen
+    if nx_in < 0:
+        nx_in, ny_in = -nx_in, -ny_in
+    rdepth = gr["depth_m"]
+    rbase = nw_spec["base_z"]
+    rtop = gr["parapet_wall_z"]
+    rmx = (rs[0] + re[0]) * 0.5 + nx_in * (rdepth * 0.5)
+    rmy = (rs[1] + re[1]) * 0.5 + ny_in * (rdepth * 0.5)
+    nww.add_oriented_box((rmx, rmy, (rbase + rtop) * 0.5), (rlen, rdepth, rtop - rbase), rphi, mat="MAT_Greybox_Stone_Warm")
+    # Front crenellations along the west parapet line
+    n_merl = max(4, round(rlen / 1.9))
+    for k in range(n_merl):
+        t = (k + 0.5) / n_merl
+        mx_k = rs[0] + t * rdx + nx_in * 0.30
+        my_k = rs[1] + t * rdy + ny_in * 0.30
+        nww.add_oriented_box((mx_k, my_k, rtop + gr["merlon_h_m"] * 0.5), (0.95, 0.58, gr["merlon_h_m"]), rphi, mat="MAT_Greybox_Stone_Trim")
+    # Row of arched Gothic windows on the west face of the garden range
+    n_win = gr["window_count"]
+    wz0, wz1 = gr["window_z_range"]
+    for k in range(n_win):
+        t = (k + 0.5) / n_win
+        wx_k = rs[0] + t * rdx - nx_in * 0.06
+        wy_k = rs[1] + t * rdy - ny_in * 0.06
+        nww.add_oriented_box((wx_k, wy_k, (wz0 + wz1) * 0.5), (1.15, 0.18, wz1 - wz0), rphi, mat="MAT_Greybox_Glass_Window")
+    # 8d. Front slate lean-to roof between garden side wall and windowed range
+    lt = nw_feat["slate_leanto"]
+    l_rs, l_re = lt["ridge_start_xyz"], lt["ridge_end_xyz"]
+    l_es, l_ee = lt["eave_start_xyz"], lt["eave_end_xyz"]
+    l_base = nw_spec["base_z"]
+    # Supporting mass under lean-to (manifold prism lofted from base to sloped roof plane)
+    nww.loft(
+        [(l_es[0], l_es[1], l_base), (l_ee[0], l_ee[1], l_base), (l_re[0], l_re[1], l_base), (l_rs[0], l_rs[1], l_base)],
+        [(l_es[0], l_es[1], l_es[2]), (l_ee[0], l_ee[1], l_ee[2]), (l_re[0], l_re[1], l_re[2]), (l_rs[0], l_rs[1], l_rs[2])],
+        "MAT_Greybox_Stone_Warm",
+    )
+    # Thin slate roof cap
+    nww.loft(
+        [(l_es[0], l_es[1], l_es[2]), (l_ee[0], l_ee[1], l_ee[2]), (l_re[0], l_re[1], l_re[2]), (l_rs[0], l_rs[1], l_rs[2])],
+        [(l_es[0], l_es[1], l_es[2] + 0.28), (l_ee[0], l_ee[1], l_ee[2] + 0.28), (l_re[0], l_re[1], l_re[2] + 0.28), (l_rs[0], l_rs[1], l_rs[2] + 0.28)],
+        "MAT_Greybox_Roof_Slate",
+    )
+    objs.append(nww.finish(col))
 
-    # 9. STR_FormalGardens: [-72, 38], 22x34m (X in [-83, -61], Y in [21, 55]), Z=60.6..63.6m
+    # 9. STR_FormalGardens: Multi-level terraced Gothic formal gardens (world coordinates, data-driven)
     fg = SolidMeshBuilder("STR_FormalGardens")
-    # Stepped crenellated SW cliff-edge bastion wall & NW garden enclosure wall (visible in above.png & far-left below.png!)
+    fg_stairs = SolidMeshBuilder("STR_FormalGardens_Stairs")
     layout = _get_structure_spec(spec, "STR_FormalGardens")["architectural_features"]
-    (ax,ay),(bx,by) = [(x-20,y-15) for x,y in layout["west_parapet_world_xy"]]
-    crest = layout["west_parapet_z"] - 3.4
-    length = math.hypot(bx-ax,by-ay)
-    angle = math.atan2(by-ay,bx-ax)
-    fg.add_oriented_box(((ax+bx)/2,(ay+by)/2,(54+crest)/2),
-                        (length,1.6,crest-54),angle,mat="MAT_Greybox_Stone_Dark")
-    for k in range(round(length/2.4)):
-        t = (k+.5)/round(length/2.4)
-        fg.add_oriented_box((ax+t*(bx-ax),ay+t*(by-ay),crest+.32),
-                            (.86,.68,.64),angle,mat="MAT_Greybox_Stone_Trim")
-    fg.add_box(-84.5, -61.0, 54.0, 55.6, 56.0, 63.6, mat="MAT_Greybox_Stone_Dark")
-    fg.add_crenellations_rect(-84.5, -61.0, 54.0, 55.6, 63.6, merlon_h=1.0, parapet_t=0.65, pitch=2.4, mat="MAT_Greybox_Stone_Trim")
-    fg.add_box(-84.5, -75.0, 17.5, 19.0, 54.0, 62.6, mat="MAT_Greybox_Stone_Dark")
-    fg.add_box(-67.0, -61.0, 17.5, 19.0, 54.0, 62.6, mat="MAT_Greybox_Stone_Dark")
+    levels = layout["terrace_levels_z"]
+    z_upper = levels["upper_terrace_z"]      # 65.4m
+    z_mid = levels["mid_walk_z"]             # 65.1m
+    z_sunken = levels["sunken_court_z"]      # 64.0m
+    z_lower = levels["lower_walk_z"]         # 63.6m
 
-    walk_z = layout["front_walk_z"] - 3.4
-    terrace = [(x-20,y-15) for x,y in layout["front_terrace_world_xy"]]
-    fg.add_prism(terrace,60.6,walk_z,mat="MAT_Greybox_Paving")
-    # Six bounded beds leave a continuous paved border and a cross walk.
-    origin, south, east, _ = terrace
-    def bed_point(u,v):
-        return (origin[0]+u*(east[0]-south[0])+v*(south[0]-origin[0]),
-                origin[1]+u*(east[1]-south[1])+v*(south[1]-origin[1]))
+    # 9a. Stepped crenellated SW cliff-edge bastion wall / west parapet (locked to west_parapet trace)
+    (ax, ay), (bx, by) = layout["west_parapet_world_xy"]
+    crest = layout["west_parapet_z"]
+    length = math.hypot(bx - ax, by - ay)
+    angle = math.atan2(by - ay, bx - ax)
+    fg.add_oriented_box(((ax + bx) / 2, (ay + by) / 2, (57.4 + crest) / 2),
+                        (length, 1.6, crest - 57.4), angle, mat="MAT_Greybox_Stone_Dark")
+    n_wp = round(length / 2.4)
+    for k in range(n_wp):
+        t = (k + 0.5) / n_wp
+        fg.add_oriented_box((ax + t * (bx - ax), ay + t * (by - ay), crest + 0.32),
+                            (0.86, 0.68, 0.64), angle, mat="MAT_Greybox_Stone_Trim")
+
+    # 9b. Multi-level terrace slabs (solid down to Z=57.4m so zero floating slabs or cliff gaps)
+    # Lower curtain walk (Z=63.6m) behind west parapet and hollow turret
+    lower_poly = [(-66.5, 69.5), (-63.2, 34.0), (-52.8, 34.0), (-50.2, 43.0), (-49.6, 51.4), (-57.5, 72.0)]
+    fg.add_prism(lower_poly, 57.4, z_lower, mat="MAT_Greybox_Paving")
+    # Sunken court & Hall-side transition plaza (Z=64.0m) strictly north of STR_GreatHall (Y >= 32.5)
+    sunken_poly = [(-59.5, 32.5), (-34.0, 32.5), (-34.0, 50.8), (-49.7, 50.2), (-50.3, 43.0), (-52.9, 41.8), (-59.5, 35.0)]
+    fg.add_prism(sunken_poly, 57.4, z_sunken, mat="MAT_Greybox_Paving")
+    # 3-riser step between lower curtain walk (63.6m) and sunken court / Hall plaza (64.0m) near hollow turret
+    for i in range(3):
+        sz1 = z_lower + (i + 1) * (z_sunken - z_lower) / 3.0
+        fg_stairs.add_box(-55.8 + i * 0.35, -53.2, 35.0, 41.5, z_lower - 0.3, sz1, mat="MAT_Greybox_Stone_Trim")
+    # Mid diagonal promenade (Z=65.1m) running SW->NE between hedge front and L-planter (starts flush at stair top X=-49.65)
+    mid_poly = [(-49.65, 50.3), (-33.5, 50.3), (-33.5, 54.4), (-49.65, 54.4)]
+    fg.add_prism(mid_poly, 57.4, z_mid, mat="MAT_Greybox_Paving")
+    # Upper formal garden terrace (Z=65.4m) supporting hedge, topiaries, and paths (starts north of 2-riser step at Y=54.4)
+    upper_poly = [(-57.5, 72.2), (-53.5, 54.4), (-32.0, 54.4), (-31.8, 63.2), (-27.0, 68.2),
+                  (-27.8, 74.5), (-32.6, 77.0), (-34.6, 84.7), (-40.0, 89.0), (-56.0, 82.0)]
+    fg.add_prism(upper_poly, 57.4, z_upper, mat="MAT_Greybox_Paving")
+    # 2-riser step from mid walk (65.1m) up to upper terrace (65.4m) at west stair head & hedge archway
     for i in range(2):
-        for j in range(3):
-            u0,u1 = i/2+.06,(i+1)/2-.06
-            v0,v1 = j/3+.05,(j+1)/3-.05
-            corners=[bed_point(u0,v0),bed_point(u0,v1),bed_point(u1,v1),bed_point(u1,v0)]
-            fg.add_prism(corners,walk_z,walk_z+.7,mat="MAT_Greybox_Foliage_Hedge")
-            x,y = bed_point((u0+u1)/2,(v0+v1)/2)
-            fg.add_sphere_cluster(x,y,walk_z+.7,1.15,1.15,1.15,mat="MAT_Greybox_Foliage_Hedge")
-    rim = [(x-20,y-15) for x,y in layout["rear_enclosure_world_xy"]]
-    fg.add_prism([(-84.5,54),(-61,54),*reversed(rim)],54,60.6,mat="MAT_Greybox_Paving")
-    for a,b in zip(rim,rim[1:]):
-        dx,dy=b[0]-a[0],b[1]-a[1]
-        length=math.hypot(dx,dy)
-        phi=math.atan2(dy,dx)
-        fg.add_oriented_box(((a[0]+b[0])/2,(a[1]+b[1])/2,61.8),(length+.08,1.05,2.4),phi)
-        count=max(2,round(length/1.8))
+        sz1 = z_mid + (i + 1) * (z_upper - z_mid) / 2.0
+        fg_stairs.add_box(-49.6, -46.8, 53.7 + i * 0.35, 54.45, z_mid - 0.2, sz1, mat="MAT_Greybox_Stone_Trim")
+        fg_stairs.add_box(-41.3, -39.1, 53.7 + i * 0.35, 54.45, z_mid - 0.2, sz1, mat="MAT_Greybox_Stone_Trim")
+
+    # 9c. Front retaining wall with coping and west arched opening (Z=63.6 -> 65.8m)
+    rw_pts = layout["retaining_wall_world_xy"]
+    rw_top = layout["retaining_wall_top_z"]
+    arch_x, arch_y = layout["retaining_wall_arch_xy"]
+    for idx_seg, (a, b) in enumerate(zip(rw_pts, rw_pts[1:])):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        slen = math.hypot(dx, dy)
+        sphi = math.atan2(dy, dx)
+        # Split the middle segment around the arched opening if close to arch_xy
+        t_arch = ((arch_x - a[0]) * dx + (arch_y - a[1]) * dy) / (slen * slen)
+        dist_arch = math.hypot(a[0] + t_arch * dx - arch_x, a[1] + t_arch * dy - arch_y)
+        if 0.1 < t_arch < 0.9 and dist_arch < 2.0:
+            half_w = 0.95 / slen
+            # Left pier, right pier, lintel above arch, and arch recess shadow
+            for t0, t1 in [(0.0, max(0.0, t_arch - half_w)), (min(1.0, t_arch + half_w), 1.0)]:
+                if t1 - t0 > 0.01:
+                    seg_l = (t1 - t0) * slen
+                    tm = 0.5 * (t0 + t1)
+                    fg.add_oriented_box((a[0] + tm * dx, a[1] + tm * dy, (z_lower + rw_top - 0.18) * 0.5),
+                                        (seg_l + 0.08, 0.90, (rw_top - 0.18) - z_lower), sphi, mat="MAT_Greybox_Stone_Dark")
+            # Arch head lintel above opening (Z = z_lower + 1.65 .. rw_top - 0.18)
+            fg.add_oriented_box((a[0] + t_arch * dx, a[1] + t_arch * dy, (z_lower + 1.65 + rw_top - 0.18) * 0.5),
+                                (2.1, 0.90, (rw_top - 0.18) - (z_lower + 1.65)), sphi, mat="MAT_Greybox_Stone_Dark")
+            # Recessed dark arch backing so arch silhouette reads crisply
+            nx_a, ny_a = -dy / slen, dx / slen
+            if nx_a < 0:
+                nx_a, ny_a = -nx_a, -ny_a
+            fg.add_oriented_box((a[0] + t_arch * dx + nx_a * 0.35, a[1] + t_arch * dy + ny_a * 0.35, z_lower + 0.85),
+                                (1.85, 0.25, 1.70), sphi, mat="MAT_Greybox_Glass_Window")
+        else:
+            fg.add_oriented_box(((a[0] + b[0]) * 0.5, (a[1] + b[1]) * 0.5, (z_lower + rw_top - 0.18) * 0.5),
+                                (slen + 0.12, 0.90, (rw_top - 0.18) - z_lower), sphi, mat="MAT_Greybox_Stone_Dark")
+        # Continuous coping stone along top of retaining wall
+        fg.add_oriented_box(((a[0] + b[0]) * 0.5, (a[1] + b[1]) * 0.5, rw_top - 0.09),
+                            (slen + 0.24, 1.08, 0.18), sphi, mat="MAT_Greybox_Stone_Trim")
+
+    # 9d. Retaining-wall stair (mid_walk 65.1m -> lower_walk 63.6m, 8 risers x 0.1875m, tread 0.32m)
+    rs = layout["retaining_stair"]
+    n_r = rs["risers"]
+    r_h = (rs["z_top"] - rs["z_bot"]) / n_r
+    t_d = rs["tread_m"]
+    sy0, sy1 = rs["y_center"] - rs["width_m"] * 0.5, rs["y_center"] + rs["width_m"] * 0.5
+    for i in range(n_r):
+        sx_step0 = rs["x_top"] - (n_r - i) * t_d
+        sx_step1 = rs["x_top"]
+        sz_step1 = rs["z_bot"] + (i + 1) * r_h
+        fg_stairs.add_box(sx_step0, sx_step1, sy0, sy1, rs["z_bot"] - 0.4, sz_step1, mat="MAT_Greybox_Stone_Trim")
+    # South cheek wall along stair
+    fg.add_box(rs["x_top"] - n_r * t_d - 0.2, rs["x_top"] + 0.2, sy0 - 0.55, sy0, rs["z_bot"] - 0.4, rs["z_top"] + 0.35, mat="MAT_Greybox_Stone_Dark")
+
+    # 9e. L-shaped raised planter wall (Z=63.6/64.0 -> 65.4m) & Hall-side transition stair
+    lp_pts = layout["l_planter_world_xy"]
+    lp_top = layout["l_planter_top_z"]
+    for a, b in zip(lp_pts, lp_pts[1:]):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        slen = math.hypot(dx, dy)
+        sphi = math.atan2(dy, dx)
+        fg.add_oriented_box(((a[0] + b[0]) * 0.5, (a[1] + b[1]) * 0.5, (z_lower + lp_top - 0.16) * 0.5),
+                            (slen + 0.12, 0.80, (lp_top - 0.16) - z_lower), sphi, mat="MAT_Greybox_Stone_Warm")
+        fg.add_oriented_box(((a[0] + b[0]) * 0.5, (a[1] + b[1]) * 0.5, lp_top - 0.08),
+                            (slen + 0.24, 0.96, 0.16), sphi, mat="MAT_Greybox_Stone_Trim")
+    # Hall-side transition stair (mid_walk 65.1m -> sunken_court 64.0m, 6 risers x 0.1833m, tread 0.32m)
+    hs = layout["hall_transition_stair"]
+    hn_r = hs["risers"]
+    hr_h = (hs["z_top"] - hs["z_bot"]) / hn_r
+    ht_d = hs["tread_m"]
+    hx0, hx1 = hs["x_center"] - hs["width_m"] * 0.5, hs["x_center"] + hs["width_m"] * 0.5
+    for i in range(hn_r):
+        hy_step0 = hs["y_top"] - (hn_r - i) * ht_d
+        hy_step1 = hs["y_top"]
+        hz_step1 = hs["z_bot"] + (i + 1) * hr_h
+        fg_stairs.add_box(hx0, hx1, hy_step0, hy_step1, hs["z_bot"] - 0.3, hz_step1, mat="MAT_Greybox_Stone_Trim")
+
+    # 9f. Complete rear garden enclosure (west corner turret, square gate block, arched rear wall, east return)
+    rim = layout["rear_enclosure_world_xy"]
+    rw_rear_top = layout["rear_wall_top_z"]
+    r_arch_x, r_arch_y = layout["rear_wall_arch_xy"]
+    for a, b in zip(rim, rim[1:]):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        seg_len = math.hypot(dx, dy)
+        phi = math.atan2(dy, dx)
+        t_arch = ((r_arch_x - a[0]) * dx + (r_arch_y - a[1]) * dy) / (seg_len * seg_len)
+        dist_arch = math.hypot(a[0] + t_arch * dx - r_arch_x, a[1] + t_arch * dy - r_arch_y)
+        if 0.15 < t_arch < 0.85 and dist_arch < 2.2:
+            half_w = 1.05 / seg_len
+            for t0, t1 in [(0.0, max(0.0, t_arch - half_w)), (min(1.0, t_arch + half_w), 1.0)]:
+                if t1 - t0 > 0.01:
+                    sub_l = (t1 - t0) * seg_len
+                    tm = 0.5 * (t0 + t1)
+                    fg.add_oriented_box((a[0] + tm * dx, a[1] + tm * dy, (z_upper - 1.0 + rw_rear_top) * 0.5),
+                                        (sub_l + 0.08, 1.05, rw_rear_top - (z_upper - 1.0)), phi)
+            # Lintel above rear-wall arch
+            arch_clear_z = z_upper + 1.85
+            if rw_rear_top > arch_clear_z:
+                fg.add_oriented_box((a[0] + t_arch * dx, a[1] + t_arch * dy, (arch_clear_z + rw_rear_top) * 0.5),
+                                    (2.2, 1.05, rw_rear_top - arch_clear_z), phi)
+            # Dark recessed arch backing behind opening
+            nx_r, ny_r = -dy / seg_len, dx / seg_len
+            if ny_r < 0:
+                nx_r, ny_r = -nx_r, -ny_r
+            fg.add_oriented_box((a[0] + t_arch * dx + nx_r * 0.45, a[1] + t_arch * dy + ny_r * 0.45, z_upper + 0.92),
+                                (2.0, 0.25, 1.85), phi, mat="MAT_Greybox_Glass_Window")
+        else:
+            fg.add_oriented_box(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (z_upper - 1.0 + rw_rear_top) * 0.5),
+                                (seg_len + 0.08, 1.05, rw_rear_top - (z_upper - 1.0)), phi)
+        count = max(2, round(seg_len / 1.8))
         for k in range(count):
-            t=(k+.5)/count
-            fg.add_oriented_box((a[0]+t*dx,a[1]+t*dy,63.35),(.85,1.05,.7),phi)
+            t = (k + 0.5) / count
+            fg.add_oriented_box((a[0] + t * dx, a[1] + t * dy, rw_rear_top + 0.35), (0.85, 1.05, 0.70), phi)
+    # West corner crenellated round turret
+    rct = layout["rear_corner_turret"]
+    rcx, rcy = rct["center_xy"]
+    rcr = rct["radius_m"]
+    rcz = rct["parapet_z"]
+    fg.add_cylinder(rcx, rcy, 57.4, rcz - 0.55, rcr, segments=20, mat="MAT_Greybox_Stone_Dark")
+    fg.add_cylinder(rcx, rcy, rcz - 0.55, rcz, rcr + 0.22, segments=20, mat="MAT_Greybox_Stone_Trim")
+    fg.add_crenellations_circle(rcx, rcy, rcr + 0.22, rcz, merlon_h=rct["merlon_h_m"], parapet_t=0.55, count=10, mat="MAT_Greybox_Stone_Trim")
+    # Square gate block with two arched doorways
+    rgb = layout["rear_gate_block"]
+    gx, gy = rgb["center_xy"]
+    gsx, gsy = rgb["size_xy"]
+    gtz = rgb["top_z"]
+    fg.add_box(gx - gsx * 0.5, gx + gsx * 0.5, gy - gsy * 0.5, gy + gsy * 0.5, 57.4, gtz, mat="MAT_Greybox_Stone_Dark")
+    fg.add_crenellations_rect(gx - gsx * 0.5, gx + gsx * 0.5, gy - gsy * 0.5, gy + gsy * 0.5, gtz, merlon_h=0.65, parapet_t=0.55, pitch=1.8, mat="MAT_Greybox_Stone_Trim")
+    # Two arched doorway recesses on south/east faces of gate block
+    dx0, dy0 = rgb["door_xy"]
+    fg.add_box(dx0 - 0.75, dx0 + 0.75, gy - gsy * 0.5 - 0.08, gy - gsy * 0.5 + 0.12, z_upper, z_upper + 2.1, mat="MAT_Greybox_Glass_Window")
+    fg.add_box(gx + gsx * 0.5 - 0.12, gx + gsx * 0.5 + 0.08, gy - 0.75, gy + 0.75, z_upper, z_upper + 2.1, mat="MAT_Greybox_Glass_Window")
+
+    # 9g. Low coped garden side wall (east boundary of formal gardens in front of relocated wing)
+    side_wall = layout["garden_side_wall_world_xy"]
+    sw_top = layout["garden_side_wall_top_z"]
+    for a, b in zip(side_wall, side_wall[1:]):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        slen = math.hypot(dx, dy)
+        sphi = math.atan2(dy, dx)
+        fg.add_oriented_box(((a[0] + b[0]) * 0.5, (a[1] + b[1]) * 0.5, (z_upper - 0.5 + sw_top - 0.18) * 0.5),
+                            (slen + 0.12, 0.85, (sw_top - 0.18) - (z_upper - 0.5)), sphi, mat="MAT_Greybox_Stone_Warm")
+        fg.add_oriented_box(((a[0] + b[0]) * 0.5, (a[1] + b[1]) * 0.5, sw_top - 0.09),
+                            (slen + 0.24, 1.02, 0.18), sphi, mat="MAT_Greybox_Stone_Trim")
+
+    # 9h. Realistic straight clipped hedge with walkable central archway (_____/-\___) & split NW kerb
+    hw = layout["hedge_arch_wall"]
+    hx0, hx1 = hw["x_range"]
+    hy0, hy1 = hw["y_range"]
+    ax0, ax1 = hw["arch_x_range"]
+    sw = hw["shoulder_w_m"]
+    z_hb = z_upper
+    z_ht = z_upper + hw["base_h_m"]
+    z_ac = z_upper + hw["arch_clear_h_m"]
+    z_ap = z_upper + hw["arch_peak_h_m"]
+    # West straight hedge wing
+    fg.add_box(hx0, ax0 - sw, hy0, hy1, z_hb, z_ht, mat="MAT_Greybox_Foliage_Hedge")
+    # West sloped shoulder (/) rising smoothly from base_h to arch_peak
+    fg.loft(
+        [(ax0 - sw, hy0, z_hb), (ax0, hy0, z_hb), (ax0, hy1, z_hb), (ax0 - sw, hy1, z_hb)],
+        [(ax0 - sw, hy0, z_ht), (ax0, hy0, z_ap), (ax0, hy1, z_ap), (ax0 - sw, hy1, z_ht)],
+        mat="MAT_Greybox_Foliage_Hedge",
+    )
+    # Central archway lintel/crown (-) spanning cleanly above walkable opening (Z = z_ac .. z_ap)
+    fg.add_box(ax0, ax1, hy0, hy1, z_ac, z_ap, mat="MAT_Greybox_Foliage_Hedge")
+    # Stepped arch haunches at upper corners of opening (manifold boxes, keeps 1.56m clear width & 2.45m center headroom)
+    fg.add_box(ax0, ax0 + 0.22, hy0, hy1, z_ac - 0.24, z_ac, mat="MAT_Greybox_Foliage_Hedge")
+    fg.add_box(ax1 - 0.22, ax1, hy0, hy1, z_ac - 0.24, z_ac, mat="MAT_Greybox_Foliage_Hedge")
+    # East sloped shoulder (\) descending smoothly from arch_peak back to base_h
+    fg.loft(
+        [(ax1, hy0, z_hb), (ax1 + sw, hy0, z_hb), (ax1 + sw, hy1, z_hb), (ax1, hy1, z_hb)],
+        [(ax1, hy0, z_ap), (ax1 + sw, hy0, z_ht), (ax1 + sw, hy1, z_ht), (ax1, hy1, z_ap)],
+        mat="MAT_Greybox_Foliage_Hedge",
+    )
+    # East straight hedge wing
+    fg.add_box(ax1 + sw, hx1, hy0, hy1, z_hb, z_ht, mat="MAT_Greybox_Foliage_Hedge")
+    # Split NW kerb wall running parallel along back of hedge, open across archway
+    ka, kb = layout["hedge_nw_kerb_world_xy"]
+    ky = 0.5 * (ka[1] + kb[1])
+    fg.add_box(hx0, ax0, ky - 0.19, ky + 0.19, z_upper, z_upper + 0.48, mat="MAT_Greybox_Stone_Trim")
+    fg.add_box(ax1, hx1, ky - 0.19, ky + 0.19, z_upper, z_upper + 0.48, mat="MAT_Greybox_Stone_Trim")
+
+    # 9i. Lawn panels & paved path ribbon network + 8 lobed topiary clusters on upper terrace Z
+    lawn_poly = [(-54.5, 72.0), (-51.0, 64.6), (-32.4, 63.8), (-28.6, 73.5), (-34.6, 83.8), (-42.5, 84.5)]
+    fg.add_prism(lawn_poly, z_upper, z_upper + 0.04, mat="MAT_Greybox_Lawn")
+    for path_pts in layout["garden_paths_world_xy"]:
+        for pa, pb in zip(path_pts, path_pts[1:]):
+            pdx, pdy = pb[0] - pa[0], pb[1] - pa[1]
+            plen = math.hypot(pdx, pdy)
+            pphi = math.atan2(pdy, pdx)
+            fg.add_oriented_box(((pa[0] + pb[0]) * 0.5, (pa[1] + pb[1]) * 0.5, z_upper + 0.02),
+                                (plen + 0.2, 2.5, 0.04), pphi, mat="MAT_Greybox_Paving")
+    for top in layout["topiaries"]:
+        tx, ty = top["xy"]
+        tr = top["r"]
+        th = top["h"]
+        for ox, oy, oz, sc in top["lobes"]:
+            lr = tr * sc
+            lh = th * sc * 0.55
+            fg.add_sphere_cluster(tx + ox, ty + oy, z_upper + lh * 0.85 + oz, lr, lr, lh, mat="MAT_Greybox_Foliage_Hedge")
+
+    # 9j. Lower terrace shrub mass (Z=63.6m between retaining-wall stair and hollow turret)
+    for sh in layout.get("lower_shrubs", []):
+        sx, sy = sh["xy"]
+        sr, sh_h = sh["r"], sh["h"]
+        fg.add_sphere_cluster(sx, sy, z_lower + sh_h * 0.48, sr, sr, sh_h * 0.55, mat="MAT_Greybox_Foliage_Hedge")
+        fg.add_sphere_cluster(sx + 0.45 * sr, sy - 0.35 * sr, z_lower + sh_h * 0.38, sr * 0.72, sr * 0.72, sh_h * 0.44, mat="MAT_Greybox_Foliage_Hedge")
+
+    # 9k. Lightweight human-scale reference markers (lamp posts, benches, stone plinths, flower borders)
+    markers = layout.get("scale_markers", {})
+    for lp in markers.get("lamp_posts", []):
+        lx, ly, lz = lp["xyz"]
+        # Base plinth + 3.2m slender post + lantern head
+        fg.add_box(lx - 0.14, lx + 0.14, ly - 0.14, ly + 0.14, lz, lz + 0.45, mat="MAT_Greybox_Stone_Dark")
+        fg.add_box(lx - 0.06, lx + 0.06, ly - 0.06, ly + 0.06, lz + 0.45, lz + 2.85, mat="MAT_Greybox_Metal_Bronze")
+        fg.add_box(lx - 0.16, lx + 0.16, ly - 0.16, ly + 0.16, lz + 2.85, lz + 3.20, mat="MAT_Greybox_Clock_Dial")
+    for bn in markers.get("benches", []):
+        bx, by, bz = bn["xyz"]
+        brot = math.radians(bn.get("rot_deg", 0.0))
+        # Seat (1.8 x 0.6 x 0.46m) + backrest (1.8 x 0.12 x 0.44m)
+        fg.add_oriented_box((bx, by, bz + 0.23), (1.8, 0.60, 0.46), brot, mat="MAT_Greybox_Stone_Trim")
+        fg.add_oriented_box((bx - 0.24 * math.sin(brot), by + 0.24 * math.cos(brot), bz + 0.68), (1.8, 0.12, 0.44), brot, mat="MAT_Greybox_Stone_Trim")
+    for pl in markers.get("plinths", []):
+        px, py, pz = pl["xyz"]
+        fg.add_box(px - 0.32, px + 0.32, py - 0.32, py + 0.32, pz, pz + 0.95, mat="MAT_Greybox_Stone_Trim")
+        fg.add_cylinder(px, py, pz + 0.95, pz + 1.35, 0.24, 0.32, segments=10, mat="MAT_Greybox_Stone_Warm")
+    for fb in markers.get("flower_borders", []):
+        fa, fb_p = fb["a_xy"], fb["b_xy"]
+        fdx, fdy = fb_p[0] - fa[0], fb_p[1] - fa[1]
+        flen = math.hypot(fdx, fdy)
+        fphi = math.atan2(fdy, fdx)
+        fz, fw, fh = fb["z"], fb["w"], fb["h"]
+        fg.add_oriented_box(((fa[0] + fb_p[0]) * 0.5, (fa[1] + fb_p[1]) * 0.5, fz + fh * 0.5),
+                            (flen, fw, fh), fphi, mat="MAT_Greybox_Flower_Border")
     garden = fg.finish(col)
-    garden.location = (20,15,3.4)
     objs.append(garden)
+    objs.append(fg_stairs.finish(col))
 
     # 10. STR_HollowRoundTurret: [-71, 18.5], circle r_out=3.8m, r_in=2.2m, Z=60.6..68.1..69.1m
     hrt = SolidMeshBuilder("STR_HollowRoundTurret")

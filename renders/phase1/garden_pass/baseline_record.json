@@ -1,0 +1,396 @@
+{
+  "neighbor_hashes": {
+    "STR_GreatHall": "6e3e5aa77926b10677dfbb293ad65cef3c1c17708285254dd2525d0d73fefe89",
+    "STR_HollowRoundTurret": "d298a2455165a8deccaf88781fa745056f5bda5dfadf3310a73b403e8bffac18",
+    "STR_NorthRoundTurret": "4c085df197abb8e7769ded5c59f3af40e9fefe95271e5827df82ed20fd3305c5",
+    "STR_CourtyardStairs": "85199676a96f92214085198dd97bfb768ad9806da5e190c81b712c9824a21c00",
+    "STR_LionShieldBastion": "c9a2c65f84b544bffdedc4e877705da1b02314b1b804bb4dc203fcddf53843bf",
+    "STR_MachicolatedKeep": "ed691aeea08b47320818761eb0ac6ff45bc027d276c67eca690fdd11e34a37e4"
+  },
+  "all_hashes": {
+    "FIG_Human_01": "67ed7d9572e224894aee555099486a7ac94a1331c9e02398d0b9a30e2ce457a7",
+    "FIG_Human_02": "1108522de092f8b22c5fc6d9ec47e1673eb461058b266f1f944ceeebdac3f1b8",
+    "FIG_Human_03": "19c9babe3a4e4fc6591c55380d7009dc240b0f445d09fb94937ede622ca7f82f",
+    "FIG_Human_04": "dc2fef711d621ce229fb3e5658dcd01ab608bfa98c248d2ac111a85794fda601",
+    "FIG_Human_05": "3b288e21dc8334cdff1cd830e4de9afc97d2740e12809c6e53c93fd86fac89e2",
+    "FIG_Human_06": "ecdcddcdacc92a1a766f323fa094987136906d0ca2f14ca357a7bd97a681c6ce",
+    "FIG_Human_07": "e252e2278f5fb5ddbefe374bb647dffea61c3c160d01da7d51285d49c0a7cd62",
+    "FIG_Human_08": "3c419956c81c9962b7e73a71f5147bdde7e7ba81d683e5663f1f2f35468192a3",
+    "FIG_Human_09": "9defde05396c6e29cda5649f18b08c9539ab9fd372e568c93932aec9fed3ad84",
+    "FIG_Human_10": "e4bc4a637bf4aa27c005767e46a7847fadca91728013d072331cc9a8f7d309ab",
+    "FIG_Human_11": "e08ada775570c2f92b612649deb31d907e23384fd7e76d0242f89b24a112f2a4",
+    "FIG_Human_12": "5989eb00483af64d0ba695dd2329285fe245b5de02d449928e5cc22d2c6f1afb",
+    "FIG_Human_13": "9f62c40f1871e4d6b32dd1ac37cdc866dc2616b66ca7ddc01a6d3765d4c73227",
+    "FIG_Human_14": "a3c292d5cfdeb27ec4025d6472518d19276794096db15ef8889b85d2df55c382",
+    "FIG_Human_15": "0405d07965162d51f2a04c0107041761ef7e1dcc714da4ab309c42e70a9be27f",
+    "FIG_Human_16": "2a82dcf3fff5972ec37fbb000274169b36d4e05d1367e98a77f4ed16a330cc44",
+    "FIG_Human_17": "5cd45e7f63b6f600c560e6ba3d74b76c975c7dfc2dbbe68ddf91c909a13423a0",
+    "FIG_Human_18": "a4879d96d2d1adbf0183db77b5746e097ee2f4629764ff6552488958ab543594",
+    "FIG_Human_19": "117c28b9c3282a8ccfe3600bea62e704aa9e6554d105d88b8564e5793d993ccd",
+    "FIG_Human_20": "39e934a5fc2efd2ffa2bd8bea4a1a8fe65b84da8375a2c4320ba9da201909f54",
+    "FIG_Human_21": "660d0c01027c19cea91dc0d62e44e256e39f6f999c182e35b76a8f36fccf7f4f",
+    "FIG_Human_22": "190fe682d2b505fa1afd8d9f6d8190baa5b6d434e477436fa5d68c82f303bb09",
+    "FIG_Human_23": "308887f4430bf64550e71c93d000dcf43a4179266355310f7e2ece4aa684467d",
+    "FIG_Human_24_Center": "9856163b9d4ad09ea70b4ca168e7b9cf4198669c3be2a0dfe06a0c876b3536a5",
+    "FOL_Backdrop_North": "a411b45d225627d3ba8481b4b627bddf05a593430537824e067ab6c5d754383b",
+    "FOL_Backdrop_North_Trunks": "841f352fc54ce5e4cb5c33a946eb4657acbff7021679931356795a9141a2649c",
+    "FOL_Cluster_C01": "9adf88ed5c61e25bb707b6063e394ffb7d082ad47634b763526b66a580e58beb",
+    "FOL_Cluster_C02": "131ec5c41cebc1566272ab1edb0d614bed510480817276034daf831c05181043",
+    "FOL_Cluster_C02_Trunks": "011fba3bfa6a285c7008b8f12181edf7521d3659b3ffc5c1c341257c18b11d00",
+    "FOL_Cluster_C03": "5f86976d6e0afbee0b5fca00315e8aa186cf0fd0c6e24c4aa41b2a926bc71ce1",
+    "FOL_Cluster_C03_Trunks": "c7319bd2ba3dce13c791271f21eb2ff2be39242dc6b06722d04d8f0bb78bfc24",
+    "FOL_Cluster_C04": "bbcd884e6e0eee722b5d7836b227e27eb70ddc1d0eac3fe6e8767b63e8ea7cd6",
+    "FOL_Cluster_C04_Trunks": "a640ea2c46513558b6583780844d4686b3cd22c3e320c3e813898a338c60be75",
+    "FOL_Cluster_C05": "e0929851e5b398fec5d414dc0a8dadb08d96eb15d5b9ee2e437358e443e4fbf2",
+    "FOL_Cluster_C05_Trunks": "6d57de8cb39095570725b8f00500c72730d8be2c90987421885e7a701b3a8e7f",
+    "FOL_Tree_T01": "4267c53c25dd0d488de739c55b14d4b1eefeee24fdabaa8e3eada43680b8b28a",
+    "FOL_Tree_T01_Trunk": "9375dc6300a0ac3fe785d77ba1df3fbc7093c6d49dcb7b17865dbabd0930d4e8",
+    "FOL_Tree_T02": "69ec233a5413d6969b818e98808112c6a8243503dd6602afd8eca130f009cf4a",
+    "FOL_Tree_T02_Trunk": "c6c90f6973e9d2990dc00718e6d93324d91e70dd8fc796149b7433273ee7d676",
+    "FOL_Tree_T03": "2326b39d8fde013a562339cf4b89cfcb882f743fd54cb9bec228b32bf44f3138",
+    "FOL_Tree_T03_Trunk": "a95ff7becda63bc307f039cbbfc9cab71a5ad8d59185c1be34b74bacf83ad3c4",
+    "FOL_Tree_T04": "556ec3bb78f22d37009e5adb0c726cc4df5928ddb49a7154f75787c371115ca9",
+    "FOL_Tree_T04_Trunk": "2ec11c1a2b1a1df50762d1fbd21b65ae2574570319f65f9e9142800da2dffb71",
+    "FOL_Tree_T05": "73cfb5080761bc2116769c778ccd69348c323ea21be46287c4b4a03e38831aca",
+    "FOL_Tree_T05_Trunk": "9c2b6f350555e8f8064aed1f926882ec1aef360edd2fdb9b1dd47aab022b07a8",
+    "FOL_Tree_T06": "bdf9631b2ed5fc54835967539cf6ba29b563f7182b352690ef50286ad99dab94",
+    "FOL_Tree_T06_Trunk": "629e17229d256723c7998b1039a79d91c5a666b224294b02692e03a732b6c0f2",
+    "FOL_Tree_T07": "153f5c69ddb83eb7b0d5b55a32023e1b474a2f0dd595b094fc7bd596c199dfb9",
+    "FOL_Tree_T07_Trunk": "fac620d05a430e23665cc9b6cbe8e04f77969f513a5fff9576cf373b8f31b16f",
+    "FOL_Tree_T08": "3f5ec2ad75f544df289af0a68c8715371d41ce9c392110f8450c95ce15ef01b5",
+    "FOL_Tree_T08_Trunk": "5617858e7e6280ed9f9184de9cba099362e3f634f3eeb26e29204cece4e13f23",
+    "FOL_Tree_T09": "960593feff485d1eb3efb2081efc196c5220a55131d7fe3c182f38187a341753",
+    "FOL_Tree_T09_Trunk": "9039ef8473faa0a386db50b13bef30ad696c9e683c4a790001f479a3887f04b1",
+    "FOL_Tree_T10": "5c9d26b58642e29f5fb5269071ec2299cea9ffa2a43d83bc62e44252c0087c59",
+    "FOL_Tree_T10_Trunk": "e40cee60c5b7f9a98459a0bda92b53200be331e730e1e11e08716401c17e0010",
+    "FOL_Tree_T11": "b3600db78d1eba812ca1b453fe6605014a296cd7932734e75580829e7203f1bc",
+    "FOL_Tree_T11_Trunk": "c371408cce7f3a89ea7e4639e41361fb1f544e4241ee9767f7202a4fe4b15683",
+    "FOL_Tree_T12": "77de94ea171bbf1a353fd779de79289702d4b57557b00fa9a9dd60d894544e4d",
+    "FOL_Tree_T12_Trunk": "c0da2353242e6d5efcf35a9f702da07e80a842856d4e3d80bbaafe49c6d9d100",
+    "FOL_Tree_T13": "525e14b9003e5897c243f77f19e5fdc62b9e55341c906a5798f4b7e8eb836b3a",
+    "FOL_Tree_T13_Trunk": "53497b309066e7db2d840414520fa16e4eaaf4587ef7bad651c8b9a3a523766d",
+    "FOL_Tree_T14": "a7ec53773a54bd98a38b3203599cdd6362b1ff029e45e4983e2d5f4ba470aa93",
+    "FOL_Tree_T14_Trunk": "cc14b8b9fba49312855994bdec77ff8fad16a779856460160a8b8ad941567185",
+    "FOL_Tree_T15": "ff6bd310659d1d3038b1974f1aaaeebef30583e682ebf59cd58b6aa1e4859309",
+    "FOL_Tree_T15_Trunk": "0c09294642d43f5dc1a9f8f983f6e8052305ccaf30db8557fcda283611104789",
+    "FOL_Tree_T16": "efce7afb22d384698090f224ec885826b7db3ad6556f0aa3f0cb4e6cd3b40bb8",
+    "FOL_Tree_T16_Trunk": "18877cceeca9385b6a9a364f49aeebe9d7c7024266c1d6514b964fb47932b266",
+    "FOL_Tree_T17": "5d66dbde4d6b73f331b678718a43b9058ee290331a0791931c5414a75d5a81ac",
+    "FOL_Tree_T17_Trunk": "435331ec0c731fa4a0813e027182500790655b5e9b0f7dff0b2cdd630cc2e236",
+    "FOL_Tree_T18": "3beda116e1e5f68daf21780bb3e0335be29b8bcd6fe7d3b08d4d8164b8f19c9e",
+    "FOL_Tree_T18_Trunk": "1e4cf79b266a6f0b7c3fbfc5aa880d4c4d46efe60ac06c008c84b0cb0d62bc5b",
+    "FOL_Tree_T19": "f12ef473397b489544ec621825cad2c9450ae0ff87ee90a4cd25b7f284c51311",
+    "FOL_Tree_T19_Trunk": "30f00b05582f2baa6aadafac42e1ad52801329a2c5dce56f8367a933dee53ff0",
+    "FOL_Tree_T20": "0d34d027569f09029b1ba0e30a018332213d68ad504804482bc595b2b28841ee",
+    "FOL_Tree_T20_Trunk": "c9f05b5ec8ccf45dfe3188283101c044f7b3b942a255a552fea3278927626dae",
+    "FOL_Tree_T21": "b89b5aef8eb0df7fbcf07715843ca37471c794cb37f5e825316012dc74e85339",
+    "FOL_Tree_T21_Trunk": "548d776a92d91246eb2ba1842644f244d36991449e114bf9c040c1e739054edd",
+    "FOL_Tree_T22": "da4d20d7b3fae1dea55a627b29ef1be0f0aae13eb1ce5d7be50026e3eda1f6a1",
+    "FOL_Tree_T22_Trunk": "59ca9e1da88485885be999f241e91099446f72969ad456e4a9a4513a2dc9865a",
+    "FOL_Tree_T23": "7baefa761e41d0f7f58a6e309aec1fe52e3fcc198e99e9ec95e53867942b16b5",
+    "FOL_Tree_T23_Trunk": "8a52c8e97f0c767be145718de9ec5b99f6cd4199ce51dd0da47e4f7a62f20b6f",
+    "FOL_Tree_T24": "52d507f474480c531a54ea586fccdc90ee4faadaec56a704a9ed6e9a6a6f5fe6",
+    "FOL_Tree_T24_Trunk": "467327a22ba2d84d2c4d05dd93a635ced8d01e075d3e9017770247d6c1bf2720",
+    "STR_ArchedGalleryWing": "538e12faf13f1e337462b5c95df214fd3a65b4c1f52844f236814d34c49fa87c",
+    "STR_AscentParapets": "9559139cd25edc0c525f42c76b964b9ad88eff3cb4e225ea3860c5a5ef1f5885",
+    "STR_AscentWalkway_Lower": "33caa98b2a9aee73d98bd13efda7c8d867cfe09560560bc316f8f47de6da7235",
+    "STR_AscentWalkway_Mid": "79c84a5c22317409ea27eceae81f08718dfe7babf153be29eefb234beab15586",
+    "STR_AscentWalkway_Upper": "682980764ded7657729b2fd16a55162b730ff0b8b9278314638b2d983440e665",
+    "STR_BellTowerTurret": "99613554d3a970732e06b17b4a7138993b862e02db769e8232d56644cef30beb",
+    "STR_CampusPlateauSlabs": "73486c5b8d8fb80a13c3323970c8d6fcd01aa401b89d03c494f49c5767e00b10",
+    "STR_CliffsideArchedConnector": "b529a6887aa1e9ce3f80439be6c84addb2827c2c59ce124103ceb06341491b45",
+    "STR_ClockBellTower": "7b1ba3a7c1cde3e908be35639d2440e3e8098bf4970cfa61003b28ea16024df2",
+    "STR_CourtyardStairs": "85199676a96f92214085198dd97bfb768ad9806da5e190c81b712c9824a21c00",
+    "STR_CragWatchPavilion": "8f1f2657d6229ff89722ced09428dd823e40ce5984a6340576cd8327c1bf48e0",
+    "STR_CragWatchPavilion_Roof": "4359af81300e83060849064264fcbde5280d084cfa86fd78013861f9141dbb92",
+    "STR_EastConicalTower": "7d4891b32d132dc7bfdb28d9af3d2873d9fbe0f2ca6ddff6eafdd84af1651051",
+    "STR_EastCourtTurret": "804e5d16475da2da0abba9c28f6a4b71d760eab3dc4db438ee4f4cc639e4f14c",
+    "STR_EastGothicWing": "fa0fdc0e757471deb808769b92b569ee062eef650c3142d4f57d02a4040d5524",
+    "STR_EastSpireTower": "cdf56b4368857ed57a2ef175444af8938aa69073f03ad5446f7d127903621c0e",
+    "STR_FormalGardens": "82763c4a466f83825d4fb27db7d8cd98e47ffde352f7d255c41036eac35002ae",
+    "STR_GrandStaircase": "4ef0ca6d8c4ce725562a067c5cff46191103b6dfafbf317eaa4bda7ce6833261",
+    "STR_GrandStaircase_Balustrades": "b22c598d18bbe79e700d29b291d4ddf891264a4c6528c9484817d24def2d80e1",
+    "STR_GreatHall": "6e3e5aa77926b10677dfbb293ad65cef3c1c17708285254dd2525d0d73fefe89",
+    "STR_HillsideDrumBastion": "8a672e37c854d2a3d936227230ac776258c307ae6e2fd50cfd8efdfc338bf0b5",
+    "STR_HillsideDrumBastionEast": "2fb51580eb8ca8eda620985e71532998cf93063e581be29e1cb0b6238abca99e",
+    "STR_HillsideGatehouse": "d35d1153993bf2c0ed758037282108a7e84a22ebf7618f6485a12d67da5a7c25",
+    "STR_HillsideGatehouse_Roof": "70c62d316f2fdf281d8362b667798a5ac033aeef2fc167beb54ad8ba8ef5cf1d",
+    "STR_HollowRoundTurret": "d298a2455165a8deccaf88781fa745056f5bda5dfadf3310a73b403e8bffac18",
+    "STR_IvyCourtyardWing": "81d45212e2e7ae5a64db59d68a23aaf71e2c6f9ef156689b2e7fd73b4372509e",
+    "STR_IvyOctagonalTurret": "19ecac13d1bce1737fd2158aeec906d9b71102fdeda51214d98088ccdb7b89a7",
+    "STR_LionShieldBastion": "c9a2c65f84b544bffdedc4e877705da1b02314b1b804bb4dc203fcddf53843bf",
+    "STR_MachicolatedKeep": "ed691aeea08b47320818761eb0ac6ff45bc027d276c67eca690fdd11e34a37e4",
+    "STR_NWConnectingWing": "dced7395a188647ffdd1fc4211bf96b219d21e57b6a97b4c6eb432ba1feeff65",
+    "STR_NorthRoundTurret": "4c085df197abb8e7769ded5c59f3af40e9fefe95271e5827df82ed20fd3305c5",
+    "STR_RetainingArcade": "71ba624582678b90251bfeea47eb1195f98dbb4a6f571784920d50ca78700701",
+    "STR_RoundGrandTower": "d707536a2ca74004285f79add9195e87fe7da310af201ecc1982474f59374220",
+    "STR_SkybridgeArch": "79dfce18a7849569db4157a1a4c525ae3b3429ec1fffabef30b49f827a086417",
+    "STR_SkylitCorridor": "3db9cd203c10fc84272064f4e7f00449a319e6a21c7871c32c0c1e7c50b260e2",
+    "STR_SunkenLawn": "3b63eebdd889d296eccb538ec0dd926d9fd0bb4488b3fce2e3969e30e8154585",
+    "STR_SunkenLawnLeftSteps": "e042b07b8cae8623ebc9cc5d8c339cc41a52921980dfce258d6ed26b751b89d9",
+    "STR_SunkenLawn_Hedges": "c8e139cf42aa6f7875b2fdd3bad201b31923e72a66f898701dc71305cc7845c4",
+    "STR_SunkenLawn_Walls": "af8b8d943394d5468aa006baf0713743fdd5169e09d251feb6d398d40becf11a",
+    "STR_TallGrandTower": "fd18f30afd60d6f0a0bf497167400242eb53c15cedd490af0bcfe2f05faa54e4",
+    "STR_UpperCragSwitchbackWall": "dfdb5576abeb58c8266c978a94a4f30cdf8c58d0691858521378180c289c2073",
+    "STR_WisteriaGateway": "0dd6a315d3a8047c172f43ef96e75b4d76461c06249d64c5f0c5d2d8cdd2efa1",
+    "TER_CragOutcrops": "40793fbe367b04dad7f7d75a2f228695ee35a46bc7c76fb894222131027d9cc1",
+    "TER_DistantValley": "c39cbaf90d18a235b3d02298a9389c364dd9621fee8335ce676837b9e4a061a5",
+    "TER_MainCliffCampus": "0e8f311a534951ffe597a3d9a4e97cbbde12b5dbc8ab81b1b3ce2c8083d26c1c"
+  },
+  "cameras": {
+    "above": {
+      "world": [
+        [
+          0.5564666986465454,
+          0.2459658682346344,
+          -0.7936280965805054,
+          -99.66976928710938
+        ],
+        [
+          -0.8308699131011963,
+          0.1647331416606903,
+          -0.5315244197845459,
+          -18.617820739746094
+        ],
+        [
+          -7.808401925046837e-09,
+          0.955177366733551,
+          0.29603415727615356,
+          101.04617309570312
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "view_projection": [
+        [
+          1.1711071729660034,
+          -1.748599886894226,
+          -6.27202183522968e-08,
+          84.16886901855469
+        ],
+        [
+          1.0314347743988037,
+          0.6907930374145508,
+          4.005446434020996,
+          -289.0711364746094
+        ],
+        [
+          0.7938398718833923,
+          0.5316662192344666,
+          -0.29611313343048096,
+          118.54133605957031
+        ],
+        [
+          0.7936282157897949,
+          0.5315244793891907,
+          -0.29603418707847595,
+          118.90968322753906
+        ]
+      ],
+      "resolution": [
+        4280,
+        2148
+      ],
+      "lens": 37.88174057006836
+    },
+    "below": {
+      "world": [
+        [
+          0.9988530874252319,
+          0.0073274970054626465,
+          0.047315552830696106,
+          3.884399890899658
+        ],
+        [
+          0.047879572957754135,
+          -0.15286459028720856,
+          -0.9870865941047668,
+          -202.42538452148438
+        ],
+        [
+          -1.8680366142831417e-09,
+          0.9882199764251709,
+          -0.1530401110649109,
+          6.178969860076904
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "view_projection": [
+        [
+          1.581097960472107,
+          0.07578922063112259,
+          -2.2113044728655495e-09,
+          9.20004653930664
+        ],
+        [
+          0.02087782882153988,
+          -0.4355485737323761,
+          2.8156800270080566,
+          -105.64519500732422
+        ],
+        [
+          -0.047328170388936996,
+          0.9873498678207397,
+          0.15308092534542084,
+          198.70257568359375
+        ],
+        [
+          -0.047315552830696106,
+          0.9870866537094116,
+          0.1530401110649109,
+          199.04954528808594
+        ]
+      ],
+      "resolution": [
+        1683,
+        935
+      ],
+      "lens": 28.49243927001953
+    }
+  },
+  "above_coverage": [
+    {
+      "structure": "STR_NWConnectingWing",
+      "feature": "west roof",
+      "held_out": false,
+      "p95_sample_delta_px": [
+        3.5,
+        -28.0
+      ],
+      "p95_sample_ref_px": [
+        798.5,
+        497.0
+      ],
+      "mean_px": 13.9,
+      "p95_px": 28.6,
+      "start_to_nearest_edge_px": [
+        20,
+        24
+      ]
+    },
+    {
+      "structure": "STR_NWConnectingWing",
+      "feature": "gable hip",
+      "held_out": false,
+      "p95_sample_delta_px": [
+        -9.6,
+        43.8
+      ],
+      "p95_sample_ref_px": [
+        1005.6,
+        451.2
+      ],
+      "mean_px": 22.5,
+      "p95_px": 44.7,
+      "start_to_nearest_edge_px": [
+        7,
+        -34
+      ]
+    },
+    {
+      "structure": "STR_NWConnectingWing",
+      "feature": "apron",
+      "held_out": false,
+      "p95_sample_delta_px": [
+        -16.2,
+        -0.4
+      ],
+      "p95_sample_ref_px": [
+        1066.2,
+        807.4
+      ],
+      "mean_px": 6.8,
+      "p95_px": 16.4,
+      "start_to_nearest_edge_px": [
+        2,
+        -2
+      ]
+    },
+    {
+      "structure": "STR_FormalGardens",
+      "feature": "upper garden wall",
+      "held_out": false,
+      "p95_sample_delta_px": [
+        -74.2,
+        13.0
+      ],
+      "p95_sample_ref_px": [
+        660.2,
+        1059.0
+      ],
+      "mean_px": 12.3,
+      "p95_px": 76.3,
+      "start_to_nearest_edge_px": [
+        1,
+        14
+      ]
+    },
+    {
+      "structure": "STR_FormalGardens",
+      "feature": "front walk edge",
+      "held_out": false,
+      "p95_sample_delta_px": [
+        -76.0,
+        32.9
+      ],
+      "p95_sample_ref_px": [
+        968.0,
+        1393.1
+      ],
+      "mean_px": 9.7,
+      "p95_px": 85.1,
+      "start_to_nearest_edge_px": [
+        1,
+        0
+      ]
+    },
+    {
+      "structure": "STR_FormalGardens",
+      "feature": "west parapet",
+      "held_out": false,
+      "p95_sample_delta_px": [
+        -43.7,
+        -17.2
+      ],
+      "p95_sample_ref_px": [
+        415.7,
+        1865.2
+      ],
+      "mean_px": 13.8,
+      "p95_px": 47.0,
+      "start_to_nearest_edge_px": [
+        7,
+        0
+      ]
+    },
+    {
+      "structure": "STR_HollowRoundTurret",
+      "feature": "open rim",
+      "held_out": false,
+      "p95_sample_delta_px": [
+        -22.8,
+        7.6
+      ],
+      "p95_sample_ref_px": [
+        830.8,
+        1861.4
+      ],
+      "mean_px": 9.2,
+      "p95_px": 24.0,
+      "start_to_nearest_edge_px": [
+        -3,
+        -7
+      ]
+    }
+  ],
+  "below_coverage": []
+}

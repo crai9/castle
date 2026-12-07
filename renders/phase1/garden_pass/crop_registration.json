@@ -1,0 +1,29 @@
+{
+  "above_size": [
+    4280,
+    2148
+  ],
+  "crop_size": [
+    1190,
+    1322
+  ],
+  "global_ncc": 0.92308,
+  "x0": 7.6,
+  "y0": 646.65,
+  "sx": 1.1265,
+  "sy": 1.1257,
+  "native_bbox": [
+    7,
+    646,
+    1349,
+    2135
+  ],
+  "local_drift_summary": {
+    "total_patches": 287,
+    "high_corr_patches": 282,
+    "median_px": 0.0,
+    "p95_px": 1.41,
+    "max_px": 3.16
+  },
+  "high_drift_patches": []
+}

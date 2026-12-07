@@ -615,7 +615,7 @@
    },
    {
     "structure": "STR_NWConnectingWing",
-    "feature": "apron",
+    "feature": "range parapet",
     "points": [
      [
       847,
@@ -648,6 +648,94 @@
      [
       696,
       1054
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_FormalGardens",
+    "feature": "retaining wall",
+    "points": [
+     [
+      0,
+      1522
+     ],
+     [
+      485,
+      1572
+     ],
+     [
+      515,
+      1605
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_FormalGardens",
+    "feature": "l-planter wall",
+    "points": [
+     [
+      865,
+      1510
+     ],
+     [
+      620,
+      1615
+     ],
+     [
+      845,
+      1715
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_FormalGardens",
+    "feature": "hedge front",
+    "points": [
+     [
+      270,
+      1525
+     ],
+     [
+      485,
+      1515
+     ],
+     [
+      745,
+      1405
+     ],
+     [
+      750,
+      1345
+     ],
+     [
+      1020,
+      1290
+     ]
+    ],
+    "status": "visible",
+    "held_out": false
+   },
+   {
+    "structure": "STR_FormalGardens",
+    "feature": "garden side wall",
+    "points": [
+     [
+      890,
+      1095
+     ],
+     [
+      865,
+      1185
+     ],
+     [
+      1060,
+      1230
      ]
     ],
     "status": "visible",

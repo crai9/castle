@@ -675,10 +675,10 @@ def _eval_main_terrain_z(X: np.ndarray, Y: np.ndarray, spec: dict) -> np.ndarray
     eff_t5_falloff = 44.0 * (1.0 - in_t4_seam) + 2.2 * in_t4_seam
     Z = np.maximum(Z, 64.0 * _smoothstep(eff_t5_falloff, 0.0, d_t5_main))
 
-    # North-West extension of T5 for STR_NWConnectingWing ([-58..-44, 53.5..62.5], Z=64.0m)
-    # and north cliff rim behind Great Hall / Keep (no rotunda, no north curtain wall!)
-    d_t5_nw = _sdf_box(X, Y, -60.5, 38.0, -34.0, 64.5)
-    near_gardens = _smoothstep(-65.0, -60.5, X) * _smoothstep(-55.0, -60.5, X)
+    # North-West extension of T5 supporting relocated STR_NWConnectingWing (X in [-36..-12], Y in [46..86], Z=64.0m)
+    # and keeping terrain below the formal garden floor under the old wing footprint.
+    d_t5_nw = _sdf_box(X, Y, -36.0, 46.0, -12.0, 86.0)
+    near_gardens = _smoothstep(-41.0, -36.0, X) * _smoothstep(-31.0, -36.0, X)
     nw_falloff = 32.0 * (1.0 - near_gardens) + 2.2 * near_gardens
     Z = np.maximum(Z, 64.0 * _smoothstep(nw_falloff, 0.0, d_t5_nw))
 
@@ -695,7 +695,7 @@ def _eval_main_terrain_z(X: np.ndarray, Y: np.ndarray, spec: dict) -> np.ndarray
     flat_mask = np.maximum(flat_mask, _smoothstep(2.5, 0.0, _sdf_box(X, Y, -86.0, -14.0, -63.0, 58.0)))    # T4 W
     flat_mask = np.maximum(flat_mask, _smoothstep(2.5, 0.0, _sdf_box(X, Y, -48.0, -14.0, -1.0, 4.5)))      # T4 S
     flat_mask = np.maximum(flat_mask, _smoothstep(2.5, 0.0, _sdf_box(X, Y, -62.5, 5.2, 132.0, 44.0)))      # T5 main
-    flat_mask = np.maximum(flat_mask, _smoothstep(2.5, 0.0, _sdf_box(X, Y, -60.5, 38.0, -34.0, 64.5)))     # T5 NW
+    flat_mask = np.maximum(flat_mask, _smoothstep(2.5, 0.0, _sdf_box(X, Y, -36.0, 46.0, -12.0, 86.0)))     # T5 NW
     # Protect pavilion, gatehouse, drum bastions
     flat_mask = np.maximum(flat_mask, _smoothstep(5.0, 3.2, np.hypot(X + 5.0, Y + 72.0)))
     flat_mask = np.maximum(flat_mask, _smoothstep(3.5, 0.5, _sdf_box(X, Y, 29.0, -81.0, 41.0, -68.5)))
@@ -717,6 +717,8 @@ def _eval_main_terrain_z(X: np.ndarray, Y: np.ndarray, spec: dict) -> np.ndarray
     Z = Z * (1.0 - in_t4_south_clamp) + np.minimum(Z, 60.42) * in_t4_south_clamp
     in_t4_west_clamp = _smoothstep(0.8, 0.0, _sdf_box(X, Y, -85.5, 4.5, -63.8, 58.0))
     Z = Z * (1.0 - in_t4_west_clamp) + np.minimum(Z, 60.42) * in_t4_west_clamp
+    in_garden_lower_clamp = _smoothstep(1.2, 0.0, _sdf_box(X, Y, -67.0, 34.0, -49.8, 72.0))
+    Z = Z * (1.0 - in_garden_lower_clamp) + np.minimum(Z, 63.20) * in_garden_lower_clamp
     in_wisteria_portal_clamp = _smoothstep(1.2, 0.0, _sdf_box(X, Y, -11.5, -1.5, -1.5, 8.2))
     Z = Z * (1.0 - in_wisteria_portal_clamp) + np.minimum(Z, 60.42) * in_wisteria_portal_clamp
 
@@ -1952,6 +1954,26 @@ def _build_crag_outcrops_and_trees(
     else:
         bm_nb_tr.free()
         bm_nb_cn.free()
+
+    # 5. Formal Gardens rear canopy band & two tall accent trees (masking relocated NW wing base)
+    garden_trees = []
+    for z_spec in spec.get("zones", []):
+        for s_spec in z_spec.get("structures", []):
+            if s_spec.get("id") == "STR_FormalGardens":
+                garden_trees = s_spec.get("architectural_features", {}).get("garden_trees", [])
+    if garden_trees:
+        bm_gt_tr = bmesh.new()
+        bm_gt_cn = bmesh.new()
+        for g_idx, gt in enumerate(garden_trees):
+            gx, gy = float(gt["xy"][0]), float(gt["xy"][1])
+            gz = float(gt["base_z"])
+            rx, rz = float(gt["rx"]), float(gt["rz"])
+            cbot = float(gt["cbot"])
+            tr = max(0.24, min(0.45, rx * 0.09))
+            _add_cylinder(bm_gt_tr, gx, gy, gz - 1.5, gz + cbot + 1.2, r_bot=tr * 1.2, r_top=tr * 0.72, segs=8)
+            add_bounded_canopy(bm_gt_cn, gx, gy, gz + cbot + rz * 0.85, rx, rx * 0.94, rz, seed=7100 + g_idx * 37)
+        objs.append(_finalize_bmesh(bm_gt_tr, "FOL_Garden_Canopy_Trunks", foliage_collection, mat=mats["tree_trunk"]))
+        objs.append(_finalize_bmesh(bm_gt_cn, "FOL_Garden_Canopy", foliage_collection, mat=mats["tree_canopy"]))
 
     return objs
 
