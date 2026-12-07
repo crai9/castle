@@ -7,7 +7,7 @@
     "soft_wide": 24
   },
   "crop_registration": {
-    "enhanced_crop": "reference/garden-above-crop.png",
+    "enhanced_crop": "reference/enhanced_crops/garden-above-crop.png",
     "crop_size": [1190, 1322],
     "global_ncc": 0.92308,
     "x0": 7.6,

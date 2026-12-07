@@ -18,7 +18,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 CACHE_BEFORE = ROOT / 'build/garden_pass/before'
 
 above = Image.open(ROOT / 'reference/above.png').convert('RGB')
-crop = Image.open(ROOT / 'reference/garden-above-crop.png').convert('RGB')
+crop = Image.open(ROOT / 'reference/enhanced_crops/garden-above-crop.png').convert('RGB')
 below = Image.open(ROOT / 'reference/below.png').convert('RGB')
 
 W, H = above.size
