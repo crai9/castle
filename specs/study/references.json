@@ -52,6 +52,34 @@
         "foliage": null,
         "ground": null
       }
+    },
+    "rear-winter.png": {
+      "sha256": "7e6e3af1bbe016eef399c03755ea68005a2af754175290b15eab87a91e429a7a",
+      "size_px": [6356, 3256],
+      "plate": "below.png",
+      "routes": {
+        "hall": [1000, 100, 5100, 1650],
+        "court": [1800, 400, 5500, 2240],
+        "range": [3400, 100, 5150, 1400],
+        "skyline": [1020, 0, 5500, 1450],
+        "ascent": [0, 900, 6356, 3256],
+        "ground": [0, 1200, 6356, 3256],
+        "foliage": null
+      }
+    },
+    "rear-generated-spring.png": {
+      "sha256": "2bda5d6305e51f1a751aa14abb5d47701617d7f1fa8d553bb7f050ff2fc032c3",
+      "size_px": [4280, 2193],
+      "plate": "below.png",
+      "routes": {
+        "hall": [680, 70, 3440, 1110],
+        "court": [1200, 270, 3720, 1590],
+        "range": [2290, 70, 3480, 950],
+        "skyline": [680, 0, 3730, 980],
+        "ascent": [0, 600, 4280, 2193],
+        "ground": [0, 810, 4280, 2193],
+        "foliage": null
+      }
     }
   }
 }

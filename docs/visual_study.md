@@ -92,6 +92,12 @@ Put PNGs anywhere under `reference/`. The person supplying images only needs to 
 3. For a registered crop, add `native_bbox` in parent pixels and optionally `plate_xy_scale` as `[x0, y0, sx, sy]`. A source pixel at `(x,y)` maps to `(x0 + sx*x, y0 + sy*y)`. Record the fit uncertainty. The [garden crop](../reference/enhanced_crops/garden-above-crop.png) has 1.41 native pixels of drift at the 95th percentile.
 4. Repeat `make refs`. Inspect `build/study/references/<layer>.json` and the named grids. Use `make plan SOURCE="reference/enhanced_crops/garden-above-crop.png"` to see the five affected layers for that example. Replace the path with the new file. Registration supplies evidence for modelling. Preview jobs render the geometry currently in code.
 
+### Rear views
+
+[Winter](../reference/rear-winter.png) (6,356 × 3,256) is the primary evidence for visible rear forms and overlaps. [Generated spring](../reference/rear-generated-spring.png) (4,280 × 2,193) is an AI reconstruction from the same viewpoint. Use it to read through snow and suggest finishes. Its windows, stonework and concealed joins are conjectural. The earlier fit to 179 winter landmarks left a median difference of 6.6 spring pixels and a maximum of 25 at the small conical turret beside the left approach. That fit measures image agreement only.
+
+Both use local pixel grids. The `below.png` routing selects the existing skyline preview. Neither rear image has a calibrated camera yet. See the [rear study plan](rear_study.md) for the initial projection tests, building groups and order of work.
+
 ### Measure a point on a known plane
 
 [PlateCamera](../src/verify/plate_camera.py) uses the two locked camera poses and lenses. From the project root, these examples find the first meadow root on a known terrain section and project a garden point into the aerial view.
