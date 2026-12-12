@@ -59,6 +59,22 @@ def gallery(manifest, metrics, plan):
             expect(list(image.size), size, name)
             image.load()
 
+    # The first study is a fixed review baseline. Never replace it on make review.
+    archive = GALLERY / "previous"
+    record = read(archive / "manifest.json")
+    expect(provenance.digest(archive / "manifest.json"),
+           metrics["first_study"]["manifest_sha256"], "first study evidence")
+    expect(record["source_commit"], metrics["first_study"]["source_commit"], "first study revision")
+    before = record["images_sha256"]
+    expected = {f"{key}.jpg" for key in (*review.FIRST_STUDY, *metrics["plates"])}
+    expect(set(before), expected, "first study views")
+    for name in sorted(expected):
+        path = archive / name
+        expect(provenance.digest(path), before[name], f"previous/{name}")
+        with Image.open(path, formats=["JPEG"]) as image:
+            expect(list(image.size), sizes[name], f"previous/{name}")
+            image.verify()
+
 
 def check():
     metrics = read("renders/study/metrics.json")
@@ -79,6 +95,7 @@ def check():
         "checkpoint",
         "study_renders",
         "west_approach",
+        "exterior_joins",
         "meadow_roots",
         "packed_images",
     }

@@ -15,7 +15,7 @@ import bpy
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 from greybox.build_greybox import configure_render_engine, _sun_rotation_from_az_el
-from study import provenance, surfaces
+from study import provenance, roofing, surfaces
 
 SPEC = json.loads((ROOT / "specs/masterplan.json").read_text())
 CAMERAS = {cam["id"].split("_")[-1].lower(): cam for cam in SPEC["reference_cameras"]}
@@ -23,36 +23,51 @@ LAYERS = ("hall", "court", "range", "skyline", "ascent", "foliage", "ground")
 
 
 def atmosphere(scene, overcast):
-    """Use Cycles' anti-aliased mist pass, preserving foliage transparency."""
-    scene.view_layers[0].use_pass_mist = True
-    mist = scene.world.mist_settings
-    mist.start = 23 if overcast else 42
-    mist.depth = 580 if overcast else 260
-    mist.falloff = "LINEAR"
-    effect = scene.compositor_effects.get("Study air")
-    if effect is None:
-        tree = bpy.data.node_groups.new("Study • Aerial perspective", "CompositorNodeTree")
-        effect = scene.compositor_effects.new("Study air")
-        effect.node_group = tree
-        tree.interface.new_socket(name="Image", in_out="OUTPUT", socket_type="NodeSocketColor")
-        src = tree.nodes.new("CompositorNodeRLayers")
-        src.location = (-620, 0)
-        strength = tree.nodes.new("ShaderNodeMath")
-        strength.name, strength.operation = "Veil", "MULTIPLY"
-        strength.location = (-310, -180)
-        mixture = tree.nodes.new("ShaderNodeMix")
-        mixture.name, mixture.data_type = "Air", "RGBA"
-        mixture.location = (-20, 0)
-        out = tree.nodes.new("NodeGroupOutput")
-        out.location = (235, 0)
-        tree.links.new(src.outputs["Mist"], strength.inputs[0])
-        tree.links.new(strength.outputs[0], mixture.inputs[0])
-        tree.links.new(src.outputs["Image"], mixture.inputs[6])
-        tree.links.new(mixture.outputs[2], out.inputs[0])
-    tree = effect.node_group
-    tree.nodes["Veil"].inputs[1].default_value = 0.174 if overcast else 0.064
-    tree.nodes["Air"].inputs[7].default_value = (
-        (0.43, 0.514, 0.58, 1.0) if overcast else (0.29, 0.307, 0.346, 1.0)
+    """Single scattering through a finite layer of valley air in metres."""
+    name = "STUDY_ValleyAir"
+    air = scene.objects.get(name)
+    if air is None:
+        # Bound the medium beyond both the treeline and the highest turret.
+        # Wire display keeps the viewport and the walkable solids accessible.
+        shell = bpy.data.meshes.new(name)
+        shell.from_pydata(
+            [
+                (x, y, z)
+                for z in (-42, 205)
+                for x, y in ((-420, -350), (360, -350), (360, 390), (-420, 390))
+            ],
+            [],
+            [
+                (3, 2, 1, 0),
+                (4, 5, 6, 7),
+                (0, 1, 5, 4),
+                (1, 2, 6, 5),
+                (2, 3, 7, 6),
+                (3, 0, 4, 7),
+            ],
+        )
+        shell.update()
+        air = bpy.data.objects.new(name, shell)
+        group = bpy.data.collections.new("Study • Atmosphere")
+        scene.collection.children.link(group)
+        group.objects.link(air)
+        air.display_type = "WIRE"
+        air.hide_select = True
+        mat = bpy.data.materials.new(name)
+        mat.cycles.volume_sampling = "DISTANCE"
+        shell.materials.append(mat)
+        tree = mat.node_tree
+        tree.nodes.clear()
+        output = tree.nodes.new("ShaderNodeOutputMaterial")
+        medium = tree.nodes.new("ShaderNodeVolumeScatter")
+        medium.name = "Moisture"
+        medium.location = (-280, 0)
+        tree.links.new(medium.outputs[0], output.inputs["Volume"])
+    scatter = air.active_material.node_tree.nodes["Moisture"]
+    scatter.inputs["Density"].default_value = 0.00032 if overcast else 0.000145
+    scatter.inputs["Anisotropy"].default_value = 0.26 if overcast else 0.18
+    scatter.inputs["Color"].default_value = (
+        (0.84, 0.91, 1, 1) if overcast else (0.52, 0.73, 1, 1)
     )
 
 
@@ -61,18 +76,20 @@ def lights(scene, overcast):
     key = bpy.data.objects["SUN_Key"]
     fill = bpy.data.objects["SUN_SoftFill"]
     fill.rotation_euler = _sun_rotation_from_az_el(161, 29)
-    fill.data.energy = 0.0 if overcast else 0.46
-    fill.data.angle = math.radians(24)
-    fill.data.color = (1.0, 0.886, 0.716)
+    fill.data.energy = 0.0 if overcast else 0.43
+    fill.data.angle = math.radians(50)
+    fill.data.color = (0.73, 0.89, 1.0)
     key.rotation_euler = (
-        _sun_rotation_from_az_el(212, 44) if overcast else _sun_rotation_from_az_el(264, 31)
+        _sun_rotation_from_az_el(227, 51)
+        if overcast
+        else _sun_rotation_from_az_el(268.48, 18.75)
     )
-    key.data.angle = math.radians(29 if overcast else 1.05)
-    key.data.energy = 1.61 if overcast else 9.75
-    key.data.color = (1.0, 0.965, 0.90) if overcast else (1.0, 0.757, 0.479)
+    key.data.angle = math.radians(38 if overcast else 0.93)
+    key.data.energy = 1.92 if overcast else 12.15
+    key.data.color = (1.0, 0.954, 0.86) if overcast else (1.0, 0.705, 0.397)
     scene.view_settings.view_transform = "AgX"
     scene.view_settings.look = "AgX - Medium High Contrast"
-    scene.view_settings.exposure = 0.07 if overcast else 0.185
+    scene.view_settings.exposure = 0.06 if overcast else 0.16
     atmosphere(scene, overcast)
     tree = scene.world.node_tree
     tree.nodes.clear()
@@ -85,17 +102,46 @@ def lights(scene, overcast):
     noise = tree.nodes.new("ShaderNodeTexNoise")
     ramp = tree.nodes.new("ShaderNodeValToRGB")
     tc.location, noise.location, ramp.location = (-1100, 0), (-875, 0), (-600, 0)
-    for name, val in (("Scale", 6.8 if overcast else 3.4), ("Detail", 6.0), ("Roughness", 0.55)):
+    for name, val in (
+        ("Scale", 6.8 if overcast else 3.4),
+        ("Detail", 6.0),
+        ("Roughness", 0.55),
+    ):
         noise.inputs[name].default_value = val
     lo, hi = ramp.color_ramp.elements
     lo.position, hi.position = (0.22, 0.79) if overcast else (0.42, 0.69)
     if overcast:
-        lo.color, hi.color = (0.52, 0.558, 0.615, 1), (1.36, 1.46, 1.63, 1)
+        lo.color, hi.color = (0.39, 0.422, 0.479, 1), (1.37, 1.445, 1.57, 1)
     else:
-        lo.color, hi.color = (0.199, 0.335, 0.605, 1.0), (0.788, 0.736, 0.659, 1.0)
-    tree.links.new(tc.outputs["Normal"], noise.inputs["Vector"])
+        lo.color, hi.color = (0.12, 0.243, 0.482, 1.0), (0.71, 0.68, 0.64, 1.0)
+    # Long, uneven cloud bands, with a bright horizon below high, cooler sky.
+    scale = tree.nodes.new("ShaderNodeVectorMath")
+    scale.operation = "MULTIPLY"
+    scale.inputs[1].default_value = (0.89, 0.87, 1.8) if overcast else (1.1, 1, 1.5)
+    scale.location, tc.location = (-1100, 0), (-1320, -100)
+    tree.links.new(tc.outputs["Normal"], scale.inputs[0])
+    tree.links.new(scale.outputs[0], noise.inputs["Vector"])
     tree.links.new(noise.outputs["Fac"], ramp.inputs[0])
-    tree.links.new(ramp.outputs[0], bg.inputs[0])
+    z = tree.nodes.new("ShaderNodeSeparateXYZ")
+    z.location = (-875, -480)
+    horizon = tree.nodes.new("ShaderNodeMapRange")
+    horizon.location = (-625, -440)
+    horizon.inputs[1].default_value = 0
+    horizon.inputs[2].default_value = -0.62
+    horizon.inputs[3].default_value = 0.31 if overcast else 0.28
+    horizon.inputs[4].default_value = 0.0
+    sky = tree.nodes.new("ShaderNodeMixRGB")
+    sky.location = (-385, -160)
+    sky.inputs[2].default_value = (
+        (1.16, 1.2, 1.24, 1) if overcast else (0.8, 0.67, 0.52, 1)
+    )
+    bg.location, out.location = (-115, -60), (130, 0)
+    bg.inputs[1].default_value = 0.975 if overcast else 0.76
+    tree.links.new(tc.outputs["Normal"], z.inputs[0])
+    tree.links.new(z.outputs["Z"], horizon.inputs[0])
+    tree.links.new(horizon.outputs[0], sky.inputs[0])
+    tree.links.new(ramp.outputs[0], sky.inputs[1])
+    tree.links.new(sky.outputs[0], bg.inputs[0])
 
 
 # Three 1.65 m walking views, followed by elevated detail studies in metres.
@@ -145,7 +191,11 @@ def view(scene, name, scale):
         if key.startswith("wp") and len(key) == 3:
             key = "wp0" + key[2]
         step = next(
-            (i for i, stop in enumerate(stops, 1) if stop["label"].lower().split("_")[0] == key),
+            (
+                i
+                for i, stop in enumerate(stops, 1)
+                if stop["label"].lower().split("_")[0] == key
+            ),
             None,
         )
         if step is None:
@@ -168,9 +218,13 @@ def view(scene, name, scale):
 def build(scene, layers):
     source = Path(bpy.data.filepath)
     if source.name != "castle_greybox.blend" or scene.get("study_source"):
-        raise ValueError("Start with the saved castle_greybox.blend, or pass --render-only on a study.")
+        raise ValueError(
+            "Start with the saved castle_greybox.blend, or pass --render-only on a study."
+        )
     scene["study_source"] = hashlib.sha256(source.read_bytes()).hexdigest()
-    scene["study_spec"] = hashlib.sha256((ROOT / "specs/masterplan.json").read_bytes()).hexdigest()
+    scene["study_spec"] = hashlib.sha256(
+        (ROOT / "specs/masterplan.json").read_bytes()
+    ).hexdigest()
     scene["study_layers"] = ",".join(layers)
     scene["study_model"] = provenance.model(layers)
     scene["study_status"] = "Phase 1 visual experiment. No production export."
@@ -181,7 +235,8 @@ def build(scene, layers):
         importlib.import_module("study." + layer).build(group)
         bpy.context.view_layer.update()
         print(
-            f"{layer}: {len(group.all_objects)} objects in {time.monotonic() - start:.1f}s", flush=True
+            f"{layer}: {len(group.all_objects)} objects in {time.monotonic() - start:.1f}s",
+            flush=True,
         )
     if "hall" in layers:
         # Preview daylight bouncing in through the opaque window proxies.
@@ -204,8 +259,11 @@ def build(scene, layers):
             obj = bpy.data.objects.new(light.name, light)
             bpy.data.collections["Study • Hall"].objects.link(obj)
             obj.location = loc
-            obj.rotation_euler = (Vector(target) - obj.location).to_track_quat("-Z", "Y").to_euler()
+            obj.rotation_euler = (
+                (Vector(target) - obj.location).to_track_quat("-Z", "Y").to_euler()
+            )
     inspection_cameras(scene)
+    roofing.build(scene)
     surfaces.build()
 
 
@@ -251,7 +309,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--layers", nargs="*", choices=LAYERS, default=list(LAYERS))
     p.add_argument("--views", nargs="*", default=list(CAMERAS))
-    p.add_argument("--name", help="Subfolder under build/study (default campus or preview)")
+    p.add_argument(
+        "--name", help="Subfolder under build/study (default campus or preview)"
+    )
     p.add_argument("--scale", type=float, default=1.0)
     p.add_argument("--samples", type=int, default=16)
     p.add_argument("--render-only", action="store_true")
@@ -261,9 +321,13 @@ def main():
         help="CPU preview only, separates coincident blocks by submillimetre offsets in memory after saving",
     )
     p.add_argument("--no-save", action="store_true")
-    args = p.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else [])
+    args = p.parse_args(
+        sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
+    )
     if args.name is None:
-        partial = args.scale != 1.0 or set(args.layers) != set(LAYERS) or args.render_only
+        partial = (
+            args.scale != 1.0 or set(args.layers) != set(LAYERS) or args.render_only
+        )
         args.name = "cpu_preview" if args.cpu else "preview" if partial else "campus"
     if not args.name.isidentifier() or args.scale <= 0 or args.samples < 1:
         p.error("Use a simple folder name, positive scale and at least one sample.")
@@ -274,11 +338,12 @@ def main():
     configure_render_engine(scene, "CYCLES", args.samples)
     if args.cpu:
         scene.cycles.device = "CPU"
-    scene.cycles.max_bounces = 5
+    scene.cycles.max_bounces = 6
     scene.cycles.transparent_max_bounces = 12
-    scene.cycles.diffuse_bounces = 2
-    scene.cycles.adaptive_threshold = 0.023
+    scene.cycles.diffuse_bounces = 3
+    scene.cycles.adaptive_threshold = 0.032
     scene.cycles.seed = 173
+    scene.render.use_persistent_data = True
     scene.cycles.sample_clamp_indirect = 3.0
     if not args.render_only:
         build(scene, args.layers)
@@ -297,7 +362,9 @@ def main():
                         space.shading.show_cavity = True
                         space.shading.cavity_type = "WORLD"
                         space.overlay.show_overlays = False
-            bpy.ops.wm.save_as_mainfile(filepath=str(out / "castle_study.blend"), compress=True)
+            bpy.ops.wm.save_as_mainfile(
+                filepath=str(out / "castle_study.blend"), compress=True
+            )
     elif not scene.get("study_source"):
         p.error("--render-only requires a previously assembled study")
     if args.cpu and args.views:

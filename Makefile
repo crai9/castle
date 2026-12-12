@@ -6,7 +6,7 @@ BASE = build/castle_greybox.blend
 CAMPUS = build/study/campus/castle_study.blend
 OPEN = "$(BLENDER)" -b
 RUN = --python-exit-code 1 -P
-VIEWS = above below wp2 court garden entry wp12 lancets flyers bridge wp7
+VIEWS = above below wp2 court garden entry wp12 lancets flyers bridge wp3 wp5 wp6 wp7
 WORKERS ?= 2
 SELECT = $(if $(SOURCE),--source "$(SOURCE)",--layers $(LAYERS))
 LAYERS ?= hall court
@@ -17,7 +17,7 @@ check: test refs
 	"$(PYTHON)" -m src.verify.check_checkpoint
 
 test:
-	"$(PYTHON)" -m unittest -b src.study.test_references src.verify.test_plate_camera
+	"$(PYTHON)" -m unittest -b src.study.test_references src.study.test_review src.verify.test_plate_camera
 
 refs:
 	"$(PYTHON)" src/study/references.py

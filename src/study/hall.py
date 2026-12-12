@@ -14,7 +14,7 @@ import bmesh
 import bpy
 
 
-TRIM, STONE, DARK, BRONZE, GLASS, OAK = range(6)
+TRIM, STONE, DARK, BRONZE, GLASS, OAK, LANTERN = range(7)
 MATERIALS = ("Stone_Trim", "Stone_Warm", "Stone_Dark", "Metal_Bronze", "Glass_Window")
 PIERS = (-56.0, -51.8, -47.0, -42.2, -37.4, -31.6, -27.3, -23.0)
 BAY_BAND = 67.52
@@ -54,6 +54,20 @@ def _join_bay_lining(bm):
         raise ValueError("The west bay lining did not form a closed shell")
 
 
+def _island(vertex):
+    """Get one complete solid and its bounds in the frozen world frame."""
+    group, stack = {vertex}, [vertex]
+    while stack:
+        current = stack.pop()
+        for edge in current.link_edges:
+            other = edge.other_vert(current)
+            if other not in group:
+                group.add(other)
+                stack.append(other)
+    bounds = tuple(round(fn(axis), 4) for axis in zip(*(q.co for q in group)) for fn in (min, max))
+    return group, bounds
+
+
 def _open_bay(bm):
     """Retain the five painted blind heads and free the ground-level passage.
 
@@ -75,16 +89,8 @@ def _open_bay(bm):
         x, y, z = v.co
         if v in seen or not (-59.41 <= x <= -58.67 and 16.84 <= y <= 22.56 and z < 64.43):
             continue
-        group, stack = {v}, [v]
-        while stack:
-            current = stack.pop()
-            for edge in current.link_edges:
-                other = edge.other_vert(current)
-                if other not in group:
-                    group.add(other)
-                    stack.append(other)
+        group, bounds = _island(v)
         seen.update(group)
-        bounds = tuple(round(fn(axis), 4) for axis in zip(*(q.co for q in group)) for fn in (min, max))
         if bounds not in expected:
             continue
         expected.remove(bounds)
@@ -139,6 +145,42 @@ def _chamfer_exposed_edges(bm, slots):
         bmesh.ops.bevel(bm, geom=edges, offset=0.032, segments=1, clamp_overlap=True, affect="EDGES")
 
 
+def _refit_westwork(bm):
+    """Remove only the nine temporary front sections, leaving their returns.
+
+    The two rows of transoms read as fine bars on the painted west bay.
+    Thin them symmetrically and stop the mullions at their pierced eyes.
+    """
+    seen, panels, transoms, mullions = set(), [], 0, 0
+    for v in bm.verts:
+        x, y, z = v.co
+        if v in seen or not (-59.2 < x < -55.8 and 14.3 < y < 26.5):
+            continue
+        if not (73.5 < z < 73.7 or 76.1 < z < 76.3 or 78.94 < z < 78.99 or 83.5 < z < 83.55):
+            continue
+        group, bounds = _island(v)
+        seen.update(group)
+        x0, x1, y0, y1, z0, z1 = bounds
+        if (x0, x1, z0, z1) == (-56.4, -55.85, 83.52, 86.35) and len(group) == 46:
+            panels.extend(group)
+        if (z0, z1) in ((73.53, 73.67), (76.13, 76.27)) and (
+            (x0, x1) == (-59.16, -58.98) or (y0, y1) == (16.99, 17.15)
+        ):
+            for q in group:
+                q.co.z += 0.024 if q.co.z < (z0 + z1) / 2 else -0.024
+            transoms += 1
+        if z0 == 70.98 and (
+            (x0, x1, z1) == (-59.16, -58.98, 78.98) or (y0, y1, z1) == (16.99, 17.15, 78.96)
+        ):
+            for q in group:
+                if q.co.z > 78:
+                    q.co.z -= 0.397
+            mullions += 1
+    if len(panels) != 9 * 46 or transoms != 8 or mullions != 4:
+        raise ValueError("Recheck the westwork sections against the saved Hall")
+    bmesh.ops.delete(bm, geom=panels, context="VERTS")
+
+
 def _prepare_shell():
     """Open the projection and chamfer the stone in the study scene only."""
     hall = bpy.data.objects.get("STR_GreatHall")
@@ -149,6 +191,7 @@ def _prepare_shell():
         bm.from_mesh(hall.data)
         _join_bay_lining(bm)
         _open_bay(bm)
+        _refit_westwork(bm)
         _chamfer_exposed_edges(bm, hall.data.materials)
         if any(not e.is_contiguous or not e.is_manifold for e in bm.edges):
             raise ValueError("Open or inconsistently wound edge in the finished Hall shell")
@@ -206,6 +249,8 @@ class _Work:
             mesh.materials.append(bpy.data.materials["MAT_Greybox_" + mat])
         if OAK in self.slots:
             mesh.materials.append(_oak())
+        if LANTERN in self.slots:
+            mesh.materials.append(lantern_glass())
         mesh.polygons.foreach_set("material_index", self.slots)
         bm = bmesh.new()
         bm.from_mesh(mesh)
@@ -249,7 +294,7 @@ class _Elevation:
         )
 
     def arch(
-        self, u, radius, bottom, spring, crown, section, material=TRIM, segments=8, eccentricity=1.6
+        self, u, radius, bottom, spring, crown, section, material=TRIM, segments=16, eccentricity=1.6
     ):
         """Ribbon following the two-centred host opening, with an optional jamb.
 
@@ -259,9 +304,7 @@ class _Elevation:
         """
         rings = []
         for i in range(-segments, segments + 1):
-            t = i / segments
-            if eccentricity < 1:
-                t = sin(t * pi / 2)
+            t = sin(i * pi / (2 * segments))
             h = sqrt(max(0, 1 - abs(t) * (2 * eccentricity + abs(t)) / (1 + 2 * eccentricity)))
             rings.append(
                 [
@@ -373,14 +416,40 @@ class _Elevation:
                     (bar * 1.05, depth - 0.018),
                     (bar * 1.05, depth - 0.12),
                 ],
-                segments=7,
+                segments=14,
                 eccentricity=0.36,
             )
+            # Carved inward-facing cusps in each subsidiary head. The
+            # fillets meet the jamb and die into the rising bar above.
+            if radius > 0.46:
+                for sign in (-1, 1):
+                    self.work.sweep(
+                        [
+                            [
+                                self.xyz(mid + sign * r * (dx + adj), spring + h * rise, depth + d)
+                                for adj, d in ((-th, -0.079), (-th, 0.001), (th, 0.001), (th, -0.079))
+                            ]
+                            for dx, h, th in (
+                                (0.995, -0.115, 0.078),
+                                (0.88, 0.034, 0.082),
+                                (0.68, 0.128, 0.068),
+                                (0.525, 0.142, 0.035),
+                                (0.672, 0.253, 0.068),
+                                (0.719, 0.359, 0.074),
+                            )
+                        ]
+                    )
         # A small shared eye fills the spandrel between the two arched lights.
-        eye = min(0.21 * radius, 0.16 * rise)
+        eye = min(0.247 * radius, 0.174 * rise)
+        eye_z = spring + 0.732 * rise
+        foot, head = eye_z - eye, eye_z + eye
+        self.block(u - bar, u + bar, top - 0.12, foot + 0.009, depth - 0.127, depth + 0.012)
+        self.block(
+            u - bar * 0.72, u + bar * 0.72, head - 0.008, crown - 0.009, depth - 0.093, depth + 0.01
+        )
         self.ring(
             u,
-            spring + 0.705 * rise,
+            eye_z,
             [
                 (eye * 0.63, depth - 0.07),
                 (eye * 0.63, depth + 0.023),
@@ -388,7 +457,7 @@ class _Elevation:
                 (eye * 1.14, depth + 0.015),
                 (eye * 1.14, depth - 0.07),
             ],
-            12,
+            28,
         )
 
 
@@ -414,13 +483,19 @@ def _rosette(face, u, z, r, count):
                 (0.99, 0.085),
             )
         ],
-        40,
+        96,
     )
     face.ring(
         u,
         z,
-        [(r * 0.19, 0.115), (r * 0.19, 0.17), (r * 0.24, 0.19), (r * 0.30, 0.16), (r * 0.30, 0.115)],
-        20,
+        [
+            (r * 0.19, 0.115),
+            (r * 0.19, 0.17),
+            (r * 0.24, 0.19),
+            (r * 0.30, 0.16),
+            (r * 0.30, 0.115),
+        ],
+        48,
     )
     # Elliptical petals are tangent to the inner and outer bands. Adjacent
     # spokes touch near their tangency to form small pierced spandrels.
@@ -428,8 +503,8 @@ def _rosette(face, u, z, r, count):
         angle = tau * j / count
         ca, sa = cos(angle), sin(angle)
         rings = []
-        for k in range(16):
-            t = tau * k / 16
+        for k in range(32):
+            t = tau * k / 32
             ring = []
             for width, d in ((0.70, 0.111), (0.70, 0.16), (0.85, 0.18), (1, 0.16), (1, 0.111)):
                 a = r * (0.49 + 0.235 * cos(t) * width)
@@ -437,6 +512,31 @@ def _rosette(face, u, z, r, count):
                 ring.append(face.xyz(u + a * ca - b * sa, z + a * sa + b * ca, d))
             rings.append(ring)
         face.work.sweep(rings, loop=True)
+        # Pierced secondary eyes fill the spaces between the outer lobes.
+        t = angle + pi / count
+        eye = min(0.078, 0.115 * r)
+        face.ring(
+            u + 0.617 * r * cos(t),
+            z + 0.617 * r * sin(t),
+            [
+                (eye * 0.55, 0.126),
+                (eye * 0.55, 0.174),
+                (eye, 0.194),
+                (eye * 1.24, 0.172),
+                (eye * 1.24, 0.126),
+            ],
+            24,
+        )
+        # A tapered rib between neighbouring lobes carries the eye.
+        face.work.sweep(
+            [
+                [
+                    face.xyz(u + d * cos(t) - offset * sin(t), z + d * sin(t) + offset * cos(t), relief)
+                    for offset, relief in ((-b, 0.124), (-b, 0.157), (0, 0.181), (b, 0.157), (b, 0.124))
+                ]
+                for d, b in ((0.262 * r, 0.027), (0.436 * r, 0.015), (0.617 * r - eye * 0.85, 0.024))
+            ]
+        )
 
 
 def _finial(work, x, y, base, tip, radius, levels=3):
@@ -491,23 +591,40 @@ def _west_bay(collection):
         (front, 21.80, 0.60, 78, 0.32),
         (side, -58.25, 0.67, 77.98, 0.30),
     ):
-        face.hood(u, r, 70.98, spring, spring + 1.02, 0.205)
+        face.hood(u, r, 70.98, spring, spring + 1.02, 0.171)
+        face.arch(
+            u,
+            r,
+            70.98,
+            spring,
+            spring + 1.02,
+            [
+                (-0.026, -0.27),
+                (-0.026, -0.142),
+                (-0.008, -0.108),
+                (0.016, -0.09),
+                (0.042, -0.113),
+                (0.042, -0.27),
+            ],
+        )
         face.paired_lights(u, r, 70.98, spring, spring + 1.02, -0.14, mullion=False)
         face.moulding(u - r - 0.12, u + r + 0.12, 70.97, 0.19, 0.72)
         for z in (73.60, 76.20):
             face.block(u - r, u + r, z - 0.031, z + 0.031, -0.15, -0.109)
         # Fine iron saddle bars stand off the glass, behind the stone mullions.
-        for level in range(1, 11):
-            z = 70.98 + level * 0.651
-            if level not in (4, 8):
-                face.block(u - r, u + r, z - 0.012, z + 0.012, -recess - 0.004, -recess + 0.026, BRONZE)
+        for level in range(1, 17):
+            z = 70.98 + level * 0.434
+            if level not in (6, 12):
+                face.block(u - r, u + r, z - 0.009, z + 0.009, -recess - 0.004, -recess + 0.022, BRONZE)
     for face, a, b in ((front, 16.73, 22.66), (side, -59.44, -57.00)):
         face.moulding(a, b, 80.48, 0.19, 0.83)
         face.moulding(a, b, 79.70, 0.11, 0.53)
         face.moulding(a, b, 70.67, 0.18, 0.76)
         face.moulding(a, b, 69.80, 0.18, 0.76)
     for u in (17.04, 19.06, 20.90, 22.48):
-        front.block(u - 0.064, u + 0.064, 70.93, 79.70, -0.02, 0.117)
+        front.block(u - 0.048, u + 0.048, 70.93, 78.02, -0.02, 0.085)
+        front.moulding(u - 0.11, u + 0.11, 78.0, 0.147, 0.59)
+        front.moulding(u - 0.10, u + 0.10, 71.11, 0.113, 0.41)
     # Punched slots on the coping beneath the recessed slate roof.
     for i in range(8):
         u = 17.54 + i * 0.625
@@ -530,41 +647,118 @@ def _blind_arcade(face, a, b, count, r, foot, spring, crown, width):
     pitch = (b - a) / count
     for i in range(count):
         u = a + pitch * (i + 0.5)
+        # The lower west openings are blind stone bays in the plate.
+        # Return the ashlar lining to a shallow reveal, leaving all three
+        # apertures on the gallery's south elevation at their full depth.
+        if face.outward == (-1, 0):
+            face.block(u - r - 0.014, u + r + 0.014, foot, crown + 0.033, -0.356, -0.143, STONE)
         face.hood(u, r, foot, spring, crown, width)
         for sign in (-1, 1):
             x = u + sign * (r + width * 0.57)
             face.block(x - width * 0.5, x + width * 0.5, foot, foot + 0.155, -0.02, width * 0.86)
 
 
-def _gallery_head(face, u):
-    """Lower stone order in the nine openings (plate rows 830–955).
+def _gallery(west):
+    """Eleven heads at x=1224/1278/1334/1391/1449/1508/1568/1627/1689/1750/1813.
 
-    The painted silhouettes have lower, gentler heads than the rough opening.
-    Root the order in its existing jambs and keep the full reveal depth.
+    At X=-56.4 m the picks give a 1.03 m pitch and 85.6 m average crown.
+    A shallow blind stone arcade replaces the deep greybox recesses.
     """
-    radius, spring, crown = 0.49, 85.16, 85.72
-    section = []
-    for i in range(-8, 9):
-        t = sin(i * pi / 16)
-        h = sqrt(max(0, 1 - abs(t) * (0.4 + abs(t)) / 1.4))
-        section.append([(u + radius * t, spring + h * (crown - spring)), (u + 0.547 * t, 86.227)])
-    face.work.sweep(
-        [
+    radius, spring, crown = 0.411, 85.09, 85.61
+    pitch, first = 1.031, 15.324
+    west.block(14.35, 26.49, 83.52, 86.35, -0.55, -0.165, STONE)
+    for i in range(11):
+        u = first + i * pitch
+        left = 14.35 if i == 0 else u - pitch / 2
+        right = 26.49 if i == 10 else u + pitch / 2
+        west.block(left, u - radius, 83.52, 86.35, -0.165, 0, STONE)
+        west.block(u + radius, right, 83.52, 86.35, -0.165, 0, STONE)
+        rings = []
+        for j in range(-9, 10):
+            t = sin(j * pi / 18)
+            h = sqrt(max(0, 1 - abs(t) * (0.4 + abs(t)) / 1.4))
+            z = spring + h * (crown - spring)
+            rings.append(
+                [
+                    west.xyz(u + t * radius, height, d)
+                    for height, d in ((z, -0.165), (z, 0), (86.35, 0), (86.35, -0.165))
+                ]
+            )
+        west.work.sweep(rings, STONE)
+        west.arch(
+            u,
+            radius,
+            spring,
+            spring,
+            crown,
             [
-                face.xyz(inner[0], inner[1], -0.477),
-                face.xyz(inner[0], inner[1], 0.006),
-                face.xyz(outer[0], outer[1], 0.006),
-                face.xyz(outer[0], outer[1], -0.477),
-            ]
-            for inner, outer in section
-        ],
-        STONE,
-    )
-    face.hood(u, radius, 83.52, spring, crown, 0.152, eccentricity=0.2)
-    for sign in (-1, 1):
-        center = u + sign * 0.565
-        face.block(center - 0.087, center + 0.087, 83.52, 83.64, -0.05, 0.112)
-        face.block(center - 0.073, center + 0.073, 83.52, spring, -0.28, -0.038)
+                (-0.008, -0.065),
+                (-0.008, 0.023),
+                (0.042, 0.055),
+                (0.087, 0.055),
+                (0.12, 0.022),
+                (0.12, -0.065),
+            ],
+            eccentricity=0.2,
+            segments=9,
+        )
+    for j in range(12):
+        u = first + (j - 0.5) * pitch
+        west.block(u - 0.084, u + 0.084, 83.52, spring, -0.047, 0.049)
+        west.moulding(u - 0.137, u + 0.137, spring, 0.117, 0.56)
+        west.block(u - 0.11, u + 0.11, 83.52, 83.66, -0.031, 0.102)
+
+
+def _shoulders(w):
+    """Raking stone copes tie the gallery to the two open corner turrets."""
+    wall = _Elevation.west(w, -57.0)
+    for a, b, low, high, foot in (
+        (11.68, 14.45, 78.81, 80.52, 78.54),
+        (26.44, 28.19, 80.52, 79.73, 79.15),
+    ):
+        w.sweep(
+            [
+                [wall.xyz(u, z, d) for z, d in ((foot, -1.61), (foot, 0), (h, 0), (h, -1.61))]
+                for u, h in ((a, low), (b, high))
+            ],
+            STONE,
+        )
+        for i in range(5):
+            w.sweep(
+                [
+                    [
+                        wall.xyz(a + (b - a) * t, low + (high - low) * t + z, d)
+                        for z, d in (
+                            (-0.045, -1.65),
+                            (-0.045, 0.08),
+                            (0.042, 0.105),
+                            (0.112, 0.053),
+                            (0.112, -1.59),
+                            (0.04, -1.65),
+                        )
+                    ]
+                    for t in ((i + 0.008) / 5, (i + 0.992) / 5)
+                ]
+            )
+    # Rainwater goods follow the junctions beside the narrow cheek lights.
+    for y in (14.49, 26.63):
+        top = 80.42
+        w.turn(
+            -57.10,
+            y,
+            [
+                (70.78, 0.036),
+                (top - 0.34, 0.036),
+                (top - 0.28, 0.078),
+                (top - 0.15, 0.124),
+                (top - 0.12, 0.124),
+            ],
+            8,
+            material=BRONZE,
+        )
+        for z in (71.15, 73.32, 75.46, 77.59, 79.89):
+            wall.block(y - 0.038, y + 0.038, z - 0.037, z + 0.037, -0.02, 0.13, BRONZE)
+            w.turn(-57.10, y, [(z - 0.03, 0.052), (z + 0.03, 0.052)], 8, material=BRONZE)
 
 
 def _westwork(collection):
@@ -572,9 +766,8 @@ def _westwork(collection):
     # The gallery sill has two returned shadow lines. The lower drip sits
     # clear of the four blind lights either side of the hip roof.
     west, south = _Elevation.west(w, -56.40), _Elevation.south(w, 14.23)
-    pitch = 12.14 / 9
-    for index in range(9):
-        _gallery_head(west, 14.35 + (index + 0.5) * pitch)
+    _gallery(west)
+    _shoulders(w)
     _blind_arcade(south, -56.34, -54.66, 3, 0.195, 83.52, 85.39, 85.79, 0.074)
     for face, a, b in ((west, 14.06, 26.74), (south, -56.68, -54.08)):
         face.moulding(a, b, 83.27, 0.292, 1.16)
@@ -684,6 +877,203 @@ def _door_leaf(w, side):
     leaf.ring(1.31, 65.31, [(0.069, 0.069), (0.069, 0.104), (0.092, 0.104), (0.092, 0.069)], 16, BRONZE)
 
 
+def lantern_glass():
+    """Unlit smoky amber panes, shared by small bracket and garden lamps."""
+    key = "STUDY_LanternGlass"
+    if key in bpy.data.materials:
+        return bpy.data.materials[key]
+    mat = bpy.data.materials.new(key)
+    mat.diffuse_color = (0.163, 0.075, 0.022, 1)
+    shader = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    shader.inputs["Base Color"].default_value = mat.diffuse_color
+    shader.inputs["Roughness"].default_value = 0.169
+    shader.inputs["IOR"].default_value = 1.51
+    shader.inputs["Transmission Weight"].default_value = 0.42
+    return mat
+
+
+def _porch_lamp(w, y):
+    """Glazed bronze wall lantern on a scroll bracket, inferred below the crop."""
+    x, z = -59.69, 66.05
+    wall = _Elevation.west(w, -59.30)
+    wall.block(y - 0.085, y + 0.085, z - 0.59, z - 0.13, -0.02, 0.056, BRONZE)
+    wall.course(
+        y - 0.031,
+        y + 0.031,
+        [
+            (z - 0.56, 0.032),
+            (z - 0.48, 0.121),
+            (z - 0.27, 0.341),
+            (z - 0.27, 0.418),
+            (z - 0.208, 0.418),
+            (z - 0.208, 0.032),
+            (z - 0.27, 0.032),
+            (z - 0.27, 0.271),
+            (z - 0.46, 0.032),
+        ],
+        BRONZE,
+    )
+    w.turn(
+        x,
+        y,
+        [
+            (z - 0.32, 0.046),
+            (z - 0.28, 0.072),
+            (z - 0.215, 0.072),
+            (z - 0.159, 0.172),
+            (z - 0.133, 0.172),
+        ],
+        6,
+        material=BRONZE,
+    )
+    w.turn(x, y, [(z - 0.143, 0.147), (z + 0.195, 0.182)], 6, material=LANTERN)
+    for height, radius in ((-0.08, 0.161), (0.144, 0.186)):
+        w.turn(x, y, [(z + height, radius), (z + height + 0.014, radius)], 6, material=BRONZE)
+    w.turn(
+        x,
+        y,
+        [
+            (z + 0.192, 0.215),
+            (z + 0.219, 0.215),
+            (z + 0.341, 0.063),
+            (z + 0.368, 0.05),
+            (z + 0.392, 0.062),
+            (z + 0.464, 0.015),
+        ],
+        6,
+        material=BRONZE,
+    )
+    for j in range(6):
+        a = tau * j / 6
+        w.sweep(
+            [
+                [
+                    (x + r * cos(a) + dx, y + r * sin(a) + dy, h)
+                    for dx, dy in ((-0.014, 0), (0, 0.014), (0.014, 0), (0, -0.014))
+                ]
+                for r, h in ((0.147, z - 0.147), (0.182, z + 0.20))
+            ],
+            BRONZE,
+        )
+
+
+def _portal_stones(face):
+    """Radial bed joints follow the arch instead of running through the voussoirs."""
+    for i in range(-9, 9):
+        rings = []
+        for k in (i + 0.018, i + 0.982):
+            t = sin(k * pi / 18)
+            h = sqrt(max(0, 1 - abs(t) * (0.60 + abs(t)) / 1.60))
+            rings.append(
+                [
+                    face.xyz(PORTAL_Y + t * (PORTAL_RADIUS + offset), SPRING + h * (RISE + offset), d)
+                    for offset, d in (
+                        (0.211, -0.04),
+                        (0.211, 0.069),
+                        (0.26, 0.091),
+                        (0.389, 0.091),
+                        (0.416, 0.043),
+                        (0.416, -0.04),
+                    )
+                ]
+            )
+        face.work.sweep(rings)
+    # A shallow pendant over the crown and an enriched outer roll.
+    face.arch(
+        PORTAL_Y,
+        PORTAL_RADIUS,
+        SPRING,
+        SPRING,
+        SPRING + RISE,
+        [
+            (0.214, 0.036),
+            (0.228, 0.146),
+            (0.249, 0.169),
+            (0.278, 0.172),
+            (0.305, 0.149),
+            (0.305, 0.047),
+        ],
+        eccentricity=0.30,
+        segments=16,
+    )
+    face.work.sweep(
+        [
+            [
+                face.xyz(PORTAL_Y + offset, z, d)
+                for offset, d in ((-a, 0.047), (-a, p - 0.03), (0, p), (a, p - 0.03), (a, 0.047))
+            ]
+            for z, a, p in (
+                (67.128, 0.055, 0.162),
+                (67.224, 0.091, 0.231),
+                (67.401, 0.123, 0.248),
+                (67.553, 0.169, 0.217),
+            )
+        ]
+    )
+    face.moulding(PORTAL_Y - 0.179, PORTAL_Y + 0.179, 67.544, 0.274, 0.41)
+    for side in (-1, 1):
+        y = PORTAL_Y + side * 1.814
+        for s in (-1, 1):
+            face.work.turn(
+                -59.514,
+                y + s * 0.079,
+                [
+                    (64.46, 0.061),
+                    (64.54, 0.061),
+                    (64.59, 0.048),
+                    (66.051, 0.048),
+                    (66.086, 0.061),
+                    (66.115, 0.061),
+                    (66.172, 0.081),
+                    (66.224, 0.081),
+                ],
+                10,
+            )
+        _porch_lamp(face.work, PORTAL_Y + side * 2.184)
+
+
+def _inner_returns(w):
+    """Finish both visible through-openings without entering the Hall reserve."""
+    # Interior wall surface X=-25; the protected room begins 200 mm inboard.
+    east = _Elevation.west(w, -25)
+    east.moulding(12.63, 27.37, 68.42, 0.147, 0.92)
+    east.arch(
+        20,
+        1.50,
+        68.41,
+        68.41,
+        69.73,
+        [
+            (0.00, -0.014),
+            (0.00, 0.057),
+            (0.065, 0.103),
+            (0.166, 0.103),
+            (0.193, 0.075),
+            (0.27, 0.078),
+            (0.27, -0.014),
+        ],
+    )
+    east.ring(
+        20, 69.11, [(0.198, -0.013), (0.198, 0.069), (0.274, 0.092), (0.322, 0.04), (0.322, -0.013)]
+    )
+    for side in (-1, 1):
+        y = 20 + side * 1.67
+        east.block(y - 0.155, y + 0.155, 64, 68.38, -0.022, 0.101)
+        east.moulding(y - 0.206, y + 0.206, 64.57, 0.14, 0.82)
+        east.moulding(y - 0.20, y + 0.20, 68.26, 0.158, 0.76)
+        for j in range(5):
+            x = -53.0 + j * 5.48
+            inner = _Elevation(w, (0, 20 + side * 7.4), (1, 0), (0, -side))
+            if side == -1 and -36 < x < -31:
+                continue
+            inner.block(x - 0.168, x + 0.168, 64.0, 74.17, -0.035, 0.115, STONE)
+            for z in (64.56, 68.44, 73.11):
+                inner.moulding(x - 0.237, x + 0.237, z, 0.167, 0.84)
+        # The left and right margins are kept away from the south entrance.
+        inner.moulding(-55.37, -25.05, 68.539, 0.119, 0.71)
+        inner.moulding(-55.37, -25.05, 73.11, 0.123, 0.78)
+
+
 def _portal(collection):
     """Insert the open entry beneath the retained arcade. No interior proxy."""
     w = _Work()
@@ -724,7 +1114,12 @@ def _portal(collection):
         rings.append(
             [
                 face.xyz(u + r * t, z, d)
-                for z, d in ((top, -0.62), (top, 0.0), (BAY_BAND - 0.16, 0.0), (BAY_BAND - 0.16, -0.62))
+                for z, d in (
+                    (top, -0.62),
+                    (top, 0.0),
+                    (BAY_BAND - 0.16, 0.0),
+                    (BAY_BAND - 0.16, -0.62),
+                )
             ]
         )
     w.sweep(rings, STONE)
@@ -740,6 +1135,8 @@ def _portal(collection):
         segments=16,
         eccentricity=0.30,
     )
+    _portal_stones(face)
+    _inner_returns(w)
     return w.finish(collection, "WestPortal")
 
 
@@ -764,6 +1161,10 @@ def _belfries(collection):
             face.moulding(u - 1.02, u + 1.02, neck + 0.03, 0.084, 0.48)
         # Shaft seat and finial around the existing spire, preserving the tip.
         w.turn(x, y, [(91.17, 1.13), (91.26, 1.13), (91.38, 1.06)], 4, pi / 4)
+        # Fine crosses at (1267,27) and (1820,66), within the spire tips.
+        w.box(x - 0.025, x + 0.025, y - 0.167, y + 0.167, 96.557, 96.593)
+        for sign in (-1, 1):
+            w.turn(x, y + sign * 0.151, [(96.519, 0.026), (96.575, 0.053), (96.63, 0.026)], 6)
         w.turn(
             x,
             y,
@@ -789,7 +1190,13 @@ def _belfries(collection):
                 w.turn(
                     x + ox,
                     y + oy,
-                    [(93.14, 0.085), (93.21, 0.145), (93.27, 0.145), (93.31, 0.054), (93.53, 0.033)],
+                    [
+                        (93.14, 0.085),
+                        (93.21, 0.145),
+                        (93.27, 0.145),
+                        (93.31, 0.054),
+                        (93.53, 0.033),
+                    ],
                     6,
                 )
     # Four open sides are already present in the two corner turrets. Mould
@@ -800,7 +1207,10 @@ def _belfries(collection):
     ):
         for width, r, a, b in ((0.54, 0.36, start, mid), (0.50, 0.34, mid, top)):
             head = b - (0.22 if y > 20 else 0.20)
-            for face, u in ((_Elevation.west(w, x - width), y), (_Elevation.south(w, y - width), x)):
+            for face, u in (
+                (_Elevation.west(w, x - width), y),
+                (_Elevation.south(w, y - width), x),
+            ):
                 face.hood(u, r, a + 0.10, head - 0.24, head, 0.091)
                 face.moulding(u - width - 0.08, u + width + 0.08, b - 0.057, 0.113, 0.51)
         _finial(w, x, y, top + 0.28, tip, 0.32)
@@ -825,7 +1235,9 @@ def _lantern(collection):
         face.moulding(-0.436, 0.436, 87.15, 0.127, 0.71)
         for u in (-0.35, 0, 0.35):
             face.course(
-                u - 0.073, u + 0.073, [(89.84, -0.025), (89.84, 0.051), (90.10, 0.226), (90.14, -0.025)]
+                u - 0.073,
+                u + 0.073,
+                [(89.84, -0.025), (89.84, 0.051), (90.10, 0.226), (90.14, -0.025)],
             )
         for z in (87.70, 88.25, 88.80):
             face.block(-0.36, 0.36, z - 0.017, z + 0.017, -0.30, -0.217, BRONZE)
@@ -850,6 +1262,71 @@ def _lantern(collection):
 
 def _roof(collection):
     w = _Work()
+    # Close the 0.5 m gap between the hip's east cut and the westwork.
+    # A turned-up apron follows both inclines back into the mortar chase.
+    w.box(-57.02, -56.48, 17.19, 22.23, 80.29, 81.19, STONE)
+    back = _Elevation.west(w, -56.50)
+    w.sweep(
+        [
+            [
+                back.xyz(y, z, d)
+                for y, z in (
+                    (17.19, 81.15),
+                    (17.19, 81.18),
+                    (18.40, 82.55),
+                    (21.35, 82.55),
+                    (22.23, 81.18),
+                    (22.23, 81.15),
+                )
+            ]
+            for d in (-0.017, 0.50)
+        ],
+        DARK,
+    )
+    w.sweep(
+        [
+            [
+                back.xyz(y, z + h, d)
+                for h, d in (
+                    (-0.09, -0.03),
+                    (-0.09, 0.158),
+                    (0.029, 0.158),
+                    (0.069, 0.051),
+                    (0.189, 0.051),
+                    (0.189, -0.03),
+                )
+            ]
+            for y, z in ((17.22, 81.18), (18.4, 82.55), (21.35, 82.55), (22.20, 81.18))
+        ],
+        DARK,
+    )
+    # Fold the lead along the mitres and turn it over the ridge cap.
+    for lo, hi in ((17.22, 18.40), (22.20, 21.35)):
+        w.sweep(
+            [
+                [
+                    (x + dx, y + dy, z + 0.027)
+                    for dx, dy in ((-0.063, -0.063), (0.063, -0.063), (0.063, 0.063), (-0.063, 0.063))
+                ]
+                for x, y, z in ((-58.95, lo, 81.18), (-57.55, hi, 82.55))
+            ],
+            DARK,
+        )
+    w.box(-57.607, -57.47, 18.39, 21.36, 82.477, 82.607, DARK)
+    for a, b, ridge in ((10.66, 16.79, 70.88), (22.96, 28.39, 71.05)):
+        _Elevation.west(w, -57).course(
+            a,
+            b,
+            [
+                (ridge - 0.196, -0.023),
+                (ridge - 0.18, 0.21),
+                (ridge - 0.068, 0.21),
+                (ridge + 0.049, 0.052),
+                (ridge + 0.212, 0.052),
+                (ridge + 0.212, -0.023),
+            ],
+            DARK,
+        )
     # Segmented saddles on the nave ridge. Leave the lantern footing intact.
     for i in range(52):
         x = -54.10 + i * 31.10 / 52
@@ -898,11 +1375,100 @@ def _roof(collection):
                 STONE,
             )
     _Elevation.south(w, 12.60).moulding(-54.47, -23.05, 80.40, 0.135, 0.73)
+    # Continuous apron flashing turns up the eight faces of the stone
+    # lantern. Split at the ridge where the two roof pitches meet.
+    lantern_x, lantern_y = -43.4, 17.38
+    points = [
+        (lantern_x + 1.485 * cos(a), lantern_y + 1.485 * sin(a))
+        for a in (radians(34) + j * pi / 4 for j in range(8))
+    ]
+    for (x0, y0), (x1, y1) in zip(points, points[1:] + points[:1]):
+        ts = [0, 1]
+        if (y0 - 17.35) * (y1 - 17.35) < 0:
+            ts.insert(1, (17.35 - y0) / (y1 - y0))
+        rings = []
+        for t in ts:
+            x = x0 + (x1 - x0) * t
+            y = y0 + (y1 - y0) * t
+            z = 86.95 - 6 * abs(y - 17.35) / (4.2 if y < 17.35 else 9.5)
+            rings.append(
+                [
+                    (x + (x - lantern_x) * d, y + (y - lantern_y) * d, z + h)
+                    for d, h in (
+                        (-0.025, -0.175),
+                        (0.084, -0.175),
+                        (0.084, -0.046),
+                        (0.014, 0.108),
+                        (0.014, 0.235),
+                        (-0.025, 0.235),
+                    )
+                ]
+            )
+        w.sweep(rings, DARK)
+    # Stone verge at the exposed east gable. Crowning pieces return
+    # over both slate slopes, covering the cut ends.
+    for y in (13.15, 26.85):
+        w.sweep(
+            [
+                [
+                    (x, yy, zz + h)
+                    for x, h in (
+                        (-23.19, -0.17),
+                        (-22.92, -0.17),
+                        (-22.92, 0.032),
+                        (-22.96, 0.103),
+                        (-23.15, 0.103),
+                        (-23.19, 0.045),
+                    )
+                ]
+                for yy, zz in ((y, 80.95), (17.35, 86.95))
+            ]
+        )
     return w.finish(collection, "RoofCopings")
+
+
+def _cloister_door(w):
+    """Dress the side entrance beneath the offset high aisle window.
+
+    The reveal here is set back behind the adjoining window faces. Its
+    square lintel and full-width opening remain at the measured stations.
+    """
+    face = _Elevation.south(w, 11.0)
+    center, radius = -33.5, 1.237
+    face.hood(center, radius, 64.17, 67.80, 68.103, 0.211, eccentricity=0)
+    for sign in (-1, 1):
+        u = center + sign * 1.388
+        face.block(u - 0.177, u + 0.177, 64.0, 67.805, -0.031, 0.089, STONE)
+        face.moulding(u - 0.194, u + 0.194, 64.28, 0.248, 0.94)
+        face.moulding(u - 0.194, u + 0.194, 67.764, 0.241, 0.72)
+        w.turn(
+            u,
+            10.837,
+            [
+                (64.29, 0.124),
+                (64.39, 0.124),
+                (64.49, 0.084),
+                (67.47, 0.084),
+                (67.54, 0.116),
+                (67.616, 0.091),
+                (67.73, 0.141),
+            ],
+            12,
+        )
+    # Projecting rain hood over both jambs, below the first stone sill.
+    face.moulding(center - 1.656, center + 1.656, 68.537, 0.39, 1.012)
+    for u in (center - 1.381, center + 1.381):
+        face.course(
+            u - 0.125,
+            u + 0.125,
+            [(67.981, -0.03), (68.146, 0.239), (68.301, 0.338), (68.442, 0.338), (68.41, -0.03)],
+            STONE,
+        )
 
 
 def _aisle(collection):
     w = _Work()
+    _cloister_door(w)
     wall = _Elevation.south(w, 10.60)
     for left, right in zip(PIERS, PIERS[1:]):
         mid = (left + right) * 0.50 - 0.43
@@ -937,6 +1503,16 @@ def _aisle(collection):
                     wall.block(mid - 0.84, mid + 0.84, z - 0.015, z + 0.015, -0.346, -0.302, BRONZE)
         wall.moulding(left, right, 76.605, 0.259, 0.77)
         wall.moulding(left, right, 72.79, 0.112, 0.59)
+        # Lower row of spouts, e.g. (2221,1730) and (2398,1602).
+        # The projecting stone trough and two cheeks slope outwards.
+        for dx, width, dz in ((0, 0.167, 0), (-0.135, 0.034, 0.087), (0.135, 0.034, 0.087)):
+            x = mid + 0.29 + dx
+            wall.course(
+                x - width,
+                x + width,
+                [(76.038 + dz, -0.12), (75.943 + dz, 0.91), (76.072 + dz, 0.91), (76.164 + dz, -0.12)],
+            )
+        wall.course(mid + 0.20, mid + 0.38, [(75.73, -0.04), (76.007, 0.46), (76.12, -0.04)], STONE)
         for i in range(3):
             pitch = (right - left - 0.96) / 3
             x = left + 0.48 + (i + 0.5) * pitch
@@ -993,6 +1569,59 @@ def _flyers(collection):
                 [(80.49, -0.32), (80.49, -0.21), (80.80, 0.114), (80.84, -0.39)],
                 STONE,
             )
+            # Close the gap between the pitched arm and its nave bearing.
+            # Reduce each weathering in three stages towards the roof.
+            w.sweep(
+                [
+                    [
+                        (x + dx, y, z + dz)
+                        for dx, dz in (
+                            (-0.317, -0.70),
+                            (0.317, -0.70),
+                            (0.317, -0.02),
+                            (0.246, 0.067),
+                            (-0.246, 0.067),
+                            (-0.317, -0.02),
+                        )
+                    ]
+                    for y, z in ((11.39, 81.61), (11.63, 81.68), (12.71, 81.30))
+                ]
+            )
+            wall = _Elevation.south(w, 11.35)
+            wall.course(
+                x - 0.25,
+                x + 0.25,
+                [
+                    (78.20, -1.4),
+                    (78.43, -1.21),
+                    (79.02, -0.5),
+                    (79.28, 0.031),
+                    (79.53, 0.031),
+                    (79.53, -1.4),
+                ],
+                STONE,
+            )
+            wall.moulding(x - 0.36, x + 0.36, 79.44, 0.105, 0.52)
+        # Engaged rolls at the edges of each upper shaft and slender
+        # octagonal collars beneath the four miniature side pinnacles.
+        for sign in (-1, 1):
+            w.turn(
+                x + sign * 0.307,
+                8.60,
+                [(75.96, 0.061), (78.94, 0.061), (79.034, 0.083), (79.12, 0.083)],
+                8,
+            )
+            for dy in (-0.28, 0.28):
+                w.turn(x + sign * 0.30, 8.74 + dy, [(80.15, 0.115), (80.23, 0.146), (80.30, 0.121)], 8)
+    # A single capped square pier rises behind the ivy-clad flyer at
+    # (2690,1030). Its hidden back is tied into the middle wall pilaster.
+    x, y = -42.2, 9.84
+    w.box(x - 0.514, x + 0.514, y - 0.522, y + 0.798, 64.0, 81.33, STONE)
+    for h, width in ((71.17, 0.57), (76.63, 0.60), (81.12, 0.627), (81.42, 0.71)):
+        w.box(x - width, x + width, y - width, y + width, h - 0.128, h + 0.041)
+    w.turn(x, y, [(81.43, 0.91), (81.82, 0.62), (81.86, 0.62)], 4, pi / 4)
+    w.box(x - 0.302, x + 0.302, y - 0.302, y + 0.302, 81.83, 82.35, STONE)
+    w.turn(x, y, [(82.31, 0.51), (82.41, 0.51), (82.69, 0.081)], 4, pi / 4)
     porch = _Elevation.west(w, -38.60)
     porch.hood(9.47, 0.95, 64.49, 66.95, 68.32, 0.17)
     porch.moulding(7.88, 8.62, 66.94, 0.15, 0.8)
@@ -1012,6 +1641,9 @@ def _gallery_walk(collection):
     rail.moulding(-63.80, -34.35, 65.196, 0.114, 0.56)
     rail.moulding(-63.80, -34.35, 64.327, 0.098, 0.59)
     w.box(-63.80, -34.35, 6.03, 6.22, 64.634, 64.705)
+    # The terrain was cut back under the stair. Bed the rear of this wall
+    # into the adjacent T5 slab at Y=6.5 with a slightly recessed curb.
+    w.box(-63.80, -34.35, 6.335, 6.514, 60.45, 63.987, STONE)
     for x in posts:
         _finial(w, x, 6.12, 65.72, 66.22, 0.17, 2)
     for a, b in zip(posts, posts[1:]):

@@ -1,8 +1,10 @@
-# Castle exterior review · 12 December 2026
+# Second castle exterior study · 12 December 2026
 
 [Open the local viewer](../renders/study/index.html) · [Aerial](../renders/study/above.jpg) · [From the lawn](../renders/study/below.jpg) · [Checked measurements](../renders/study/metrics.json)
 
-Open `renders/study/index.html` locally in the checkout. Choose **Greybox** to see the change, **Reference** to compare against the original painting, and **Structure** to inspect the depth-tested cyan lines. The divider accepts dragging and arrow keys. Home and End reveal each complete image. Select a crop for a closer look. The eight images below the divider show additional Cycles views.
+Open `renders/study/index.html` locally in the checkout. The divider starts between **First study** and **Second study**. Drag it or use arrow keys. Home and End reveal each full image. Switch the left side to **Reference** or **Greybox** and use **Structure** to put depth-tested cyan edges over the painting on the right. Select a crop for a closer look.
+
+The gallery has twelve perspectives. Open a view and use the arrows to move between them. The **B** key switches versions for the eight shared views. The last four show the approach from the [retaining arcade](../renders/study/wp3.jpg) to the [upper bend](../renders/study/wp5.jpg), [gatehouse](../renders/study/wp6.jpg) and [passage](../renders/study/wp7.jpg). These four have no first-study counterpart in the gallery.
 
 Run [the build](../README.md#rebuild-the-study) to generate `build/study/campus/castle_study.blend`. Open it in Blender 5.3.1. It starts on the aerial camera in Solid view. Render with F12 for the actual surface and foliage appearance. Six extra cameras are in **Study • Inspection**. The original **CAM_PLAYER_EYE** still follows the waypoint frames. The script switches lighting, atmosphere and framing when rendering another view.
 
@@ -10,43 +12,76 @@ Run [the build](../README.md#rebuild-the-study) to generate `build/study/campus/
 
 ## What changed
 
-The earlier reviews were good at isolating individual dimensions. A near-perfect buttress pick still left the surrounding arcade, planting, stonework and light unresolved. The original socket check also began behind the projection on the west façade. A solid wall could pass that check. This pass measured both whole views and tested the outside approach.
-
-The measured campus, protected rooms and locked cameras made it possible to divide the work by physical feature. The Hall, court and planting could change concurrently. One shared set of stone, roof, glazing and lighting choices then carried through the entire scene. Small isolated previews caught local mistakes cheaply. The combined render exposed gaps between those pieces. For example, the walk from the plaza is now tested at three lateral positions, starting in front of the projecting bay.
+The lower painting shows a pale line of stairs through broken woodland. The previous study nearly hid the climb. The new crowns open around the landing and the ramp arcade. A second change is most apparent above the garden. The earlier light reached the paving almost everywhere. The western grove now casts shadows across the lower path and the belfries cast shadows onto the actual slate courses.
 
 | Area | Built in this study | Evidence and limits |
 | --- | --- | --- |
-| Great Hall | Moulded lancets, iron saddle bars, rosettes, nine gallery heads, twin belfries, flying buttresses, pinnacles, weatherings, working west opening and open oak leaves | Three front lights and the return follow the aerial crop. The ground-level arch profile and doors are inferred from the socket below the crop. The interior is an empty reserved shell. |
-| Courtyards and formal garden | Recessed window surrounds, crenellated turrets, gables, heraldic relief, parapets, paving, lanterns and planting | The enhanced garden crop informs the window rhythm and planted edges. The distant two-level arcade tests the visible elevation. Its depth is inferred and no rear floor plan is assumed. |
-| Ascent | West meadow contour, cut lawn, wooded slopes, fractured outcrops, copings, ramp arches, watch pavilion and gatehouse | The camera, tree inventory and native lower plate fix the root picks. The 24 draped scale figures remain proxies. |
-| Eastern skyline | Narrow tower lights, gallery windows, a bell and dial, stepped corbels, bridge mouldings and two pinnacles seen through the span | The lower painting controls this silhouette. The upper painting serves as a cross-check for these towers. |
-| Shared appearance | Metre-based coursing, slate laps, paving, weathering, glass, branching trees, ivy, wisteria and fine grass | Three generated swatches and a leaf atlas are packed. Lighting uses Cycles on Metal, AgX, a procedural sky, mist and daylight fill inside the Hall. No reference painting is projected onto a mesh. |
+| Great Hall | Eleven shallow arches between the west belfries, finer lancets and pierced rosettes, joined roofs, buttresses, pinnacles, saddle bars, spouts, lamps and open oak doors | Three front lights and the return follow the aerial crop. The ground-level arch and doors below the crop are inferred from the socket. The interior stays empty. |
+| Courtyards and garden | Two open gallery levels, window surrounds, dressed terraces, steps, benches, lanterns, planting beds, topiary and a cutback at the stair where rock crossed the paving | The [enhanced crop](../reference/enhanced_crops/garden-above-crop.png) informs the wall and plant edges. The gallery depth of 5.25 m and concealed returns are inferred. The western grove is an interpretation of the cast shade. |
+| Ascent | A clipped lawn, a broader range of tree ages, sparse crowns, undergrowth, exposed beds and scree, raking copings, retaining arcades, watch pavilion and gatehouse reveals | The right-hand diagonal below the gate is modelled as a retaining terrace. Its use as a stair is uncertain. The measured route turns west at the top of the grand stair. The 24 figures are scale proxies. |
+| Eastern skyline | Tapered towers with layered lights, stepped corbels, bridge springings, bell, clock, connected gallery roofs and spire caps | The lawn painting controls the silhouettes. The aerial view checks the returns. Roof positions and projected edges are different measurements. |
+| Shared surfaces | Irregular courses and mortar, finer carved dressings, worn stair edges, per-pane leaded glass, real overlapping slates and a six-part plant atlas | Four packed swatches supply surface detail. Contact and orientation affect staining and plant growth. Some windows retain solid backs. Glass and lamps approximate the light inside the reserved rooms. |
+
+### Measured placement
+
+Coordinates are native painting pixels from the top left. These are fits to modelling targets. Use the structural overlays and the walking views to judge the wider result.
+
+- **Aerial arcade.** The four painted crowns are at (279,455), (509,470), (318,685) and (536,708). The first study projected to (369,461), (606,461), (397,702) and (631,702). The new projections are (279,462), (516,462), (308,694) and (541,694). Mean distance falls from about 91 to 12 pixels using the rounded picks.
+- **West gallery.** The eleven horizontal centres run from x=1224 through x=1813. On the assumed plane X=−56.4 m, the mean horizontal miss is 1.2 pixels. This tests spacing only.
+
+| Lawn landmark | Target v | First study v | Second study v |
+| --- | ---: | ---: | ---: |
+| Cone eave at centre | 122 | 144.7 | 123.7 |
+| Lantern spire eave at centre | 80 | 117.8 | 81.1 |
+| East range eave | 168 | 198.4 | 169.4 |
+| East range ridge | 153 | 167.5 | 153.5 |
+| Gatehouse gable apex | 353 | 334.2 | 352.6 |
+
+Here v is the vertical pixel coordinate, increasing downwards. The gate apex still projects about eight pixels right of its target. The grand tower octagon at v=100 narrowed from about 105 to 99 pixels against a 93-pixel target. The upper left lawn stair meets its target level but remains roughly 50 pixels east of the painted axis. Moving that footprint is a layout decision.
 
 ## Results and limits
 
 | Check | Reopened study |
 | --- | --- |
-| Mesh inspection | 629 meshes, 5,242,984 triangles, zero scale, closed-solid boundary or normal failures |
+| Mesh inspection | 1,173 meshes, 6,860,034 triangles including 74,000 slates, zero scale, closed-solid boundary or normal failures |
 | Path | 27 waypoints, 825 capsule samples and three stair checks passed |
 | Interiors | Nine sockets and seven protected volumes preserved |
 | West entrance | 45 more capsule samples from the plaza into the Hall. All 7,755 floor samples at 64 m. Clear width 3.12 m at a height of 1.8 m. Minimum headroom 2.682 m across the central 2.7 m. |
-| West meadow | T01 and T02 were 68.7 and 65.0 px too low. New root projections are (100.00, 677.99) and (195.01, 682.00) against (100, 678) and (195, 682). The other four tested meadow anchors remain within their bands. |
+| Exterior joins | The inside edge of the lower ramp at (13.801, −88.863) returns paving at the surface. South-facing probes at Z=96.8 and 103.4 m meet glass in both eastern towers. Earlier tests found rock and solid wall here. |
+| West meadow | The first study’s T01 and T02 root projections remain (100.00, 677.99) and (195.01, 682.00) against (100, 678) and (195, 682). The other four tested meadow anchors remain within their bands. |
 | Cameras | The original camera checks passed. Both new renders and their overlays use the original 4280 × 2148 and 1683 × 935 frames. |
 
-The 1,797,613 leaf and grass quads are intentionally open. The audit recognises only tagged study leaf meshes with four upward-wound vertices per face, positive areas and independent quad counts. The existing wire and winding checks remain in force. Other study meshes, including valley trees and garden lights, use the solid checks. The route probes include planted geometry and exclude human scale markers. The structural overlays omit the dense planting layer for legibility.
+The 2,040,072 leaf and grass quads are intentionally open. The audit recognises only tagged study leaf meshes with four upward-wound vertices per face, positive areas and independent quad counts. The existing wire and winding checks remain in force. Other study meshes, including valley trees and garden lights, use the solid checks. The route probes include planted geometry and exclude human scale markers. The structural overlays omit dense planting, the air boundary and individual slates for legibility. They retain the roof decks.
 
-| Mean absolute RGB difference against the painting | Greybox | Study | Change |
+| Mean absolute RGB difference against the painting | Greybox | First study | Second study |
 | --- | ---: | ---: | ---: |
-| Aerial, native pixels | 54.88 | 47.62 | −13.2% |
-| Aerial, 16 × 16 averages | 51.20 | 37.67 | −26.4% |
-| Lawn, native pixels | 50.31 | 24.30 | −51.7% |
-| Lawn, 16 × 16 averages | 48.55 | 18.04 | −62.8% |
+| Aerial, native pixels | 54.884 | 47.621 | 48.102 |
+| Aerial, 16 × 16 averages | 51.196 | 37.666 | 38.555 |
+| Lawn, native pixels | 50.308 | 24.299 | 22.831 |
+| Lawn, 16 × 16 averages | 48.554 | 18.042 | 16.528 |
 
-These measurements use all 8-bit sRGB channels from the full PNGs, including sky and foliage. No exposure fitting or camera adjustment was applied. Averaging shows broad tone and colour. Fine edges, shadows and the position of a leaf can change the native comparison substantially. Neither measure is a completion percentage or a substitute for checking placement.
+These measurements use all 8-bit sRGB channels from the full PNGs, including sky and foliage. No exposure fitting or camera adjustment was applied. Lower values mean closer colour agreement. Averaging shows broad tone and colour. Fine edges, shadows and the position of a leaf can change the native comparison substantially. Neither measure is a completion percentage or a substitute for checking placement.
+
+### Light and tone
+
+The Hall uses a western sun at 268.48° azimuth and 18.75° elevation with a 0.93° disc and a cool broad fill. From the lawn, a 38° source at 227° azimuth and 51° elevation softens the shadows. Scattering through the same volume increases from 0.000145 to 0.00032 per metre in overcast light. Light bounces three times on diffuse surfaces. The model receives and casts the shadows. The sky comes from the procedural world.
+
+Mean 8-bit RGB in fixed boxes illustrates local changes. Each box includes everything visible there. Bounds use [left, top, right, bottom) in the native PNGs.
+
+| Region | Painting | First study | Second study |
+| --- | --- | --- | --- |
+| Lower garden [80, 1320, 513, 1812) | 55 / 58 / 44 | 115 / 104 / 73 | 59 / 55 / 39 |
+| Upper path and hedge [620, 1290, 940, 1560) | 88 / 84 / 52 | 112 / 100 / 73 | 97 / 82 / 54 |
+| Western roof [2050, 835, 2450, 1000) | 45 / 62 / 68 | 75 / 76 / 77 | 59 / 65 / 69 |
+| Eastern roof [2605, 672, 2820, 840) | 109 / 104 / 95 | 87 / 86 / 85 | 88 / 86 / 81 |
+| West front [1120, 1270, 1950, 2030) | 170 / 138 / 104 | 148 / 127 / 103 | 151 / 125 / 97 |
+| Woods [200, 470, 625, 640) | 65 / 70 / 48 | 47 / 53 / 34 | 64 / 68 / 47 |
+| Lawn [245, 800, 462, 837) | 114 / 128 / 72 | 86 / 96 / 64 | 102 / 112 / 66 |
+| Hillside [675, 372, 980, 527) | 80 / 81 / 63 | 67 / 70 / 58 | 78 / 77 / 65 |
 
 Use Metal for the saved scene and for the reference review. Direct CPU rendering in Blender 5.3.1 can produce black patches where greybox solids share a face. For a CPU preview use the render-only example below with `--cpu` and a separate output name. This mode separates touching block islands by at most 0.5 mm per axis in memory after saving. It leaves the blend, the measured scene and the Metal renders unchanged.
 
-The study is heavy for real time. Close views can reveal detached leaf tips, opaque window backs and intersecting masonry. The far tree belt, right-hand crag, garden levels, gallery shadows and eastern roof contacts still need visual comparison. Modular seams, production openings, LODs, collision hulls, export UV density, bakes and Unreal import remain future work.
+The study is heavy for real time. The Hall shadow cuts across the roof at a shallower angle than in the painting. The rear gallery receives more direct sun, and the right-hand cliff is angular near the gate. The distant woods are simplified. Near the path, individual sprays can still look flat. Close views expose some intersecting masonry and solid window backs. Modular seams, production openings, LODs, collision hulls, export UV density, bakes and Unreal import remain future work.
 
 ## Reference intake
 
@@ -84,9 +119,9 @@ Each writer receives the original images, a brief, a physical boundary and one i
 
 Run `make preview SOURCE="reference/enhanced_crops/garden-above-crop.png"` for affected views or `make preview LAYERS="hall court"` to see the selected layers from all their routed views. Each job opens the same saved campus, applies its layer with shared surfaces and lighting, and writes a log and three-sample renders at 26% resolution in `build/study/preview_<layer>/`. The queue retries a 75-second timeout once in isolation. Use `WORKERS=1` to limit memory use.
 
-The combined build orders Hall, court, range, skyline, ascent, foliage and ground. Check screen-space alignment in both plates, then check joins at human height. `make draft` builds and reopens all layers without rendering. It writes only to `build/study/draft/` and the reference briefs.
+The combined build orders Hall, court, range, skyline, ascent, foliage and ground. The integrator then lays [the roof courses](../src/study/roofing.py) and assigns [shared surfaces](../src/study/surfaces.py). Check screen-space alignment in both plates, then check joins at human height. `make draft` builds and reopens all layers without rendering. It writes only to `build/study/draft/` and the reference briefs.
 
-**Next comparisons** are the west doorway and meadow changes, the distant arcade and eastern roof contacts, and the right-hand cliff and tree silhouettes. A side view of the stair and gateway or an oblique view through the bridge would resolve the most uncertainty.
+**Next comparisons** should cover the spire shadow on the Hall, the rear arcade in raking light, the outer gatehouse return, the stair against the right-hand cliff and the leaf scale beside the walk. A side view of the ascent would help distinguish masonry terraces from traversable flights.
 
 ## Inspection commands
 
@@ -98,7 +133,9 @@ blender=/Applications/Blender.app/Contents/MacOS/Blender
   --render-only --name detail --samples 6 --scale 0.5 --views wp7 wp16b wp22 bridge
 ```
 
-`make base-check` regenerates the campus in a temporary folder, compares its meshes with the tracked scene, checks the layout and writes `build/qa/audit_report.json`. It also tests the Hall bay roof detector by removing the slate cap in a disposable copy and reopening it. `make verify` reopens the full study, checks mesh, route, portals, planting anchors, packed images, cameras and native frame sizes, and generates the structural overlays. Read `build/study/campus/checks.json` for individual probes. The seven images in `renders/phase1/` are the layout audit set. The viewer and colour measurements use the two greybox plate images there.
+`make base-check` regenerates the campus in a temporary folder, compares its meshes with the tracked scene, checks the layout and writes `build/qa/audit_report.json`. It also tests the Hall bay roof detector by removing the slate cap in a disposable copy and reopening it. `make verify` reopens the full study, checks mesh, route, portals, ramp edge, tower glazing, planting anchors, packed images, cameras and native frame sizes, and generates the structural overlays. Read `build/study/campus/checks.json` for individual probes. The seven images in `renders/phase1/` are the layout audit set. The viewer and colour measurements use the two greybox plate images there.
+
+The [first-study archive](../renders/study/previous/manifest.json) records the source commit, original colour measurements and hashes of ten unchanged gallery images. `make review` also writes matched pairs to `build/study/campus/comparisons/`. Each pair uses the full frames at equal scale with captions outside the images. The first study is above the second. Pairs use the gallery JPEGs. The same folder contains `details.jpg` with matching crops from the painting and both studies. Colour measurements use the original PNGs.
 
 After visual inspection, `make review` checks the saved inputs and full-resolution PNGs before replacing the JPEGs and [metrics](../renders/study/metrics.json). The Blender-free `make check` checks those published fingerprints, references and links. A changed generator needs a new build. A changed verification script needs a new verification and review.
 

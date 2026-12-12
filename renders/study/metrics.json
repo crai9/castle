@@ -12,23 +12,32 @@
     "foliage",
     "ground"
   ],
-  "model_sha256": "6ce6e2a4983c377c1fa3f8f7aabf8ce2fa6fc1373abcf852040b551f9564cfd5",
-  "verification_sha256": "95020fdd2beae41df2fb9dafc1a7dd645e8a4ebac213f6fdd385795b8e5bf5e6",
-  "leaf_quads": 1797613,
+  "model_sha256": "e0ef0a24da3f8cfe20755ceb9f47b5bb8eb5bdbbf086faa0ac1f43cd51ffaa4e",
+  "verification_sha256": "780122f8869ad63d5e69c804ff04a020f53cd20cb1c9c92ca5bdabfddfe1ff88",
+  "leaf_quads": 2040072,
+  "roof_slates": 74000,
   "visual_approval": "pending",
+  "first_study": {
+    "source_commit": "2c0811d427b31ac18e16fd52c1916ccd41d972aa",
+    "manifest_sha256": "6a80ad0f4cbdaac100ea83c6a6973e357a9ed072c1610b26fa7a82dfed432aa8"
+  },
   "images_sha256": {
-    "above.jpg": "4de6539217025212c09a980a8fbba6a2f2011534eb55e9dae08c28bbb691de89",
-    "above_edges.jpg": "cf6c119ff5ce344c8c6272b53e9e30dcc3355f19fd97b825a2a0daf4d027b0d1",
-    "below.jpg": "2f8298952e87885d8dd566ef6972af82b32ad2bffb11580cc2f4f09452479724",
-    "below_edges.jpg": "b79b3ea6d5f3820f448d7d142b22d1e0c4c15511400c8837c4a597d1b5019bd8",
-    "bridge.jpg": "1d5680b04f8a111f8272acbe1cef08abd53c937394f1fba57aee2681457561b7",
-    "court.jpg": "de7d157e726a37aa298ee0226b250956d307396c491bc0c81c4b621e38a4c1ae",
-    "entry.jpg": "e85e6d753607ee02bbf3c02b8bb4ee281d79c27b01efa6749d72ea6b3771a643",
-    "flyers.jpg": "bf11d6723b78a157f86e5a86dc10a6dacec7ec49d31cdea7e5d4ea19f64d00f2",
-    "garden.jpg": "f183839f39a9c7997c13dde5e3bae4e21d79ebcf3635e89efbaf981c3aa8c37a",
-    "lancets.jpg": "1f55137e319c527a2ba6f7ccb3f9427915eec720c288eeca9e12306ebe4450ee",
-    "wp12.jpg": "2f99b8d1846df117d92ed13b490f04e6b6703ae67d2abc7fba1a743aaf5f295e",
-    "wp2.jpg": "28dd61ed2e41d07068fa616c044f31c9c1586f0d0a4ed6b17d6732455d905420"
+    "above.jpg": "561726e0a97e0e2639c1c249519f20b6b6aa327e92c858ce33dc30578effe78f",
+    "above_edges.jpg": "902c92eef5f6062ea5886e29ab79efea1dcd8d8fc317822becbfc3625596ffab",
+    "below.jpg": "675648fdc7197494faee92f306468f815dd97aa9c92857b6dc97e160a798a5d4",
+    "below_edges.jpg": "4ded636d3b9311d05c94cf982a77f5840b556821b727a38ec0bf5ff7ada6f184",
+    "bridge.jpg": "def0fd35029ef48899079976aa1ec80ae52f225629dccd8d7f7313457284814c",
+    "court.jpg": "ab855ae2eff3272d12d057e41d20670e8158f15b9344de2a29807278d558657b",
+    "entry.jpg": "26397710754235c99a3c581192573bd581ed0317cb5394de951a2b08f4e5a158",
+    "flyers.jpg": "ef15d4e1d45d619f90c9e92b20bfe72e67e2b1add0b180054d439e16977181fb",
+    "garden.jpg": "cac58f9539df07dc0023585bc41897354c98a77325ba80b3330f6e952930ff72",
+    "lancets.jpg": "d7250dfdb99cfcd54380b3fc9505be2022e55246a5b35f6065aafa3dd5adbde3",
+    "wp12.jpg": "fb529e365e6200c722557e13bc56b42e3dcf00c733ef3862e31b4d3931e185df",
+    "wp2.jpg": "2e01085cb59c904fca1ba587c4bbe1da5fb3d4e551e76cb94db5802ce7c871c0",
+    "wp3.jpg": "2ff3d4927b2892f63d4f4e24bb9cd807a4cb95dcc320705cc3b186d8c2dabc14",
+    "wp5.jpg": "4d3887765f86aadc8d989eb2abd2ab0bf2fd89069a9cd606b9ce6a389fb70f73",
+    "wp6.jpg": "c110215c922699e8e042c0381d4612fb6d4a0cfd2d9d0c50694a781c925a4ac5",
+    "wp7.jpg": "51b8a41de54e755ecd9d3ea2c989acd22d61f203967f06a59e6bd3bc41992a86"
   },
   "checks": {
     "checkpoint": true,
@@ -36,14 +45,15 @@
     "mesh": true,
     "route": true,
     "sockets": true,
+    "exterior_joins": true,
     "meadow_roots": true,
     "west_approach": true,
     "cameras_and_phase1_renders": true,
     "study_renders": true
   },
   "mesh": {
-    "mesh_object_count": 629,
-    "total_triangles": 5242984,
+    "mesh_object_count": 1173,
+    "total_triangles": 6860034,
     "normal_failures_count": 0,
     "non_manifold_solid_edges_total": 0,
     "scale_failures_count": 0
@@ -97,6 +107,25 @@
       64.0
     ],
     "min_headroom_over_central_2_7_m": 2.682
+  },
+  "exterior_joins": {
+    "passed": true,
+    "probes": {
+      "lower_ramp": {
+        "first_surface": "STR_AscentWalkway_Lower",
+        "passed": true
+      },
+      "cone": {
+        "first_surface": "STUDY_Skyline_EastLanterns",
+        "material": "MAT_Greybox_Glass_Window",
+        "passed": true
+      },
+      "spire": {
+        "first_surface": "STUDY_Skyline_EastLanterns",
+        "material": "MAT_Greybox_Glass_Window",
+        "passed": true
+      }
+    }
   },
   "meadow_roots": {
     "T01": {
@@ -182,6 +211,7 @@
     "STUDY_Foliage_Bough",
     "Study_Ashlar",
     "Study_Flags",
+    "Study_Freestone",
     "Study_Slate"
   ],
   "method": "Mean absolute channel difference in 8-bit sRGB against each native PNG, also after averaging 16 x 16 pixel blocks. Includes sky, lighting and vegetation. This does not measure geometric accuracy.",
@@ -193,13 +223,13 @@
       ],
       "mean_absolute_rgb_error_1px": {
         "greybox": 54.884,
-        "study": 47.621,
-        "reduction_percent": 13.2
+        "study": 48.102,
+        "reduction_percent": 12.4
       },
       "mean_absolute_rgb_error_16px": {
         "greybox": 51.196,
-        "study": 37.666,
-        "reduction_percent": 26.4
+        "study": 38.555,
+        "reduction_percent": 24.7
       }
     },
     "below": {
@@ -209,13 +239,13 @@
       ],
       "mean_absolute_rgb_error_1px": {
         "greybox": 50.308,
-        "study": 24.299,
-        "reduction_percent": 51.7
+        "study": 22.831,
+        "reduction_percent": 54.6
       },
       "mean_absolute_rgb_error_16px": {
         "greybox": 48.554,
-        "study": 18.042,
-        "reduction_percent": 62.8
+        "study": 16.528,
+        "reduction_percent": 66.0
       }
     }
   }

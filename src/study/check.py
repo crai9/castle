@@ -9,6 +9,7 @@ import struct
 import sys
 
 import bpy
+from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
@@ -20,12 +21,16 @@ from verify import audit_phase1 as audit
 
 
 def structure_overlays(scene, out):
-    """Keep individual foliage cards from obscuring the masonry edges in the overlays."""
+    """Show architectural edges without foliage, single slate laps or the air boundary."""
     excluded = [
         o
         for o in scene.objects
         if not o.hide_render
-        and o.name.startswith(("STUDY_Foliage_", "STUDY_Ground_ValleyCanopy", "FOL_"))
+        and (
+            o.name.startswith(("STUDY_Foliage_", "STUDY_Ground_ValleyCanopy", "FOL_"))
+            or o.name == "STUDY_ValleyAir"
+            or o.name.startswith("STUDY_Slate_")
+        )
     ]
     try:
         for o in excluded:
@@ -95,17 +100,52 @@ def meadow_roots():
             "projected_px": [round(n, 2) for n in projection],
             "height_m": round(z, 3),
             "support_delta_m": round(z - p.z, 4) if hit else None,
-            "in_band": all(d <= bound for d, bound in zip(errors, target["root_uncertainty_px"])),
+            "in_band": all(
+                d <= bound for d, bound in zip(errors, target["root_uncertainty_px"])
+            ),
         }
     return {
         "passed": len(rows) == 6
         and all(v["in_band"] for v in rows.values())
         and all(
-            rows[k]["support_delta_m"] is not None and abs(rows[k]["support_delta_m"]) < 0.01
+            rows[k]["support_delta_m"] is not None
+            and abs(rows[k]["support_delta_m"]) < 0.01
             for k in ("T01", "T02")
         ),
         "anchors": rows,
     }
+
+
+def exterior_joins(rc, layers):
+    """Probe visible defects outside the centreline of the playable route."""
+    hits = {}
+    if "ascent" in layers:
+        # A terrain quad broke through the paved edge just inside the first kerb.
+        origin = Vector((13.801, -88.863, 15))
+        _, _, _, _, name, _ = rc.ray_cast(origin, Vector((0, 0, -1)), 2)
+        hits["lower_ramp"] = {
+            "first_surface": name,
+            "passed": name == "STR_AscentWalkway_Lower",
+        }
+    if "skyline" in layers:
+        # A misplaced taper can bury the glazed surrounds inside an intact
+        # tower. Look through the middle of each south-facing lancet.
+        for tower, x, z in (("cone", 88.55, 96.8), ("spire", 120.8, 103.4)):
+            ray = Vector((0, 1, 0))
+            origin = Vector((x, 14, z))
+            _, _, _, _, name, _ = rc.ray_cast(origin, ray, 6)
+            material = None
+            if name == "STUDY_Skyline_EastLanterns":
+                obj = bpy.data.objects[name]
+                ok, _, _, face = obj.ray_cast(obj.matrix_world.inverted() @ origin, ray)
+                if ok:
+                    material = obj.data.materials[obj.data.polygons[face].material_index].name
+            hits[tower] = {
+                "first_surface": name,
+                "material": material,
+                "passed": material == "MAT_Greybox_Glass_Window",
+            }
+    return {"passed": all(hit["passed"] for hit in hits.values()), "probes": hits}
 
 
 def main():
@@ -127,7 +167,7 @@ def main():
         for img in bpy.data.images
         if img.name.startswith(("Study_", "STUDY_")) and img.packed_file
     )
-    expected = {"Study_Ashlar", "Study_Slate", "Study_Flags"}
+    expected = {"Study_Ashlar", "Study_Slate", "Study_Flags", "Study_Freestone"}
     if {"ground", "foliage"}.intersection(layers):
         expected.add("STUDY_Foliage_Bough")
     gates["packed_images"] = {"passed": expected <= set(swatches), "images": swatches}
@@ -135,6 +175,7 @@ def main():
     rc = audit.SceneRaycaster(exclude_humans=True)
     gates["route"] = audit.audit_gate2_walkthrough(SPEC, rc)
     gates["sockets"] = audit.audit_gate3_interior_sockets(SPEC, rc)
+    gates["exterior_joins"] = exterior_joins(rc, layers)
     if "ascent" in layers:
         gates["meadow_roots"] = meadow_roots()
     if "hall" in layers:
@@ -155,6 +196,7 @@ def main():
         "model_sha256": scene.get("study_model"),
         "verification_sha256": provenance.verification(),
         "leaf_quads": sum(len(o.data.polygons) for o in card_objects),
+        "roof_slates": sum(o.get("slate_count", 0) for o in scene.objects),
         "gates": gates,
     }
     (out / "checks.json").write_text(json.dumps(report, indent=2) + "\n")

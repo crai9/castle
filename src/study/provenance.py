@@ -20,7 +20,9 @@ def group(paths):
 
 
 def model(layers):
-    modules = {"build", "surfaces", "masonry", *layers}
+    modules = {"build", "surfaces", "roofing", "masonry", *layers}
+    if {"ascent", "court"}.intersection(modules):
+        modules.add("hall")  # Shared lantern glass.
     if "ground" in modules:
         modules.add("foliage")
     return group(
@@ -44,6 +46,9 @@ def verification():
             "specs/phase1/below_trees.json",
             "reference/above.png",
             "reference/below.png",
-            *(p.relative_to(ROOT).as_posix() for p in (ROOT / "renders/phase1").glob("*.png")),
+            *(
+                p.relative_to(ROOT).as_posix()
+                for p in (ROOT / "renders/phase1").glob("*.png")
+            ),
         ]
     )

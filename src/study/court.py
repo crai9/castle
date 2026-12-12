@@ -7,11 +7,12 @@ are cut in the campus mesh. The study copy also assigns flagstone to the
 exposed terrain faces across the court without moving the walking surface.
 """
 
-from math import atan2, cos, hypot, pi, sin, tau
+from math import atan2, cos, hypot, pi, radians, sin, tau
 import json
 from pathlib import Path
 
 import bpy
+from study.hall import lantern_glass
 
 
 WALL = "Stone_Warm"
@@ -67,7 +68,9 @@ class Stonework:
         x, y, z = origin
         mesh.from_pydata([(u - x, v - y, w - z) for u, v, w in self.verts], [], self.faces)
         for mat in self.materials:
-            mesh.materials.append(bpy.data.materials["MAT_Greybox_" + mat])
+            mesh.materials.append(
+                lantern_glass() if mat == "LanternGlass" else bpy.data.materials["MAT_Greybox_" + mat]
+            )
         mesh.polygons.foreach_set("material_index", self.indices)
         mesh.update()
         obj = bpy.data.objects.new(name, mesh)
@@ -94,6 +97,13 @@ class Face:
         self.mesh = mesh
         self.x, self.y, self.nx, self.ny = x, y, nx, ny
 
+    @classmethod
+    def along(cls, mesh, a, b):
+        """Set out an oriented wall including its measured length."""
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        length = hypot(dx, dy)
+        return cls(mesh, *a, dy / length, -dx / length), length
+
     def point(self, u, z, d):
         return (self.x - self.ny * u + self.nx * d, self.y + self.nx * u + self.ny * d, z)
 
@@ -115,6 +125,40 @@ class Face:
         self.block(left, r, z - 0.20 * size, z - 0.06 * size, d - 0.08, d + 0.075 * size, DARK)
         self.block(left, r, z - 0.07 * size, z + 0.065 * size, d - 0.09, d + 0.17 * size)
         self.block(left, r, z + 0.06 * size, z + 0.12 * size, d - 0.08, d + 0.11 * size)
+
+    def coping(self, a, b, z, half, rise=0, pitch=0.86, d=0):
+        """Segmented saddle stones with a sloping crown and two drip edges."""
+        profile = (
+            (-half, -0.06),
+            (half, -0.06),
+            (half, 0.008),
+            (half - 0.031, 0.052),
+            (half * 0.40, 0.091),
+            (-half * 0.40, 0.091),
+            (0.031 - half, 0.052),
+            (-half, 0.008),
+        )
+        count = max(1, round((b - a) / pitch))
+        for i in range(count):
+            ends = ((i + 0.009) / count, (i + 0.991) / count)
+            self.mesh.loft(
+                *[
+                    [self.point(a + (b - a) * t, z + rise * t + h, d + u) for u, h in profile]
+                    for t in ends
+                ],
+                TRIM,
+            )
+
+    def voussoirs(self, u, spring, radius, rise, width, depth, segments=15):
+        """Individual tapered blocks around the existing elliptical arches."""
+        for i in range(segments):
+            a, b = pi * (i + 0.016) / segments, pi * (i + 0.984) / segments
+            extra = 0.081 if i == segments // 2 else 0.0
+            profile = [
+                (u + (radius + t) * cos(angle), spring + (rise + t) * sin(angle))
+                for angle, t in ((a, 0), (b, 0), (b, width + extra), (a, width + extra))
+            ]
+            self.panel(profile, depth - 0.051, depth + 0.064 + extra)
 
     def band(self, c, spring, r, rise, width, back, front, mat=TRIM, n=7):
         inner = arch(c, spring, r, rise, n)
@@ -284,9 +328,15 @@ def ivy_range(m, spec):
         south.opening(c, 68.3, 73.05, 1.18)
         south.opening(c, 76.5, 79.45, 0.97)
     # Little crenellated roof lantern, including coping and an upper hip.
+    # The west half of its original plinth stopped 1.2 m above the eave,
+    # exposing daylight between the wall and the underside of the lantern.
+    west.block(3.4, 7.0, 80.88, 82.23, -3.67, -0.61, WALL)
     for f, length in ((Face(m, -24.4, 10.6), 3.6), (Face(m, -24.4, 7.0, 0.0, -1.0), 3.1)):
         f.string(0, length, 83.91, size=0.7)
         f.string(0, length, 82.70, size=0.6)
+        f.string(0, length, 82.23, size=0.55)
+        for u in (length * 0.28, length * 0.72):
+            f.opening(u, 82.92, 83.69, 0.34, 1, wall=0.074)
         for i in range(4):
             c = (i + 0.5) * length / 4
             f.block(c - 0.26, c + 0.26, 84.36, 84.91, -0.4, 0.06, WALL)
@@ -574,6 +624,18 @@ def bastion(m, spec):
         f.block(-0.038, 6.438, z + 0.20, z + 0.28 + delta, -0.72, 0.05, DARK)
         caps(f, 6.4, z + 1.0, 1.75, stagger=delta)
     f = fronts[0]
+    # The guardroom socket remains open. Carry a shallow segmental hood
+    # over its square head on paired roll-moulded stone jambs.
+    spring = spec["base_z"] + 2.96
+    f.voussoirs(dy, spring, 0.946, 0.238, 0.225, 0.031, 11)
+    f.band(dy, spring, 1.146, 0.44, 0.086, 0.038, 0.145, TRIM, 14)
+    for side in (-1, 1):
+        u = dy + side * 1.051
+        f.block(u - 0.126, u + 0.126, spec["base_z"], spring, -0.065, 0.099)
+        f.string(u - 0.173, u + 0.173, spring, 0.084, 0.645)
+        f.string(u - 0.178, u + 0.178, spec["base_z"] + 0.371, 0.085, 0.632)
+        ax, ay, _ = f.point(u, spring, 0.107)
+        m.drum(ax, ay, spec["base_z"] + 0.39, spring - 0.06, 0.065, n=12)
     # Iron-barred arrow slit above the guardroom door.
     f.block(0.98, 1.42, 64.91, 65.99, -0.02, 0.033, GLASS)
     for u in (0.92, 1.48):
@@ -598,6 +660,8 @@ def bastion(m, spec):
         f.panel([(dy + u, z + v) for u, v in outline], back, front, material)
 
     relief(shield, 0.09, 0.193, TRIM)
+    f.block(dy - 0.60, dy + 0.60, z - 0.056, z + 0.64, -0.638, 0.104, WALL)
+    f.coping(dy - 0.68, dy + 0.68, z + 0.63, 0.481, pitch=2, d=-0.212)
     relief([(u * 0.9, v * 0.91) for u, v in shield], 0.19, 0.212, "Court_Enamel")
     lion = [
         (-0.27, 0.38),
@@ -668,6 +732,26 @@ def corridor(m, spec):
     caps(f, 24.0, z + 1.10, 2.2, 0.55)
     for i in range(9):
         f.opening(1.34 + 2.66 * i, 76.2, 81.63, 1.31)
+    # The exposed west wall facing the garden was blank for the first
+    # twelve metres. Spring the undercroft lights from a dark plinth and
+    # bring the clerestory loads down into stepped piers at alternate bays.
+    f.row(
+        0, 24, 64, 74.76, [2.67, 7.99, 13.31, 18.63, 22.61], 66.01, 72.94, 1.88, 3, d=0.251, glass=0.044
+    )
+    for level, size in ((64.67, 1.07), (65.66, 0.63), (74.74, 1.20), (75.76, 0.67)):
+        f.string(-0.099, 24.083, level, 0.271 if level <= 74.74 else 0.01, size)
+    for u in (0.11, 5.33, 10.65, 15.97, 21.29, 23.912):
+        f.block(u - 0.243, u + 0.243, 63.79, 74.58, 0.199, 0.57, WALL)
+        f.block(u - 0.332, u + 0.332, 63.77, 65.64, 0.186, 0.649, DARK)
+        for level in (64.72, 65.64, 70.39, 74.55):
+            f.string(u - 0.334, u + 0.334, level, 0.586, 0.807)
+        f.block(u - 0.152, u + 0.152, 74.59, 82.59, -0.04, 0.246, WALL)
+        f.string(u - 0.211, u + 0.211, 79.26, 0.24, 0.64)
+    end = Face(m, x + 3, y + 12, 0, 1)
+    end.row(0, 6, 64, 74.75, [1.47, 4.53], 66.16, 72.47, 1.51, 2, d=0.244, glass=0.043)
+    for level in (64.67, 65.66, 74.74):
+        end.string(-0.083, 6.42, level, 0.253, 0.86)
+    end.opening(3, 76.2, 81.62, 2.44, 3)
     # The long axis is Y in the transformed scene. Subdivide both slopes,
     # leaving the original 3 m stone trusses clearly wider than the cames.
     section = Face(m, x, y, 0.0, -1.0)
@@ -731,6 +815,31 @@ def garden_wing(m, spec):
             f.block(u - 0.041, u + 0.041, sill, garden["window_spring_z"], -0.045, 0.075)
     f.string(-0.08, length + 0.08, 73.01, size=0.59)
     f.string(-0.08, length + 0.08, 70.55, size=0.67)
+    # The slate over the window strip originally overhung open air
+    # at its high edge. Support the entire mono-pitch and return the
+    # reveals on the exposed end seen from the garden stair.
+    end = Face(m, a, b, -f.ny, f.nx)
+    depth = garden["depth_m"]
+    end.panel(
+        [(0.55, 73.76), (depth - 0.20, 73.76), (depth - 0.20, 75.29), (0.55, 73.84)],
+        -length,
+        -0.02,
+        WALL,
+    )
+    end.row(0, depth, 64, 70.44, [1.68, 4.85], 66.43, 69.12, 1.24, 2, d=0.181, glass=0.023)
+    end.row(0, depth, 70.44, 73.98, [1.12, 3.27, 5.42], sill, top, 0.88, 2, d=0.185, glass=0.024)
+    for level, size in ((65.07, 0.98), (70.55, 0.66), (73.01, 0.57), (73.84, 0.69)):
+        end.string(-0.06, depth + 0.045, level, 0.19, size)
+    for u in (0.06, depth - 0.19):
+        end.block(u - 0.165, u + 0.165, 64, 73.91, -0.29, 0.285, WALL)
+        end.block(u - 0.206, u + 0.206, 64, 65.27, -0.32, 0.379, DARK)
+        for level in (65.31, 70.54, 73.91):
+            end.string(u - 0.22, u + 0.22, level, 0.3, 0.68)
+    end.panel([(0.12, 73.94), (depth, 75.52), (depth, 75.74), (0.12, 74.16)], -0.24, 0.24)
+    f.block(0, length, 75.13, 75.57, -depth - 0.01, -depth + 0.25, DARK)
+    f.string(0.0, length, 65.08, size=0.77)
+    for u in (5.15, 8.26, 11.37, 13.51):
+        f.opening(u, 66.35, 69.08, 1.19, 2, wall=0.123)
     for i in range(round(length / 1.75)):
         u = (i + 0.5) * length / round(length / 1.75)
         f.block(u - 0.54, u + 0.54, 74.77, 74.90, -0.63, 0.06, DARK)
@@ -758,12 +867,48 @@ def garden_wing(m, spec):
     flank = Face(m, x, ya, 0.0, -1.0)
     flank.string(0.0, wing["x_range"][1] - x, 74.38)
     flank.string(0.0, wing["x_range"][1] - x, 76.43)
+    flank.coping(0.0, wing["x_range"][1] - x, 79.49, 0.185, d=-half)
+    for u in (0.16, wing["x_range"][1] - x - 0.16):
+        flank.block(u - 0.122, u + 0.122, 64.0, 76.48, -0.084, 0.163, WALL)
+        flank.string(u - 0.196, u + 0.196, 74.37, 0.156, 0.62)
+    for u in (0.15, 2 * half - 0.16):
+        gable.block(u - 0.147, u + 0.147, 64, 76.47, -0.04, 0.138, WALL)
+        gable.string(u - 0.21, u + 0.21, 74.41, 0.14, 0.65)
+    gable.opening(yb - 78.55, 70.05, 72.95, 1.18, 2)
     hip = features["gable_hip"]
     ya, yb = hip["y_range"]
     x = hip["x_range"][0]
     f = Face(m, x, yb)
     f.string(-0.16, yb - ya + 0.16, 74.46, size=0.81)
     f.string(-0.16, yb - ya + 0.16, 80.24)
+    # Folded lead at the four hips and a small stone stack visible
+    # directly behind the oriel, around (1110,406) on the native grid.
+    px, py, pz = hip["peak_xyz"]
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            hx = hip["x_range"][sx > 0]
+            hy = hip["y_range"][sy > 0]
+            m.loft(
+                *[
+                    [
+                        (ax + dx, ay + dy, az + dz)
+                        for dx, dy, dz in (
+                            (-0.064, -0.064, 0.028),
+                            (0.064, -0.064, 0.028),
+                            (0.064, 0.064, 0.028),
+                            (-0.064, 0.064, 0.028),
+                        )
+                    ]
+                    for ax, ay, az in ((px + sx * 0.35, py + sy * 0.35, pz), (hx, hy, hip["eave_z"]))
+                ],
+                DARK,
+            )
+    px, py = px + 0.20, py - 1.26
+    m.drum(px, py, pz - 2.32, pz - 0.22, 0.48, n=4, phase=pi / 4, mat=WALL)
+    m.drum(px, py, pz - 0.31, pz - 0.14, 0.62, n=4, phase=pi / 4)
+    for i in range(4):
+        f2 = Face(m, px, py, cos(pi * i / 2), sin(pi * i / 2))
+        f2.block(-0.34, 0.34, pz - 0.16, pz, 0.254, 0.34, DARK)
     for u in (1.24, 3.61, 6.25, 8.83):
         f.opening(u, 75.10, 77.52, 1.23, 3)
         f.block(u - 0.28, u + 0.28, 80.27, 80.61, -0.18, 0.102, WALL)
@@ -791,6 +936,175 @@ def garden_wing(m, spec):
     m.drum(px, py, 80.28, 80.66, 0.09, 0.039, 8, pi / 8, BRONZE)
 
 
+def garden_recess(f, u, z, r, shoulder, peak, depth):
+    """A deep gated niche following the spring of the existing elliptical head."""
+    spring = z + shoulder
+    f.voussoirs(u, spring, r, peak - shoulder, 0.188, depth)
+    for sign in (-1, 1):
+        post = u + sign * (r + 0.094)
+        f.block(post - 0.094, post + 0.094, z, spring, depth - 0.05, depth + 0.061)
+        f.string(post - 0.146, post + 0.146, spring, depth + 0.029, 0.52)
+    for i in range(-4, 5):
+        a = 0.211 * i
+        h = spring + (peak - shoulder) * (1 - a * a) ** 0.5
+        bar = u + r * a
+        f.block(bar - 0.018, bar + 0.018, z, h + 0.012, -0.18, -0.122, BRONZE)
+    for h in (z + 0.23, spring):
+        f.block(u - r, u + r, h - 0.024, h + 0.024, -0.126, -0.087, BRONZE)
+
+
+def garden_furniture(m, markers):
+    for seat in markers["benches"]:
+        theta = radians(seat["rot_deg"])
+        x, y, z = seat["xyz"]
+        half = seat["w"] / 2
+        f = Face(m, x, y, sin(theta), -cos(theta))
+        f.coping(-half - 0.048, half + 0.048, z + 0.417, 0.341, pitch=2.0)
+        f.block(-half, half, z + 0.048, z + 0.328, 0.27, 0.294, DARK)
+        for u in (-half + 0.136, half - 0.136):
+            f.block(u - 0.123, u + 0.123, z, z + 0.41, 0.264, 0.322)
+            f.string(u - 0.135, u + 0.135, z + 0.308, 0.288, 0.43)
+            f.band(u, z + 0.14, 0.054, 0.068, 0.038, 0.316, 0.336)
+        if seat["has_back"]:
+            f.coping(-half, half, z + 0.84, 0.113, d=-0.22)
+            for sign in (-1, 1):
+                u = sign * (half - 0.017)
+                f.block(u - 0.08, u + 0.08, z + 0.46, z + 0.667, -0.261, 0.246)
+                f.block(u - 0.096, u + 0.096, z, z + 0.943, -0.319, -0.10)
+                ax, ay, _ = f.point(u, z, -0.21)
+                m.drum(ax, ay, z + 0.94, z + 1.067, 0.131, 0.033, 8)
+            f.arcade(0.109 - half, half - 0.109, z + 0.46, z + 0.672, 6, -0.16, 0.045, 0.038)
+    for marker in markers["plinths"]:
+        x, y, z = marker["xyz"]
+        r, top = marker["size"], z + marker["h"]
+        for i in range(4):
+            f = Face(m, x, y, cos(i * pi / 2), sin(i * pi / 2))
+            f.string(-r - 0.036, r + 0.036, z + 0.173, r, 0.454)
+            f.block(-r * 0.35, r * 0.35, z + 0.245, top - 0.29, r - 0.01, r + 0.012, DARK)
+            f.arcade(-r * 0.47, r * 0.47, z + 0.214, top - 0.277, 1, r, 0.067, 0.056)
+            f.string(-r - 0.05, r + 0.05, top, r, 0.574)
+        m.drum(x, y, top + 0.332, top + 0.411, r * 0.899, n=4, phase=pi / 4)
+        m.drum(x, y, top + 0.409, top + 0.585, r * 0.74, 0.06, 8)
+        m.drum(x, y, top + 0.567, top + 0.662, 0.08, 0.025, 8)
+    for border in markers["flower_borders"]:
+        f, length = Face.along(m, border["a_xy"], border["b_xy"])
+        f.coping(0, length, border["z"] + border["kerb_h"] - 0.031, 0.104, d=border["w"] / 2 - 0.08)
+
+
+def formal_garden(m, spec):
+    """Coped terrace edges, vaulted recesses and small stone fittings."""
+    g = spec["architectural_features"]
+    levels = g["terrace_levels_z"]
+    upper, lower = levels["upper_terrace_z"], levels["lower_walk_z"]
+    for key, r in (("retaining_wall", 0.577), ("l_planter", 0.51), ("garden_side_wall", 0.565)):
+        points = g[key + "_world_xy"]
+        heights = g.get(key + "_top_zs", [g[key + "_top_z"]] * len(points))
+        for i, (a, b) in enumerate(zip(points, points[1:])):
+            f, length = Face.along(m, a, b)
+            f.coping(-0.033, length + 0.033, heights[i] - 0.018, r, heights[i + 1] - heights[i])
+            if key == "retaining_wall" and i == 1:
+                x, y = g["retaining_wall_arch_xy"]
+                u = (y - a[1]) * f.nx - (x - a[0]) * f.ny
+                garden_recess(
+                    f,
+                    u,
+                    lower,
+                    g["retaining_wall_arch_width_m"] / 2,
+                    g["retaining_wall_arch_spring_h"],
+                    g["retaining_wall_arch_apex_h"],
+                    0.46,
+                )
+    curtain = g["curtain_walk"]
+    for edge in ("near_parapet_xy", "far_parapet_xy"):
+        f, length = Face.along(m, *curtain[edge])
+        f.coping(-0.04, length + 0.04, curtain["parapet_top_z"] - 0.02, 0.39)
+    # The smaller rear opening sits behind the shrub group near (395,1117).
+    # The bastion opening at (130,1118) is on a differently angled wall.
+    gate = g["rear_gate_block"]
+    for is_gate in (False, True):
+        a, b = gate["front_xy"] if is_gate else g["rear_enclosure_world_xy"]
+        f, length = Face.along(m, a, b)
+        if is_gate:
+            top, depth = gate["top_z"], 0.575
+            garden_recess(
+                f,
+                length * gate["arch_t"],
+                upper,
+                gate["arch_width_m"] / 2,
+                gate["arch_spring_h"],
+                gate["arch_apex_h"],
+                depth,
+            )
+        else:
+            top, depth = g["rear_wall_top_z"], 0.525
+            x, y = g["rear_wall_arch_xy"]
+            u = (y - a[1]) * f.nx - (x - a[0]) * f.ny
+            garden_recess(
+                f,
+                u,
+                upper,
+                g["rear_wall_arch_width_m"] / 2,
+                g["rear_wall_arch_spring_h"],
+                g["rear_wall_arch_apex_h"],
+                depth,
+            )
+        f.string(-0.019, length + 0.021, top - 0.097, depth, 0.593)
+        count = round(length / 1.75)
+        for i in range(count):
+            u = (i + 0.5) * length / count
+            f.coping(u - 0.516, u + 0.516, top + 0.58, 0.614)
+    # The octagonal bowl rises from the existing base by the lower run.
+    x, y = g["retaining_foot_bed"]["basin_xy"]
+    for i in range(8):
+        m.arc(
+            x, y, 0.371, 0.485, lower + 0.257, 0.112, i * pi / 4 + 0.008, (i + 1) * pi / 4 - 0.008, n=1
+        )
+    m.drum(x, y, lower + 0.255, lower + 0.283, 0.382, n=8, mat=DARK)
+    for bed in g["upper_bed_islands"]:
+        points = bed["poly_xy"]
+        for a, b in zip(points, points[1:] + points[:1]):
+            f, length = Face.along(m, a, b)
+            f.block(0, length, upper - 0.023, upper + 0.085, -0.051, 0.051, DARK)
+    garden_furniture(m, g["scale_markers"])
+    # Flush caps where the two lower walks meet the promenade.
+    r = g["retaining_stair"]
+    x, y = r["x_top"], r["y_center"]
+    width = r["width_m"] / 2
+    run = r["risers"] * r["tread_m"]
+    f = Face(m, x, y, 0, -1)
+    f.coping(-run - 0.2, 0.2, r["z_top"] + 0.342, 0.31, d=width + 0.275)
+    f.coping(-run - 0.10, -run * 0.65, r["z_bot"] + 0.814, 0.278, d=-width - 0.24)
+    f.coping(-run * 0.65, 0.15, r["z_top"] + 0.27, 0.278, d=-width - 0.24)
+    s = g["hall_transition_stair"]
+    y = s["y_top"] - s["risers"] * s["tread_m"]
+    x = s["x_center"]
+    for side in (-1, 1):
+        f = Face(m, x + side * (s["width_m"] / 2 + 0.26), y, 1, 0)
+        f.coping(-0.31, s["y_top"] - y + 0.14, s["z_top"] + 0.357, 0.344)
+    x -= s["width_m"] / 2 + 0.30
+    m.drum(x, y - 0.35, s["z_bot"] + 1.14, s["z_bot"] + 1.27, 0.362, n=4, phase=pi / 4)
+    m.drum(x, y - 0.35, s["z_bot"] + 1.25, s["z_bot"] + 1.54, 0.212, 0.053, 8)
+    # Low additional descent at the exposed end of the promenade.
+    # Keep it between the two existing platforms and outside WP19–25.
+    mid, floor = levels["mid_walk_z"], levels["sunken_court_z"]
+    f = Face(m, -33.50, 52.35, 0, -1)
+    # The sixth riser lands directly on the existing sunken floor slab.
+    risers = 6
+    for i in range(risers - 1):
+        h = mid - (i + 1) * (mid - floor) / risers
+        f.block(i * 0.34, (i + 1) * 0.34, floor - 0.19, h, -1.53, 1.53, "Paving")
+        f.block((i + 1) * 0.34 - 0.086, (i + 1) * 0.34 + 0.031, h - 0.063, h + 0.004, -1.54, 1.54)
+    for side in (-1, 1):
+        d = side * 1.749
+        f.panel(
+            [(0, floor - 0.20), (2.1, floor - 0.20), (2.1, floor + 0.52), (0, mid + 0.52)],
+            d - 0.22,
+            d + 0.22,
+            WALL,
+        )
+        f.coping(-0.016, 2.134, mid + 0.524, 0.271, floor - mid, d=d)
+
+
 def paving():
     """Expose the stone path wherever the terrain overtops the flat T4/T5 slabs."""
     terrain = bpy.data.objects["TER_MainCliffCampus"]
@@ -800,7 +1114,11 @@ def paving():
     # Coplanar grass and paving flicker as the player crosses the threshold.
     for vertex in mesh.vertices:
         x, y, z = terrain.matrix_world @ vertex.co
-        if -64 <= x < -23 and 6.5 <= y <= 35 and 63.97 < z < 64.03:
+        # The old hill poked through the lower treads on both sides. Cut
+        # only under the T4/T5 paving, leaving both walking levels intact.
+        if -37.3 <= x <= -22.2 and -0.2 <= y <= 7.6 and z > 60.42:
+            vertex.co.z -= z - 60.42
+        elif -64 <= x < -23 and 6.5 <= y <= 35 and 63.97 < z < 64.03:
             vertex.co.z -= 0.065
     slot = len(mesh.materials)
     mesh.materials.append(bpy.data.materials["MAT_Greybox_Paving"])
@@ -850,6 +1168,7 @@ def landing(m, spec):
         f = Face(m, x0, cy + side * (span / 2 + 0.275), 0.0, -1.0)
         end = run - 0.41
         low, high = (bottom + rise * u / run + 1.44 for u in (start, end))
+        f.coping(start, end, low + 0.092, 0.339, high - low, pitch=0.59)
         for offset, height, half_width, mat in (
             (-0.59, 0.60, 0.269, WALL),
             (-0.05, 0.074, 0.295, DARK),
@@ -863,12 +1182,15 @@ def landing(m, spec):
                 mat,
             )
 
+    # Rock can no longer bridge the narrow joint under the upper cheek.
+    f = Face(m, x0, 6.51, 0, -1)
+    f.block(-0.079, run + 0.011, 60.4, 64, -0.04, 0.12, WALL)
     # Short bronze lamp next to the little tree on the top landing.
     x, y = -26.18, 4.23
     m.drum(x, y, 63.98, 64.18, 0.136, 0.104, 8, mat=DARK)
     m.drum(x, y, 64.17, 64.88, 0.069, 0.048, 8, mat=BRONZE)
     m.drum(x, y, 64.87, 64.99, 0.078, 0.156, 8, mat=BRONZE)
-    m.drum(x, y, 64.98, 65.17, 0.107, 0.116, 8, mat=GLASS)
+    m.drum(x, y, 64.98, 65.17, 0.107, 0.116, 8, mat="LanternGlass")
     m.drum(x, y, 65.16, 65.29, 0.182, 0.032, 8, mat=BRONZE)
     m.drum(x, y, 65.28, 65.37, 0.041, 0.018, 8, mat=BRONZE)
 
@@ -878,7 +1200,7 @@ def build(collection):
     spec = json.loads((Path(__file__).resolve().parents[2] / "specs/masterplan.json").read_text())
     structures = {s["id"]: s for z in spec["zones"] for s in z["structures"]}
     for name, rgba in (
-        ("Heraldry_Shield", (0.31, 0.029, 0.013, 1.0)),
+        ("Heraldry_Shield", (0.18, 0.025, 0.018, 1.0)),
         ("Court_Enamel", (0.033, 0.078, 0.107, 1.0)),
     ):
         key = "MAT_Greybox_" + name
@@ -904,6 +1226,7 @@ def build(collection):
         ("WisteriaGateway", gateway),
         ("SkylitCorridor", corridor),
         ("NWConnectingWing", garden_wing),
+        ("FormalGardens", formal_garden),
         ("CourtyardStairs", landing),
     ):
         batch = Stonework()

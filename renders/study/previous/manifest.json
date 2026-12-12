@@ -1,0 +1,49 @@
+{
+  "source_commit": "2c0811d427b31ac18e16fd52c1916ccd41d972aa",
+  "images_sha256": {
+    "above.jpg": "4de6539217025212c09a980a8fbba6a2f2011534eb55e9dae08c28bbb691de89",
+    "below.jpg": "2f8298952e87885d8dd566ef6972af82b32ad2bffb11580cc2f4f09452479724",
+    "bridge.jpg": "1d5680b04f8a111f8272acbe1cef08abd53c937394f1fba57aee2681457561b7",
+    "court.jpg": "de7d157e726a37aa298ee0226b250956d307396c491bc0c81c4b621e38a4c1ae",
+    "entry.jpg": "e85e6d753607ee02bbf3c02b8bb4ee281d79c27b01efa6749d72ea6b3771a643",
+    "flyers.jpg": "bf11d6723b78a157f86e5a86dc10a6dacec7ec49d31cdea7e5d4ea19f64d00f2",
+    "garden.jpg": "f183839f39a9c7997c13dde5e3bae4e21d79ebcf3635e89efbaf981c3aa8c37a",
+    "lancets.jpg": "1f55137e319c527a2ba6f7ccb3f9427915eec720c288eeca9e12306ebe4450ee",
+    "wp12.jpg": "2f99b8d1846df117d92ed13b490f04e6b6703ae67d2abc7fba1a743aaf5f295e",
+    "wp2.jpg": "28dd61ed2e41d07068fa616c044f31c9c1586f0d0a4ed6b17d6732455d905420"
+  },
+  "plates": {
+    "above": {
+      "size_px": [
+        4280,
+        2148
+      ],
+      "mean_absolute_rgb_error_1px": {
+        "greybox": 54.884,
+        "study": 47.621,
+        "reduction_percent": 13.2
+      },
+      "mean_absolute_rgb_error_16px": {
+        "greybox": 51.196,
+        "study": 37.666,
+        "reduction_percent": 26.4
+      }
+    },
+    "below": {
+      "size_px": [
+        1683,
+        935
+      ],
+      "mean_absolute_rgb_error_1px": {
+        "greybox": 50.308,
+        "study": 24.299,
+        "reduction_percent": 51.7
+      },
+      "mean_absolute_rgb_error_16px": {
+        "greybox": 48.554,
+        "study": 18.042,
+        "reduction_percent": 62.8
+      }
+    }
+  }
+}

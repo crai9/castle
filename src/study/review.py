@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 if __package__:
     from . import provenance, references
@@ -16,7 +16,68 @@ else:
 ROOT = references.ROOT
 BUILD = ROOT / "build/study/campus"
 OUT = ROOT / "renders/study"
-INSPECTIONS = ("wp2", "court", "garden", "entry", "wp12", "lancets", "flyers", "bridge")
+FIRST_STUDY = ("wp2", "court", "garden", "entry", "wp12", "lancets", "flyers", "bridge")
+INSPECTIONS = (*FIRST_STUDY, "wp3", "wp5", "wp6", "wp7")
+ARCHIVE = OUT / "previous"
+
+# Pixel rectangles on the two locked plates. Each row uses one identical
+# 5:3 crop across all three columns, with no local alignment or tone changes.
+DETAILS = {
+    "above": [(41, 62, 1271, 800), (1830, 442, 3090, 1198), (8, 970, 1438, 1828)],
+    "below": [(1080, 0, 1680, 360), (572, 237, 1372, 717)],
+}
+
+
+def detail_sheet(out):
+    """Compare both studies to the corresponding area of each painting."""
+    pad, top = 10, 60
+    width, height = 600, 360
+    rows = sum(len(boxes) for boxes in DETAILS.values())
+    sheet = Image.new("RGB", (3 * width + 4 * pad, top + rows * (height + pad)), "#131619")
+    labels = ImageDraw.Draw(sheet)
+    font = ImageFont.load_default(size=26)
+    for index, caption in enumerate(("Painting", "First study", "Second study")):
+        x = pad + index * (width + pad)
+        labels.text((x + 8, 14), caption, fill="#ead2a4", font=font)
+        y = top
+        for key, crops in DETAILS.items():
+            source = (ROOT / f"reference/{key}.png", ARCHIVE / f"{key}.jpg", out / f"{key}.jpg")
+            with Image.open(source[index]) as frame:
+                for box in crops:
+                    crop = frame.crop(box).convert("RGB")
+                    sheet.paste(crop.resize((width, height), Image.Resampling.LANCZOS), (x, y))
+                    y += height + pad
+    sheet.save(BUILD / "comparisons/details.jpg", quality=95, subsampling=0)
+
+
+def study_pairs(out):
+    """Stack the same framed views at equal scale, with labels outside the images."""
+    record = json.loads((ARCHIVE / "manifest.json").read_text())
+    folder = BUILD / "comparisons"
+    folder.mkdir(exist_ok=True)
+    font = ImageFont.load_default(size=25)
+    for filename, expected in record["images_sha256"].items():
+        previous = ARCHIVE / filename
+        if provenance.digest(previous) != expected:
+            raise ValueError(f"First study evidence changed: {filename}")
+        with Image.open(previous) as first, Image.open(out / filename) as current:
+            if first.size != current.size:
+                raise ValueError(f"Cannot compare different frames for {filename}")
+            w, h = first.size
+            width = min(w, 1920)
+            height = round(h * width / w)
+            band = 56
+            sheet = Image.new("RGB", (width, 2 * (height + band)), "#131619")
+            labels = ImageDraw.Draw(sheet)
+            for index, (frame, caption) in enumerate(((first, "First study"), (current, "Second study"))):
+                y = index * (height + band)
+                labels.text((20, y + 14), caption, fill="#ead2a4", font=font)
+                sheet.paste(frame.resize((width, height), Image.Resampling.LANCZOS), (0, y + band))
+            sheet.save(folder / filename, quality=95, subsampling=0)
+    return {
+        "source_commit": record["source_commit"],
+        "manifest_sha256": provenance.digest(ARCHIVE / "manifest.json"),
+    }
 
 
 def read_rgb(path, size):
@@ -95,6 +156,7 @@ def prepare(out):
     qa.update(
         {
             "visual_approval": "pending",
+            "first_study": study_pairs(out),
             "images_sha256": {p.name: provenance.digest(p) for p in sorted(out.glob("*.jpg"))},
             "checks": {key: gate["passed"] for key, gate in gates.items()},
             "mesh": {
@@ -113,6 +175,7 @@ def prepare(out):
             "clear_sockets": sockets["sockets_passed"],
             "reserved_volumes": sockets["interior_volumes_count"],
             "west_approach": gates["west_approach"],
+            "exterior_joins": gates["exterior_joins"],
             "meadow_roots": gates["meadow_roots"]["anchors"],
             "packed_images": gates["packed_images"]["images"],
             "method": "Mean absolute channel difference in 8-bit sRGB against each native PNG, also after averaging 16 x 16 pixel blocks. Includes sky, lighting and vegetation. This does not measure geometric accuracy.",
@@ -120,6 +183,7 @@ def prepare(out):
         }
     )
     (out / "metrics.json").write_text(json.dumps(qa, indent=2) + "\n")
+    detail_sheet(out)
     print(json.dumps(metric, indent=2))
 
 
