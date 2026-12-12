@@ -1,0 +1,206 @@
+{
+  "overall_pass": true,
+  "blender": "5.3.1",
+  "base_sha256": "556250bc6229439c9b90280de01fa11029227087d0f21aa36ae242cb50c6a730",
+  "masterplan_sha256": "f03d4864fd5616ed92df5384d249b57c5813986b49b1202d07e36a6a8b028267",
+  "layers": [
+    "hall",
+    "court",
+    "range",
+    "skyline",
+    "ascent",
+    "foliage",
+    "ground"
+  ],
+  "leaf_quads": 1797613,
+  "visual_approval": "pending",
+  "checks": {
+    "checkpoint": true,
+    "packed_images": true,
+    "mesh": true,
+    "route": true,
+    "sockets": true,
+    "meadow_roots": true,
+    "west_approach": true,
+    "cameras_and_phase1_renders": true,
+    "study_renders": true
+  },
+  "mesh": {
+    "mesh_object_count": 629,
+    "total_triangles": 5242984,
+    "normal_failures_count": 0,
+    "non_manifold_solid_edges_total": 0,
+    "scale_failures_count": 0
+  },
+  "waypoints": 27,
+  "capsule_samples": 825,
+  "stairs": [
+    "STR_CourtyardStairs",
+    "STR_GrandStaircase",
+    "STR_SunkenLawnLeftSteps"
+  ],
+  "clear_sockets": 9,
+  "reserved_volumes": 7,
+  "west_approach": {
+    "passed": true,
+    "x_range_m": [
+      -61.5,
+      -54.5
+    ],
+    "paths": [
+      {
+        "y_m": 19.0,
+        "passed": true,
+        "samples": 15,
+        "obstructions": []
+      },
+      {
+        "y_m": 20.0,
+        "passed": true,
+        "samples": 15,
+        "obstructions": []
+      },
+      {
+        "y_m": 21.0,
+        "passed": true,
+        "samples": 15,
+        "obstructions": []
+      }
+    ],
+    "clear_width_m_by_height_m": {
+      "0.2": 3.12,
+      "1.0": 3.12,
+      "1.8": 3.12,
+      "2.2": 3.08,
+      "2.6": 2.86
+    },
+    "floor_samples_supported": 7755,
+    "floor_samples_expected": 7755,
+    "floor_range_m": [
+      64.0,
+      64.0
+    ],
+    "min_headroom_over_central_2_7_m": 2.682
+  },
+  "meadow_roots": {
+    "T01": {
+      "target_px": [
+        100,
+        678
+      ],
+      "projected_px": [
+        100.0,
+        677.99
+      ],
+      "height_m": 5.892,
+      "support_delta_m": 0.0,
+      "in_band": true
+    },
+    "T02": {
+      "target_px": [
+        195,
+        682
+      ],
+      "projected_px": [
+        195.01,
+        682.0
+      ],
+      "height_m": 5.621,
+      "support_delta_m": 0.0,
+      "in_band": true
+    },
+    "T04": {
+      "target_px": [
+        342,
+        684
+      ],
+      "projected_px": [
+        341.94,
+        684.0
+      ],
+      "height_m": 5.476,
+      "support_delta_m": 0.0035,
+      "in_band": true
+    },
+    "T05": {
+      "target_px": [
+        515,
+        703
+      ],
+      "projected_px": [
+        514.99,
+        702.66
+      ],
+      "height_m": 4.301,
+      "support_delta_m": 0.0211,
+      "in_band": true
+    },
+    "T06": {
+      "target_px": [
+        620,
+        685
+      ],
+      "projected_px": [
+        619.99,
+        685.18
+      ],
+      "height_m": 5.43,
+      "support_delta_m": -0.0113,
+      "in_band": true
+    },
+    "T07": {
+      "target_px": [
+        762,
+        706
+      ],
+      "projected_px": [
+        762.01,
+        705.79
+      ],
+      "height_m": 4.129,
+      "support_delta_m": 0.0118,
+      "in_band": true
+    }
+  },
+  "packed_images": [
+    "STUDY_Foliage_Bough",
+    "Study_Ashlar",
+    "Study_Flags",
+    "Study_Slate"
+  ],
+  "method": "Mean absolute channel difference in 8-bit sRGB against each native PNG, also after averaging 16 x 16 pixel blocks. Includes sky, lighting and vegetation. This does not measure geometric accuracy.",
+  "plates": {
+    "above": {
+      "size_px": [
+        4280,
+        2148
+      ],
+      "mean_absolute_rgb_error_1px": {
+        "greybox": 54.884,
+        "study": 47.621,
+        "reduction_percent": 13.2
+      },
+      "mean_absolute_rgb_error_16px": {
+        "greybox": 51.196,
+        "study": 37.666,
+        "reduction_percent": 26.4
+      }
+    },
+    "below": {
+      "size_px": [
+        1683,
+        935
+      ],
+      "mean_absolute_rgb_error_1px": {
+        "greybox": 50.308,
+        "study": 24.299,
+        "reduction_percent": 51.7
+      },
+      "mean_absolute_rgb_error_16px": {
+        "greybox": 48.554,
+        "study": 18.042,
+        "reduction_percent": 62.8
+      }
+    }
+  }
+}

@@ -1,6 +1,12 @@
-# Blender 5.2.1 LTS & Unreal Engine Environment Specification
+# Blender and Unreal Engine environment
 
-Probed directly from the local installation on `2026-12-05`.
+## Current runtime · 12 December 2026
+
+The installed binary at `/Applications/Blender.app/Contents/MacOS/Blender` reports **Blender 5.3.1**, build `6dba84d904e6`, with Python 3.13.13 and NumPy. The working greybox was reopened and checked in that version. The [visual study](visual_study.md) also exercised Cycles on the 18-core M3 Pro Metal GPU, AgX, generated packed image channels, mesh UV layers, the mist pass and the compositor effects API (`scene.compositor_effects` with a `CompositorNodeTree`). It uses the same binary and macOS service access described below. Keep Pillow in the host interpreter.
+
+The UE conventions remain the project contract. Exporters and round-trip behaviour still need a fresh probe on 5.3.1 before production export.
+
+## Historical probe · Blender 5.2.1 LTS · 5 December 2026
 
 ## 1. Local Blender Binary & Runtime
 - **Executable:** `/Applications/Blender.app/Contents/MacOS/Blender`

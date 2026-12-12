@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Gothic Hilltop Castle · Reference study</title>
+<style>
+:root {
+  color-scheme: dark;
+  --ground:#101213; --panel:#1b1e20; --ink:#f1eee6; --mute:#b2b6b6;
+  --line:#373b3c; --gold:#e0c59a; --cyan:#87eeee;
+  font: 14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:var(--ground); color:var(--ink) }
+main { width:min(94%,1680px,max(1040px,calc(200svh - 420px))); margin:auto; padding:24px 0 42px }
+header,.toolbar,.foot,.heading,.dialogbar,.switch,.tools,.tabs,.snap { display:flex; align-items:center; gap:14px }
+header,.toolbar,.foot,.heading,.dialogbar { justify-content:space-between }
+header { padding-bottom:18px; border-bottom:1px solid var(--line) }
+h1,h2 { margin:0; font:400 clamp(24px,2.45vw,38px)/1.16 "Iowan Old Style",Georgia,serif; letter-spacing:-.025em }
+h2 { font-size:26px }
+.title { display:flex; align-items:center; gap:16px }
+.mark { color:var(--gold); width:45px; height:50px }
+.eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:.18em; font-size:10px; font-weight:650; margin-bottom:4px }
+button,a { color:inherit; -webkit-tap-highlight-color:transparent }
+button {
+  background:transparent; border:1px solid transparent; border-radius:5px; color:var(--mute);
+  cursor:pointer; font:inherit; font-size:13px; font-weight:550; padding:9px 12px; white-space:nowrap;
+}
+button:hover { color:white; background:#ffffff0c }
+button:focus-visible,a:focus-visible,[role=slider]:focus-visible { outline:2px solid var(--gold); outline-offset:3px }
+.switch { border-radius:8px; border:1px solid var(--line); padding:3px; gap:2px; background:#151819 }
+.switch button { padding:7px 14px }
+.switch [aria-pressed=true] { background:#35393a; color:white; box-shadow:0 1px 4px #0003 }
+header .switch [aria-pressed=true] { background:var(--gold); color:#211d17 }
+.toolbar { padding:13px 0; flex-wrap:wrap }
+.tabs,.tools,.snap { gap:5px; flex-wrap:wrap }
+.tabs button { padding:8px 10px }
+.tabs [aria-pressed=true] { color:var(--gold); background:#eac59d12 }
+.tools { gap:10px }
+#edges { border-color:var(--line); display:flex; align-items:center; gap:8px }
+#edges[aria-pressed=true] { color:var(--cyan); background:#193132; border-color:#41787a }
+svg { display:block; flex:none; fill:none; stroke:currentColor; stroke-linejoin:round; stroke-linecap:round }
+.stage {
+  --split:50%; --ratio:1.99255;
+  position:relative; margin:auto; isolation:isolate; overflow:hidden; aspect-ratio:var(--ratio);
+  width:min(100%, max(420px, calc((100svh - 229px) * var(--ratio))));
+  background:var(--panel); cursor:ew-resize; touch-action:pan-y pinch-zoom; user-select:none; -webkit-user-select:none;
+  border-radius:6px; box-shadow:0 0 0 1px #ffffff13;
+}
+.stage.wide { width:100% }
+.pane { position:absolute; inset:0; overflow:hidden; pointer-events:none; background:var(--panel) }
+.pane img { position:absolute; left:var(--x); top:var(--y); width:var(--w); height:var(--h); max-width:none }
+#left { clip-path:inset(0 calc(100% - var(--split)) 0 0) }
+.label {
+  position:absolute; top:15px; padding:5px 10px; background:#0d1012db; color:#fff;
+  border:1px solid #ffffff30; font-size:12px; font-weight:600; border-radius:4px;
+  pointer-events:none; letter-spacing:.02em;
+}
+#leftLabel { left:15px }
+#rightLabel { right:15px }
+#rightLabel.edge { color:var(--cyan) }
+.divider {
+  position:absolute; top:0; bottom:0; left:var(--split); transform:translateX(-50%); width:2px;
+  background:#fff; pointer-events:none; box-shadow:0 0 6px #0009;
+}
+.knob {
+  position:absolute; display:grid; place-items:center; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:40px; height:40px; background:#171b1de6; border-radius:50%; border:2px solid #fff;
+  box-shadow:0 2px 8px #0005; color:white;
+}
+.stage:hover .knob,.stage:focus-visible .knob { color:#1b1917; background:var(--gold) }
+.stage[data-end] .divider { display:none }
+.stage[data-busy]::after { content:attr(data-busy); position:absolute; inset:0; display:grid; place-items:center; background:#151819dd; text-align:center; padding:24px }
+.foot { padding:12px 0; color:var(--mute); font-size:12px; flex-wrap:wrap }
+.snap button { padding:7px 10px; display:flex; align-items:center; gap:7px }
+.snap [aria-pressed=true],#expand[aria-pressed=true] { color:var(--gold); background:#ffffff0c }
+#expand { display:flex; align-items:center; gap:8px }
+.heading { border-top:1px solid var(--line); padding:24px 0 18px; margin-top:15px }
+.heading small { font-size:13px; color:var(--mute) }
+.gallery { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px }
+.gallery a { text-decoration:none; display:block }
+.gallery a:hover { color:var(--gold) }
+.gallery img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:5px; margin-bottom:10px; background:var(--panel) }
+.gallery a:hover img { box-shadow:0 0 0 1px var(--gold) }
+.gallery span { color:var(--mute); font:11px ui-monospace,monospace; margin-right:8px }
+dialog { max-width:95vw; max-height:95svh; padding:0; background:var(--ground); border:1px solid var(--line); border-radius:8px; color:var(--ink) }
+dialog::backdrop { background:#060808eb }
+.dialogbar { padding:8px 12px 8px 18px }
+dialog img { display:block; width:min(92vw,calc((90svh - 62px)*16/9)); height:auto }
+.dialogbar button { font-size:20px; padding:3px 12px }
+@media (max-width:990px) {
+  main { width:94%; padding-top:18px }
+  .toolbar { gap:9px }
+  .tabs { gap:2px }
+  .tabs button { padding-inline:7px }
+  .gallery { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .hint { display:none }
+}
+@media (max-width:740px) {
+  header { align-items:stretch; flex-direction:column; gap:15px; padding-bottom:12px }
+  .title { gap:10px }
+  .mark { width:35px; height:41px }
+  header .switch button,.tools .switch,.tools .switch button { flex:1 }
+  .toolbar { flex-direction:column; align-items:stretch }
+  .tabs { justify-content:space-between; gap:2px }
+  .tools { flex-wrap:nowrap; gap:7px }
+  button,.tabs button,.switch button { font-size:12px; padding:8px 7px }
+  .foot { gap:5px }
+  .snap { gap:0 }
+  .snap button { padding:8px 6px }
+  .snap svg { display:none }
+  #expand { display:none }
+  .stage { width:100% }
+  .knob { width:34px; height:34px }
+  .label { top:9px; font-size:10px; padding:4px 7px }
+  #leftLabel { left:9px }
+  #rightLabel { right:9px }
+  .heading { margin-top:4px; padding:20px 0 13px }
+  h2 { font-size:23px }
+  .gallery { gap:16px 10px; font-size:13px }
+  .gallery span { display:none }
+  .dialogbar { padding:6px; font-size:12px; gap:2px }
+  .dialogbar button { padding-inline:9px }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="title">
+      <svg aria-hidden="true" class="mark" viewBox="0 0 46 52" stroke-width="1.35">
+        <path d="M2 48h42M5 48V24l4-14 4 14v24m20 0V24l4-14 4 14v24M4 24h10m18 0h10M9 10V6m28 4V6M19 23V13l4-11 4 11v10M18 13h10m-5 3v4"/>
+        <path d="M13 28l10-8 10 8M13 33h20M19 48v-8q0-3 4-5 4 2 4 5v8M5 39h8m20 0h8M9 28v6m28-6v6"/>
+        <circle cx="23" cy="27" r="2.8"/>
+      </svg>
+      <div><div class="eyebrow">Phase 1 &nbsp; / &nbsp; Visual study</div><h1>Gothic Hilltop Castle</h1></div>
+    </div>
+    <div class="switch" role="group" aria-label="Camera">
+      <button data-camera="above" aria-pressed="true">Aerial view</button>
+      <button data-camera="below" aria-pressed="false">From the lawn</button>
+    </div>
+  </header>
+  <div class="toolbar">
+    <div class="tabs" id="crops" role="group" aria-label="Registered crops"></div>
+    <div class="tools">
+      <div class="switch" role="group" aria-label="Left image">
+        <button data-base="reference" aria-pressed="true">Reference</button>
+        <button data-base="greybox" aria-pressed="false">Greybox</button>
+      </div>
+      <button id="edges" aria-pressed="false" title="Replace the right image with cyan structural edges on the reference plate">
+        <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true" stroke-width="1.3"><path d="M2 16V6l7-4 7 4v10zM2 6l7 4 7-4m-7 4v6M9 2v8"/></svg>Structure
+      </button>
+    </div>
+  </div>
+  <div id="stage" class="stage" role="slider" tabindex="0" aria-label="Image divider"
+       aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-describedby="hint">
+    <div class="pane" id="right"><img alt="" draggable="false"></div>
+    <div class="pane" id="left"><img alt="" draggable="false"></div>
+    <div class="divider"><div class="knob"><svg width="24" height="16" viewBox="0 0 24 16" stroke-width="1.9" aria-hidden="true"><path d="m8 4-4 4 4 4m8-8 4 4-4 4"/></svg></div></div>
+    <span class="label" id="leftLabel">Reference</span><span class="label" id="rightLabel">Cycles study</span>
+  </div>
+  <div class="foot">
+    <div class="snap" role="group" aria-label="Image coverage">
+      <button data-at="100"><svg width="13" height="13" aria-hidden="true"><path d="M5 2 1 6.5 5 11M1 6.5h11"/></svg><span id="leftOnly">Reference only</span></button>
+      <button data-at="50">Split</button>
+      <button data-at="0"><span id="rightOnly">Study only</span><svg width="13" height="13" aria-hidden="true"><path d="m8 2 4 4.5L8 11M1 6.5h11"/></svg></button>
+    </div>
+    <span class="hint" id="hint">Drag the divider or use the arrow keys. Home and End reveal each image.</span>
+    <button id="expand" aria-pressed="false"><svg width="15" height="14" viewBox="0 0 16 14" stroke-width="1.3" aria-hidden="true"><path d="M1 1v12m14-12v12M3 7h10M5 4 2 7l3 3m6-6 3 3-3 3"/></svg>Fit width</button>
+  </div>
+  <div class="heading"><h2>At eye level</h2><small>Camera height 1.65 m</small></div>
+  <div class="gallery" aria-label="Eye-level views">
+    <a href="wp2.jpg"><img src="wp2.jpg" alt="Stone stair climbing the wooded crag" loading="lazy"><span>01</span>Grand stair</a>
+    <a href="court.jpg"><img src="court.jpg" alt="Hall windows and buttresses above the courtyard" loading="lazy"><span>02</span>South court</a>
+    <a href="garden.jpg"><img src="garden.jpg" alt="Garden path and the opening in the clipped hedge" loading="lazy"><span>03</span>Formal garden</a>
+    <a href="entry.jpg"><img src="entry.jpg" alt="West arch leading through the projecting bay" loading="lazy"><span>04</span>West entrance</a>
+  </div>
+  <div class="heading"><h2>Architectural details</h2><small>Additional camera angles</small></div>
+  <div class="gallery" aria-label="Architectural details">
+    <a href="wp12.jpg"><img src="wp12.jpg" alt="View up the ivy courtyard stair toward the landing" loading="lazy"><span>05</span>Courtyard stair</a>
+    <a href="lancets.jpg"><img src="lancets.jpg" alt="Great Hall window mouldings and paired oculi" loading="lazy"><span>06</span>West bay</a>
+    <a href="flyers.jpg"><img src="flyers.jpg" alt="Buttress pinnacles seen along the south aisle" loading="lazy"><span>07</span>Flying buttresses</a>
+    <a href="bridge.jpg"><img src="bridge.jpg" alt="Looking up between the round and octagonal towers" loading="lazy"><span>08</span>Skybridge</a>
+  </div>
+</main>
+<dialog id="lightbox" aria-labelledby="viewTitle">
+  <div class="dialogbar">
+    <strong id="viewTitle"></strong>
+    <div><button id="previous" aria-label="Previous view">←</button><button id="next" aria-label="Next view">→</button><button id="close" aria-label="Close">×</button></div>
+  </div>
+  <img alt="">
+</dialog>
+<script>
+"use strict";
+const one = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const stage = one("#stage");
+// Pixel bounds in the frozen reference cameras. Both images use the same transform.
+const crops = {
+  above: {
+    "Full plate":[0,0,4280,2148], "Westwork":[965,0,2240,2148],
+    "South aisle":[1920,575,3200,2148], "Garden":[7,646,1349,2135], "Ivy court":[2800,400,4280,2148]
+  },
+  below: {
+    "Full plate":[0,0,1683,935], "Skyline":[515,0,1683,379],
+    "Ascent":[420,185,1375,705], "Lawn":[0,540,1683,935]
+  }
+};
+let camera = "above", base = "reference", edges = false, split = 50;
+function press(button, active) { button.setAttribute("aria-pressed", String(active)); }
+function divide(value) {
+  split = Math.min(100, Math.max(0, value));
+  const text = Math.round(split);
+  const width = stage.clientWidth;
+  stage.style.setProperty("--split", split+"%");
+  stage.setAttribute("aria-valuenow", text);
+  stage.setAttribute("aria-valuetext", text+"% "+one("#leftLabel").textContent+", "+(100-text)+"% "+one("#rightLabel").textContent);
+  stage.toggleAttribute("data-end", split === 0 || split === 100);
+  // Hide a label if the moving divider would cut through it.
+  one("#leftLabel").hidden = width*split/100 < 110;
+  one("#rightLabel").hidden = width*(100-split)/100 < (edges && window.innerWidth > 740 ? 155 : 135);
+  all("[data-at]").forEach(b => press(b, +b.dataset.at === split));
+}
+function crop(name) {
+  const [x,y,x1,y1] = crops[camera][name];
+  const [,,width,height] = crops[camera]["Full plate"];
+  const w = x1-x, h = y1-y;
+  for (const [key,value] of Object.entries({x:-x/w,y:-y/h,w:width/w,h:height/h}))
+    stage.style.setProperty("--"+key, (100*value)+"%");
+  stage.style.setProperty("--ratio", w/h);
+  stage.setAttribute("aria-label", (camera === "above" ? "Aerial" : "Lawn")+", "+name+" image divider");
+  all("[data-crop]").forEach(b => press(b,b.dataset.crop === name));
+  divide(split);
+}
+let loadID = 0;
+async function images() {
+  const id = ++loadID;
+  const left = base === "reference" ? "../../reference/"+camera+".png" : "../../renders/phase1/ref_"+camera+"_greybox.png";
+  const right = camera+(edges ? "_edges.jpg" : ".jpg");
+  const label = base === "reference" ? "Reference" : "Greybox";
+  one("#leftLabel").textContent = label;
+  one("#leftOnly").textContent = label+" only";
+  one("#rightLabel").textContent = edges ? "Structure on plate" : "Cycles study";
+  one("#rightLabel").classList.toggle("edge",edges);
+  one("#rightOnly").textContent = edges ? "Structure only" : "Study only";
+  divide(split);
+  stage.dataset.busy = "Loading comparison…";
+  try {
+    await Promise.all([["#left img",left],["#right img",right]].map(async ([selector,path]) => {
+      const img = one(selector);
+      if (img.getAttribute("src") !== path) img.src = path;
+      await img.decode();
+    }));
+    if (id === loadID) delete stage.dataset.busy;
+  } catch {
+    if (id === loadID) stage.dataset.busy = "Could not load the comparison. Open this page inside the castle project.";
+  }
+}
+function setCamera(value) {
+  camera = value;
+  all("[data-camera]").forEach(b => press(b,b.dataset.camera === camera));
+  one("#crops").replaceChildren(...Object.keys(crops[camera]).map(name => {
+    const button = document.createElement("button");
+    button.dataset.crop = name;
+    button.textContent = name;
+    button.onclick = () => crop(name);
+    return button;
+  }));
+  crop("Full plate");
+  images();
+}
+all("[data-camera]").forEach(b => b.onclick = () => setCamera(b.dataset.camera));
+all("[data-base]").forEach(b => b.onclick = () => {
+  base = b.dataset.base;
+  all("[data-base]").forEach(item => press(item,item.dataset.base === base));
+  if (split === 0) split = 50;
+  images();
+});
+one("#edges").onclick = () => {
+  edges = !edges;
+  press(one("#edges"),edges);
+  if (split === 100) split = 50;
+  images();
+};
+one("#expand").onclick = event => press(event.currentTarget,stage.classList.toggle("wide"));
+all("[data-at]").forEach(b => b.onclick = () => divide(+b.dataset.at));
+function drag(event) {
+  const rect = stage.getBoundingClientRect();
+  divide((event.clientX-rect.left)*100/rect.width);
+}
+stage.onpointerdown = event => {
+  if (event.button !== 0 || !event.isPrimary) return;
+  stage.focus({preventScroll:true});
+  stage.setPointerCapture(event.pointerId);
+  drag(event);
+};
+stage.onpointermove = event => { if (stage.hasPointerCapture(event.pointerId)) drag(event); };
+stage.onkeydown = event => {
+  const step = event.shiftKey ? 10 : 1;
+  const positions = {ArrowRight:split+step,ArrowUp:split+step,ArrowDown:split-step,ArrowLeft:split-step,
+    PageUp:split+10,PageDown:split-10,Home:0,End:100};
+  if (event.key in positions) { event.preventDefault(); divide(positions[event.key]); }
+};
+new ResizeObserver(() => divide(split)).observe(stage);
+setCamera(camera);
+
+const views = all(".gallery a"), box = one("#lightbox");
+let index = 0;
+function show(n) {
+  index = (n+views.length)%views.length;
+  const link = views[index];
+  one("#viewTitle").textContent = link.lastChild.textContent;
+  one("dialog img").src = link.href;
+  one("dialog img").alt = link.querySelector("img").alt;
+  if (!box.open) box.showModal();
+}
+views.forEach((link,i) => link.onclick = event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || !box.showModal) return;
+  event.preventDefault();
+  show(i);
+});
+one("#previous").onclick = () => show(index-1);
+one("#next").onclick = () => show(index+1);
+one("#close").onclick = () => box.close();
+box.onkeydown = event => {
+  if (event.key === "ArrowLeft") show(index-1);
+  if (event.key === "ArrowRight") show(index+1);
+};
+box.onclick = event => { if (event.target === box) box.close(); };
+</script>
+</body>
+</html>

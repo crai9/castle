@@ -148,6 +148,17 @@ def is_human_scale_figure(obj: bpy.types.Object) -> bool:
 
 def is_open_surface_exempt(obj: bpy.types.Object) -> bool:
     """Return True if object is expected to be an open terrain sheet or foliage card."""
+    # Only independent, upward-facing leaf quads qualify. Keep wire edges,
+    # duplicate faces and winding defects subject to the checks in gate 1.
+    if obj.get("foliage_cards") and obj.name.startswith("STUDY_Foliage_Leaves_"):
+        mesh = obj.data
+        return (len(mesh.vertices) == len(mesh.edges) == 4 * len(mesh.polygons)
+                and all(len(p.vertices) == 4 and p.area > 0 and p.normal.z >= -1e-5
+                        for p in mesh.polygons))
+    # The study includes closed lanterns in its ground layer and solid
+    # trees in the valley. Both would match the legacy keyword list below.
+    if obj.name.startswith("STUDY_"):
+        return False
     name_lo = obj.name.lower()
     cols_lo = [c.lower() for c in get_object_collection_names(obj)]
     open_keywords = (

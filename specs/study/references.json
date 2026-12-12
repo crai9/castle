@@ -1,0 +1,57 @@
+{
+  "authority": {
+    "above.png": ["Z01"],
+    "below.png": ["Z02", "Z03"]
+  },
+  "layer_zones": {
+    "hall": ["Z01"],
+    "court": ["Z01"],
+    "range": ["Z01"],
+    "skyline": ["Z03"],
+    "ascent": ["Z02"],
+    "foliage": ["Z01", "Z02", "Z03"],
+    "ground": ["Z01", "Z02"]
+  },
+  "images": {
+    "above.png": {
+      "sha256": "e1f7460acd58ab559b4a70d3521deced161b52dbeaf10597737e2be73737c623",
+      "size_px": [4280, 2148],
+      "plate": "above.png",
+      "routes": {
+        "hall": [950, 0, 3280, 2148],
+        "court": null,
+        "range": [0, 0, 1800, 1150],
+        "skyline": [3320, 0, 4280, 960],
+        "foliage": null,
+        "ground": null
+      }
+    },
+    "below.png": {
+      "sha256": "b3314c6461f55922d1fe68305bfd01b7415d831923e596a55b28b73460afa4b3",
+      "size_px": [1683, 935],
+      "plate": "below.png",
+      "routes": {
+        "hall": [470, 90, 800, 360],
+        "court": [430, 60, 910, 390],
+        "skyline": [725, 0, 1683, 370],
+        "ascent": [0, 210, 1683, 935],
+        "foliage": null,
+        "ground": null
+      }
+    },
+    "enhanced_crops/garden-above-crop.png": {
+      "sha256": "60492e3fdd74bd55feca33d50e0e227f932930b402be10df9109e47b2ea7cd36",
+      "size_px": [1190, 1322],
+      "plate": "above.png",
+      "native_bbox": [7, 646, 1349, 2135],
+      "plate_xy_scale": [7.6, 646.65, 1.1265, 1.1257],
+      "routes": {
+        "hall": [825, 0, 1190, 1322],
+        "court": null,
+        "range": [0, 0, 480, 270],
+        "foliage": null,
+        "ground": null
+      }
+    }
+  }
+}
