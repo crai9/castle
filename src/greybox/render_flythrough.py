@@ -43,7 +43,7 @@ if str(SRC_DIR) not in sys.path:
 from greybox.build_greybox import draw_label_pill, load_png_rgba, save_png_rgba
 
 SPEC_PATH = REPO_ROOT / "specs" / "masterplan.json"
-DEFAULT_OUTPUT_MP4 = REPO_ROOT / "renders" / "phase1" / "castle_flythrough_30s.mp4"
+DEFAULT_OUTPUT_MP4 = REPO_ROOT / "build" / "flythrough" / "castle_flythrough_30s.mp4"
 DEFAULT_PREVIEW_DIR = REPO_ROOT / "build" / "flythrough"
 
 
@@ -261,7 +261,7 @@ def configure_flythrough_scene(
     scene.view_settings.exposure = -0.55
     scene.view_settings.gamma = 1.0
 
-    # Crisp, flicker-free EEVEE 5.2 settings
+    # Crisp, flicker-free EEVEE settings
     eevee = scene.eevee
     if hasattr(eevee, "taa_render_samples"):
         eevee.taa_render_samples = taa_samples

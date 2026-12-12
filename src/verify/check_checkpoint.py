@@ -1,91 +1,106 @@
-"""Blender-free checks for the published Gate 2 checkpoint (standard library)."""
-import hashlib
+"""Check the published study without Blender, a local build cache or Git history."""
+
 import json
 from pathlib import Path
 import re
-import subprocess
-import sys
-import tempfile
-from urllib.parse import unquote
-from feature_pairs import pair_features
+from urllib.parse import unquote, urlsplit
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT/'src'))
-from render_phase0_plan import render_svg
+from PIL import Image
+
+from src.study import provenance, review
+
+ROOT = provenance.ROOT
+GALLERY = ROOT / "renders/study"
 
 
-def read(name):
-    return json.loads((ROOT/name).read_text())
+def read(path):
+    return json.loads((ROOT / path).read_text())
+
+
+def expect(actual, expected, label):
+    if actual != expected:
+        raise ValueError(f"{label}: got {actual!r}, expected {expected!r}")
+
+
+def links():
+    for doc in [
+        ROOT / "README.md",
+        ROOT / "AGENTS.md",
+        *(ROOT / "docs").rglob("*.md"),
+        *(ROOT / "specs").rglob("*.md"),
+        GALLERY / "index.html",
+    ]:
+        pattern = r'(?:href|src)="([^"]+)"' if doc.suffix == ".html" else r"!?\[[^\]]*\]\(([^)]+)\)"
+        for href in re.findall(pattern, doc.read_text()):
+            url = urlsplit(href)
+            if url.scheme or not url.path:
+                continue
+            path = (doc.parent / unquote(url.path)).resolve()
+            if not path.is_relative_to(ROOT) or not path.is_file():
+                raise ValueError(f"{doc.name} has a missing local link to {href}")
+
+
+def gallery(manifest, metrics, plan):
+    sizes = {f"{key}.jpg": [1920, 1080] for key in review.INSPECTIONS}
+    for cam in plan["reference_cameras"]:
+        source = Path(cam["reference_image"]).name
+        key = Path(source).stem
+        size = cam["resolution_px"]
+        expect(manifest["images"][source]["size_px"], size, source)
+        expect(metrics["plates"][key]["size_px"], size, key)
+        sizes[f"{key}.jpg"] = sizes[f"{key}_edges.jpg"] = size
+
+    expect({p.name for p in GALLERY.glob("*.jpg")}, set(sizes), "viewer images")
+    expect(set(metrics["images_sha256"]), set(sizes), "reviewed images")
+    for name, size in sizes.items():
+        path = GALLERY / name
+        expect(provenance.digest(path), metrics["images_sha256"][name], name)
+        with Image.open(path, formats=["JPEG"]) as image:
+            expect(list(image.size), size, name)
+            image.load()
 
 
 def check():
-    tracked = set(subprocess.check_output(['git','ls-files'],cwd=ROOT,text=True).splitlines())
+    metrics = read("renders/study/metrics.json")
+    plan = read("specs/masterplan.json")
+    manifest = read("specs/study/references.json")
+    expect(provenance.digest("build/castle_greybox.blend"), metrics["base_sha256"], "layout")
+    expect(provenance.digest("specs/masterplan.json"), metrics["masterplan_sha256"], "masterplan")
+    expect(metrics["blender"], plan["blender_version"], "Blender")
+    expect(set(metrics["layers"]), set(manifest["layer_zones"]), "reviewed layers")
+    expect(provenance.model(metrics["layers"]), metrics["model_sha256"], "rebuild with make study")
+    expect(provenance.verification(), metrics["verification_sha256"], "rerun make verify")
+    expect(metrics["overall_pass"], True, "reopened study")
     required = {
-        'fixtures/phase1/original_greybox.blend','reference/above.png','reference/below.png',
-        'specs/masterplan.json','specs/phase1/north_turret.json','specs/phase1/plate_traces.json',
-        'specs/phase1/landmarks.json','src/verify/visible_faces.c','src/render_phase0_plan.py',
-        *('src/greybox/'+n+'.py' for n in ('__init__','build_greybox','campus_massing','terrain_and_ascent','plate_visibility')),
-        *('src/verify/'+n+'.py' for n in ('gate2','capture_phase1','audit_phase1','check_turret',
-          'mesh_features','test_bay_cap','compare_plates','feature_pairs','turret_review','reproduce_checkpoint'))
+        "mesh",
+        "route",
+        "sockets",
+        "cameras_and_phase1_renders",
+        "checkpoint",
+        "study_renders",
+        "west_approach",
+        "meadow_roots",
+        "packed_images",
     }
-    assert required <= tracked, f'Untracked reproduction inputs: {required-tracked}'
-    for doc in sorted(n for n in tracked if n.endswith('.md')):
-        for href in re.findall(r'!?\[[^\]]*\]\(([^)]+)\)',(ROOT/doc).read_text()):
-            if href.startswith(('https://','http://','#')):
-                continue
-            path = (ROOT/doc).parent/unquote(href.split('#')[0])
-            name = str(path.resolve().relative_to(ROOT))
-            assert name in tracked and path.is_file(), f'{doc}: missing tracked link {href}'
-
-    spec = read('specs/masterplan.json')
-    traces = read('specs/phase1/plate_traces.json')
-    marks = read('specs/phase1/landmarks.json')
-    turret = read('specs/phase1/north_turret.json')
-    structures = [s['id'] for z in spec['zones'] for s in z['structures']]
-    assert len(set(structures))==len(structures)==32
-    for side in ('above','below'):
-        rows=traces[side]['features']
-        for group in (rows,marks[side]):
-            pair_features(group,group)
-            for row in group:
-                for owner in (row['structure'],row.get('edge_owner',row['structure'])):
-                    assert owner in set(structures)|{'FIG_Human','GAP_Court','GAP_Skybridge','TER_MainCliffCampus'}, owner
-        owned={s['id'] for z in spec['zones'] if z['reference_owner'].endswith(side+'.png') for s in z['structures']}
-        assert owned <= {r['structure'] for r in rows}
-        old=f'renders/phase1/comparison/'
-        for kind in ('coverage','landmarks'):
-            a,b=[read(old+f'{stage}/{side}_{kind}.json') for stage in ('calibrated','rebuilt')]
-            pair_features(a,b)
-            expected = {(r['structure'],r['feature'].strip()) for r in
-                        (rows if kind=='coverage' else marks[side])
-                        if kind!='coverage' or (r['status']=='visible' and not r['structure'].startswith('GAP'))}
-            assert {(r['structure'],r['feature'].strip()) for r in a}==expected
-    review = 'renders/phase1/north_turret/'
-    a,b=[read(review+n+'.json') for n in ('before','after')]
-    assert a['commit']==turret['baseline_commit'] and a['cameras']==b['cameras']
-    for x,y in pair_features(a['measurements'],b['measurements']):
-        assert x['structure'] in structures and x['feature'] in turret['features']
-    assert {r['feature'] for r in a['measurements']}==set(turret['features'])
-    hall = 'renders/phase1/great_hall/'
-    start, end = [read(hall+n+'.json') for n in ('before','after')]
-    assert start['inputs']==b['inputs'] and start['changed_objects']==[]
-    assert end['changed_objects']==['STR_GreatHall'] and end['camera_lock']
-    picks = 'specs/phase1/great_hall.json'
-    assert start['traces_sha256']==end['traces_sha256']==hashlib.sha256((ROOT/picks).read_bytes()).hexdigest()
-    for n,h in b['inputs'].items():
-        data=subprocess.check_output(['git','show',read(picks)['baseline_commit']+':'+n],cwd=ROOT)
-        assert hashlib.sha256(data).hexdigest()==h, f'Stale turret input {n}'
-    for n,h in end['inputs'].items():
-        assert n in tracked and hashlib.sha256((ROOT/n).read_bytes()).hexdigest()==h, f'Stale generator input {n}'
-    for n,h in a['inputs'].items():
-        data=subprocess.check_output(['git','show',a['commit']+':'+n],cwd=ROOT)
-        assert hashlib.sha256(data).hexdigest()==h, f'Stale baseline input {n}'
-    with tempfile.TemporaryDirectory() as tmp:
-        path=Path(tmp)/'plan.svg'
-        render_svg(path)
-        assert path.read_bytes()==(ROOT/'renders/phase0_plan.svg').read_bytes(), 'Regenerate the masterplan SVG'
-    print('PASS tracked inputs, Markdown links, structure/feature identities, paired records and generated plan')
+    expect(set(metrics["checks"]), required, "study checks")
+    for name, passed in metrics["checks"].items():
+        expect(passed, True, name)
+    expect(metrics["waypoints"], len(plan["playable_walkthrough_path"]), "route")
+    sockets = plan["interior_sockets"]
+    expect(metrics["clear_sockets"], len(sockets), "sockets")
+    expect(metrics["reserved_volumes"], len({s["interior_volume_id"] for s in sockets}), "volumes")
+    structures = [s["id"] for zone in plan["zones"] for s in zone["structures"]]
+    expect(len(structures), len(set(structures)), "unique structure names")
+    traces = read("specs/phase1/plate_traces.json")
+    for zone in plan["zones"]:
+        side = Path(zone["reference_owner"]).stem
+        expect(manifest["authority"][side + ".png"].count(zone["id"][:3]), 1, zone["id"])
+        owners = {f["structure"] for f in traces[side]["features"]}
+        expect({s["id"] for s in zone["structures"]} - owners, set(), "missing plate evidence")
+    links()
+    gallery(manifest, metrics, plan)
+    print("PASS layout, study sources, recorded checks, image hashes, dimensions and review links")
 
 
-if __name__=='__main__':
+if __name__ == "__main__":
     check()

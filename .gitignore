@@ -8,6 +8,7 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
+.ruff_cache/
 
 # Blender backups & temporary files
 *.blend1
@@ -15,14 +16,10 @@ __pycache__/
 *.blend@
 blender.crash.txt
 
-# Generated deterministic build outputs (reproducible from specs/ + src/)
-# Track primary .blend deliverables while ignoring temporary QA caches and build artifacts
-build/*
-!build/.gitkeep
-!build/castle_greybox.blend
-!build/libs/
-build/libs/*
-!build/libs/*.blend
+# The compact layout is the only versioned Blender scene. All other
+# scenes, caches, verification reports and local archives are generated.
+/build/*
+!/build/castle_greybox.blend
 
 # Optional: heavy external assets (HDRIs / baked high-res textures)
 # Track smaller baked trim sheets or enable Git LFS before committing large PNGs/EXRs.

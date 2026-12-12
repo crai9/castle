@@ -4,13 +4,15 @@
 
 Open `renders/study/index.html` locally in the checkout. Choose **Greybox** to see the change, **Reference** to compare against the original painting, and **Structure** to inspect the depth-tested cyan lines. The divider accepts dragging and arrow keys. Home and End reveal each complete image. Select a crop for a closer look. The eight images below the divider show additional Cycles views.
 
-The generated scene is [build/study/campus/castle_study.blend](../build/study/campus/castle_study.blend). Open it in Blender 5.3.1. It starts on the aerial camera in Solid view. Render with F12 for the actual surface and foliage appearance. Six extra cameras are in **Study • Inspection**. The original **CAM_PLAYER_EYE** still follows the waypoint frames. The script switches lighting, atmosphere and framing when rendering another view.
+Run [the build](../README.md#rebuild-the-study) to generate `build/study/campus/castle_study.blend`. Open it in Blender 5.3.1. It starts on the aerial camera in Solid view. Render with F12 for the actual surface and foliage appearance. Six extra cameras are in **Study • Inspection**. The original **CAM_PLAYER_EYE** still follows the waypoint frames. The script switches lighting, atmosphere and framing when rendering another view.
 
-**Gate 2 remains open for visual review.** The authoritative campus is still [build/castle_greybox.blend](../build/castle_greybox.blend). The working garden revision and its specs were left in place. The study is a derived scene. Rebuild it to try another combination of layers. Some layers replace geometry, hide proxies or change materials in the copy, so hiding a collection alone cannot restore the previous state.
+**Gate 2 remains open for visual review.** The authoritative campus is still [build/castle_greybox.blend](../build/castle_greybox.blend). It includes the formal garden revision used in these renders. The study is a derived scene. Rebuild it to try another combination of layers. Some layers replace geometry, hide proxies or change materials in the copy, so hiding a collection alone cannot restore the previous state.
 
 ## What changed
 
 The earlier reviews were good at isolating individual dimensions. A near-perfect buttress pick still left the surrounding arcade, planting, stonework and light unresolved. The original socket check also began behind the projection on the west façade. A solid wall could pass that check. This pass measured both whole views and tested the outside approach.
+
+The measured campus, protected rooms and locked cameras made it possible to divide the work by physical feature. The Hall, court and planting could change concurrently. One shared set of stone, roof, glazing and lighting choices then carried through the entire scene. Small isolated previews caught local mistakes cheaply. The combined render exposed gaps between those pieces. For example, the walk from the plaza is now tested at three lateral positions, starting in front of the projecting bay.
 
 | Area | Built in this study | Evidence and limits |
 | --- | --- | --- |
@@ -46,13 +48,29 @@ Use Metal for the saved scene and for the reference review. Direct CPU rendering
 
 The study is heavy for real time. Close views can reveal detached leaf tips, opaque window backs and intersecting masonry. The far tree belt, right-hand crag, garden levels, gallery shadows and eastern roof contacts still need visual comparison. Modular seams, production openings, LODs, collision hulls, export UV density, bakes and Unreal import remain future work.
 
-## Work in parallel on the next references
+## Reference intake
 
-Drop PNGs anywhere in `reference/`. The person or agent doing the next pass owns intake, registration and assignment. The contributor supplying pictures only needs to supply the pictures. For an independent elevation or a crop of uncertain origin, keep coordinates local until a registration is defensible.
+Put PNGs anywhere under `reference/`. The person supplying images only needs to add the files. The agent handling the pass takes care of the following steps.
 
-1. Run `build/qa-python src/study/references.py`. Read the original PNGs, [report](../build/study/references/report.json) and labelled grids. Unassigned or changed sources have local grids in the inbox. An altered plate invalidates its crop registrations. An unreadable, missing or unreviewed file returns a nonzero status.
-2. Register each reviewed image in [specs/study/references.json](../specs/study/references.json). Use the file key relative to `reference/`, copy the size and SHA-256 from the report, and name its parent plate. Each route gets a source-pixel box `[left, top, right, bottom)` or `null` for the entire image. For a registered crop add `native_bbox` in parent pixels. An optional `plate_xy_scale` gives origin and scale on both axes. Repeat intake. Never silently replace a changed plate fingerprint.
-3. Assign one writer per relevant module using `build/study/references/<layer>.json`. Use the actual blend, the original images and the labelled picks. Keep common profiles, materials, cameras and integration with one owner. Split work by physical feature, so two views of the same window never generate competing windows.
+1. Run `make refs`. Read the originals, `build/study/references/report.json` and the labelled grids it names. The command returns a nonzero status for missing, unreadable, new or changed sources. A changed plate blocks its registered details. Inspect the new plate and remeasure those fits before updating the parent fingerprint.
+2. Edit [the manifest](../specs/study/references.json). Use paths relative to `reference/`, size and SHA-256 from the report, and the governing full plate. Give each relevant layer a source-pixel box `[left, top, right, bottom)` or `null` for the full image. For an independent view, choose the governing plate for review and leave the grid in the new image's coordinates.
+3. For a registered crop, add `native_bbox` in parent pixels and optionally `plate_xy_scale` as `[x0, y0, sx, sy]`. A source pixel at `(x,y)` maps to `(x0 + sx*x, y0 + sy*y)`. Record the fit uncertainty. The [garden crop](../reference/enhanced_crops/garden-above-crop.png) has 1.41 native pixels of drift at the 95th percentile.
+4. Repeat `make refs`. Inspect `build/study/references/<layer>.json` and the named grids. Use `make plan SOURCE="reference/enhanced_crops/garden-above-crop.png"` to see the five affected layers for that example. Replace the path with the new file. Registration supplies evidence for modelling. Preview jobs render the geometry currently in code.
+
+### Measure a point on a known plane
+
+[PlateCamera](../src/verify/plate_camera.py) uses the two locked camera poses and lenses. From the project root, these examples find the first meadow root on a known terrain section and project a garden point into the aerial view.
+
+```sh
+.venv/bin/python -m src.verify.plate_camera below --pixel 100 678 --y -112
+.venv/bin/python -m src.verify.plate_camera above --world -40 65 65.4
+```
+
+The first result is approximately (−51.634, −112, 5.892) metres. The assumed plane fixes depth. Choose it from an independent measurement, then check the result in Blender. The second result is near (544, 1320) in native pixels. For a registered detail, convert the local pick to the parent frame first.
+
+## Parallel work
+
+Each writer receives the original images, a brief, a physical boundary and one inspection view. For example, the court writer owns a terrace edge, the planting writer owns the hedge above it and both agree on one ground level. One integrator handles shared code and checks the join.
 
 | Module under `src/study` | Owner's scope | Primary plate |
 | --- | --- | --- |
@@ -64,39 +82,32 @@ Drop PNGs anywhere in `reference/`. The person or agent doing the next pass owns
 | `foliage.py` | Tree envelopes, climbing and garden plants | by zone |
 | `ground.py` | Scree planting, grass, distant cover and lamps | by zone |
 
-4. Plan the affected views, then start the previews. The garden crop routes to five layers. The second example tests two layers in both views. Use the last example to render only the views affected by the crop.
+Run `make preview SOURCE="reference/enhanced_crops/garden-above-crop.png"` for affected views or `make preview LAYERS="hall court"` to see the selected layers from all their routed views. Each job opens the same saved campus, applies its layer with shared surfaces and lighting, and writes a log and three-sample renders at 26% resolution in `build/study/preview_<layer>/`. The queue retries a 75-second timeout once in isolation. Use `WORKERS=1` to limit memory use.
 
-```sh
-build/qa-python src/study/jobs.py --source reference/enhanced_crops/garden-above-crop.png --plan
-build/qa-python src/study/jobs.py --layers hall court
-build/qa-python src/study/jobs.py --source reference/enhanced_crops/garden-above-crop.png
-```
+The combined build orders Hall, court, range, skyline, ascent, foliage and ground. Check screen-space alignment in both plates, then check joins at human height. `make draft` builds and reopens all layers without rendering. It writes only to `build/study/draft/` and the reference briefs.
 
-Each worker opens the same saved checkpoint and writes only its own `build/study/preview_<layer>/` images and log. Two Blender processes can run together. A worker that stalls for 75 seconds is retried once in isolation after the queue drains. Use `--workers 1` for less memory pressure. Each preview is one layer plus shared surfaces and lighting, at 26% resolution and three samples. Preview jobs render current code. A new photograph still needs interpretation and geometry work.
+**Next comparisons** are the west doorway and meadow changes, the distant arcade and eastern roof contacts, and the right-hand cliff and tree silhouettes. A side view of the stair and gateway or an oblique view through the bridge would resolve the most uncertainty.
 
-5. Integrate in a fixed order. Geometry precedes planted features. The final combined checks catch issues that a single preview cannot, such as branches over a stair. Review the affected crop, the other full plate and a nearby player view. Keep only accepted changes when transferring work to the authoritative generators after visual review.
+## Inspection commands
 
-**Next priorities** are confirming the west doorway and meadow changes, matching the rear arcade and eastern roof contacts, and checking the rock and tree silhouettes on the right-hand ascent. A close side view of the stair and gateway or an oblique view through the skybridge would resolve the most uncertainty at those seams. Keep Z01 proportions anchored to the aerial plate.
-
-## Rebuild and verify
-
-Use a host Python 3.11+ with NumPy and Pillow 10.1+ for intake, tests and review. `build/qa-python` is the local interpreter link. Substitute your host interpreter in another checkout. Blender needs only its bundled libraries. Run the following from the project root, with macOS Metal access and a C compiler for the existing edge rasteriser.
+[Build instructions](../README.md#rebuild-the-study) cover a complete run. For a quick look at another location in the saved model, use a separate output name. Waypoint names use the label, including lettered stops.
 
 ```sh
 blender=/Applications/Blender.app/Contents/MacOS/Blender
-build/qa-python -m unittest src.study.test_references
-build/qa-python src/study/references.py
-"$blender" -b build/castle_greybox.blend --python-exit-code 1 -P src/study/build.py -- \
-  --name campus --samples 40 --views above below wp2 court garden entry wp12 lancets flyers bridge wp7
-"$blender" -b build/study/campus/castle_study.blend --python-exit-code 1 -P src/study/check.py
-build/qa-python src/study/review.py
-```
-
-`check.py` reopens the saved scene, checks source hashes, image packing, mesh and route integrity, the entrance, tree anchors, cameras and native frames. `-- --geometry-only` skips the new image and overlay checks for iteration. The full report and PNGs stay in `build/study/campus/`. The local review command verifies the inputs and produces the JPEGs and compact [metrics](../renders/study/metrics.json). The input hashes identify the specific working garden revision. The previous Git checkpoint `d815a15` also builds and passed the geometry checks with its own garden. Its garden render will differ.
-
-For a fast view of the saved study without regenerating the geometry, give the render a separate name. Waypoint names select the corresponding label even where a lettered waypoint shifts the frame index.
-
-```sh
 "$blender" -b build/study/campus/castle_study.blend --python-exit-code 1 -P src/study/build.py -- \
   --render-only --name detail --samples 6 --scale 0.5 --views wp7 wp16b wp22 bridge
+```
+
+`make base-check` regenerates the campus in a temporary folder, compares its meshes with the tracked scene, checks the layout and writes `build/qa/audit_report.json`. It also tests the Hall bay roof detector by removing the slate cap in a disposable copy and reopening it. `make verify` reopens the full study, checks mesh, route, portals, planting anchors, packed images, cameras and native frame sizes, and generates the structural overlays. Read `build/study/campus/checks.json` for individual probes. The seven images in `renders/phase1/` are the layout audit set. The viewer and colour measurements use the two greybox plate images there.
+
+After visual inspection, `make review` checks the saved inputs and full-resolution PNGs before replacing the JPEGs and [metrics](../renders/study/metrics.json). The Blender-free `make check` checks those published fingerprints, references and links. A changed generator needs a new build. A changed verification script needs a new verification and review.
+
+For the formal garden, run `"$blender" -b build/castle_greybox.blend --python-exit-code 1 -P src/verify/garden_views.py` for three eye-level approaches and a plan view under `build/qa/garden/`.
+
+### Layout changes
+
+The following command **replaces the tracked layout and its QA images**. Use it only to promote a reviewed layout revision after editing the generators. Check the diff, rerun `make study` and inspect the new results before updating the gallery.
+
+```sh
+"$blender" -b --factory-startup --python-exit-code 1 -P src/greybox/build_greybox.py -- --engine CYCLES
 ```

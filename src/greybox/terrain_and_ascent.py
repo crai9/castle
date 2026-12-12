@@ -16,7 +16,7 @@ from mathutils import Vector
 
 
 # ---------------------------------------------------------------------------
-# Collection & Material Helpers (Blender 5.2.1 safe)
+# Collection & Material Helpers (Blender 5.3.1 safe)
 # ---------------------------------------------------------------------------
 
 def _get_or_create_collection(name: str, parent) -> bpy.types.Collection:
@@ -40,7 +40,7 @@ def _get_or_create_material(
     if mat is not None:
         return mat
     mat = bpy.data.materials.new(name=name)
-    # Blender 5.2.1 enables material node trees by default; avoid deprecated use_nodes.
+    # Blender 5.3.1 enables material node trees by default; avoid deprecated use_nodes.
     nt = mat.node_tree
     if nt is not None:
         for node in nt.nodes:
@@ -1967,11 +1967,23 @@ def _build_crag_outcrops_and_trees(
         for g_idx, gt in enumerate(garden_trees):
             gx, gy = float(gt["xy"][0]), float(gt["xy"][1])
             gz = float(gt["base_z"])
-            rx, rz = float(gt["rx"]), float(gt["rz"])
-            cbot = float(gt["cbot"])
-            tr = max(0.24, min(0.45, rx * 0.09))
-            _add_cylinder(bm_gt_tr, gx, gy, gz - 1.5, gz + cbot + 1.2, r_bot=tr * 1.2, r_top=tr * 0.72, segs=8)
-            add_bounded_canopy(bm_gt_cn, gx, gy, gz + cbot + rz * 0.85, rx, rx * 0.94, rz, seed=7100 + g_idx * 37)
+            lobes = gt.get("lobes")
+            if lobes:
+                cbot = float(gt.get("cbot", 1.8))
+                tr = float(gt.get("trunk_r", 0.30))
+                _add_cylinder(bm_gt_tr, gx, gy, gz - 1.5, gz + cbot + 1.5, r_bot=tr * 1.25, r_top=tr * 0.72, segs=8)
+                for l_idx, lb in enumerate(lobes):
+                    dx, dy, cz, rx, ry, rz = [float(v) for v in lb]
+                    add_bounded_canopy(
+                        bm_gt_cn, gx + dx, gy + dy, gz + cz, rx, ry, rz,
+                        seed=7100 + g_idx * 97 + l_idx * 19,
+                    )
+            else:
+                rx, rz = float(gt["rx"]), float(gt["rz"])
+                cbot = float(gt["cbot"])
+                tr = max(0.24, min(0.45, rx * 0.09))
+                _add_cylinder(bm_gt_tr, gx, gy, gz - 1.5, gz + cbot + 1.2, r_bot=tr * 1.2, r_top=tr * 0.72, segs=8)
+                add_bounded_canopy(bm_gt_cn, gx, gy, gz + cbot + rz * 0.85, rx, rx * 0.94, rz, seed=7100 + g_idx * 37)
         objs.append(_finalize_bmesh(bm_gt_tr, "FOL_Garden_Canopy_Trunks", foliage_collection, mat=mats["tree_trunk"]))
         objs.append(_finalize_bmesh(bm_gt_cn, "FOL_Garden_Canopy", foliage_collection, mat=mats["tree_canopy"]))
 

@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "design_status": "Provisional module dimensions for the current Phase 1 greybox. Gate 2 remains open. Use specs/masterplan.json for structure placement, levels and opening dimensions.",
+  "design_status": "Provisional module dimensions for the current Phase 1 greybox. Gate 2 remains open. Measure placement and levels in build/castle_greybox.blend. Check openings against the sockets in specs/masterplan.json.",
   "target_engine": "Unreal Engine 5",
   "normal_map_convention": "DirectX (-Y)",
   "collision_convention": "UCX_<StaticMeshName>_XX",

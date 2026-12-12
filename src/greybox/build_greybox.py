@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Phase 1 Master Greybox Assembler & Visual QA Renderer (Masterplan v2, Blender 5.2.1 LTS).
+"""Phase 1 Master Greybox Assembler & Visual QA Renderer (Masterplan v2, Blender 5.3.1).
 
 Assembles terrain/ascent (`greybox.terrain_and_ascent`) and campus architectural
 massing (`greybox.campus_massing`) into a clean metric Blender scene strictly
-matching the two active references (`reference/above.png` and `reference/below.png`),
+matching the two full plates (`reference/above.png` and `reference/below.png`),
 applies zone-coded clay/matte greybox materials, sets up calibrated daylight rigs
 and locked QA cameras, saves `build/castle_greybox.blend`, and renders all Phase 1
 QA plates, depth-tested visible-edge overlays, and the 6-frame eye-level walkthrough
@@ -41,7 +41,7 @@ if str(SRC_DIR) not in sys.path:
 SPEC_PATH = REPO_ROOT / "specs" / "masterplan.json"
 BLEND_OUT_PATH = REPO_ROOT / "build" / "castle_greybox.blend"
 RENDER_DIR = REPO_ROOT / "renders" / "phase1"
-WALKTHROUGH_TILE_DIR = RENDER_DIR / "walkthrough"
+WALKTHROUGH_TILE_DIR = REPO_ROOT / "build" / "qa" / "walkthrough"
 
 
 # ---------------------------------------------------------------------------
@@ -286,7 +286,7 @@ def clear_scene() -> None:
 
 
 def configure_scene_units_and_color(scene: bpy.types.Scene) -> None:
-    """Configure 1:1 metric units and Blender 5.2.1 AgX color management."""
+    """Configure 1:1 metric units and Blender 5.3.1 AgX color management."""
     scene.unit_settings.system = "METRIC"
     scene.unit_settings.scale_length = 1.0
     scene.unit_settings.length_unit = "METERS"
@@ -303,7 +303,7 @@ def configure_scene_units_and_color(scene: bpy.types.Scene) -> None:
 
 
 def configure_render_engine(scene: bpy.types.Scene, engine: str, samples: int) -> None:
-    """Configure BLENDER_EEVEE or CYCLES (Apple Metal GPU) for Blender 5.2.1."""
+    """Configure BLENDER_EEVEE or CYCLES (Apple Metal GPU) for Blender 5.3.1."""
     if engine == "CYCLES":
         scene.render.engine = "CYCLES"
         prefs = bpy.context.preferences.addons["cycles"].preferences
@@ -350,7 +350,7 @@ def ensure_collection(name: str, parent: bpy.types.Collection | None = None) -> 
 
 
 # ---------------------------------------------------------------------------
-# Zone-Coded Clay / Matte Greybox Materials (Blender 5.2.1, no use_nodes=True)
+# Zone-Coded Clay / Matte Greybox Materials (Blender 5.3.1, no use_nodes=True)
 # ---------------------------------------------------------------------------
 def _get_principled(mat: bpy.types.Material) -> bpy.types.Node | None:
     if mat.node_tree is None:
@@ -520,7 +520,7 @@ def _set_world_nishita(
     aerosol_density: float = 1.8,
     ozone_density: float = 1.0,
 ) -> None:
-    """Configure Blender 5.2.1 physical multiple-scattering Nishita sky."""
+    """Configure Blender 5.3.1 physical multiple-scattering Nishita sky."""
     nt = world.node_tree
     nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputWorld")
@@ -1000,7 +1000,7 @@ def main() -> None:
         "total_seconds": round(total_sec, 2),
         "qa_outputs": render_stats,
     }
-    summary_path = RENDER_DIR / "assembler_summary.json"
+    summary_path = REPO_ROOT / "build" / "qa" / "assembler_summary.json"
     summary_path.parent.mkdir(parents=True, exist_ok=True)
     with summary_path.open("w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2)

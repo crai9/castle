@@ -15,7 +15,7 @@ import bpy
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 from greybox.build_greybox import configure_render_engine, _sun_rotation_from_az_el
-from study import surfaces
+from study import provenance, surfaces
 
 SPEC = json.loads((ROOT / "specs/masterplan.json").read_text())
 CAMERAS = {cam["id"].split("_")[-1].lower(): cam for cam in SPEC["reference_cameras"]}
@@ -172,6 +172,7 @@ def build(scene, layers):
     scene["study_source"] = hashlib.sha256(source.read_bytes()).hexdigest()
     scene["study_spec"] = hashlib.sha256((ROOT / "specs/masterplan.json").read_bytes()).hexdigest()
     scene["study_layers"] = ",".join(layers)
+    scene["study_model"] = provenance.model(layers)
     scene["study_status"] = "Phase 1 visual experiment. No production export."
     for layer in layers:
         group = bpy.data.collections.new("Study • " + layer.title())

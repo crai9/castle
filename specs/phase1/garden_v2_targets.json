@@ -1,0 +1,783 @@
+{
+  "description": "Paired-boundary native-pixel target traces measured from registered garden-above-crop.png for Formal Garden v2 improvements.",
+  "traces": {
+    "item1_hedge_west_toe": {
+      "region": "item1_hedge",
+      "owner": "STR_FormalGardens",
+      "band": "soft",
+      "points": [
+        [
+          360,
+          1554
+        ],
+        [
+          450,
+          1515
+        ],
+        [
+          550,
+          1472
+        ],
+        [
+          650,
+          1428
+        ],
+        [
+          728,
+          1394
+        ]
+      ]
+    },
+    "item1_hedge_west_crown": {
+      "region": "item1_hedge",
+      "owner": "STR_FormalGardens",
+      "band": "soft",
+      "points": [
+        [
+          165,
+          1514
+        ],
+        [
+          250,
+          1475
+        ],
+        [
+          350,
+          1432
+        ],
+        [
+          450,
+          1388
+        ],
+        [
+          550,
+          1346
+        ],
+        [
+          600,
+          1325
+        ]
+      ]
+    },
+    "item1_hedge_hump_crown": {
+      "region": "item1_hedge",
+      "owner": "STR_FormalGardens",
+      "band": "soft",
+      "points": [
+        [
+          605,
+          1322
+        ],
+        [
+          630,
+          1295
+        ],
+        [
+          670,
+          1280
+        ],
+        [
+          720,
+          1292
+        ],
+        [
+          765,
+          1318
+        ]
+      ]
+    },
+    "item1_hedge_east_toe": {
+      "region": "item1_hedge",
+      "owner": "STR_FormalGardens",
+      "band": "soft",
+      "points": [
+        [
+          805,
+          1400
+        ],
+        [
+          900,
+          1360
+        ],
+        [
+          1000,
+          1318
+        ],
+        [
+          1050,
+          1295
+        ]
+      ]
+    },
+    "item1_hedge_east_crown": {
+      "region": "item1_hedge",
+      "owner": "STR_FormalGardens",
+      "band": "soft",
+      "points": [
+        [
+          795,
+          1304
+        ],
+        [
+          850,
+          1272
+        ],
+        [
+          925,
+          1245
+        ],
+        [
+          1000,
+          1228
+        ],
+        [
+          1045,
+          1228
+        ]
+      ]
+    },
+    "item2_b1_front_edge": {
+      "region": "item2_paths",
+      "owner": "STR_FormalGardens",
+      "band": "clear",
+      "points": [
+        [
+          185,
+          1246
+        ],
+        [
+          262,
+          1272
+        ],
+        [
+          340,
+          1268
+        ],
+        [
+          455,
+          1255
+        ],
+        [
+          538,
+          1222
+        ]
+      ]
+    },
+    "item2_b4a_path_edge": {
+      "region": "item2_paths",
+      "owner": "STR_FormalGardens",
+      "band": "clear",
+      "points": [
+        [
+          176,
+          1422
+        ],
+        [
+          262,
+          1338
+        ],
+        [
+          340,
+          1318
+        ],
+        [
+          376,
+          1344
+        ]
+      ]
+    },
+    "item2_b5_south_edge": {
+      "region": "item2_paths",
+      "owner": "STR_FormalGardens",
+      "band": "clear",
+      "points": [
+        [
+          166,
+          1340
+        ],
+        [
+          82,
+          1388
+        ],
+        [
+          18,
+          1412
+        ]
+      ]
+    },
+    "item2_b3_front_edge": {
+      "region": "item2_paths",
+      "owner": "STR_FormalGardens",
+      "band": "clear",
+      "points": [
+        [
+          540,
+          1280
+        ],
+        [
+          570,
+          1306
+        ],
+        [
+          642,
+          1298
+        ],
+        [
+          676,
+          1264
+        ]
+      ]
+    },
+    "item3_curtain_far_crest": {
+      "region": "item3_curtain",
+      "owner": "STR_FormalGardens",
+      "band": "clear",
+      "occluded_endpoint_note": "u=355..455 occluded by locked neighbor STR_HollowRoundTurret oversized rim",
+      "points": [
+        [
+          10,
+          1708
+        ],
+        [
+          180,
+          1772
+        ],
+        [
+          350,
+          1837
+        ]
+      ]
+    },
+    "item3_curtain_walk_far": {
+      "region": "item3_curtain",
+      "owner": "STR_FormalGardens",
+      "band": "clear",
+      "occluded_endpoint_note": "u=345..445 occluded by locked neighbor STR_HollowRoundTurret oversized rim",
+      "points": [
+        [
+          10,
+          1762
+        ],
+        [
+          180,
+          1830
+        ],
+        [
+          340,
+          1892
+        ]
+      ]
+    },
+    "item3_curtain_near_crest": {
+      "region": "item3_curtain",
+      "owner": "STR_FormalGardens",
+      "band": "clear",
+      "occluded_endpoint_note": "u=355..428 occluded by locked neighbor STR_HollowRoundTurret oversized rim",
+      "points": [
+        [
+          10,
+          1852
+        ],
+        [
+          180,
+          1922
+        ],
+        [
+          350,
+          1992
+        ]
+      ]
+    },
+    "item4_canopy_crest": {
+      "region": "item4_canopy",
+      "owner": "FOL_Garden_Canopy",
+      "band": "soft",
+      "points": [
+        [
+          220,
+          845
+        ],
+        [
+          285,
+          755
+        ],
+        [
+          345,
+          865
+        ],
+        [
+          440,
+          880
+        ],
+        [
+          520,
+          835
+        ],
+        [
+          580,
+          755
+        ],
+        [
+          645,
+          855
+        ],
+        [
+          695,
+          865
+        ],
+        [
+          755,
+          960
+        ]
+      ]
+    },
+    "item4_hall_tree_crest": {
+      "region": "item4_canopy",
+      "owner": "FOL_Garden_Canopy",
+      "band": "soft",
+      "points": [
+        [
+          890,
+          1020
+        ],
+        [
+          935,
+          945
+        ],
+        [
+          995,
+          935
+        ],
+        [
+          1045,
+          985
+        ]
+      ]
+    },
+    "item5_rear_wall_crest": {
+      "region": "item5_rear_wall",
+      "owner": "STR_FormalGardens",
+      "band": "clear",
+      "points": [
+        [
+          248,
+          1068
+        ],
+        [
+          400,
+          1058
+        ],
+        [
+          550,
+          1048
+        ],
+        [
+          675,
+          1042
+        ]
+      ]
+    },
+    "item5_rear_arch_head": {
+      "region": "item5_rear_wall",
+      "owner": "STR_FormalGardens",
+      "band": "clear",
+      "points": [
+        [
+          362,
+          1152
+        ],
+        [
+          372,
+          1128
+        ],
+        [
+          392,
+          1120
+        ],
+        [
+          412,
+          1128
+        ],
+        [
+          422,
+          1152
+        ]
+      ]
+    },
+    "item5_gate_arch_head": {
+      "region": "item5_rear_wall",
+      "owner": "STR_FormalGardens",
+      "band": "clear",
+      "points": [
+        [
+          62,
+          1142
+        ],
+        [
+          72,
+          1118
+        ],
+        [
+          88,
+          1112
+        ],
+        [
+          104,
+          1118
+        ],
+        [
+          112,
+          1142
+        ]
+      ]
+    },
+    "item5_corner_turret": {
+      "region": "item5_rear_wall",
+      "owner": "STR_FormalGardens",
+      "band": "soft",
+      "points": [
+        [
+          10,
+          912
+        ],
+        [
+          55,
+          896
+        ],
+        [
+          106,
+          916
+        ],
+        [
+          110,
+          1015
+        ]
+      ]
+    },
+    "item5_side_wall_coping": {
+      "region": "item5_rear_wall",
+      "owner": "STR_FormalGardens",
+      "band": "clear",
+      "points": [
+        [
+          890,
+          1098
+        ],
+        [
+          864,
+          1185
+        ],
+        [
+          1060,
+          1230
+        ]
+      ]
+    },
+    "item6_retaining_coping": {
+      "region": "item6_lower",
+      "owner": "STR_FormalGardens",
+      "band": "clear",
+      "points": [
+        [
+          10,
+          1522
+        ],
+        [
+          240,
+          1545
+        ],
+        [
+          472,
+          1568
+        ]
+      ]
+    },
+    "item6_foot_bed_kerb": {
+      "region": "item6_lower",
+      "owner": "STR_FormalGardens",
+      "band": "clear",
+      "points": [
+        [
+          115,
+          1692
+        ],
+        [
+          280,
+          1708
+        ],
+        [
+          440,
+          1718
+        ]
+      ]
+    },
+    "item7_t2_cloud_crest": {
+      "region": "item7_topiaries",
+      "owner": "STR_FormalGardens",
+      "band": "soft",
+      "points": [
+        [
+          315,
+          1235
+        ],
+        [
+          355,
+          1185
+        ],
+        [
+          400,
+          1152
+        ],
+        [
+          450,
+          1185
+        ],
+        [
+          485,
+          1228
+        ]
+      ]
+    },
+    "item7_t3_tall_oval": {
+      "region": "item7_topiaries",
+      "owner": "STR_FormalGardens",
+      "band": "soft",
+      "points": [
+        [
+          728,
+          1215
+        ],
+        [
+          745,
+          1155
+        ],
+        [
+          785,
+          1122
+        ],
+        [
+          830,
+          1155
+        ],
+        [
+          842,
+          1215
+        ]
+      ]
+    },
+    "item7_t4_big_dome": {
+      "region": "item7_topiaries",
+      "owner": "STR_FormalGardens",
+      "band": "soft",
+      "points": [
+        [
+          535,
+          1280
+        ],
+        [
+          560,
+          1235
+        ],
+        [
+          608,
+          1215
+        ],
+        [
+          658,
+          1235
+        ],
+        [
+          680,
+          1280
+        ]
+      ]
+    },
+    "item7_near_domes_crest": {
+      "region": "item7_topiaries",
+      "owner": "STR_FormalGardens",
+      "band": "soft",
+      "points": [
+        [
+          268,
+          1345
+        ],
+        [
+          320,
+          1298
+        ],
+        [
+          372,
+          1342
+        ],
+        [
+          405,
+          1360
+        ],
+        [
+          450,
+          1322
+        ],
+        [
+          492,
+          1358
+        ]
+      ]
+    },
+    "item8_near_shrubs_crest": {
+      "region": "item8_l_bed",
+      "owner": "STR_FormalGardens",
+      "band": "soft",
+      "points": [
+        [
+          558,
+          1635
+        ],
+        [
+          635,
+          1658
+        ],
+        [
+          705,
+          1655
+        ],
+        [
+          775,
+          1682
+        ],
+        [
+          825,
+          1705
+        ]
+      ]
+    },
+    "item8_l_coping_anchor": {
+      "region": "item8_l_bed",
+      "owner": "STR_FormalGardens",
+      "band": "soft",
+      "points": [
+        [
+          865,
+          1512
+        ],
+        [
+          621,
+          1618
+        ],
+        [
+          846,
+          1718
+        ]
+      ]
+    },
+    "item9_west_bed_kerb": {
+      "region": "item9_borders",
+      "owner": "STR_FormalGardens",
+      "band": "soft",
+      "points": [
+        [
+          498,
+          1595
+        ],
+        [
+          615,
+          1545
+        ],
+        [
+          728,
+          1495
+        ]
+      ]
+    },
+    "item9_east_bed_kerb": {
+      "region": "item9_borders",
+      "owner": "STR_FormalGardens",
+      "band": "soft",
+      "points": [
+        [
+          922,
+          1418
+        ],
+        [
+          990,
+          1388
+        ],
+        [
+          1055,
+          1358
+        ]
+      ]
+    },
+    "item9_upright_pillar": {
+      "region": "item9_borders",
+      "owner": "STR_FormalGardens",
+      "band": "soft",
+      "points": [
+        [
+          755,
+          1475
+        ],
+        [
+          755,
+          1408
+        ]
+      ]
+    },
+    "item10_leanto_ridge": {
+      "region": "item10_wing",
+      "owner": "STR_NWConnectingWing",
+      "band": "clear",
+      "points": [
+        [
+          768,
+          908
+        ],
+        [
+          860,
+          938
+        ],
+        [
+          948,
+          966
+        ]
+      ]
+    },
+    "item10_leanto_eave": {
+      "region": "item10_wing",
+      "owner": "STR_NWConnectingWing",
+      "band": "soft",
+      "points": [
+        [
+          745,
+          950
+        ],
+        [
+          825,
+          982
+        ],
+        [
+          902,
+          1012
+        ]
+      ]
+    },
+    "item10_range_cornice": {
+      "region": "item10_wing",
+      "owner": "STR_NWConnectingWing",
+      "band": "clear",
+      "points": [
+        [
+          850,
+          800
+        ],
+        [
+          1000,
+          845
+        ],
+        [
+          1165,
+          895
+        ]
+      ]
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "overall_pass": true,
   "blender": "5.3.1",
   "base_sha256": "556250bc6229439c9b90280de01fa11029227087d0f21aa36ae242cb50c6a730",
-  "masterplan_sha256": "f03d4864fd5616ed92df5384d249b57c5813986b49b1202d07e36a6a8b028267",
+  "masterplan_sha256": "ade02c8ec0c26b67e5e85f91a369a91e4ae2d9fe31209ff2a7361e4b1b075da5",
   "layers": [
     "hall",
     "court",
@@ -12,8 +12,24 @@
     "foliage",
     "ground"
   ],
+  "model_sha256": "6ce6e2a4983c377c1fa3f8f7aabf8ce2fa6fc1373abcf852040b551f9564cfd5",
+  "verification_sha256": "95020fdd2beae41df2fb9dafc1a7dd645e8a4ebac213f6fdd385795b8e5bf5e6",
   "leaf_quads": 1797613,
   "visual_approval": "pending",
+  "images_sha256": {
+    "above.jpg": "4de6539217025212c09a980a8fbba6a2f2011534eb55e9dae08c28bbb691de89",
+    "above_edges.jpg": "cf6c119ff5ce344c8c6272b53e9e30dcc3355f19fd97b825a2a0daf4d027b0d1",
+    "below.jpg": "2f8298952e87885d8dd566ef6972af82b32ad2bffb11580cc2f4f09452479724",
+    "below_edges.jpg": "b79b3ea6d5f3820f448d7d142b22d1e0c4c15511400c8837c4a597d1b5019bd8",
+    "bridge.jpg": "1d5680b04f8a111f8272acbe1cef08abd53c937394f1fba57aee2681457561b7",
+    "court.jpg": "de7d157e726a37aa298ee0226b250956d307396c491bc0c81c4b621e38a4c1ae",
+    "entry.jpg": "e85e6d753607ee02bbf3c02b8bb4ee281d79c27b01efa6749d72ea6b3771a643",
+    "flyers.jpg": "bf11d6723b78a157f86e5a86dc10a6dacec7ec49d31cdea7e5d4ea19f64d00f2",
+    "garden.jpg": "f183839f39a9c7997c13dde5e3bae4e21d79ebcf3635e89efbaf981c3aa8c37a",
+    "lancets.jpg": "1f55137e319c527a2ba6f7ccb3f9427915eec720c288eeca9e12306ebe4450ee",
+    "wp12.jpg": "2f99b8d1846df117d92ed13b490f04e6b6703ae67d2abc7fba1a743aaf5f295e",
+    "wp2.jpg": "28dd61ed2e41d07068fa616c044f31c9c1586f0d0a4ed6b17d6732455d905420"
+  },
   "checks": {
     "checkpoint": true,
     "packed_images": true,

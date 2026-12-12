@@ -1,13 +1,14 @@
 """Plan or render isolated layer previews from the reviewed PNG routes.
 
-build/qa-python src/study/jobs.py --source enhanced_crops/garden-above-crop.png --plan
-build/qa-python src/study/jobs.py --layers hall court
+python src/study/jobs.py --source enhanced_crops/garden-above-crop.png --plan
+python src/study/jobs.py --layers hall court
 """
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import fcntl
 import json
+import os
 from pathlib import Path
 import shlex
 import subprocess
@@ -24,7 +25,7 @@ else:
 ROOT = references.ROOT
 STUDY = ROOT / "build/study"
 BRIEFS = STUDY / "references"
-BLENDER = "/Applications/Blender.app/Contents/MacOS/Blender"
+BLENDER = os.environ.get("BLENDER", "/Applications/Blender.app/Contents/MacOS/Blender")
 SCALE = 0.26
 
 

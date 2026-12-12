@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from greybox.build_greybox import build_reference_overlay_composite
 from greybox.plate_visibility import evaluated_triangles
 from study.build import SPEC, CAMERAS
-from study import portal
+from study import portal, provenance
 from verify import audit_phase1 as audit
 
 
@@ -120,6 +120,7 @@ def main():
         "passed": hashlib.sha256(base.read_bytes()).hexdigest() == scene["study_source"]
         and hashlib.sha256((ROOT / "specs/masterplan.json").read_bytes()).hexdigest()
         == scene["study_spec"]
+        and scene.get("study_model") == provenance.model(layers)
     }
     swatches = sorted(
         img.name
@@ -151,6 +152,8 @@ def main():
         "base_sha256": scene["study_source"],
         "masterplan_sha256": scene["study_spec"],
         "layers": layers,
+        "model_sha256": scene.get("study_model"),
+        "verification_sha256": provenance.verification(),
         "leaf_quads": sum(len(o.data.polygons) for o in card_objects),
         "gates": gates,
     }

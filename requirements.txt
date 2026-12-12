@@ -1,0 +1,3 @@
+# Host tools only. Blender uses its own Python and NumPy.
+numpy>=1.26
+Pillow>=10.1

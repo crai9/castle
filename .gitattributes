@@ -7,6 +7,7 @@
 
 # Binary assets (ready for Git LFS if installed later via `git lfs install`)
 *.png binary
+*.jpg binary
 *.exr binary
 *.hdr binary
 *.blend binary

@@ -1,6 +1,5 @@
 """Prepare the local viewer images and metrics from the verified, full-resolution study."""
 
-import hashlib
 import json
 from pathlib import Path
 import tempfile
@@ -9,8 +8,9 @@ import numpy as np
 from PIL import Image
 
 if __package__:
-    from . import references
+    from . import provenance, references
 else:
+    import provenance
     import references
 
 ROOT = references.ROOT
@@ -46,7 +46,9 @@ def comparison(name, size, study):
         result[f"mean_absolute_rgb_error_{factor}px"] = {
             "greybox": round(baseline, 3),
             "study": round(current, 3),
-            "reduction_percent": round(100 * (baseline - current) / baseline, 1) if baseline else None,
+            "reduction_percent": round(100 * (baseline - current) / baseline, 1)
+            if baseline
+            else None,
         }
     return result
 
@@ -65,8 +67,12 @@ def prepare(out):
         ("build/castle_greybox.blend", "base_sha256"),
         ("specs/masterplan.json", "masterplan_sha256"),
     ):
-        if hashlib.sha256((ROOT / file).read_bytes()).hexdigest() != report[key]:
+        if provenance.digest(file) != report[key]:
             raise ValueError(f"{file} changed after verification.")
+    if provenance.model(report["layers"]) != report["model_sha256"]:
+        raise ValueError("Model sources changed. Run make study.")
+    if provenance.verification() != report["verification_sha256"]:
+        raise ValueError("Verification inputs changed. Run make verify.")
     stamp = (BUILD / "castle_study.blend").stat().st_mtime_ns
     if (BUILD / "checks.json").stat().st_mtime_ns < stamp:
         raise ValueError("Checks belong to a previous build.")
@@ -89,6 +95,7 @@ def prepare(out):
     qa.update(
         {
             "visual_approval": "pending",
+            "images_sha256": {p.name: provenance.digest(p) for p in sorted(out.glob("*.jpg"))},
             "checks": {key: gate["passed"] for key, gate in gates.items()},
             "mesh": {
                 k: mesh[k]

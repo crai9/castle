@@ -1,17 +1,17 @@
 """Phase 1 Automated Verification & Playability Audit Suite (Masterplan v2).
 
-Strict 2-reference verification (`reference/above.png` + `reference/below.png`).
-Runs inside headless Blender 5.2.1 LTS:
+Frozen camera verification (`reference/above.png` + `reference/below.png`).
+Runs inside headless Blender 5.3.1:
     /Applications/Blender.app/Contents/MacOS/Blender --background \
         build/castle_greybox.blend --python src/verify/audit_phase1.py
 
 Produces:
     - Human-readable audit summary on stdout
-    - Machine-readable JSON report at renders/phase1/audit_report.json
+    - Machine-readable JSON report at build/qa/audit_report.json
 
 Checks:
     Gate 1: Mesh Hygiene, UE5 Readiness, 32-Structure Presence & Banned-Element Check
-    Gate 2: 1:1 Playable Walkthrough Capsule, Slope & Stair Geometry Audit (15 waypoints)
+    Gate 2: 1:1 Playable Walkthrough Capsule, Slope & Stair Geometry Audit (27 waypoints)
     Gate 3: Interior Socket, Clear Opening, Wall Thickness & Interior_Volumes Audit (9 sockets)
     Gate 4: 2-Reference Camera & Render Completeness Audit (zero night remnants)
 """
@@ -40,7 +40,7 @@ from mathutils.bvhtree import BVHTree
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SPEC_PATH = Path(os.environ.get("CASTLE_MASTERPLAN", REPO_ROOT / "specs" / "masterplan.json"))
 RENDER_DIR = Path(os.environ.get("CASTLE_QA_DIR", REPO_ROOT / "renders" / "phase1"))
-REPORT_PATH = RENDER_DIR / "audit_report.json"
+REPORT_PATH = REPO_ROOT / "build" / "qa" / "audit_report.json"
 
 SCALE_TOL = 1e-4
 

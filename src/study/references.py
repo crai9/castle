@@ -1,6 +1,6 @@
 """Prepare read-only reference briefs with host Python and Pillow.
 
-Run `build/qa-python src/study/references.py` after adding PNGs. Review new or
+Run `make refs` after adding PNGs. Review new or
 changed sources before editing specs/study/references.json. Keys are relative
 to reference/. Route values are source pixel boxes [left, top, right, bottom),
 or null for the full image. An unregistered detail needs only its parent
