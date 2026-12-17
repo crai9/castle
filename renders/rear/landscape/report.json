@@ -1,0 +1,21 @@
+{
+  "trees": 205,
+  "scrub": 10716,
+  "cards": 931850,
+  "meshes": 422,
+  "walk_samples": 1929,
+  "geometry": "5326f0d33cdd79a543b45c91cda35f5c3bc7dbccfe01208d2ef0a6c299e59e60",
+  "walks": 9,
+  "checks": {
+    "checkpoint": true,
+    "packed_images": true,
+    "mesh": true,
+    "route": true,
+    "sockets": true,
+    "exterior_joins": true,
+    "meadow_roots": true,
+    "west_approach": true,
+    "cameras_and_phase1_renders": true,
+    "study_renders": true
+  }
+}

@@ -1,4 +1,4 @@
-"""Geometry tests independent of the review renders and Blender."""
+"""Geometry and material tests independent of the review renders and Blender."""
 
 import unittest
 from collections import Counter
@@ -47,6 +47,55 @@ class WinterRevision(unittest.TestCase):
                     all(edges[y, x] == n == 1 for (x, y), n in edges.items()), name
                 )
                 self.assertGreater(_signed_volume(v, faces), 0, name)
+
+    def test_rear_finishes(self):
+        from . import finish_upper, finish_middle, finish_lower
+        from .pass3.common import MAT_DARK, MAT_TRIM
+        from .pass4 import left_approach
+
+        # Exercise actual builder names. The dark slot used by the clay
+        # study may survive only on footings and chimney pots.
+        for modules, resolve, targets in (
+            (
+                (towers, ranges, block, steps),
+                finish_upper.role,
+                {
+                    "HighRange_NE_Bay0Reveal": "VOID",
+                    "HighRange_NE_UpRec_0": "GLASS",
+                    "HighLantern_Finial0": "METAL",
+                    "Retaining_Lamp2": "STUDY_LanternGlass",
+                },
+            ),
+            (
+                (left_approach, middle),
+                finish_middle.role,
+                {
+                    "LeftLantern_BelfryCore": "VOID",
+                    "MiddleSpireCap": "METAL",
+                    "WestCone_Slit_0_0": "GLASS",
+                },
+            ),
+            (
+                (enclosure,),
+                finish_lower.role,
+                {
+                    "Drum_Slit_0_0": "VOID",
+                    "Projection_FrontBackL": "GLASS",
+                    "ShortReturn_Shadow": "WOOD",
+                    "Drum_Finial1": "METAL",
+                },
+            ),
+        ):
+            b = ShellBuilder()
+            for module in modules:
+                module.build(b)
+            roles = {name: resolve(name, mat) for name, mat in b.materials.items()}
+            for name, role in roles.items():
+                if role == MAT_DARK:
+                    self.assertTrue(name.endswith("_Foundation") or "Pot" in name, name)
+            self.assertIn(MAT_TRIM, roles.values())
+            for name, expected in targets.items():
+                self.assertEqual(roles[name], expected, name)
 
     def test_tower_depth_and_targets(self):
         b = ShellBuilder()

@@ -1,0 +1,610 @@
+{
+  "mapped_faces": 37278,
+  "walls": 5128,
+  "solids": 7690,
+  "slopes": 411,
+  "meshes": 72,
+  "geometry": "5326f0d33cdd79a543b45c91cda35f5c3bc7dbccfe01208d2ef0a6c299e59e60",
+  "checks": {
+    "checkpoint": true,
+    "packed_images": true,
+    "mesh": true,
+    "route": true,
+    "sockets": true,
+    "exterior_joins": true,
+    "meadow_roots": true,
+    "west_approach": true,
+    "cameras_and_phase1_renders": true,
+    "study_renders": true
+  },
+  "objects": {
+    "P3_HighRange": {
+      "solids": 442,
+      "faces": {
+        "MAT_Greybox_Stone_Dark": 6,
+        "MAT_Greybox_Stone_Trim": 2096,
+        "MAT_Greybox_Stone_Warm": 726,
+        "MAT_Greybox_Glass_Window": 168,
+        "MAT_Greybox_Paving": 6,
+        "Rear_Recess": 36
+      }
+    },
+    "P3_HighRidge": {
+      "solids": 2,
+      "faces": {
+        "Rear_Slate": 3,
+        "MAT_Greybox_Stone_Warm": 2,
+        "MAT_Greybox_Stone_Trim": 6
+      }
+    },
+    "P3_GardenArcadeRear": {
+      "solids": 179,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 136,
+        "MAT_Greybox_Stone_Trim": 1086,
+        "Rear_Slate": 6,
+        "Rear_Recess": 12,
+        "MAT_Greybox_Glass_Window": 144
+      }
+    },
+    "P3_HighLantern": {
+      "solids": 400,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 114,
+        "MAT_Greybox_Stone_Trim": 3428,
+        "MAT_Greybox_Glass_Window": 839,
+        "Rear_Slate": 54,
+        "MAT_Greybox_Metal_Bronze": 36,
+        "MAT_Greybox_Stone_Dark": 6
+      }
+    },
+    "P3_HighLanternCap": {
+      "solids": 1,
+      "faces": {
+        "Rear_Slate": 9
+      }
+    },
+    "P3_HighCone": {
+      "solids": 128,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 142,
+        "MAT_Greybox_Stone_Trim": 732,
+        "MAT_Greybox_Glass_Window": 240,
+        "Rear_Slate": 42
+      }
+    },
+    "P3_HighConeCap": {
+      "solids": 1,
+      "faces": {
+        "Rear_Slate": 21
+      }
+    },
+    "P3_HighFarPeak": {
+      "solids": 21,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 50,
+        "MAT_Greybox_Stone_Trim": 24,
+        "MAT_Greybox_Glass_Window": 72,
+        "Rear_Slate": 10
+      }
+    },
+    "P3_HighFarPeakCap": {
+      "solids": 1,
+      "faces": {
+        "Rear_Slate": 5
+      }
+    },
+    "P3_HighBlock": {
+      "solids": 536,
+      "faces": {
+        "MAT_Greybox_Stone_Trim": 2892,
+        "MAT_Greybox_Glass_Window": 300,
+        "MAT_Greybox_Stone_Warm": 698,
+        "MAT_Greybox_Paving": 36,
+        "Rear_Slate": 66,
+        "MAT_Greybox_Metal_Bronze": 20,
+        "MAT_Greybox_Stone_Dark": 120
+      }
+    },
+    "P3_HighNeedle": {
+      "solids": 107,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 202,
+        "MAT_Greybox_Stone_Trim": 448,
+        "MAT_Greybox_Glass_Window": 318,
+        "MAT_Greybox_Metal_Bronze": 44,
+        "Rear_Slate": 49
+      }
+    },
+    "P3_HighNeedleCap": {
+      "solids": 1,
+      "faces": {
+        "Rear_Slate": 17
+      }
+    },
+    "P3_HighBlockOutshot": {
+      "solids": 96,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 178,
+        "MAT_Greybox_Stone_Trim": 390,
+        "Rear_Recess": 36,
+        "MAT_Greybox_Glass_Window": 42,
+        "Rear_Slate": 18,
+        "MAT_Greybox_Stone_Dark": 26
+      }
+    },
+    "P3_UpperLanding": {
+      "solids": 1,
+      "faces": {
+        "MAT_Greybox_Paving": 2,
+        "MAT_GB_StoneWall": 4
+      }
+    },
+    "P3_IntermediateCourtyard": {
+      "solids": 2,
+      "faces": {
+        "MAT_Greybox_Paving": 2,
+        "MAT_GB_StoneWall": 4,
+        "MAT_Greybox_Stone_Trim": 6
+      }
+    },
+    "P3_NWLanding": {
+      "solids": 2,
+      "faces": {
+        "MAT_Greybox_Paving": 4,
+        "MAT_GB_StoneWall": 8
+      }
+    },
+    "P3_TerraceSteps": {
+      "solids": 222,
+      "faces": {
+        "MAT_Greybox_Paving": 360,
+        "MAT_GB_StoneWall": 180,
+        "MAT_GB_TerrainRock": 540,
+        "MAT_Greybox_Stone_Trim": 252
+      }
+    },
+    "P3_RetainingWalls": {
+      "solids": 1162,
+      "faces": {
+        "MAT_Greybox_Metal_Bronze": 300,
+        "STUDY_LanternGlass": 60,
+        "MAT_GB_StoneWall": 2276,
+        "MAT_Greybox_Stone_Trim": 6310,
+        "MAT_Greybox_Paving": 100,
+        "Rear_Recess": 54,
+        "MAT_Greybox_Stone_Warm": 246,
+        "Rear_Slate": 6,
+        "MAT_Greybox_Glass_Window": 30
+      }
+    },
+    "P3_RockHill": {
+      "solids": 1,
+      "faces": {
+        "MAT_GB_TerrainRock": 248948
+      }
+    },
+    "P3_RockCrags": {
+      "solids": 2655,
+      "faces": {
+        "MAT_GB_TerrainRock": 30264,
+        "MAT_GB_CragOutcrop": 98313
+      }
+    },
+    "P4_ApproachRoad": {
+      "solids": 1,
+      "faces": {
+        "MAT_Greybox_Paving": 416,
+        "MAT_GB_StoneWall": 108
+      }
+    },
+    "P4_ApproachRockBench": {
+      "solids": 5,
+      "faces": {
+        "MAT_GB_TerrainRock": 1160,
+        "MAT_GB_CragOutcrop": 48
+      }
+    },
+    "P4_ApproachParapets": {
+      "solids": 6,
+      "faces": {
+        "MAT_GB_StoneWall": 480,
+        "MAT_Greybox_Stone_Trim": 240
+      }
+    },
+    "P4_WestCone": {
+      "solids": 26,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 98,
+        "MAT_Greybox_Stone_Trim": 144,
+        "MAT_Greybox_Glass_Window": 54
+      }
+    },
+    "P4_WestConeCap": {
+      "solids": 1,
+      "faces": {
+        "Rear_Slate": 17
+      }
+    },
+    "P4_InnerCone": {
+      "solids": 26,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 98,
+        "MAT_Greybox_Stone_Trim": 144,
+        "MAT_Greybox_Glass_Window": 54
+      }
+    },
+    "P4_InnerConeCap": {
+      "solids": 1,
+      "faces": {
+        "Rear_Slate": 17
+      }
+    },
+    "P4_EastWingReturn": {
+      "solids": 10,
+      "faces": {
+        "MAT_Greybox_Stone_Dark": 6,
+        "MAT_GB_StoneWall": 6,
+        "MAT_Greybox_Stone_Warm": 20,
+        "MAT_Greybox_Stone_Trim": 12,
+        "Rear_Slate": 3,
+        "MAT_Greybox_Glass_Window": 12
+      }
+    },
+    "P4_LeftLantern": {
+      "solids": 74,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 60,
+        "MAT_Greybox_Stone_Trim": 346,
+        "MAT_Greybox_Glass_Window": 144,
+        "Rear_Recess": 10,
+        "Rear_Slate": 3
+      }
+    },
+    "P4_LeftLanternCap": {
+      "solids": 1,
+      "faces": {
+        "Rear_Slate": 9
+      }
+    },
+    "P4_LeftGable": {
+      "solids": 41,
+      "faces": {
+        "MAT_Greybox_Stone_Dark": 6,
+        "MAT_Greybox_Stone_Warm": 72,
+        "MAT_Greybox_Stone_Trim": 172,
+        "MAT_Greybox_Glass_Window": 6
+      }
+    },
+    "P4_LeftGableRoof": {
+      "solids": 2,
+      "faces": {
+        "Rear_Slate": 6,
+        "MAT_Greybox_Stone_Warm": 4
+      }
+    },
+    "P4_LeftShoulder": {
+      "solids": 23,
+      "faces": {
+        "MAT_Greybox_Stone_Dark": 6,
+        "MAT_Greybox_Stone_Warm": 60,
+        "MAT_Greybox_Stone_Trim": 76,
+        "MAT_Greybox_Glass_Window": 12
+      }
+    },
+    "P4_LeftShoulderRoof": {
+      "solids": 1,
+      "faces": {
+        "Rear_Slate": 3,
+        "MAT_Greybox_Stone_Warm": 2
+      }
+    },
+    "P4_Middle": {
+      "solids": 184,
+      "faces": {
+        "MAT_Greybox_Stone_Dark": 6,
+        "MAT_Greybox_Stone_Warm": 268,
+        "MAT_Greybox_Stone_Trim": 850,
+        "MAT_Greybox_Glass_Window": 78,
+        "Rear_Slate": 6
+      }
+    },
+    "P4_MiddleRoof": {
+      "solids": 2,
+      "faces": {
+        "Rear_Slate": 6,
+        "MAT_Greybox_Stone_Warm": 4
+      }
+    },
+    "P4_MiddleSpire": {
+      "solids": 48,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 34,
+        "MAT_Greybox_Stone_Trim": 96,
+        "Rear_Slate": 18,
+        "MAT_Greybox_Metal_Bronze": 28,
+        "MAT_Greybox_Glass_Window": 144,
+        "Rear_Recess": 40
+      }
+    },
+    "P4_MiddleSpireCap": {
+      "solids": 1,
+      "faces": {
+        "MAT_Greybox_Metal_Bronze": 9
+      }
+    },
+    "P4_Step": {
+      "solids": 147,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 220,
+        "MAT_Greybox_Stone_Trim": 656,
+        "Rear_Slate": 15,
+        "MAT_Greybox_Glass_Window": 84
+      }
+    },
+    "P4_StepRoof": {
+      "solids": 3,
+      "faces": {
+        "Rear_Slate": 12,
+        "MAT_Greybox_Stone_Warm": 4
+      }
+    },
+    "P4_BackRoof": {
+      "solids": 128,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 188,
+        "MAT_Greybox_Stone_Trim": 571,
+        "Rear_Slate": 12,
+        "MAT_Greybox_Glass_Window": 60
+      }
+    },
+    "P4_BackRoofRoof": {
+      "solids": 1,
+      "faces": {
+        "Rear_Slate": 3,
+        "MAT_Greybox_Stone_Warm": 2
+      }
+    },
+    "P4_Cross": {
+      "solids": 121,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 176,
+        "MAT_Greybox_Stone_Trim": 541,
+        "MAT_Greybox_Glass_Window": 60,
+        "Rear_Slate": 12
+      }
+    },
+    "P4_CrossRoof": {
+      "solids": 2,
+      "faces": {
+        "Rear_Slate": 6,
+        "MAT_Greybox_Stone_Warm": 4
+      }
+    },
+    "P4_RightLink": {
+      "solids": 22,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 25,
+        "MAT_Greybox_Stone_Trim": 110,
+        "Rear_Slate": 3,
+        "MAT_Greybox_Glass_Window": 12
+      }
+    },
+    "P4_RightLinkRoof": {
+      "solids": 1,
+      "faces": {
+        "Rear_Slate": 6
+      }
+    },
+    "P4_EndGable": {
+      "solids": 144,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 186,
+        "MAT_Greybox_Stone_Trim": 692,
+        "MAT_Greybox_Glass_Window": 60,
+        "MAT_GB_StoneWall": 6
+      }
+    },
+    "P4_EndGableRoof": {
+      "solids": 3,
+      "faces": {
+        "Rear_Slate": 12,
+        "MAT_Greybox_Stone_Warm": 4
+      }
+    },
+    "P5_Drum": {
+      "solids": 86,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 370,
+        "MAT_Greybox_Paving": 38,
+        "MAT_Greybox_Stone_Trim": 734,
+        "Rear_Recess": 18,
+        "MAT_Greybox_Metal_Bronze": 14
+      }
+    },
+    "P5_DrumLeftBastion": {
+      "solids": 41,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 170,
+        "MAT_Greybox_Paving": 22,
+        "MAT_Greybox_Stone_Trim": 234
+      }
+    },
+    "P5_FrontWall": {
+      "solids": 30,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 57,
+        "MAT_Greybox_Stone_Trim": 96,
+        "MAT_Greybox_Paving": 2,
+        "MAT_GB_StoneWall": 22,
+        "Rear_Slate": 2
+      }
+    },
+    "P5_Projection": {
+      "solids": 22,
+      "faces": {
+        "MAT_Greybox_Stone_Dark": 6,
+        "MAT_Greybox_Stone_Warm": 27,
+        "MAT_Greybox_Stone_Trim": 70,
+        "MAT_Greybox_Glass_Window": 18,
+        "Rear_Slate": 2,
+        "Rear_Recess": 24
+      }
+    },
+    "P5_ProjectionCap": {
+      "solids": 1,
+      "faces": {
+        "Rear_Slate": 6
+      }
+    },
+    "P5_ChimneyGable": {
+      "solids": 72,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 120,
+        "MAT_Greybox_Stone_Trim": 296,
+        "MAT_Greybox_Stone_Dark": 12,
+        "MAT_Greybox_Metal_Bronze": 10,
+        "MAT_Greybox_Glass_Window": 12
+      }
+    },
+    "P5_ChimneyGableRoof": {
+      "solids": 1,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 2,
+        "Rear_Slate": 3
+      }
+    },
+    "P5_LowRoof": {
+      "solids": 65,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 120,
+        "MAT_Greybox_Stone_Trim": 240,
+        "MAT_Greybox_Glass_Window": 30
+      }
+    },
+    "P5_LowRoofRoof": {
+      "solids": 1,
+      "faces": {
+        "Rear_Slate": 4,
+        "MAT_Greybox_Stone_Warm": 1
+      }
+    },
+    "P5_ShortReturn": {
+      "solids": 84,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 126,
+        "MAT_Greybox_Paving": 6,
+        "STUDY_Hall_Oak": 6,
+        "Rear_Recess": 12,
+        "MAT_Greybox_Stone_Trim": 354
+      }
+    },
+    "P5_Cluster0": {
+      "solids": 42,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 146,
+        "MAT_Greybox_Paving": 18,
+        "MAT_Greybox_Stone_Trim": 362,
+        "Rear_Recess": 18
+      }
+    },
+    "P5_Cluster1": {
+      "solids": 43,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 146,
+        "MAT_Greybox_Paving": 18,
+        "MAT_Greybox_Stone_Trim": 374,
+        "Rear_Recess": 18
+      }
+    },
+    "P5_Cluster2": {
+      "solids": 42,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 146,
+        "MAT_Greybox_Paving": 18,
+        "MAT_Greybox_Stone_Trim": 362,
+        "Rear_Recess": 18
+      }
+    },
+    "P5_Cluster3": {
+      "solids": 43,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 146,
+        "MAT_Greybox_Paving": 18,
+        "MAT_Greybox_Stone_Trim": 374,
+        "Rear_Recess": 18
+      }
+    },
+    "P5_RightBastion": {
+      "solids": 37,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 146,
+        "MAT_Greybox_Stone_Trim": 160,
+        "MAT_Greybox_Paving": 16
+      }
+    },
+    "P5_RightLowDrum": {
+      "solids": 29,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 116,
+        "MAT_Greybox_Paving": 14,
+        "MAT_Greybox_Stone_Trim": 128
+      }
+    },
+    "P5_RetainingArcade": {
+      "solids": 31,
+      "faces": {
+        "MAT_GB_StoneWall": 54,
+        "MAT_Greybox_Stone_Trim": 132
+      }
+    },
+    "P5_LowerSteps": {
+      "solids": 6,
+      "faces": {
+        "MAT_GB_StoneWall": 27,
+        "MAT_Greybox_Paving": 62,
+        "MAT_Greybox_Stone_Trim": 26
+      }
+    },
+    "P5_RockDescentCrags": {
+      "solids": 8,
+      "faces": {
+        "MAT_GB_TerrainRock": 48,
+        "MAT_GB_CragOutcrop": 80
+      }
+    },
+    "P5_LowerShelf": {
+      "solids": 1,
+      "faces": {
+        "MAT_Greybox_Paving": 2,
+        "MAT_GB_StoneWall": 4
+      }
+    },
+    "P5_LowerRetaining": {
+      "solids": 14,
+      "faces": {
+        "MAT_GB_StoneWall": 6,
+        "MAT_Greybox_Stone_Trim": 78
+      }
+    },
+    "P5_MidSlopeRetaining": {
+      "solids": 4,
+      "faces": {
+        "MAT_GB_StoneWall": 6,
+        "MAT_Greybox_Stone_Trim": 18
+      }
+    },
+    "P2Ctx_BellPeak": {
+      "solids": 1,
+      "faces": {
+        "MAT_Greybox_Stone_Warm": 10
+      }
+    },
+    "P2Ctx_BellPeakCap": {
+      "solids": 1,
+      "faces": {
+        "Rear_Slate": 5
+      }
+    }
+  }
+}

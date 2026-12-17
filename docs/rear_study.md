@@ -1,5 +1,27 @@
 # Rear exterior study · plan for Gate 2
 
+## Woodland and approaches · 17 December
+
+[Compare the planting with the material study](../renders/rear/landscape/index.html). Use Rear A for the slopes, Rear B for the enclosure and the three 1.65 m views for the road and stairs. The rear plates use half the native dimensions with the original framing. The Hall and lawn retain their native resolutions.
+
+The [new planting](../src/rear/landscape.py) follows the broken canopy and exposed rock of [the lawn painting](../reference/below.png). Winter locates the ravine, ledges and approaches. The generated spring image suggests groups of trees in the hollows, with no independent depth evidence. The positions and species are inferred. The clumps use the original packed sprays and bark, with yews among broadleaf crowns, shorter shoots on ledges and [tussocks and daisies](../src/rear/verges.py) along the paving. Ivy follows the stepped plinth of the blind gable beside the approach.
+
+Run `make rear-landscape` from the saved material copy. It writes `build/study/rear_landscape/landscape.blend` and a separate review. The collection **Study • Rear planting** contains the entire addition. Reopening verifies the original geometry and cameras against the material copy, ray checks all 205 tree roots and repeats the rear foundation, door and walk probes. The [report](../renders/rear/landscape/report.json) includes 1,929 clearance samples over nine strips. No new stems or leaves intersected the architecture outside the intentional climbing ivy. The route, terrain, planting on the original campus and both earlier rear reviews remain in place.
+
+## Rear materials · 17 December
+
+[Open the textured review](../renders/rear/textured/index.html) or [keep comparing the clay revision](../renders/rear/revision/index.html). Start with the frozen rear A and B views. The Hall and lawn sliders compare the original textured campus with the combined scene under the same study lights. The approach, lantern stair, enclosure walk and lower flight use 1.65 m eye heights. Gate 2, GardenArcade placement and rear camera choice remain open.
+
+The [material pass](../src/rear/finish.py) starts from the saved revision. It rebuilds the named part lists in memory and checks each vertex, face and original material against its place in the merged meshes. It changes the finish on 7,690 solids across 72 meshes, including the provisional bell cap. The [assignment report](../renders/rear/textured/coverage.json) gives face counts by mesh. Names beginning with `MAT_Greybox` refer to the original campus materials with the study shaders already installed.
+
+The Hall and lawn paintings control the colour and exposure. Winter and its lantern crop distinguish roof, masonry, openings and fittings. The new walls use the existing 21 beds per 6 m, the dressings use 13 per 5.4 m and the flags use 13 per 7.8 m. Tower sides follow the perimeter with one closing joint. The garden addition shares the existing gallery’s patina. The rock shader uses slope to separate exposed beds from green ledges. The short return’s timber gate, glazing behind the lights and bronze fittings are inferred.
+
+The roof shader uses the packed slate swatch with a 300 mm mean width and 189 mm gauge along the slope. Relief and shading represent the lap so the roof outlines remain fixed. The earlier campus retains its individual slates. Existing blind recesses and shallow window backs remain closed, and the rear slopes have no added planting.
+
+Run `make rear-finish` from the saved revision, or run `make rear-build` first if needed. The copy lives at `build/study/rear_finish/rear_finish.blend`. After reopening, geometry and camera fingerprints matched. The audit checked 37,278 mapped faces, including 411 slate pitches and 5,128 vertical masonry faces. All 44 foundation groups, nine rear walk strips and door probes matched the revision. Use `make rear-finish-render REAR_VIEWS="stair road"` to repeat selected views. Keep one Metal queue active. Only `make rear-finish-review` publishes the textured plates.
+
+## Geometry history
+
 **Lower terraces · 16 December.** [Compare the terraces](../renders/rear/revision/index.html) against the enhanced winter crop or choose “Before terrace changes” for the preceding daylight render. Inspect the [new wall line](../renders/rear/revision/terraces.jpg), [stair at eye level](../renders/rear/revision/lantern_stair.jpg) and [terraces from above](../renders/rear/revision/terrace_plan.jpg).
 
 The [crop picks](../specs/rear/lantern_steps.json) locate the stair, corner ribs and changes of level. In the enhanced crop the stair centre now swings from x 228 at the top to 144 at the turn and 185 at the bottom. Two flights of 21 rises drop 7.56 m over a bank with a 2.91 m intermediate landing. The western wall stands back from a low shelf. Three buttresses follow the projecting bend and smaller retaining walls step down into the rock where the earlier model had a tall arcade. A second stair descends beside the eastern parapet.
@@ -12,7 +34,7 @@ The exact depth of the bend, ground behind the walls and tread counts are inferr
 
 HighRange now has one tall opening beneath each upper bay. The lantern balcony projects on seven consoles, with an open crown and three gabled lights. The eastern keep has a separate domed turret, flues and offsets. The work also adjusts the stepped walls and trims rock near their foot. The existing GardenArcade, its rear addition, the cone, the far peak and both rear camera poses remain unchanged. The camera and depth question remains open.
 
-**Winter massing revision · 16 December.** [See the two connections](../renders/rear/revision/links.png) or [open the comparison](../renders/rear/revision/index.html) or see the [matched plan](../renders/rear/revision/plan.png), [building crops](../renders/rear/revision/details.jpg) and [daylight view](../renders/rear/revision/daylight.jpg). Gate 2 remains open. Hold textures until the placement and support have been reviewed.
+**Winter massing revision · 16 December.** [See the two connections](../renders/rear/revision/links.png) or [open the comparison](../renders/rear/revision/index.html) or see the [matched plan](../renders/rear/revision/plan.png), [building crops](../renders/rear/revision/details.jpg) and [daylight view](../renders/rear/revision/daylight.jpg). Gate 2 remains open. The clay viewer remains the placement and support review.
 
 The plan looks along A, with distance increasing up the page. These depths are inferred. Both camera poses, focal lengths and crops stayed fixed.
 

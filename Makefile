@@ -110,3 +110,40 @@ rear-revision: rear-build
 rear-clay:
 	$(OPEN) build/study/pass5/revision/pass5.blend $(RUN) src/rear/revision/clay.py
 	$(OPEN) build/study/pass5/refined/pass5.blend $(RUN) src/rear/revision/clay.py
+
+# Isolated material copy. Run rear-build first if the revision is missing.
+FINISH = build/study/rear_finish/rear_finish.blend
+REAR_VIEWS = stair A B lantern terraces middle road walk descent roofs below slates join above
+.PHONY: rear-finish rear-finish-build rear-finish-check rear-finish-render rear-finish-review
+rear-finish-build: refs
+	$(OPEN) build/study/pass5/revision/pass5.blend $(RUN) src/rear/finish.py -- build
+
+rear-finish-check:
+	$(OPEN) $(FINISH) $(RUN) src/rear/finish.py -- verify
+
+rear-finish-render:
+	$(OPEN) $(FINISH) $(RUN) src/rear/finish.py -- render $(REAR_VIEWS)
+
+rear-finish-review:
+	"$(PYTHON)" -m src.rear.finish_review
+	$(MAKE) check
+
+rear-finish: rear-finish-build
+	$(MAKE) rear-finish-check
+	$(MAKE) rear-finish-render
+	$(OPEN) $(FINISH) $(RUN) src/study/check.py
+	$(MAKE) rear-finish-review
+
+# Plant only the saved material copy. Reopen before checking and rendering.
+LANDSCAPE = build/study/rear_landscape/landscape.blend
+.PHONY: rear-landscape rear-landscape-review
+rear-landscape: refs
+	$(OPEN) $(FINISH) $(RUN) src/rear/landscape.py -- build
+	$(OPEN) $(LANDSCAPE) $(RUN) src/rear/landscape.py -- verify
+	$(OPEN) $(LANDSCAPE) $(RUN) src/rear/landscape.py -- review
+	$(OPEN) $(LANDSCAPE) $(RUN) src/study/check.py
+	$(MAKE) rear-landscape-review
+
+rear-landscape-review:
+	"$(PYTHON)" -m src.rear.landscape_review
+	$(MAKE) check

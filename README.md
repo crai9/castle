@@ -26,7 +26,7 @@ Gaps between mature trees and younger growth reveal the grand stair, exposed roc
 
 Open [the comparison viewer](renders/study/index.html) **locally after cloning**. For a small checkout with the current images, use `git clone --depth 1 https://github.com/crai9/castle.git`. Drag the divider between the two studies, or select **Reference**, **Greybox** or **Structure**. Open any of the eight returning detail views and press **B** to switch between studies. Four new views follow the climb through the gatehouse.
 
-The [winter comparison](renders/rear/revision/index.html) shows the revised rear massing against Pass 5 and the original painting. See the [plan](renders/rear/revision/plan.png) and [build notes](docs/rear_study.md).
+The [rear planting viewer](renders/rear/landscape/index.html) compares the landscaped slopes and approaches with the [textured buildings](renders/rear/textured/index.html). The [winter comparison](renders/rear/revision/index.html) shows the revised rear massing against Pass 5 and the original painting. See the [plan](renders/rear/revision/plan.png) and [build notes](docs/rear_study.md).
 
 The separate [rear layout viewer](renders/rear/layout/index.html) compares three proposals against the winter painting and both original views. See the [Pass 2 findings](docs/rear_pass2.md) for the recommended arrangement and remaining uncertainties.
 

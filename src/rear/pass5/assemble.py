@@ -99,15 +99,10 @@ def _add_provisional_bell_cap(scene):
         ctx_col.objects.link(obj)
 
 
-def assemble(scene, variant, out):
-    """Assemble Pass 5 ('refined') over Pass 3 + Pass 4 Refined in an open copy of rear.blend."""
-    assert variant in {"refined", "revision"}
-    revised = variant == "revision"
+def pass3_parts(revised):
     if revised:
-        from src.rear.revision import enclosure as foreground, middle, terrain, towers, ranges, block, banks
-    p3_asm._apply_altB_cuts(scene)
+        from src.rear.revision import terrain, towers, ranges, block
 
-    # 1. Pass 3 approved baseline (unchanged high range, towers, right block & refined terrain; no Pass 2 ctx)
     b3 = ShellBuilder(prefix="P3_")
     (ranges if revised else p3_gallery).build(b3)
     (towers if revised else p3_towers).build(b3)
@@ -116,7 +111,46 @@ def assemble(scene, variant, out):
         terrain.build(b3)
     else:
         p3_terrain.build(b3, ground_mode="refined", include_context=False)
+    return b3
 
+
+def pass4_parts(revised):
+    if revised:
+        from src.rear.revision import middle
+
+    b4 = ShellBuilder(prefix="P4_")
+    p4_road.build(b4)
+    p4_left.build(b4)
+    if revised:
+        middle.build(b4)
+    else:
+        p4_middle.build(b4)
+        p4_spire.build(b4)
+    return b4
+
+
+def pass5_parts(revised):
+    if revised:
+        from src.rear.revision import enclosure as foreground, banks
+
+    b5 = ShellBuilder(prefix="P5_")
+    (foreground if revised else enclosure).build(b5)
+    if revised:
+        banks.apron(b5)
+        descent._build_lower_descent_and_shelves(b5)
+    else:
+        descent.build(b5)
+    return b5
+
+
+def assemble(scene, variant, out):
+    """Assemble Pass 5 ('refined') over Pass 3 + Pass 4 Refined in an open copy of rear.blend."""
+    assert variant in {"refined", "revision"}
+    revised = variant == "revision"
+    p3_asm._apply_altB_cuts(scene)
+
+    # 1. Pass 3 approved baseline (unchanged high range, towers, right block & refined terrain; no Pass 2 ctx)
+    b3 = pass3_parts(revised)
     p3_cols = {}
     for gname in ("HighRange", "Towers", "RightBlock", "Terrain"):
         c = bpy.data.collections.new(f"Rear • Pass 3 • {gname}")
@@ -132,15 +166,7 @@ def assemble(scene, variant, out):
         p3_asm._create_merged_object(bname, items, p3_cols[p3_bucket_group[bname]])
 
     # 2. Pass 4 approved baseline (unchanged road, left approach, middle roofs & central spire)
-    b4 = ShellBuilder(prefix="P4_")
-    p4_road.build(b4)
-    p4_left.build(b4)
-    if revised:
-        middle.build(b4)
-    else:
-        p4_middle.build(b4)
-        p4_spire.build(b4)
-
+    b4 = pass4_parts(revised)
     p4_cols = {}
     for gname in ("ApproachRoad", "LeftApproach", "MiddleRoofs", "MiddleSpire"):
         c = bpy.data.collections.new(f"Rear • Pass 4 • {gname}")
@@ -156,14 +182,7 @@ def assemble(scene, variant, out):
         p3_asm._create_merged_object(bname, items, p4_cols[p4_bucket_group[bname]])
 
     # 3. Pass 5 foreground enclosure & lower descent
-    b5 = ShellBuilder(prefix="P5_")
-    (foreground if revised else enclosure).build(b5)
-    if revised:
-        banks.apron(b5)
-        descent._build_lower_descent_and_shelves(b5)
-    else:
-        descent.build(b5)
-
+    b5 = pass5_parts(revised)
     p5_cols = {}
     for gname in ("ForegroundEnclosure", "LowerDescent"):
         c = bpy.data.collections.new(f"Rear • Pass 5 • {gname}")
@@ -194,7 +213,7 @@ def assemble(scene, variant, out):
     assert bpy.context.scene["pass5_variant"] == variant
 
 
-def probes(data, variant):
+def probes(data, variant, visit_strip=None):
     """Run all Pass 3/4 probes plus Pass 5 foundation, joint-resolution, enclosure & descent probes."""
     names = data["names"]
     ground = np.array(
@@ -261,6 +280,8 @@ def probes(data, variant):
 
     # 2. Circulation & threshold strip probes (including reverse-direction check on stairs!)
     def strip(points, spread, heights=(0.35, 1.20, 1.80)):
+        if visit_strip is not None:
+            visit_strip(points, spread)
         samples = []
         for i, p in enumerate(points):
             vec = points[min(i + 1, len(points) - 1), :2] - points[max(0, i - 1), :2]
