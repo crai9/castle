@@ -1,6 +1,6 @@
 """Surface decisions for the upper revision, before Pass 3 loses part names."""
 
-from src.rear.pass3.common import MAT_DARK, MAT_PAVING, MAT_SLATE, MAT_TRIM, MAT_WALL
+from src.rear.upper.common import MAT_DARK, MAT_PAVING, MAT_SLATE, MAT_TRIM, MAT_WALL
 
 
 def role(name, original):

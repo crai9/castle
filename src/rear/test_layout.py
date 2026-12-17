@@ -6,7 +6,6 @@ from pathlib import Path
 import json
 
 import numpy as np
-from PIL import Image
 from . import fronts, high, shelves
 from .mass import A, Masses, hit, xy, sd
 
@@ -59,16 +58,6 @@ class LayoutTests(unittest.TestCase):
                 for name in ("road", "stairs", "lower", "third_arch"):
                     self.assertFalse(case["probes"][name]["misses"])
                     self.assertFalse(case["probes"][name]["centre_obstacles"])
-            for name, view in case["views"].items():
-                suffixes = [".jpg"]
-                if name in ("A", "B", "above", "below"):
-                    suffixes.append("_edges.png")
-                for suffix in suffixes:
-                    with Image.open(PUBLIC / key / (name + suffix)) as image:
-                        self.assertEqual(list(image.size), view["size"])
-            for name in ["plan", "sections"]:
-                with Image.open(PUBLIC / key / (name + ".png")) as image:
-                    image.verify()
 
 
 if __name__ == "__main__":

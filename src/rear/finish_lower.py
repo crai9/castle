@@ -1,6 +1,6 @@
 """Pass 5 finishes for the revised enclosure and lower approach."""
 
-from src.rear.pass3.common import MAT_DARK, MAT_TRIM
+from src.rear.upper.common import MAT_DARK, MAT_TRIM
 
 
 def role(name, original):

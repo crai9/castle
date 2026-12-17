@@ -44,5 +44,5 @@ def extract(key):
 if Path(bpy.data.filepath) != ROOT / "build/castle_greybox.blend":
     raise ValueError("Start with the saved greybox")
 extract("base")
-bpy.ops.wm.open_mainfile(filepath=str(ROOT / "build/study/campus/castle_study.blend"))
+bpy.ops.wm.open_mainfile(filepath=str(ROOT / "build/study/rear_campus/castle_study.blend"))
 extract("study")

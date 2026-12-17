@@ -15,9 +15,10 @@ LAYERS ?= hall court
 
 check: test refs
 	"$(PYTHON)" -m src.verify.check_checkpoint
+	"$(PYTHON)" -m src.verify.rear_checkpoint check
 
 test:
-	"$(PYTHON)" -m unittest -b src.study.test_references src.study.test_review src.verify.test_plate_camera src.rear.test_layout src.rear.test_pass3 src.rear.test_pass4 src.rear.test_pass5 src.rear.test_revision
+	"$(PYTHON)" -m unittest -b src.study.test_references src.study.test_review src.verify.test_plate_camera src.rear.test_layout src.rear.test_upper src.rear.test_approach src.rear.test_foreground src.rear.test_geometry
 
 refs:
 	"$(PYTHON)" src/study/references.py
@@ -47,103 +48,48 @@ review:
 	"$(PYTHON)" src/study/review.py
 	$(MAKE) check
 
-# Independent camera study. Requires the saved full study, never regenerates it.
-.PHONY: rear
-rear: refs
+# Rear assembly is independent of the public campus renders and any previous layout.
+REAR_BASE = build/study/rear_campus/castle_study.blend
+REAR_SHELL = build/study/pass5/revision/pass5.blend
+FINISH = build/study/rear_finish/rear_finish.blend
+LANDSCAPE = build/study/rear_landscape/landscape.blend
+REAR_VIEWS ?= stair road
+.PHONY: rear rear-shell rear-preview rear-verify rear-render rear-review reproduce clean
+
+rear-shell: refs base-check
+	"$(PYTHON)" -m src.verify.rear_checkpoint stamp
+	$(OPEN) $(BASE) $(RUN) src/study/build.py -- --name rear_campus --samples 40 --views
 	$(OPEN) $(BASE) $(RUN) src/rear/extract.py
 	"$(PYTHON)" -m src.rear.calibrate
-	$(OPEN) $(CAMPUS) $(RUN) src/rear/cameras.py
+	$(OPEN) $(REAR_BASE) $(RUN) src/rear/cameras.py
 	$(OPEN) build/study/rear/rear.blend $(RUN) src/study/check.py -- --geometry-only
-	"$(PYTHON)" -m src.rear.project
-	"$(PYTHON)" -m src.rear.challenges
-	"$(PYTHON)" -m src.rear.sections
-	"$(PYTHON)" -m src.rear.boards
+	$(OPEN) build/study/rear/rear.blend $(RUN) src/rear/foreground/assemble.py
+	"$(PYTHON)" -m src.rear.foreground.survey
 
-# Phase 1 comparison only. Rebuild and audit the saved copies one at a time.
-.PHONY: rear-layout
-rear-layout: rear
-	"$(PYTHON)" -m src.rear.placements
-	@set -e; for key in base A B C; do \
-		$(OPEN) build/study/rear/rear.blend $(RUN) src/rear/layout.py -- $$key; \
-	done
-	"$(PYTHON)" -m src.rear.evidence
-	"$(PYTHON)" -m src.rear.drawings
-	"$(PYTHON)" -m src.rear.publish
-
-# Pass 3: high northern range architectural shells and supporting terrain.
-.PHONY: rear-pass3
-rear-pass3:
-	@set -e; for variant in refined groundA; do \
-		$(OPEN) build/study/rear/rear.blend $(RUN) src/rear/pass3/assemble.py -- $$variant; \
-	done
-	"$(PYTHON)" -m src.rear.pass3.render_views refined groundA
-	"$(PYTHON)" -m src.rear.pass3.drawings refined groundA
-	"$(PYTHON)" -m src.rear.pass3.publish
-
-# Pass 4: left approach, road embankments and middle roofs over Pass 3 Refined.
-.PHONY: rear-pass4
-rear-pass4:
-	$(OPEN) build/study/rear/rear.blend $(RUN) src/rear/pass4/assemble.py -- refined
-	"$(PYTHON)" -m src.rear.pass4.render_views refined
-	"$(PYTHON)" -m src.rear.pass4.drawings refined
-	"$(PYTHON)" -m src.rear.pass4.publish
-
-# Pass 5: foreground enclosure, lower descent stair, retaining segments and rock shelves.
-.PHONY: rear-pass5
-rear-pass5:
-	$(OPEN) build/study/rear/rear.blend $(RUN) src/rear/pass5/assemble.py -- refined
-	"$(PYTHON)" -m src.rear.pass5.render_views refined
-	"$(PYTHON)" -m src.rear.pass5.drawings refined
-	"$(PYTHON)" -m src.rear.pass5.publish
-
-# Independent rear massing correction. Keep Pass 5 Refined as a comparison.
-.PHONY: rear-revision rear-build
-rear-build: refs
-	$(OPEN) build/study/rear/rear.blend $(RUN) src/rear/pass5/assemble.py -- revision
-
-rear-revision: rear-build
-	$(MAKE) rear-clay
-	"$(PYTHON)" -m src.rear.pass5.render_views revision
-	"$(PYTHON)" -m src.rear.revision.review
-
-.PHONY: rear-clay
-rear-clay:
-	$(OPEN) build/study/pass5/revision/pass5.blend $(RUN) src/rear/revision/clay.py
-	$(OPEN) build/study/pass5/refined/pass5.blend $(RUN) src/rear/revision/clay.py
-
-# Isolated material copy. Run rear-build first if the revision is missing.
-FINISH = build/study/rear_finish/rear_finish.blend
-REAR_VIEWS = stair A B lantern terraces middle road walk descent roofs below slates join above
-.PHONY: rear-finish rear-finish-build rear-finish-check rear-finish-render rear-finish-review
-rear-finish-build: refs
-	$(OPEN) build/study/pass5/revision/pass5.blend $(RUN) src/rear/finish.py -- build
-
-rear-finish-check:
+rear: rear-shell
+	$(OPEN) $(REAR_SHELL) $(RUN) src/rear/finish.py -- build
 	$(OPEN) $(FINISH) $(RUN) src/rear/finish.py -- verify
-
-rear-finish-render:
-	$(OPEN) $(FINISH) $(RUN) src/rear/finish.py -- render $(REAR_VIEWS)
-
-rear-finish-review:
-	"$(PYTHON)" -m src.rear.finish_review
-	$(MAKE) check
-
-rear-finish: rear-finish-build
-	$(MAKE) rear-finish-check
-	$(MAKE) rear-finish-render
-	$(OPEN) $(FINISH) $(RUN) src/study/check.py
-	$(MAKE) rear-finish-review
-
-# Plant only the saved material copy. Reopen before checking and rendering.
-LANDSCAPE = build/study/rear_landscape/landscape.blend
-.PHONY: rear-landscape rear-landscape-review
-rear-landscape: refs
 	$(OPEN) $(FINISH) $(RUN) src/rear/landscape.py -- build
 	$(OPEN) $(LANDSCAPE) $(RUN) src/rear/landscape.py -- verify
+
+rear-verify:
+	$(OPEN) $(FINISH) $(RUN) src/rear/finish.py -- verify
+	$(OPEN) $(LANDSCAPE) $(RUN) src/rear/landscape.py -- verify
+	"$(PYTHON)" -m src.verify.rear_checkpoint compare
+
+reproduce: check
+	$(MAKE) rear
+	"$(PYTHON)" -m src.verify.rear_checkpoint compare
+
+rear-preview:
+	$(OPEN) $(LANDSCAPE) $(RUN) src/rear/landscape.py -- preview $(REAR_VIEWS)
+
+rear-render:
+	$(OPEN) $(FINISH) $(RUN) src/rear/finish.py -- render stair A B lantern terraces middle road walk descent roofs below slates join above
+	$(OPEN) $(FINISH) $(RUN) src/study/check.py
 	$(OPEN) $(LANDSCAPE) $(RUN) src/rear/landscape.py -- review
 	$(OPEN) $(LANDSCAPE) $(RUN) src/study/check.py
-	$(MAKE) rear-landscape-review
 
-rear-landscape-review:
-	"$(PYTHON)" -m src.rear.landscape_review
+rear-review:
+	"$(PYTHON)" -m src.verify.rear_checkpoint publish
 	$(MAKE) check

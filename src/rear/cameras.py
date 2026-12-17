@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from src.rear.calibrate import BELL, TALL, OUT, SPEC, W, H, View  # noqa: E402
 
-source = ROOT / "build/study/campus/castle_study.blend"
+source = ROOT / "build/study/rear_campus/castle_study.blend"
 if Path(bpy.data.filepath) != source:
     raise ValueError("Run against the saved study")
 poses = json.loads((SPEC / "cameras.json").read_text())

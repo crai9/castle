@@ -15,10 +15,10 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 from study import build, surfaces, masonry
 from src.rear import finish_upper, finish_middle, finish_lower
-from src.rear.pass3.common import MAT_PAVING, MAT_RETAINING, MAT_WALL, MAT_SLATE
-from src.rear.pass5 import assemble as assembly
+from src.rear.upper.common import MAT_PAVING, MAT_RETAINING, MAT_WALL, MAT_SLATE
+from src.rear.foreground import assemble as assembly
 from src.rear.mass import xy
-from src.rear.revision.steps import UPPER_FLIGHT
+from src.rear.geometry.steps import UPPER_FLIGHT
 
 OUT = ROOT / "build/study/rear_finish"
 SOURCE = ROOT / "build/study/pass5/revision/pass5.blend"
@@ -53,11 +53,11 @@ def materials():
 def inventory():
     groups = defaultdict(list)
     for factory, bucket, resolve in [
-        (assembly.pass3_parts, assembly.p3_asm._bucket_name, finish_upper.role),
-        (assembly.pass4_parts, assembly.p4_asm._p4_bucket_name, finish_middle.role),
-        (assembly.pass5_parts, assembly._p5_bucket_name, finish_lower.role),
+        (assembly.upper_parts, assembly.p3_asm._bucket_name, finish_upper.role),
+        (assembly.approach_parts, assembly.p4_asm._p4_bucket_name, finish_middle.role),
+        (assembly.foreground_parts, assembly._p5_bucket_name, finish_lower.role),
     ]:
-        builder = factory(True)
+        builder = factory()
         for name, (v, f) in builder.parts.items():
             orig = builder.materials[name]
             groups[bucket(name)].append((name, v, f, orig, resolve(name, orig)))

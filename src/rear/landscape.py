@@ -17,8 +17,8 @@ sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 from study.foliage import _Plant, WOODLAND
 from src.rear import finish, verges
 from src.rear.mass import xy
-from src.rear.pass3.common import MAT_ROCK, MAT_CRAG
-from src.rear.pass5 import assemble
+from src.rear.upper.common import MAT_ROCK, MAT_CRAG
+from src.rear.foreground import assemble
 
 OUT = ROOT / "build/study/rear_landscape"
 GROUP = "Study • Rear planting"

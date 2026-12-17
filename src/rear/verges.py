@@ -5,9 +5,9 @@ import numpy as np
 
 from study.foliage import _Plant
 from .mass import xy
-from .pass4.road import ROAD_CENTRELINE, ROAD_WIDTHS
-from .pass5.descent import LOWER_FLIGHT
-from .revision import curtain, steps
+from .approach.road import ROAD_CENTRELINE, ROAD_WIDTHS
+from .foreground.descent import LOWER_FLIGHT
+from .geometry import curtain, steps
 
 
 def _margins(rng, line, width, count, spread):

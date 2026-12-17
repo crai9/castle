@@ -1,6 +1,6 @@
 """Surface choices for the approach, seven bays and revised middle ranges."""
 
-from src.rear.pass3.common import MAT_DARK, MAT_RETAINING, MAT_TRIM, MAT_WALL
+from src.rear.upper.common import MAT_DARK, MAT_RETAINING, MAT_TRIM, MAT_WALL
 
 
 def role(name, original):
