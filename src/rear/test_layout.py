@@ -9,8 +9,6 @@ import numpy as np
 from . import fronts, high, shelves
 from .mass import A, Masses, hit, xy, sd
 
-PUBLIC = Path(__file__).resolve().parents[2] / "renders/rear/layout"
-
 
 class LayoutTests(unittest.TestCase):
     def test_horizontal_depth(self):
@@ -42,8 +40,12 @@ class LayoutTests(unittest.TestCase):
                     ]
                     self.assertGreater(np.linalg.det(tri).sum(), 0)
 
-    def test_published_sets(self):
-        records = json.loads((PUBLIC / "measurements.json").read_text())["variants"]
+    def test_archived_sets(self):
+        records = json.loads(
+            (
+                Path(__file__).resolve().parents[2] / "specs/rear/history/layout.json"
+            ).read_text()
+        )["variants"]
         self.assertEqual(set(records), {"base", "A", "B", "C"})
         for key, case in records.items():
             self.assertTrue(all(case["checks"].values()))

@@ -8,7 +8,7 @@ import unittest
 import numpy as np
 
 from .foreground import descent, enclosure
-from .foreground.common import PUBLIC, ShellBuilder
+from .foreground.common import ShellBuilder
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -21,23 +21,21 @@ class Pass5Tests(unittest.TestCase):
         self.assertGreater(len(b.parts), 350)
         for name, (v, faces) in b.parts.items():
             with self.subTest(name=name):
-                edges = Counter(
-                    (i, j) for f in faces for i, j in zip(f, f[1:] + f[:1])
-                )
+                edges = Counter((i, j) for f in faces for i, j in zip(f, f[1:] + f[:1]))
                 self.assertTrue(
                     all(n == 1 and edges[j, i] == 1 for (i, j), n in edges.items())
                 )
                 tri = v[
-                    [
-                        (a, b_, c)
-                        for a, *rest in faces
-                        for b_, c in zip(rest, rest[1:])
-                    ]
+                    [(a, b_, c) for a, *rest in faces for b_, c in zip(rest, rest[1:])]
                 ]
                 self.assertGreater(np.linalg.det(tri).sum(), 0)
 
-    def test_published_pass5_evidence(self):
-        records = json.loads((PUBLIC / "measurements.json").read_text())["variants"]
+    def test_archived_pass5_evidence(self):
+        records = json.loads(
+            (
+                Path(__file__).resolve().parents[2] / "specs/rear/history/pass5.json"
+            ).read_text()
+        )["variants"]
         self.assertEqual(set(records), {"refined"})
         case = records["refined"]
         self.assertTrue(all(case["checks"].values()))
@@ -56,20 +54,44 @@ class Pass5Tests(unittest.TestCase):
 
         # Pass 5 landmarks & Pass 3/4 regression guards
         view_a = case["views"]["A"]
-        np.testing.assert_allclose(view_a["landmarks"]["drum_crown"]["delta"], [0.0, 0.0], atol=4.0)
-        np.testing.assert_allclose(view_a["landmarks"]["P5_ProjectionCap"]["delta"], [0.0, 0.0], atol=4.0)
-        np.testing.assert_allclose(view_a["landmarks"]["chimney_cap"]["delta"], [0.0, 0.0], atol=4.0)
-        for cap in ("P4_WestConeCap", "P4_InnerConeCap", "P4_LeftLanternCap", "P4_MiddleSpireCap"):
-            np.testing.assert_allclose(view_a["landmarks"][cap]["delta"], [0.0, 0.0], atol=1.5)
+        np.testing.assert_allclose(
+            view_a["landmarks"]["drum_crown"]["delta"], [0.0, 0.0], atol=4.0
+        )
+        np.testing.assert_allclose(
+            view_a["landmarks"]["P5_ProjectionCap"]["delta"], [0.0, 0.0], atol=4.0
+        )
+        np.testing.assert_allclose(
+            view_a["landmarks"]["chimney_cap"]["delta"], [0.0, 0.0], atol=4.0
+        )
+        for cap in (
+            "P4_WestConeCap",
+            "P4_InnerConeCap",
+            "P4_LeftLanternCap",
+            "P4_MiddleSpireCap",
+        ):
+            np.testing.assert_allclose(
+                view_a["landmarks"][cap]["delta"], [0.0, 0.0], atol=1.5
+            )
         self.assertLessEqual(max(abs(x) for x in view_a["middle_pier_x_delta"]), 2.0)
-        np.testing.assert_allclose(view_a["gallery_x4250_projected"], [670, 777, 874], atol=2.0)
+        np.testing.assert_allclose(
+            view_a["gallery_x4250_projected"], [670, 777, 874], atol=2.0
+        )
         self.assertGreaterEqual(view_a["far_peak_cap_pixels"], 9500)
 
         # Foundations & bidirectional circulation strips
         self.assertGreaterEqual(len(case["probes"]["foundations"]), 40)
         for fname, fstat in case["probes"]["foundations"].items():
             self.assertLessEqual(fstat["max_air"], 0.001, fname)
-        for rname in ("enclosure_walk", "lower", "lower_shelf", "road", "middle_alley", "stairs", "courtyard", "third_arch"):
+        for rname in (
+            "enclosure_walk",
+            "lower",
+            "lower_shelf",
+            "road",
+            "middle_alley",
+            "stairs",
+            "courtyard",
+            "third_arch",
+        ):
             self.assertFalse(case["probes"][rname]["misses"], rname)
             self.assertFalse(case["probes"][rname]["centre_obstacles"], rname)
 

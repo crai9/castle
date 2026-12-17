@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rear campus · Gothic Hilltop Castle</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:1rem 3vw;background:#121917;color:#eeeade;font:15px/1.5 system-ui,sans-serif;color-scheme:dark}
+header,nav,footer,.row{display:flex;align-items:center;gap:.6rem 1.3rem;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+h1{font:normal clamp(1.7rem,3vw,2.4rem) Georgia,serif;margin:0}
+a{color:#ceddbb;text-underline-offset:.2em}
+nav,footer{border-top:1px solid #39453d;padding:.8rem 0;margin-top:.8rem}
+label,footer,p{color:#b7c5bb}
+select{margin-left:.4em;font:inherit;padding:.38em;background:#202c27;color:#f1eee4;border:1px solid #516359;border-radius:4px;max-width:63vw}
+figure{margin:auto;position:relative;background:#090d0b;touch-action:pan-y;max-width:calc(68vh * var(--ratio, 1.95))}
+img{width:100%;display:block}
+[hidden]{display:none}
+#left{position:absolute;inset:0;height:100%;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#rule{position:absolute;top:0;bottom:0;left:var(--cut);border-left:2px solid #fff8e8;box-shadow:0 0 3px #111}
+.row{justify-content:center;margin:.6rem auto;gap:.45rem}
+input{accent-color:#cee3b8;width:min(48vw,620px)}
+p{margin:0;text-align:center;font-size:.92em}
+</style>
+<header><h1>Rear campus</h1><a href="../study/index.html">Original campus ↗</a></header>
+<nav aria-label="Inspection">
+<label>View <select id="view">
+<optgroup label="Campus">
+<option value="A" data-planted="landscape/A.jpg" data-material="textured/A.jpg" data-winter="../../reference/rear-winter.png" data-clay="revision/daylight.jpg" data-previous="revision/before.jpg" data-edges="revision/A_edges.jpg">Rear A</option>
+<option value="B" data-planted="landscape/B.jpg" data-material="textured/B.jpg" data-clay="revision/B.jpg">Rear B</option>
+<option value="above" data-planted="landscape/above.jpg" data-material="textured/above.jpg" data-campus="../study/above.jpg" data-painting="../../reference/above.png">Great Hall</option>
+<option value="below" data-planted="landscape/below.jpg" data-material="textured/below.jpg" data-campus="../study/below.jpg" data-painting="../../reference/below.png">Lawn</option>
+</optgroup>
+<optgroup label="Eye level · 1.65 m">
+<option value="road" data-planted="landscape/road.jpg" data-material="textured/road.jpg">Road bend</option>
+<option value="stair" data-planted="landscape/stair.jpg" data-material="textured/stair.jpg">Lantern stair</option>
+<option value="walk" data-material="textured/walk.jpg">Enclosure walk</option>
+<option value="descent" data-planted="landscape/descent.jpg" data-material="textured/descent.jpg">Lower flight</option>
+</optgroup>
+<optgroup label="Architecture">
+<option value="middle" data-planted="landscape/middle.jpg" data-material="textured/middle.jpg">Middle campus</option>
+<option value="terraces" data-planted="landscape/terraces.jpg" data-material="textured/terraces.jpg">Lower terraces</option>
+<option value="lantern" data-material="textured/lantern.jpg">High lantern</option>
+<option value="roofs" data-material="textured/roofs.jpg">Middle roofs</option>
+<option value="slates" data-material="textured/slates.jpg">Lantern roof</option>
+<option value="join" data-material="textured/join.jpg">Garden arcade</option>
+</optgroup>
+<optgroup label="Geometry checkpoint">
+<option value="lantern-fit" data-clay="revision/lantern.jpg" data-crop="../../reference/enhanced_crops/enhanced-winter-lantern-high.png">Lantern fit</option>
+<option value="terrace-fit" data-clay="revision/terraces.jpg" data-crop="revision/terraces_winter.jpg">Terrace fit</option>
+<option value="plan" data-plan="revision/plan.png">Plan comparison</option>
+<option value="links" data-plan="revision/links.png">Range connections</option>
+</optgroup>
+</select></label>
+<label id="comparison">Left <select id="first"></select></label>
+<label>Right <select id="second"></select></label>
+</nav>
+<figure>
+<img id="right" alt="" draggable="false">
+<img id="left" alt="" draggable="false" hidden>
+<span id="rule" hidden></span>
+</figure>
+<div class="row">
+<a id="original" target="_blank" rel="noopener">Open left ↗</a>
+<input type="range" min="0" max="100" value="0" aria-label="Share of left image">
+<a id="full" target="_blank" rel="noopener">Open right ↗</a>
+</div>
+<p id="note"></p>
+<footer>
+<a href="revision/measurements.json">Geometry measurements</a>
+<a href="textured/coverage.json">Material assignments</a>
+<a href="landscape/report.json">Planting and checks</a>
+</footer>
+<script>
+const get=id=>document.getElementById(id);
+const view=get('view'), first=get('first'), second=get('second');
+const left=get('left'), right=get('right'), frame=document.querySelector('figure');
+const slider=document.querySelector('input');
+const labels={planted:'Planted',material:'Textured',winter:'Winter painting',clay:'Geometry',
+  previous:'Earlier massing',edges:'Edges over winter',campus:'Original campus',
+  painting:'Painting',crop:'Enhanced crop',plan:'Plan'};
+
+function split(value){
+  slider.value=value;
+  frame.style.setProperty('--cut',slider.value+'%');
+  get('rule').hidden=slider.value==0 || slider.value==100;
+}
+function load(){
+  const option=view.selectedOptions[0];
+  const solo=first.options.length===1;
+  get('comparison').hidden=left.hidden=get('original').hidden=slider.hidden=solo;
+  second.disabled=solo;
+  frame.style.cursor=solo?'default':'ew-resize';
+  right.alt=option.text+' · '+labels[second.value];
+  right.src=get('full').href=option.dataset[second.value];
+  if(!solo){
+    left.alt=option.text+' · '+labels[first.value];
+    left.src=get('original').href=option.dataset[first.value];
+  }
+  get('note').textContent=option.parentElement.label+' · '+option.text+
+    (solo?'':' · Drag across the image to compare. Use ← and → to change views.');
+}
+function show(){
+  const option=view.selectedOptions[0];
+  for(const select of [first,second]){
+    select.replaceChildren();
+    for(const key of Object.keys(option.dataset)) select.add(new Option(labels[key],key));
+  }
+  first.selectedIndex=first.options.length>1?1:0;
+  split(option.dataset.crop?50:0);
+  load();
+  location.replace('#'+view.value);
+}
+right.onload=()=>frame.style.setProperty('--ratio',right.naturalWidth/right.naturalHeight);
+view.onchange=show;
+for(const select of [first,second]) select.onchange=()=>{
+  if(first.value===second.value) (select===first?second:first).selectedIndex=select.selectedIndex===0?1:0;
+  if(slider.value==0 || slider.value==100) split(50);
+  load();
+};
+slider.oninput=()=>split(slider.value);
+function drag(event){
+  const rect=frame.getBoundingClientRect();
+  split(100*(event.clientX-rect.left)/rect.width);
+}
+frame.onpointerdown=event=>{
+  if(slider.hidden || event.button!==0) return;
+  frame.setPointerCapture(event.pointerId);
+  drag(event);
+};
+frame.onpointermove=event=>{if(frame.hasPointerCapture(event.pointerId)) drag(event)};
+document.onkeydown=event=>{
+  if(event.target.matches('input,select') || event.altKey || event.metaKey) return;
+  if(['ArrowLeft','ArrowRight'].includes(event.key)){
+    const count=view.options.length;
+    view.selectedIndex=(view.selectedIndex+count+(event.key==='ArrowRight'?1:-1))%count;
+    show();
+  }
+};
+view.value=location.hash.slice(1);
+if(view.selectedIndex<0) view.selectedIndex=0;
+show();
+</script>
+</html>

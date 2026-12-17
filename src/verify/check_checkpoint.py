@@ -29,8 +29,9 @@ def links():
         *(ROOT / "docs").rglob("*.md"),
         *(ROOT / "specs").rglob("*.md"),
         GALLERY / "index.html",
+        ROOT / "renders/rear/index.html",
     ]:
-        pattern = r'(?:href|src)="([^"]+)"' if doc.suffix == ".html" else r"!?\[[^\]]*\]\(([^)]+)\)"
+        pattern = r'(?:href|src|data-[a-z]+)="([^"]+)"' if doc.suffix == ".html" else r"!?\[[^\]]*\]\(([^)]+)\)"
         for href in re.findall(pattern, doc.read_text()):
             url = urlsplit(href)
             if url.scheme or not url.path:

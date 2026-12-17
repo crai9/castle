@@ -31,7 +31,6 @@ from ..upper.common import (
 )
 
 DEST = ROOT / "build/study/pass4"
-PUBLIC = ROOT / "renders/rear/pass4"
 
 # Shared Pass 4 architectural datums (Camera A plan S, D and world Z in metres).
 # Every landmark target is anchored to independent native winter picks in specs/rear/winter.json.

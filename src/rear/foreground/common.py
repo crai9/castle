@@ -40,7 +40,6 @@ from ..approach.common import (
 )
 
 DEST = ROOT / "build/study/pass5"
-PUBLIC = ROOT / "renders/rear/pass5"
 
 P5_DATUMS = {
     "shelf_z": 50.00,

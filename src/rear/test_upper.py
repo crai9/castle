@@ -8,14 +8,20 @@ import unittest
 import numpy as np
 
 from .upper import block, gallery, terrain, towers
-from .upper.common import PUBLIC, ShellBuilder, point, un
+from .upper.common import ShellBuilder, point, un
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
 class Pass3Tests(unittest.TestCase):
     def test_gallery_coordinate_roundtrip(self):
-        for u, n in [(-51.6, 18.0), (-26.0, 28.0), (-6.0, 32.7), (1.85, 24.8), (15.0, 24.6)]:
+        for u, n in [
+            (-51.6, 18.0),
+            (-26.0, 28.0),
+            (-6.0, 32.7),
+            (1.85, 24.8),
+            (15.0, 24.6),
+        ]:
             x, y = point(u, n)
             u2, n2 = un(x, y)
             np.testing.assert_allclose([u2, n2], [u, n], atol=1e-9)
@@ -44,8 +50,12 @@ class Pass3Tests(unittest.TestCase):
                     ]
                     self.assertGreater(np.linalg.det(tri).sum(), 0)
 
-    def test_published_pass3_evidence(self):
-        records = json.loads((PUBLIC / "measurements.json").read_text())["variants"]
+    def test_archived_pass3_evidence(self):
+        records = json.loads(
+            (
+                Path(__file__).resolve().parents[2] / "specs/rear/history/pass3.json"
+            ).read_text()
+        )["variants"]
         self.assertEqual(set(records), {"refined", "groundA"})
         for key, case in records.items():
             self.assertTrue(all(case["checks"].values()))

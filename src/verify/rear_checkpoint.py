@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 from PIL import Image
@@ -44,6 +45,9 @@ def inputs():
 
 def evidence():
     files = {}
+    for path in sorted((PUBLIC / "revision").glob("*")):
+        if path.suffix in (".jpg", ".png", ".json"):
+            files[str(path.relative_to(PUBLIC))] = digest(path)
     for module, report in [
         (finish_review, "coverage.json"),
         (landscape_review, "report.json"),
@@ -78,6 +82,14 @@ def evidence():
         != read(PUBLIC / "textured/coverage.json")["geometry"]
     ):
         raise ValueError("Material and planting geometry disagree")
+    viewer = (PUBLIC / "index.html").read_text()
+    linked = set(
+        re.findall(
+            r'(?:data-[a-z]+|href)="((?:landscape|textured|revision)/[^"]+)"', viewer
+        )
+    )
+    if linked != set(files):
+        raise ValueError(f"Rear viewer and evidence disagree: {linked ^ set(files)}")
     return {"inputs": inputs(), "files": files}
 
 

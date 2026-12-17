@@ -19,7 +19,6 @@ ORIGIN = high.ORIGIN
 APOTHEM8 = high.APOTHEM
 
 DEST = ROOT / "build/study/pass3"
-PUBLIC = ROOT / "renders/rear/pass3"
 
 # Material roles mapped to restrained existing greybox/study materials in rear.blend.
 MAT_WALL = "MAT_Greybox_Stone_Warm"

@@ -1,6 +1,16 @@
 {
-  "inputs": "27c5c48902d382f1f2da62c45bc73efc7b8bc8b2161abbf6ba83df5bd97b5b1a",
+  "inputs": "04afc906c544a66a80b7b09cd0352d8e97d9dce679df3ba83806540c5fbae23e",
   "files": {
+    "revision/A_edges.jpg": "145463864976eb674382e846bcc0da20da743210dfa84ebd92fc761895bf4eb7",
+    "revision/B.jpg": "46bae1eb756fca7e843408201b32be2e2e291effb43bc6f730dcf26a9563a44f",
+    "revision/before.jpg": "571656dbcf46a6d7b5c0c95b136350b4135d7c4a8225d851d2c907f9b50d4125",
+    "revision/daylight.jpg": "c876486a354464aad63d7cec7e13d8f85e66b54eceeecbfb611ed6bddea3aa9e",
+    "revision/lantern.jpg": "ad93965b72b5741f3b69b9675071b710e318bc61a11b76ea6014ac803897a16a",
+    "revision/links.png": "be3f29f37185be704fbce27060ca1149989e77f7aaea385f2fbfe695502214b4",
+    "revision/measurements.json": "22976b7faf456298884a8552d57d962a319ac9aa2bdc6346ff7b5c541610df0f",
+    "revision/plan.png": "1b7d1899cf34ea98e9db068490329ba1f8b9f3e2063fdab7efd56349ad252e38",
+    "revision/terraces.jpg": "0f5285a20dbff6f109603d8e3893ff3acdef4588bc740fd057f785ee8c80694e",
+    "revision/terraces_winter.jpg": "f5e639bea2346f7a1da892c1bff5436449d52725e220a94e724ecd97afd1962a",
     "textured/coverage.json": "01f62108cf028ade15b19e7913c55475632c248c957d17cb04a43155cabed4f5",
     "textured/A.jpg": "355f5075ec9134bfafc94cf6f799e46ab30eee423c764e96d3ccab9c52b63940",
     "textured/B.jpg": "f8f2034c9f748d1af46477f876ffe52a8266acb0de9e2e3db9062ed41055e226",
