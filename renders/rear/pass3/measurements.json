@@ -1,0 +1,1917 @@
+{
+  "count_order": [
+    "waypoints",
+    "walk samples",
+    "stairs",
+    "sockets",
+    "volumes",
+    "west floor probes"
+  ],
+  "crown_centres_checked": [
+    [
+      279,
+      462
+    ],
+    [
+      516,
+      462
+    ],
+    [
+      308,
+      694
+    ],
+    [
+      541,
+      694
+    ]
+  ],
+  "variants": {
+    "refined": {
+      "meshes": 1239,
+      "checks": {
+        "checkpoint": true,
+        "packed_images": true,
+        "mesh": true,
+        "route": true,
+        "sockets": true,
+        "exterior_joins": true,
+        "meadow_roots": true,
+        "west_approach": true,
+        "cameras_and_phase1_renders": true
+      },
+      "counts": [
+        27,
+        825,
+        3,
+        9,
+        7,
+        7755
+      ],
+      "west": {
+        "passed": true,
+        "x_range_m": [
+          -61.5,
+          -54.5
+        ],
+        "paths": [
+          {
+            "y_m": 19.0,
+            "passed": true,
+            "samples": 15,
+            "obstructions": []
+          },
+          {
+            "y_m": 20.0,
+            "passed": true,
+            "samples": 15,
+            "obstructions": []
+          },
+          {
+            "y_m": 21.0,
+            "passed": true,
+            "samples": 15,
+            "obstructions": []
+          }
+        ],
+        "clear_width_m_by_height_m": {
+          "0.2": 3.12,
+          "1.0": 3.12,
+          "1.8": 3.12,
+          "2.2": 3.08,
+          "2.6": 2.86
+        },
+        "floor_samples_supported": 7755,
+        "floor_samples_expected": 7755,
+        "floor_range_m": [
+          64.0,
+          64.0
+        ],
+        "min_headroom_over_central_2_7_m": 2.682
+      },
+      "probes": {
+        "variant": "refined",
+        "arcade_foot_z": 56.0,
+        "arcade_min_embed": 7.999992370605469,
+        "lantern_to_landing_tread_m": 2.1744,
+        "lantern_to_landing_cheek_m": 2.0896,
+        "upper_stair_tread_m": 0.3443,
+        "foundations": {
+          "P3_HighRange": {
+            "min_z": 56.0,
+            "samples": 4,
+            "max_air": 0.0,
+            "min_embed": 8.0,
+            "max_embed": 8.777877807617188
+          },
+          "P3_HighLantern": {
+            "min_z": 56.0,
+            "samples": 8,
+            "max_air": 0.0,
+            "min_embed": 7.999992370605469,
+            "max_embed": 8.0
+          },
+          "P3_HighCone": {
+            "min_z": 56.0,
+            "samples": 16,
+            "max_air": 0.0,
+            "min_embed": 7.999992370605469,
+            "max_embed": 8.000007629394531
+          },
+          "P3_HighFarPeak": {
+            "min_z": 56.0,
+            "samples": 4,
+            "max_air": 0.0,
+            "min_embed": 7.999992370605469,
+            "max_embed": 8.0
+          },
+          "P3_HighBlock": {
+            "min_z": 54.0,
+            "samples": 20,
+            "max_air": 0.0,
+            "min_embed": 10.000007629394531,
+            "max_embed": 14.987899780273438
+          },
+          "P3_HighBlockOutshot": {
+            "min_z": 46.0,
+            "samples": 8,
+            "max_air": 0.0,
+            "min_embed": 16.039207458496094,
+            "max_embed": 23.08069610595703
+          },
+          "P3_RetainingWalls": {
+            "min_z": 46.0,
+            "samples": 8,
+            "max_air": 0.0,
+            "min_embed": 9.852607727050781,
+            "max_embed": 15.542533874511719
+          },
+          "P3_TerraceSteps": {
+            "min_z": 48.0,
+            "samples": 12,
+            "max_air": 0.0,
+            "min_embed": 8.400001525878906,
+            "max_embed": 16.00000762939453
+          },
+          "P3_UpperLanding": {
+            "min_z": 52.0,
+            "samples": 4,
+            "max_air": 0.0,
+            "min_embed": 8.711402893066406,
+            "max_embed": 15.219467163085938
+          },
+          "P3_IntermediateCourtyard": {
+            "min_z": 56.0,
+            "samples": 4,
+            "max_air": 0.0,
+            "min_embed": 7.999992370605469,
+            "max_embed": 8.0
+          }
+        },
+        "stairs": {
+          "centre_obstacles": [],
+          "samples": 135,
+          "max_abs_dz": 0.17999999999999972,
+          "misses": []
+        },
+        "courtyard": {
+          "centre_obstacles": [],
+          "samples": 213,
+          "max_abs_dz": 0.0,
+          "misses": []
+        },
+        "third_arch": {
+          "centre_obstacles": [],
+          "samples": 165,
+          "max_abs_dz": 0.05999755859375,
+          "misses": []
+        },
+        "road": {
+          "centre_obstacles": [],
+          "samples": 822,
+          "max_abs_dz": 0.09573055448986167,
+          "misses": []
+        },
+        "lower": {
+          "centre_obstacles": [],
+          "samples": 93,
+          "max_abs_dz": 1.831054738943294e-06,
+          "misses": []
+        },
+        "door_blockers": {
+          "SOCK_GreatHall_WestPortal": [],
+          "SOCK_GreatHall_SouthCloisterDoor": [],
+          "SOCK_GreatHall_EastKeepLink": [],
+          "SOCK_MachicolatedKeep_SouthEntry": [],
+          "SOCK_WisteriaGateway_Portal": [],
+          "SOCK_LionBastion_Guardroom": [],
+          "SOCK_HillsideGatehouse_Entry": [],
+          "SOCK_RoundGrandTower_Base": [],
+          "SOCK_ClockBellTower_Base": []
+        },
+        "slab_ground_z": {
+          "51.99": 64.0,
+          "52.01": 64.0,
+          "65.99": 64.0,
+          "66.01": 64.0,
+          "75.0": 64.0
+        }
+      },
+      "slab": {
+        "edge_y": 52.0,
+        "rock_z_at_edge": 64.0,
+        "old_cliff_z_at_66": 30.161659240722656,
+        "rock_z_at_66": 64.0,
+        "soffit": 58.0
+      },
+      "views": {
+        "A": {
+          "origin": [
+            180.02668614,
+            270.26661049,
+            97.25737365
+          ],
+          "size": [
+            6356,
+            3256
+          ],
+          "axes": [
+            [
+              -0.7431448254773942,
+              0.6691306063588582,
+              0.0
+            ],
+            [
+              0.09890380089470213,
+              0.10984379903783091,
+              -0.9890158633619168
+            ],
+            [
+              -0.6617807843498891,
+              -0.734982021172466,
+              -0.14780941112961063
+            ]
+          ],
+          "landmarks": {
+            "P3_HighConeCap": {
+              "uv": [
+                3539.141,
+                370.3918
+              ],
+              "delta": [
+                -1.859,
+                0.3918
+              ],
+              "at_pick": "sky",
+              "at_projection": "sky"
+            },
+            "P3_HighFarPeakCap": {
+              "uv": [
+                3828.2383,
+                188.2652
+              ],
+              "delta": [
+                -2.7617,
+                -0.7348
+              ],
+              "at_pick": "sky",
+              "at_projection": "sky"
+            },
+            "P3_HighLanternCap": {
+              "uv": [
+                3991.7798,
+                22.5457
+              ],
+              "delta": [
+                0.7798,
+                -0.4543
+              ],
+              "at_pick": "P3_HighLanternCap",
+              "at_projection": "sky"
+            },
+            "P3_HighNeedleCap": {
+              "uv": [
+                4989.3207,
+                93.8247
+              ],
+              "delta": [
+                0.3207,
+                -0.1753
+              ],
+              "at_pick": "sky",
+              "at_projection": "sky"
+            },
+            "head": {
+              "uv": [
+                3918.7037,
+                1667.1371
+              ],
+              "delta": [
+                -1.2963,
+                27.1371
+              ],
+              "at_pick": "P3_HighLantern",
+              "at_projection": "P3_TerraceSteps"
+            },
+            "foot": {
+              "uv": [
+                3920.5518,
+                1938.9224
+              ],
+              "delta": [
+                0.5518,
+                8.9224
+              ],
+              "at_pick": "P3_TerraceSteps",
+              "at_projection": "P3_TerraceSteps"
+            },
+            "bend1": {
+              "uv": [
+                4358.1565,
+                1465.2925
+              ],
+              "delta": [
+                -5.8435,
+                0.2925
+              ],
+              "at_pick": "P3_RetainingWalls",
+              "at_projection": "P3_RetainingWalls"
+            },
+            "bend2": {
+              "uv": [
+                4976.4368,
+                1522.6432
+              ],
+              "delta": [
+                -0.5632,
+                -0.3568
+              ],
+              "at_pick": "P3_RetainingWalls",
+              "at_projection": "P3_RetainingWalls"
+            }
+          },
+          "gallery_x4250_projected": [
+            670.852027451734,
+            777.4738360088213,
+            874.5504186780389
+          ],
+          "gallery_ridge_x4250_raster": 668,
+          "gallery_eave_x4250_projected": 718.9600148425147,
+          "gallery_pitch_270_px": 62.023341202846495,
+          "gallery_pier_x_projected": [
+            4152.30277794235,
+            4214.1424451302355,
+            4276.3518879532785,
+            4338.934433015394,
+            4401.893446943248
+          ],
+          "gallery_pier_x_delta": [
+            -3.7,
+            -1.86,
+            -1.65,
+            -3.07,
+            -3.11
+          ],
+          "far_peak_cap_pixels": 10248,
+          "far_peak_total_pixels": 157034,
+          "gallery_span_v673": [
+            4114,
+            4446,
+            333
+          ],
+          "shaft": [
+            1940,
+            2252,
+            313
+          ],
+          "bridge": [
+            2282,
+            2408,
+            127
+          ],
+          "sky_percent": [
+            4.246,
+            7.38,
+            1.834,
+            31.74
+          ]
+        },
+        "B": {
+          "origin": [
+            125.79272324,
+            229.16211181,
+            102.93792756
+          ],
+          "size": [
+            6356,
+            3256
+          ],
+          "axes": [
+            [
+              -0.848048096156426,
+              0.5299192642332049,
+              0.0
+            ],
+            [
+              0.07832705439254656,
+              0.12534948970246873,
+              -0.9890158633619168
+            ],
+            [
+              -0.5240985586277149,
+              -0.8387330199925774,
+              -0.14780941112961063
+            ]
+          ],
+          "landmarks": {
+            "P3_HighConeCap": {
+              "uv": [
+                4303.1905,
+                186.1723
+              ],
+              "delta": [
+                762.1905,
+                -183.8277
+              ],
+              "at_pick": "sky",
+              "at_projection": "sky"
+            },
+            "P3_HighFarPeakCap": {
+              "uv": [
+                4780.5314,
+                -119.0917
+              ],
+              "delta": [
+                949.5314,
+                -308.0917
+              ],
+              "at_pick": "sky",
+              "at_projection": "outside"
+            },
+            "P3_HighLanternCap": {
+              "uv": [
+                5059.1819,
+                -412.0191
+              ],
+              "delta": [
+                1068.1819,
+                -435.0191
+              ],
+              "at_pick": "sky",
+              "at_projection": "outside"
+            },
+            "P3_HighNeedleCap": {
+              "uv": [
+                6898.7837,
+                -358.6625
+              ],
+              "delta": [
+                1909.7837,
+                -452.6625
+              ],
+              "at_pick": "P3_HighLantern",
+              "at_projection": "outside"
+            },
+            "head": {
+              "uv": [
+                4861.625,
+                2317.3975
+              ],
+              "delta": [
+                941.625,
+                677.3975
+              ],
+              "at_pick": "P2Ctx_EndGable",
+              "at_projection": "P3_TerraceSteps"
+            },
+            "foot": {
+              "uv": [
+                4832.1837,
+                2878.1506
+              ],
+              "delta": [
+                912.1837,
+                948.1506
+              ],
+              "at_pick": "P2Ctx_EndGable",
+              "at_projection": "P3_TerraceSteps"
+            },
+            "bend1": {
+              "uv": [
+                5649.1307,
+                2042.6501
+              ],
+              "delta": [
+                1285.1307,
+                577.6501
+              ],
+              "at_pick": "P3_HighRange",
+              "at_projection": "P3_RetainingWalls"
+            },
+            "bend2": {
+              "uv": [
+                6817.5523,
+                2186.0699
+              ],
+              "delta": [
+                1840.5523,
+                663.0699
+              ],
+              "at_pick": "P3_HighLantern",
+              "at_projection": "outside"
+            }
+          },
+          "gallery_x4250_projected": [
+            672.1138930727741,
+            837.4915210954933,
+            984.9698429125564
+          ],
+          "gallery_ridge_x4250_raster": null,
+          "gallery_eave_x4250_projected": 748.4428900609831,
+          "gallery_pitch_270_px": 91.45262338549674,
+          "gallery_pier_x_projected": [
+            5305.14101360595,
+            5413.216791117309,
+            5522.921665340213,
+            5634.292750655827,
+            5747.368297467893
+          ],
+          "gallery_pier_x_delta": [
+            1149.14,
+            1197.22,
+            1244.92,
+            1292.29,
+            1342.37
+          ],
+          "far_peak_cap_pixels": 21409,
+          "far_peak_total_pixels": 398817,
+          "gallery_span_v673": [
+            5245,
+            5832,
+            588
+          ],
+          "shaft": [
+            2072,
+            2527,
+            456
+          ],
+          "bridge": [
+            2547,
+            2739,
+            193
+          ],
+          "sky_percent": [
+            16.69,
+            46.764,
+            9.656,
+            1.732
+          ]
+        },
+        "above": {
+          "origin": [
+            -99.66977,
+            -18.61782,
+            101.04617
+          ],
+          "size": [
+            4280,
+            2148
+          ],
+          "axes": [
+            [
+              0.5564668326481829,
+              -0.8308698238367425,
+              0.0
+            ],
+            [
+              -0.24596600952303072,
+              -0.16473329796279573,
+              -0.9551772938578561
+            ],
+            [
+              0.7936279898805332,
+              0.5315244833305437,
+              -0.2960343515512733
+            ]
+          ],
+          "replaced_by_additions": {
+            "STUDY_Range_GardenArcade": 78418,
+            "TER_DistantValley": 229613
+          },
+          "four_aerial_crowns_identical": true
+        },
+        "below": {
+          "origin": [
+            3.8844,
+            -202.42539,
+            6.17897
+          ],
+          "size": [
+            1683,
+            935
+          ],
+          "axes": [
+            [
+              0.9988531161856845,
+              0.04787956021255145,
+              -0.0
+            ],
+            [
+              -0.007327485540851153,
+              0.15286443179079262,
+              -0.9882200025545561
+            ],
+            [
+              -0.047315539115558615,
+              0.9870866290286435,
+              0.15303995083334704
+            ]
+          ],
+          "replaced_by_additions": {
+            "sky": 1519
+          },
+          "bridge_daylight": 1850,
+          "new_sky_loss_above_v190": 0
+        },
+        "aerial_ne": {
+          "origin": [
+            75.0,
+            215.0,
+            148.0
+          ],
+          "size": [
+            1800,
+            1012
+          ],
+          "axes": [
+            [
+              -0.7071067811865476,
+              0.7071067811865475,
+              0.0
+            ],
+            [
+              0.33425541900452016,
+              0.3342554190045202,
+              -0.8812188319210077
+            ],
+            [
+              -0.6231158117606329,
+              -0.623115811760633,
+              -0.47270854685289404
+            ]
+          ]
+        },
+        "aerial_sw": {
+          "origin": [
+            -92.0,
+            62.0,
+            138.0
+          ],
+          "size": [
+            1800,
+            1012
+          ],
+          "axes": [
+            [
+              0.5970107693202041,
+              -0.8022332212740245,
+              0.0
+            ],
+            [
+              -0.3609047121842975,
+              -0.2685802509278492,
+              -0.8930915056894803
+            ],
+            [
+              0.7164676755017405,
+              0.5331852468850161,
+              -0.4498750520592324
+            ]
+          ]
+        },
+        "close_lantern": {
+          "origin": [
+            48.0,
+            168.0,
+            114.0
+          ],
+          "size": [
+            1600,
+            1000
+          ],
+          "axes": [
+            [
+              -0.665370524754448,
+              0.7465132716757221,
+              0.0
+            ],
+            [
+              0.07234680790272986,
+              0.06448302443504184,
+              -0.9952928608937147
+            ],
+            [
+              -0.7429993298612564,
+              -0.6622385331372068,
+              -0.09691295606885954
+            ]
+          ]
+        },
+        "close_block": {
+          "origin": [
+            34.0,
+            206.0,
+            104.0
+          ],
+          "size": [
+            1600,
+            1000
+          ],
+          "axes": [
+            [
+              -0.6862204268957193,
+              0.7273936525094625,
+              0.0
+            ],
+            [
+              0.07938730767835826,
+              0.07489368648901722,
+              -0.9940264539254811
+            ],
+            [
+              -0.7230485330118847,
+              -0.6821212575583816,
+              -0.10913940120934108
+            ]
+          ]
+        },
+        "garden": {
+          "origin": [
+            -40.0,
+            70.0,
+            67.05
+          ],
+          "size": [
+            1589,
+            814
+          ],
+          "axes": [
+            [
+              0.743144825477394,
+              -0.6691306063588585,
+              0.0
+            ],
+            [
+              0.18443739103298107,
+              0.2048384746836742,
+              -0.9612616959383189
+            ],
+            [
+              0.643209621472752,
+              0.7143566552661857,
+              0.27563735581699916
+            ]
+          ],
+          "replaced_by_additions": {
+            "sky": 193112
+          }
+        },
+        "up": {
+          "origin": [
+            -40.0,
+            70.0,
+            67.05
+          ],
+          "size": [
+            1589,
+            814
+          ],
+          "axes": [
+            [
+              0.743144825477394,
+              -0.6691306063588585,
+              0.0
+            ],
+            [
+              0.3446277393624637,
+              0.3827478802932452,
+              -0.8571673007021123
+            ],
+            [
+              0.5735568756697904,
+              0.6369994440852002,
+              0.5150380749100542
+            ]
+          ],
+          "replaced_by_additions": {
+            "sky": 203925
+          }
+        },
+        "arch": {
+          "origin": [
+            -5.386350587780161,
+            95.66537855939319,
+            65.65
+          ],
+          "size": [
+            1589,
+            814
+          ],
+          "axes": [
+            [
+              -0.5564696442783655,
+              0.8308679407683927,
+              0.0
+            ],
+            [
+              -0.1545116014669063,
+              -0.10348337164827189,
+              -0.9825565412760925
+            ],
+            [
+              -0.8163747301385812,
+              -0.5467628890072884,
+              0.18596409114547477
+            ]
+          ],
+          "replaced_by_additions": {
+            "STR_FormalGardens": 1818,
+            "STR_NWConnectingWing": 522,
+            "TER_DistantValley": 33836,
+            "TER_MainCliffCampus": 155183
+          }
+        },
+        "between": {
+          "origin": [
+            -17.129864719636192,
+            128.47455259402713,
+            65.65
+          ],
+          "size": [
+            1589,
+            814
+          ],
+          "axes": [
+            [
+              -0.8308679407683927,
+              -0.5564696442783656,
+              0.0
+            ],
+            [
+              0.18601849132390727,
+              -0.2777452506534628,
+              -0.9424726503326357
+            ],
+            [
+              0.5244574204726903,
+              -0.7830703102124064,
+              0.3342832681648566
+            ]
+          ]
+        },
+        "lantern_eye": {
+          "origin": [
+            27.063834953612457,
+            135.50435258026084,
+            65.65
+          ],
+          "size": [
+            1589,
+            814
+          ],
+          "axes": [
+            [
+              -0.029945959498591888,
+              0.9995515191873346,
+              0.0
+            ],
+            [
+              -0.3958321855455598,
+              -0.011858893082593436,
+              -0.9182462891518164
+            ],
+            [
+              -0.9178344733098306,
+              -0.02749776618467259,
+              0.39600978833725675
+            ]
+          ]
+        },
+        "descent": {
+          "origin": [
+            14.990162309051243,
+            134.82289693202313,
+            65.65
+          ],
+          "size": [
+            1589,
+            814
+          ],
+          "axes": [
+            [
+              0.6457661891715506,
+              -0.7635352178667681,
+              0.0
+            ],
+            [
+              -0.3083610571159126,
+              -0.26079889975343673,
+              -0.9148209619055271
+            ],
+            [
+              0.698498022457623,
+              0.5907604463439845,
+              -0.40385963856053536
+            ]
+          ],
+          "replaced_by_additions": {
+            "TER_DistantValley": 893502
+          }
+        },
+        "climb": {
+          "origin": [
+            30.919376750395884,
+            148.2951610340288,
+            58.09000000000001
+          ],
+          "size": [
+            1589,
+            814
+          ],
+          "axes": [
+            [
+              -0.6457661891715502,
+              0.7635352178667686,
+              0.0
+            ],
+            [
+              -0.4235689885267585,
+              -0.3582369551156726,
+              -0.8320189877327743
+            ],
+            [
+              -0.635275799067832,
+              -0.5372897310265644,
+              0.5547471532618529
+            ]
+          ],
+          "replaced_by_additions": {
+            "sky": 657523,
+            "STR_CampusPlateauSlabs": 3721,
+            "STR_CliffsideArchedConnector": 2310,
+            "STR_MachicolatedKeep": 23,
+            "STR_RoundGrandTower": 57678,
+            "STR_SkybridgeArch": 111,
+            "STUDY_Court_MachicolatedKeep": 42,
+            "STUDY_Range_GardenArcade": 336067,
+            "STUDY_Skyline_Bridge": 97,
+            "STUDY_Skyline_RoundTower": 11024,
+            "TER_DistantValley": 36598
+          }
+        }
+      }
+    },
+    "groundA": {
+      "meshes": 1237,
+      "checks": {
+        "checkpoint": true,
+        "packed_images": true,
+        "mesh": true,
+        "route": true,
+        "sockets": true,
+        "exterior_joins": true,
+        "meadow_roots": true,
+        "west_approach": true,
+        "cameras_and_phase1_renders": true
+      },
+      "counts": [
+        27,
+        825,
+        3,
+        9,
+        7,
+        7755
+      ],
+      "west": {
+        "passed": true,
+        "x_range_m": [
+          -61.5,
+          -54.5
+        ],
+        "paths": [
+          {
+            "y_m": 19.0,
+            "passed": true,
+            "samples": 15,
+            "obstructions": []
+          },
+          {
+            "y_m": 20.0,
+            "passed": true,
+            "samples": 15,
+            "obstructions": []
+          },
+          {
+            "y_m": 21.0,
+            "passed": true,
+            "samples": 15,
+            "obstructions": []
+          }
+        ],
+        "clear_width_m_by_height_m": {
+          "0.2": 3.12,
+          "1.0": 3.12,
+          "1.8": 3.12,
+          "2.2": 3.08,
+          "2.6": 2.86
+        },
+        "floor_samples_supported": 7755,
+        "floor_samples_expected": 7755,
+        "floor_range_m": [
+          64.0,
+          64.0
+        ],
+        "min_headroom_over_central_2_7_m": 2.682
+      },
+      "probes": {
+        "variant": "groundA",
+        "arcade_foot_z": -9.0,
+        "arcade_min_embed": 72.99999237060547,
+        "lantern_to_landing_tread_m": 2.1744,
+        "lantern_to_landing_cheek_m": 2.0896,
+        "upper_stair_tread_m": 0.3443,
+        "foundations": {
+          "P3_HighRange": {
+            "min_z": 56.0,
+            "samples": 4,
+            "max_air": 0.0,
+            "min_embed": 8.0,
+            "max_embed": 8.000007629394531
+          },
+          "P3_HighLantern": {
+            "min_z": 56.0,
+            "samples": 8,
+            "max_air": 0.0,
+            "min_embed": 7.999992370605469,
+            "max_embed": 8.000007629394531
+          },
+          "P3_HighCone": {
+            "min_z": 56.0,
+            "samples": 16,
+            "max_air": 0.0,
+            "min_embed": 7.999992370605469,
+            "max_embed": 8.000015258789062
+          },
+          "P3_HighFarPeak": {
+            "min_z": 56.0,
+            "samples": 4,
+            "max_air": 0.0,
+            "min_embed": 7.999992370605469,
+            "max_embed": 8.0
+          },
+          "P3_HighBlock": {
+            "min_z": 54.0,
+            "samples": 20,
+            "max_air": 0.0,
+            "min_embed": 9.999992370605469,
+            "max_embed": 10.0
+          },
+          "P3_HighBlockOutshot": {
+            "min_z": 46.0,
+            "samples": 8,
+            "max_air": 0.0,
+            "min_embed": 14.450202941894531,
+            "max_embed": 18.0
+          },
+          "P3_RetainingWalls": {
+            "min_z": 46.0,
+            "samples": 8,
+            "max_air": 0.0,
+            "min_embed": 8.36663818359375,
+            "max_embed": 13.490142822265625
+          },
+          "P3_TerraceSteps": {
+            "min_z": 48.0,
+            "samples": 12,
+            "max_air": 0.0,
+            "min_embed": 8.400001525878906,
+            "max_embed": 16.00000762939453
+          },
+          "P3_UpperLanding": {
+            "min_z": 52.0,
+            "samples": 4,
+            "max_air": 0.0,
+            "min_embed": 6.198326110839844,
+            "max_embed": 15.219467163085938
+          },
+          "P3_IntermediateCourtyard": {
+            "min_z": 56.0,
+            "samples": 4,
+            "max_air": 0.0,
+            "min_embed": 7.999992370605469,
+            "max_embed": 8.0
+          }
+        },
+        "stairs": {
+          "centre_obstacles": [],
+          "samples": 135,
+          "max_abs_dz": 0.17999999999999972,
+          "misses": []
+        },
+        "courtyard": {
+          "centre_obstacles": [],
+          "samples": 213,
+          "max_abs_dz": 0.0,
+          "misses": []
+        },
+        "third_arch": {
+          "centre_obstacles": [],
+          "samples": 165,
+          "max_abs_dz": 0.0,
+          "misses": []
+        },
+        "road": {
+          "centre_obstacles": [],
+          "samples": 822,
+          "max_abs_dz": 0.09573055448986167,
+          "misses": []
+        },
+        "lower": {
+          "centre_obstacles": [],
+          "samples": 93,
+          "max_abs_dz": 1.831054738943294e-06,
+          "misses": []
+        },
+        "door_blockers": {
+          "SOCK_GreatHall_WestPortal": [],
+          "SOCK_GreatHall_SouthCloisterDoor": [],
+          "SOCK_GreatHall_EastKeepLink": [],
+          "SOCK_MachicolatedKeep_SouthEntry": [],
+          "SOCK_WisteriaGateway_Portal": [],
+          "SOCK_LionBastion_Guardroom": [],
+          "SOCK_HillsideGatehouse_Entry": [],
+          "SOCK_RoundGrandTower_Base": [],
+          "SOCK_ClockBellTower_Base": []
+        },
+        "slab_ground_z": {
+          "51.99": 64.0,
+          "52.01": 64.0,
+          "65.99": 64.0,
+          "66.01": 64.0,
+          "75.0": 64.0
+        }
+      },
+      "slab": {
+        "edge_y": 66.0,
+        "rock_z_at_edge": 64.0,
+        "old_cliff_z_at_66": 30.161659240722656,
+        "rock_z_at_66": 64.0,
+        "soffit": 58.0
+      },
+      "views": {
+        "A": {
+          "origin": [
+            180.02668614,
+            270.26661049,
+            97.25737365
+          ],
+          "size": [
+            6356,
+            3256
+          ],
+          "axes": [
+            [
+              -0.7431448254773942,
+              0.6691306063588582,
+              0.0
+            ],
+            [
+              0.09890380089470213,
+              0.10984379903783091,
+              -0.9890158633619168
+            ],
+            [
+              -0.6617807843498891,
+              -0.734982021172466,
+              -0.14780941112961063
+            ]
+          ],
+          "landmarks": {
+            "P3_HighConeCap": {
+              "uv": [
+                3539.141,
+                370.3918
+              ],
+              "delta": [
+                -1.859,
+                0.3918
+              ],
+              "at_pick": "sky",
+              "at_projection": "sky"
+            },
+            "P3_HighFarPeakCap": {
+              "uv": [
+                3828.2383,
+                188.2652
+              ],
+              "delta": [
+                -2.7617,
+                -0.7348
+              ],
+              "at_pick": "sky",
+              "at_projection": "sky"
+            },
+            "P3_HighLanternCap": {
+              "uv": [
+                3991.7798,
+                22.5457
+              ],
+              "delta": [
+                0.7798,
+                -0.4543
+              ],
+              "at_pick": "P3_HighLanternCap",
+              "at_projection": "sky"
+            },
+            "P3_HighNeedleCap": {
+              "uv": [
+                4989.3207,
+                93.8247
+              ],
+              "delta": [
+                0.3207,
+                -0.1753
+              ],
+              "at_pick": "sky",
+              "at_projection": "sky"
+            },
+            "head": {
+              "uv": [
+                3918.7037,
+                1667.1371
+              ],
+              "delta": [
+                -1.2963,
+                27.1371
+              ],
+              "at_pick": "P3_HighLantern",
+              "at_projection": "P3_TerraceSteps"
+            },
+            "foot": {
+              "uv": [
+                3920.5518,
+                1938.9224
+              ],
+              "delta": [
+                0.5518,
+                8.9224
+              ],
+              "at_pick": "P3_TerraceSteps",
+              "at_projection": "P3_TerraceSteps"
+            },
+            "bend1": {
+              "uv": [
+                4358.1565,
+                1465.2925
+              ],
+              "delta": [
+                -5.8435,
+                0.2925
+              ],
+              "at_pick": "P3_RetainingWalls",
+              "at_projection": "P3_RetainingWalls"
+            },
+            "bend2": {
+              "uv": [
+                4976.4368,
+                1522.6432
+              ],
+              "delta": [
+                -0.5632,
+                -0.3568
+              ],
+              "at_pick": "P3_RetainingWalls",
+              "at_projection": "P3_RetainingWalls"
+            }
+          },
+          "gallery_x4250_projected": [
+            670.852027451734,
+            777.4738360088213,
+            874.5504186780389
+          ],
+          "gallery_ridge_x4250_raster": 668,
+          "gallery_eave_x4250_projected": 718.9600148425147,
+          "gallery_pitch_270_px": 62.023341202846495,
+          "gallery_pier_x_projected": [
+            4152.30277794235,
+            4214.1424451302355,
+            4276.3518879532785,
+            4338.934433015394,
+            4401.893446943248
+          ],
+          "gallery_pier_x_delta": [
+            -3.7,
+            -1.86,
+            -1.65,
+            -3.07,
+            -3.11
+          ],
+          "far_peak_cap_pixels": 10248,
+          "far_peak_total_pixels": 157034,
+          "gallery_span_v673": [
+            4114,
+            4446,
+            333
+          ],
+          "shaft": [
+            1940,
+            2252,
+            313
+          ],
+          "bridge": [
+            2282,
+            2408,
+            127
+          ],
+          "sky_percent": [
+            4.246,
+            7.38,
+            1.834,
+            31.74
+          ]
+        },
+        "B": {
+          "origin": [
+            125.79272324,
+            229.16211181,
+            102.93792756
+          ],
+          "size": [
+            6356,
+            3256
+          ],
+          "axes": [
+            [
+              -0.848048096156426,
+              0.5299192642332049,
+              0.0
+            ],
+            [
+              0.07832705439254656,
+              0.12534948970246873,
+              -0.9890158633619168
+            ],
+            [
+              -0.5240985586277149,
+              -0.8387330199925774,
+              -0.14780941112961063
+            ]
+          ],
+          "landmarks": {
+            "P3_HighConeCap": {
+              "uv": [
+                4303.1905,
+                186.1723
+              ],
+              "delta": [
+                762.1905,
+                -183.8277
+              ],
+              "at_pick": "sky",
+              "at_projection": "sky"
+            },
+            "P3_HighFarPeakCap": {
+              "uv": [
+                4780.5314,
+                -119.0917
+              ],
+              "delta": [
+                949.5314,
+                -308.0917
+              ],
+              "at_pick": "sky",
+              "at_projection": "outside"
+            },
+            "P3_HighLanternCap": {
+              "uv": [
+                5059.1819,
+                -412.0191
+              ],
+              "delta": [
+                1068.1819,
+                -435.0191
+              ],
+              "at_pick": "sky",
+              "at_projection": "outside"
+            },
+            "P3_HighNeedleCap": {
+              "uv": [
+                6898.7837,
+                -358.6625
+              ],
+              "delta": [
+                1909.7837,
+                -452.6625
+              ],
+              "at_pick": "P3_HighLantern",
+              "at_projection": "outside"
+            },
+            "head": {
+              "uv": [
+                4861.625,
+                2317.3975
+              ],
+              "delta": [
+                941.625,
+                677.3975
+              ],
+              "at_pick": "P2Ctx_EndGable",
+              "at_projection": "P3_RockHill"
+            },
+            "foot": {
+              "uv": [
+                4832.1837,
+                2878.1506
+              ],
+              "delta": [
+                912.1837,
+                948.1506
+              ],
+              "at_pick": "P2Ctx_EndGable",
+              "at_projection": "P3_TerraceSteps"
+            },
+            "bend1": {
+              "uv": [
+                5649.1307,
+                2042.6501
+              ],
+              "delta": [
+                1285.1307,
+                577.6501
+              ],
+              "at_pick": "P3_HighRange",
+              "at_projection": "P3_RetainingWalls"
+            },
+            "bend2": {
+              "uv": [
+                6817.5523,
+                2186.0699
+              ],
+              "delta": [
+                1840.5523,
+                663.0699
+              ],
+              "at_pick": "P3_HighLantern",
+              "at_projection": "outside"
+            }
+          },
+          "gallery_x4250_projected": [
+            672.1138930727741,
+            837.4915210954933,
+            984.9698429125564
+          ],
+          "gallery_ridge_x4250_raster": null,
+          "gallery_eave_x4250_projected": 748.4428900609831,
+          "gallery_pitch_270_px": 91.45262338549674,
+          "gallery_pier_x_projected": [
+            5305.14101360595,
+            5413.216791117309,
+            5522.921665340213,
+            5634.292750655827,
+            5747.368297467893
+          ],
+          "gallery_pier_x_delta": [
+            1149.14,
+            1197.22,
+            1244.92,
+            1292.29,
+            1342.37
+          ],
+          "far_peak_cap_pixels": 21409,
+          "far_peak_total_pixels": 398817,
+          "gallery_span_v673": [
+            5245,
+            5832,
+            588
+          ],
+          "shaft": [
+            2072,
+            2527,
+            456
+          ],
+          "bridge": [
+            2547,
+            2739,
+            193
+          ],
+          "sky_percent": [
+            16.69,
+            46.764,
+            9.656,
+            1.732
+          ]
+        },
+        "above": {
+          "origin": [
+            -99.66977,
+            -18.61782,
+            101.04617
+          ],
+          "size": [
+            4280,
+            2148
+          ],
+          "axes": [
+            [
+              0.5564668326481829,
+              -0.8308698238367425,
+              0.0
+            ],
+            [
+              -0.24596600952303072,
+              -0.16473329796279573,
+              -0.9551772938578561
+            ],
+            [
+              0.7936279898805332,
+              0.5315244833305437,
+              -0.2960343515512733
+            ]
+          ],
+          "replaced_by_additions": {
+            "STUDY_Range_GardenArcade": 78418,
+            "TER_DistantValley": 229613
+          },
+          "four_aerial_crowns_identical": true
+        },
+        "below": {
+          "origin": [
+            3.8844,
+            -202.42539,
+            6.17897
+          ],
+          "size": [
+            1683,
+            935
+          ],
+          "axes": [
+            [
+              0.9988531161856845,
+              0.04787956021255145,
+              -0.0
+            ],
+            [
+              -0.007327485540851153,
+              0.15286443179079262,
+              -0.9882200025545561
+            ],
+            [
+              -0.047315539115558615,
+              0.9870866290286435,
+              0.15303995083334704
+            ]
+          ],
+          "replaced_by_additions": {
+            "sky": 1519
+          },
+          "bridge_daylight": 1850,
+          "new_sky_loss_above_v190": 0
+        },
+        "aerial_ne": {
+          "origin": [
+            75.0,
+            215.0,
+            148.0
+          ],
+          "size": [
+            1800,
+            1012
+          ],
+          "axes": [
+            [
+              -0.7071067811865476,
+              0.7071067811865475,
+              0.0
+            ],
+            [
+              0.33425541900452016,
+              0.3342554190045202,
+              -0.8812188319210077
+            ],
+            [
+              -0.6231158117606329,
+              -0.623115811760633,
+              -0.47270854685289404
+            ]
+          ]
+        },
+        "aerial_sw": {
+          "origin": [
+            -92.0,
+            62.0,
+            138.0
+          ],
+          "size": [
+            1800,
+            1012
+          ],
+          "axes": [
+            [
+              0.5970107693202041,
+              -0.8022332212740245,
+              0.0
+            ],
+            [
+              -0.3609047121842975,
+              -0.2685802509278492,
+              -0.8930915056894803
+            ],
+            [
+              0.7164676755017405,
+              0.5331852468850161,
+              -0.4498750520592324
+            ]
+          ]
+        },
+        "close_lantern": {
+          "origin": [
+            48.0,
+            168.0,
+            114.0
+          ],
+          "size": [
+            1600,
+            1000
+          ],
+          "axes": [
+            [
+              -0.665370524754448,
+              0.7465132716757221,
+              0.0
+            ],
+            [
+              0.07234680790272986,
+              0.06448302443504184,
+              -0.9952928608937147
+            ],
+            [
+              -0.7429993298612564,
+              -0.6622385331372068,
+              -0.09691295606885954
+            ]
+          ]
+        },
+        "close_block": {
+          "origin": [
+            34.0,
+            206.0,
+            104.0
+          ],
+          "size": [
+            1600,
+            1000
+          ],
+          "axes": [
+            [
+              -0.6862204268957193,
+              0.7273936525094625,
+              0.0
+            ],
+            [
+              0.07938730767835826,
+              0.07489368648901722,
+              -0.9940264539254811
+            ],
+            [
+              -0.7230485330118847,
+              -0.6821212575583816,
+              -0.10913940120934108
+            ]
+          ]
+        },
+        "garden": {
+          "origin": [
+            -40.0,
+            70.0,
+            67.05
+          ],
+          "size": [
+            1589,
+            814
+          ],
+          "axes": [
+            [
+              0.743144825477394,
+              -0.6691306063588585,
+              0.0
+            ],
+            [
+              0.18443739103298107,
+              0.2048384746836742,
+              -0.9612616959383189
+            ],
+            [
+              0.643209621472752,
+              0.7143566552661857,
+              0.27563735581699916
+            ]
+          ],
+          "replaced_by_additions": {
+            "sky": 193112
+          }
+        },
+        "up": {
+          "origin": [
+            -40.0,
+            70.0,
+            67.05
+          ],
+          "size": [
+            1589,
+            814
+          ],
+          "axes": [
+            [
+              0.743144825477394,
+              -0.6691306063588585,
+              0.0
+            ],
+            [
+              0.3446277393624637,
+              0.3827478802932452,
+              -0.8571673007021123
+            ],
+            [
+              0.5735568756697904,
+              0.6369994440852002,
+              0.5150380749100542
+            ]
+          ],
+          "replaced_by_additions": {
+            "sky": 203925
+          }
+        },
+        "arch": {
+          "origin": [
+            -5.386350587780161,
+            95.66537855939319,
+            65.65
+          ],
+          "size": [
+            1589,
+            814
+          ],
+          "axes": [
+            [
+              -0.5564696442783655,
+              0.8308679407683927,
+              0.0
+            ],
+            [
+              -0.1545116014669063,
+              -0.10348337164827189,
+              -0.9825565412760925
+            ],
+            [
+              -0.8163747301385812,
+              -0.5467628890072884,
+              0.18596409114547477
+            ]
+          ],
+          "replaced_by_additions": {
+            "STR_FormalGardens": 3709,
+            "TER_DistantValley": 40533,
+            "TER_MainCliffCampus": 154169
+          }
+        },
+        "between": {
+          "origin": [
+            -17.129864719636192,
+            128.47455259402713,
+            65.65
+          ],
+          "size": [
+            1589,
+            814
+          ],
+          "axes": [
+            [
+              -0.8308679407683927,
+              -0.5564696442783656,
+              0.0
+            ],
+            [
+              0.18601849132390727,
+              -0.2777452506534628,
+              -0.9424726503326357
+            ],
+            [
+              0.5244574204726903,
+              -0.7830703102124064,
+              0.3342832681648566
+            ]
+          ]
+        },
+        "lantern_eye": {
+          "origin": [
+            27.063834953612457,
+            135.50435258026084,
+            65.65
+          ],
+          "size": [
+            1589,
+            814
+          ],
+          "axes": [
+            [
+              -0.029945959498591888,
+              0.9995515191873346,
+              0.0
+            ],
+            [
+              -0.3958321855455598,
+              -0.011858893082593436,
+              -0.9182462891518164
+            ],
+            [
+              -0.9178344733098306,
+              -0.02749776618467259,
+              0.39600978833725675
+            ]
+          ]
+        },
+        "descent": {
+          "origin": [
+            14.990162309051243,
+            134.82289693202313,
+            65.65
+          ],
+          "size": [
+            1589,
+            814
+          ],
+          "axes": [
+            [
+              0.6457661891715506,
+              -0.7635352178667681,
+              0.0
+            ],
+            [
+              -0.3083610571159126,
+              -0.26079889975343673,
+              -0.9148209619055271
+            ],
+            [
+              0.698498022457623,
+              0.5907604463439845,
+              -0.40385963856053536
+            ]
+          ],
+          "replaced_by_additions": {
+            "TER_DistantValley": 893502
+          }
+        },
+        "climb": {
+          "origin": [
+            30.919376750395884,
+            148.2951610340288,
+            58.09000000000001
+          ],
+          "size": [
+            1589,
+            814
+          ],
+          "axes": [
+            [
+              -0.6457661891715502,
+              0.7635352178667686,
+              0.0
+            ],
+            [
+              -0.4235689885267585,
+              -0.3582369551156726,
+              -0.8320189877327743
+            ],
+            [
+              -0.635275799067832,
+              -0.5372897310265644,
+              0.5547471532618529
+            ]
+          ],
+          "replaced_by_additions": {
+            "sky": 657523,
+            "STR_CampusPlateauSlabs": 3721,
+            "STR_CliffsideArchedConnector": 2310,
+            "STR_MachicolatedKeep": 23,
+            "STR_RoundGrandTower": 57678,
+            "STR_SkybridgeArch": 111,
+            "STUDY_Court_MachicolatedKeep": 42,
+            "STUDY_Range_GardenArcade": 336067,
+            "STUDY_Skyline_Bridge": 97,
+            "STUDY_Skyline_RoundTower": 11024,
+            "TER_DistantValley": 36598
+          }
+        }
+      }
+    }
+  }
+}

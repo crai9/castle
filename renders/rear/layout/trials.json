@@ -1,0 +1,2150 @@
+{
+  "scope": "Independent rigid and proportion probes on the original structural snapshot. Only pivot_6 in C.",
+  "interpretation": "Native signed deltas are model minus pick. Spans are first, last and inclusive extent. Null means not visible. Contact is shared section area at 50 mm sampling, not load capacity.",
+  "targets": {
+    "above_tentative_shaft_right": [
+      [
+        3868,
+        150
+      ],
+      [
+        3850,
+        300
+      ]
+    ],
+    "above_reading_error": 10,
+    "below_shaft": [
+      1050,
+      1143
+    ],
+    "below_row": 100,
+    "daylight": [
+      1005,
+      140,
+      1042,
+      190
+    ],
+    "below_arch": [
+      1014,
+      118
+    ],
+    "below_dial": [
+      1264,
+      86
+    ],
+    "below_eaves": [
+      [
+        1392,
+        122
+      ],
+      [
+        1577,
+        80
+      ]
+    ],
+    "below_reading_error": 3,
+    "rear_sky_boxes": [
+      [
+        2550,
+        40,
+        3390,
+        390
+      ],
+      [
+        2640,
+        390,
+        2960,
+        640
+      ],
+      [
+        480,
+        220,
+        1090,
+        862
+      ],
+      [
+        1730,
+        130,
+        2040,
+        606
+      ]
+    ],
+    "rear_east": [
+      [
+        1239,
+        910
+      ],
+      [
+        1346,
+        595
+      ]
+    ]
+  },
+  "course_spacing": {
+    "A": {
+      "sample_xy": [
+        39.7,
+        28.0
+      ],
+      "pick_rows": [
+        229,
+        408,
+        587,
+        747
+      ],
+      "inferred_z": [
+        132.35537753560934,
+        122.9724875776016,
+        113.49114618478218,
+        104.93160223573247
+      ],
+      "inferred_spacing_m": [
+        9.3829,
+        9.4813,
+        8.5595
+      ],
+      "current_spacing_px": [
+        266.8875,
+        262.791,
+        258.7881
+      ],
+      "interval_delta_px": [
+        87.8875,
+        83.791,
+        98.7881
+      ]
+    },
+    "B": {
+      "sample_xy": [
+        39.7,
+        28.0
+      ],
+      "pick_rows": [
+        229,
+        408,
+        587,
+        747
+      ],
+      "inferred_z": [
+        125.04637326984597,
+        118.30760374817925,
+        111.50478017777137,
+        105.36907883903434
+      ],
+      "inferred_spacing_m": [
+        6.7388,
+        6.8028,
+        6.1357
+      ],
+      "current_spacing_px": [
+        374.673,
+        367.4062,
+        360.3489
+      ],
+      "interval_delta_px": [
+        195.673,
+        188.4062,
+        200.3489
+      ]
+    },
+    "below": {
+      "sample_xy": [
+        39.7,
+        20.5
+      ],
+      "pick_rows": [
+        70,
+        119,
+        161
+      ],
+      "inferred_z": [
+        111.18690411147145,
+        102.09210060363031,
+        94.38207837800778
+      ],
+      "inferred_spacing_m": [
+        9.0948,
+        7.71
+      ],
+      "current_spacing_px": [
+        74.8042,
+        76.1889
+      ],
+      "interval_delta_px": [
+        25.8042,
+        34.1889
+      ]
+    }
+  },
+  "trials": {
+    "baseline": {
+      "group": [],
+      "pivot": [
+        39.7,
+        28.0,
+        106.0
+      ],
+      "delta_xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale_xy": 1,
+      "offsets_m": {},
+      "contact_m2": {
+        "gallery_shaft_z70": 17.4075,
+        "round_span_z98": 8.6625,
+        "span_shaft_z98": 12.3125
+      },
+      "A": {
+        "axis_dx": -203.744,
+        "shaft": [
+          1940,
+          2252,
+          313
+        ],
+        "shaft_dw": -33,
+        "lip": [
+          1437,
+          1718,
+          282
+        ],
+        "lip_delta": [
+          -0.0,
+          0.0
+        ],
+        "sky_occupied_pct": [
+          4.246,
+          7.38,
+          1.834,
+          31.74
+        ],
+        "span": [
+          2282,
+          2408,
+          127
+        ],
+        "east_tip_deltas": [
+          [
+            -86.515,
+            -255.1538
+          ],
+          [
+            -937.5927,
+            -134.165
+          ]
+        ]
+      },
+      "B": {
+        "axis_dx": 0.0,
+        "shaft": [
+          2072,
+          2527,
+          456
+        ],
+        "shaft_dw": 110,
+        "lip": [
+          1399,
+          1759,
+          361
+        ],
+        "lip_delta": [
+          0.0,
+          -0.0
+        ],
+        "sky_occupied_pct": [
+          16.69,
+          46.764,
+          3.945,
+          1.732
+        ],
+        "span": [
+          2547,
+          2739,
+          193
+        ],
+        "east_tip_deltas": [
+          [
+            -295.7572,
+            -262.545
+          ],
+          [
+            -1481.3696,
+            -199.867
+          ]
+        ]
+      },
+      "below": {
+        "shaft": [
+          1057,
+          1149,
+          93
+        ],
+        "daylight": 1850,
+        "arch_dv": 7,
+        "dial_delta": [
+          4.2703,
+          0.9732
+        ],
+        "eave_deltas": [
+          [
+            1.1728,
+            1.7246
+          ],
+          [
+            4.2362,
+            1.1299
+          ]
+        ]
+      },
+      "above_dx": [
+        -160,
+        -215
+      ]
+    },
+    "pivot_6": {
+      "group": [
+        "STR_TallGrandTower",
+        "STUDY_Skyline_ButtressedTower",
+        "STR_SkybridgeArch",
+        "STUDY_Skyline_Bridge",
+        "STUDY_Skyline_Curtain"
+      ],
+      "pivot": [
+        17.6,
+        28.5,
+        0.0
+      ],
+      "delta_xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 6.0,
+      "scale_xy": 1,
+      "offsets_m": {
+        "shaft": [
+          -0.0688,
+          2.3128,
+          0.0
+        ],
+        "bridge": [
+          0.2235,
+          0.7349,
+          0.0
+        ]
+      },
+      "contact_m2": {
+        "gallery_shaft_z70": 2.3925,
+        "round_span_z98": 7.4625,
+        "span_shaft_z98": 12.305
+      },
+      "A": {
+        "axis_dx": -180.342,
+        "shaft": [
+          1961,
+          2273,
+          313
+        ],
+        "shaft_dw": -33,
+        "lip": [
+          1437,
+          1718,
+          282
+        ],
+        "lip_delta": [
+          -0.0,
+          0.0
+        ],
+        "sky_occupied_pct": [
+          4.246,
+          7.38,
+          1.834,
+          23.806
+        ],
+        "span": [
+          2303,
+          2411,
+          109
+        ],
+        "east_tip_deltas": [
+          [
+            -86.515,
+            -255.1538
+          ],
+          [
+            -937.5927,
+            -134.165
+          ]
+        ]
+      },
+      "B": {
+        "axis_dx": 25.918,
+        "shaft": [
+          2097,
+          2552,
+          456
+        ],
+        "shaft_dw": 110,
+        "lip": [
+          1399,
+          1759,
+          361
+        ],
+        "lip_delta": [
+          0.0,
+          -0.0
+        ],
+        "sky_occupied_pct": [
+          17.513,
+          47.224,
+          3.945,
+          1.732
+        ],
+        "span": [
+          2572,
+          2743,
+          172
+        ],
+        "east_tip_deltas": [
+          [
+            -295.7572,
+            -262.545
+          ],
+          [
+            -1481.3696,
+            -199.867
+          ]
+        ]
+      },
+      "below": {
+        "shaft": [
+          1058,
+          1147,
+          90
+        ],
+        "daylight": 1850,
+        "arch_dv": 9,
+        "dial_delta": [
+          4.2703,
+          0.9732
+        ],
+        "eave_deltas": [
+          [
+            1.1728,
+            1.7246
+          ],
+          [
+            4.2362,
+            1.1299
+          ]
+        ]
+      },
+      "above_dx": [
+        -244,
+        -277
+      ]
+    },
+    "pivot_20": {
+      "group": [
+        "STR_TallGrandTower",
+        "STUDY_Skyline_ButtressedTower",
+        "STR_SkybridgeArch",
+        "STUDY_Skyline_Bridge",
+        "STUDY_Skyline_Curtain"
+      ],
+      "pivot": [
+        17.6,
+        28.5,
+        0.0
+      ],
+      "delta_xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 20,
+      "scale_xy": 1,
+      "offsets_m": {
+        "shaft": [
+          -1.1618,
+          7.5888,
+          0.0
+        ],
+        "bridge": [
+          0.4389,
+          2.5107,
+          0.0
+        ]
+      },
+      "contact_m2": {
+        "gallery_shaft_z70": 0.0,
+        "round_span_z98": 5.56,
+        "span_shaft_z98": 12.3125
+      },
+      "A": {
+        "axis_dx": -110.311,
+        "shaft": [
+          2032,
+          2351,
+          320
+        ],
+        "shaft_dw": -26,
+        "lip": [
+          1437,
+          1718,
+          282
+        ],
+        "lip_delta": [
+          -0.0,
+          0.0
+        ],
+        "sky_occupied_pct": [
+          4.246,
+          7.38,
+          1.834,
+          0.935
+        ],
+        "span": [
+          2375,
+          2419,
+          45
+        ],
+        "east_tip_deltas": [
+          [
+            -86.515,
+            -255.1538
+          ],
+          [
+            -937.5927,
+            -134.165
+          ]
+        ]
+      },
+      "B": {
+        "axis_dx": 109.955,
+        "shaft": [
+          2188,
+          2631,
+          444
+        ],
+        "shaft_dw": 98,
+        "lip": [
+          1399,
+          1759,
+          361
+        ],
+        "lip_delta": [
+          0.0,
+          -0.0
+        ],
+        "sky_occupied_pct": [
+          26.854,
+          48.562,
+          3.945,
+          1.732
+        ],
+        "span": [
+          2649,
+          2754,
+          106
+        ],
+        "east_tip_deltas": [
+          [
+            -295.7572,
+            -262.545
+          ],
+          [
+            -1481.3696,
+            -199.867
+          ]
+        ]
+      },
+      "below": {
+        "shaft": [
+          1058,
+          1134,
+          77
+        ],
+        "daylight": 1745,
+        "arch_dv": 12,
+        "dial_delta": [
+          4.2703,
+          0.9732
+        ],
+        "eave_deltas": [
+          [
+            1.1728,
+            1.7246
+          ],
+          [
+            4.2362,
+            1.1299
+          ]
+        ]
+      },
+      "above_dx": [
+        null,
+        null
+      ]
+    },
+    "pivot_37.5": {
+      "group": [
+        "STR_TallGrandTower",
+        "STUDY_Skyline_ButtressedTower",
+        "STR_SkybridgeArch",
+        "STUDY_Skyline_Bridge",
+        "STUDY_Skyline_Curtain"
+      ],
+      "pivot": [
+        17.6,
+        28.5,
+        0.0
+      ],
+      "delta_xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 37.5,
+      "scale_xy": 1,
+      "offsets_m": {
+        "shaft": [
+          -4.2625,
+          13.557,
+          0.0
+        ],
+        "bridge": [
+          0.096,
+          4.7171,
+          0.0
+        ]
+      },
+      "contact_m2": {
+        "gallery_shaft_z70": 0.0,
+        "round_span_z98": 4.595,
+        "span_shaft_z98": 12.315
+      },
+      "A": {
+        "axis_dx": 1.74,
+        "shaft": [
+          2136,
+          2468,
+          333
+        ],
+        "shaft_dw": -13,
+        "lip": [
+          1437,
+          1718,
+          282
+        ],
+        "lip_delta": [
+          -0.0,
+          0.0
+        ],
+        "sky_occupied_pct": [
+          4.246,
+          7.38,
+          1.834,
+          0.0
+        ],
+        "span": null,
+        "east_tip_deltas": [
+          [
+            -86.515,
+            -255.1538
+          ],
+          [
+            -937.5927,
+            -134.165
+          ]
+        ]
+      },
+      "B": {
+        "axis_dx": 255.107,
+        "shaft": [
+          2318,
+          2794,
+          477
+        ],
+        "shaft_dw": 131,
+        "lip": [
+          1399,
+          1759,
+          361
+        ],
+        "lip_delta": [
+          0.0,
+          -0.0
+        ],
+        "sky_occupied_pct": [
+          46.225,
+          96.061,
+          3.945,
+          1.732
+        ],
+        "span": null,
+        "east_tip_deltas": [
+          [
+            -295.7572,
+            -262.545
+          ],
+          [
+            -1481.3696,
+            -199.867
+          ]
+        ]
+      },
+      "below": {
+        "shaft": [
+          1026,
+          1110,
+          85
+        ],
+        "daylight": 880,
+        "arch_dv": 20,
+        "dial_delta": [
+          4.2703,
+          0.9732
+        ],
+        "eave_deltas": [
+          [
+            1.1728,
+            1.7246
+          ],
+          [
+            4.2362,
+            1.1299
+          ]
+        ]
+      },
+      "above_dx": [
+        null,
+        null
+      ]
+    },
+    "shaft_scale_1.105": {
+      "group": [
+        "STR_TallGrandTower",
+        "STUDY_Skyline_ButtressedTower"
+      ],
+      "pivot": [
+        39.7,
+        28.0,
+        106.0
+      ],
+      "delta_xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale_xy": 1.1054313099041533,
+      "offsets_m": {
+        "shaft": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "contact_m2": {
+        "gallery_shaft_z70": 24.72,
+        "round_span_z98": 8.6625,
+        "span_shaft_z98": 12.315
+      },
+      "A": {
+        "axis_dx": -203.744,
+        "shaft": [
+          1921,
+          2268,
+          348
+        ],
+        "shaft_dw": 2,
+        "lip": [
+          1437,
+          1718,
+          282
+        ],
+        "lip_delta": [
+          -0.0,
+          0.0
+        ],
+        "sky_occupied_pct": [
+          4.246,
+          7.38,
+          1.834,
+          37.424
+        ],
+        "span": [
+          2299,
+          2408,
+          110
+        ],
+        "east_tip_deltas": [
+          [
+            -86.515,
+            -255.1538
+          ],
+          [
+            -937.5927,
+            -134.165
+          ]
+        ]
+      },
+      "B": {
+        "axis_dx": 0.0,
+        "shaft": [
+          2048,
+          2551,
+          504
+        ],
+        "shaft_dw": 158,
+        "lip": [
+          1399,
+          1759,
+          361
+        ],
+        "lip_delta": [
+          0.0,
+          -0.0
+        ],
+        "sky_occupied_pct": [
+          17.369,
+          46.764,
+          3.945,
+          1.732
+        ],
+        "span": [
+          2572,
+          2739,
+          168
+        ],
+        "east_tip_deltas": [
+          [
+            -295.7572,
+            -262.545
+          ],
+          [
+            -1481.3696,
+            -199.867
+          ]
+        ]
+      },
+      "below": {
+        "shaft": [
+          1051,
+          1154,
+          104
+        ],
+        "daylight": 1850,
+        "arch_dv": 7,
+        "dial_delta": [
+          4.2703,
+          0.9732
+        ],
+        "eave_deltas": [
+          [
+            1.1728,
+            1.7246
+          ],
+          [
+            4.2362,
+            1.1299
+          ]
+        ]
+      },
+      "above_dx": [
+        -127,
+        -186
+      ]
+    },
+    "shaft_scale_0.759": {
+      "group": [
+        "STR_TallGrandTower",
+        "STUDY_Skyline_ButtressedTower"
+      ],
+      "pivot": [
+        39.7,
+        28.0,
+        106.0
+      ],
+      "delta_xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale_xy": 0.7587719298245614,
+      "offsets_m": {
+        "shaft": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "contact_m2": {
+        "gallery_shaft_z70": 4.965,
+        "round_span_z98": 8.6625,
+        "span_shaft_z98": 5.82
+      },
+      "A": {
+        "axis_dx": -203.744,
+        "shaft": [
+          1979,
+          2215,
+          237
+        ],
+        "shaft_dw": -109,
+        "lip": [
+          1437,
+          1718,
+          282
+        ],
+        "lip_delta": [
+          -0.0,
+          0.0
+        ],
+        "sky_occupied_pct": [
+          4.246,
+          7.38,
+          1.834,
+          18.78
+        ],
+        "span": [
+          2243,
+          2408,
+          166
+        ],
+        "east_tip_deltas": [
+          [
+            -86.515,
+            -255.1538
+          ],
+          [
+            -937.5927,
+            -134.165
+          ]
+        ]
+      },
+      "B": {
+        "axis_dx": 0.0,
+        "shaft": [
+          2128,
+          2473,
+          346
+        ],
+        "shaft_dw": 0,
+        "lip": [
+          1399,
+          1759,
+          361
+        ],
+        "lip_delta": [
+          0.0,
+          -0.0
+        ],
+        "sky_occupied_pct": [
+          16.69,
+          46.764,
+          3.945,
+          1.732
+        ],
+        "span": [
+          2492,
+          2739,
+          248
+        ],
+        "east_tip_deltas": [
+          [
+            -295.7572,
+            -262.545
+          ],
+          [
+            -1481.3696,
+            -199.867
+          ]
+        ]
+      },
+      "below": {
+        "shaft": [
+          1072,
+          1137,
+          66
+        ],
+        "daylight": 1850,
+        "arch_dv": 7,
+        "dial_delta": [
+          4.2703,
+          0.9732
+        ],
+        "eave_deltas": [
+          [
+            1.1728,
+            1.7246
+          ],
+          [
+            4.2362,
+            1.1299
+          ]
+        ]
+      },
+      "above_dx": [
+        -237,
+        -279
+      ]
+    },
+    "bell_south": {
+      "group": [
+        "STR_ClockBellTower",
+        "STUDY_Skyline_ClockAndLanterns",
+        "STR_ArchedGalleryWing",
+        "STUDY_Skyline_Gallery",
+        "STR_BellTowerTurret"
+      ],
+      "pivot": [
+        65.0,
+        16.0,
+        107.0
+      ],
+      "delta_xyz": [
+        -1.399004026042943,
+        -5,
+        0
+      ],
+      "yaw": 0,
+      "scale_xy": 1,
+      "offsets_m": {
+        "bell": [
+          -1.399,
+          -5.0,
+          0.0
+        ]
+      },
+      "contact_m2": {
+        "gallery_shaft_z70": 0.0,
+        "round_span_z98": 8.6625,
+        "span_shaft_z98": 12.3125
+      },
+      "A": {
+        "axis_dx": -203.744,
+        "shaft": [
+          1940,
+          2252,
+          313
+        ],
+        "shaft_dw": -33,
+        "lip": [
+          1424,
+          1701,
+          278
+        ],
+        "lip_delta": [
+          -15.1733,
+          3.2182
+        ],
+        "sky_occupied_pct": [
+          4.246,
+          7.38,
+          1.834,
+          31.74
+        ],
+        "span": [
+          2282,
+          2408,
+          127
+        ],
+        "east_tip_deltas": [
+          [
+            -86.515,
+            -255.1538
+          ],
+          [
+            -937.5927,
+            -134.165
+          ]
+        ]
+      },
+      "B": {
+        "axis_dx": 0.0,
+        "shaft": [
+          2072,
+          2527,
+          456
+        ],
+        "shaft_dw": 110,
+        "lip": [
+          1402,
+          1754,
+          353
+        ],
+        "lip_delta": [
+          -0.5827,
+          2.4528
+        ],
+        "sky_occupied_pct": [
+          16.69,
+          46.764,
+          3.945,
+          0.947
+        ],
+        "span": [
+          2547,
+          2739,
+          193
+        ],
+        "east_tip_deltas": [
+          [
+            -295.7572,
+            -262.545
+          ],
+          [
+            -1481.3696,
+            -199.867
+          ]
+        ]
+      },
+      "below": {
+        "shaft": [
+          1057,
+          1149,
+          93
+        ],
+        "daylight": 1850,
+        "arch_dv": 7,
+        "dial_delta": [
+          3.8004,
+          -12.1622
+        ],
+        "eave_deltas": [
+          [
+            1.1728,
+            1.7246
+          ],
+          [
+            4.2362,
+            1.1299
+          ]
+        ]
+      },
+      "above_dx": [
+        -160,
+        -163
+      ]
+    },
+    "bell_north": {
+      "group": [
+        "STR_ClockBellTower",
+        "STUDY_Skyline_ClockAndLanterns",
+        "STR_ArchedGalleryWing",
+        "STUDY_Skyline_Gallery",
+        "STR_BellTowerTurret"
+      ],
+      "pivot": [
+        65.0,
+        16.0,
+        107.0
+      ],
+      "delta_xyz": [
+        1.399004026042943,
+        5,
+        0
+      ],
+      "yaw": 0,
+      "scale_xy": 1,
+      "offsets_m": {
+        "bell": [
+          1.399,
+          5.0,
+          0.0
+        ]
+      },
+      "contact_m2": {
+        "gallery_shaft_z70": 45.205,
+        "round_span_z98": 8.6625,
+        "span_shaft_z98": 12.3125
+      },
+      "A": {
+        "axis_dx": -203.744,
+        "shaft": [
+          1940,
+          2252,
+          313
+        ],
+        "shaft_dw": -33,
+        "lip": [
+          1450,
+          1737,
+          288
+        ],
+        "lip_delta": [
+          15.7167,
+          -3.3334
+        ],
+        "sky_occupied_pct": [
+          4.246,
+          7.38,
+          1.834,
+          31.74
+        ],
+        "span": [
+          2282,
+          2408,
+          127
+        ],
+        "east_tip_deltas": [
+          [
+            -86.515,
+            -255.1538
+          ],
+          [
+            -937.5927,
+            -134.165
+          ]
+        ]
+      },
+      "B": {
+        "axis_dx": 0.0,
+        "shaft": [
+          2072,
+          2527,
+          456
+        ],
+        "shaft_dw": 110,
+        "lip": [
+          1395,
+          1764,
+          370
+        ],
+        "lip_delta": [
+          0.6107,
+          -2.5706
+        ],
+        "sky_occupied_pct": [
+          16.69,
+          46.764,
+          3.945,
+          2.638
+        ],
+        "span": [
+          2547,
+          2739,
+          193
+        ],
+        "east_tip_deltas": [
+          [
+            -295.7572,
+            -262.545
+          ],
+          [
+            -1481.3696,
+            -199.867
+          ]
+        ]
+      },
+      "below": {
+        "shaft": [
+          1057,
+          1149,
+          93
+        ],
+        "daylight": 1850,
+        "arch_dv": 7,
+        "dial_delta": [
+          4.72,
+          13.5457
+        ],
+        "eave_deltas": [
+          [
+            1.1728,
+            1.7246
+          ],
+          [
+            4.2362,
+            1.1299
+          ]
+        ]
+      },
+      "above_dx": [
+        -160,
+        -155
+      ]
+    },
+    "pair_south": {
+      "group": [
+        "STR_RoundGrandTower",
+        "STUDY_Skyline_RoundTower",
+        "STR_SkybridgeArch",
+        "STUDY_Skyline_Bridge",
+        "STUDY_Skyline_Curtain",
+        "STR_TallGrandTower",
+        "STUDY_Skyline_ButtressedTower"
+      ],
+      "pivot": [
+        39.7,
+        28.0,
+        106.0
+      ],
+      "delta_xyz": [
+        -0.7771626208379209,
+        -5,
+        0
+      ],
+      "yaw": 0,
+      "scale_xy": 1,
+      "offsets_m": {
+        "shaft": [
+          -0.7772,
+          -5.0,
+          0.0
+        ],
+        "bridge": [
+          -0.7772,
+          -5.0,
+          0.0
+        ],
+        "round": [
+          -0.7772,
+          -5.0,
+          0.0
+        ]
+      },
+      "contact_m2": {
+        "gallery_shaft_z70": 48.43,
+        "round_span_z98": 8.6625,
+        "span_shaft_z98": 12.3125
+      },
+      "A": {
+        "axis_dx": -238.204,
+        "shaft": [
+          1908,
+          2217,
+          310
+        ],
+        "shaft_dw": -36,
+        "lip": [
+          1437,
+          1718,
+          282
+        ],
+        "lip_delta": [
+          -0.0,
+          0.0
+        ],
+        "sky_occupied_pct": [
+          1.387,
+          0.01,
+          1.834,
+          42.033
+        ],
+        "span": [
+          2246,
+          2373,
+          128
+        ],
+        "east_tip_deltas": [
+          [
+            -86.515,
+            -255.1538
+          ],
+          [
+            -937.5927,
+            -134.165
+          ]
+        ]
+      },
+      "B": {
+        "axis_dx": -32.369,
+        "shaft": [
+          2044,
+          2490,
+          447
+        ],
+        "shaft_dw": 101,
+        "lip": [
+          1399,
+          1759,
+          361
+        ],
+        "lip_delta": [
+          0.0,
+          -0.0
+        ],
+        "sky_occupied_pct": [
+          15.6,
+          57.756,
+          3.945,
+          1.732
+        ],
+        "span": [
+          2511,
+          2702,
+          192
+        ],
+        "east_tip_deltas": [
+          [
+            -295.7572,
+            -262.545
+          ],
+          [
+            -1481.3696,
+            -199.867
+          ]
+        ]
+      },
+      "below": {
+        "shaft": [
+          1056,
+          1150,
+          95
+        ],
+        "daylight": 1850,
+        "arch_dv": -4,
+        "dial_delta": [
+          4.2703,
+          0.9732
+        ],
+        "eave_deltas": [
+          [
+            1.1728,
+            1.7246
+          ],
+          [
+            4.2362,
+            1.1299
+          ]
+        ]
+      },
+      "above_dx": [
+        3,
+        7
+      ]
+    },
+    "pair_north": {
+      "group": [
+        "STR_RoundGrandTower",
+        "STUDY_Skyline_RoundTower",
+        "STR_SkybridgeArch",
+        "STUDY_Skyline_Bridge",
+        "STUDY_Skyline_Curtain",
+        "STR_TallGrandTower",
+        "STUDY_Skyline_ButtressedTower"
+      ],
+      "pivot": [
+        39.7,
+        28.0,
+        106.0
+      ],
+      "delta_xyz": [
+        3.9759639682068024,
+        25.58,
+        0
+      ],
+      "yaw": 0,
+      "scale_xy": 1,
+      "offsets_m": {
+        "shaft": [
+          3.976,
+          25.58,
+          0.0
+        ],
+        "bridge": [
+          3.976,
+          25.58,
+          0.0
+        ],
+        "round": [
+          3.976,
+          25.58,
+          0.0
+        ]
+      },
+      "contact_m2": {
+        "gallery_shaft_z70": 0.0,
+        "round_span_z98": 8.6625,
+        "span_shaft_z98": 12.3125
+      },
+      "A": {
+        "axis_dx": -9.345,
+        "shaft": [
+          2118,
+          2463,
+          346
+        ],
+        "shaft_dw": 0,
+        "lip": [
+          1437,
+          1718,
+          282
+        ],
+        "lip_delta": [
+          -0.0,
+          0.0
+        ],
+        "sky_occupied_pct": [
+          7.087,
+          68.711,
+          1.834,
+          0.0
+        ],
+        "span": [
+          2488,
+          2606,
+          119
+        ],
+        "east_tip_deltas": [
+          [
+            -86.515,
+            -255.1538
+          ],
+          [
+            -937.5927,
+            -134.165
+          ]
+        ]
+      },
+      "B": {
+        "axis_dx": 190.085,
+        "shaft": [
+          2234,
+          2745,
+          512
+        ],
+        "shaft_dw": 166,
+        "lip": [
+          1399,
+          1759,
+          361
+        ],
+        "lip_delta": [
+          0.0,
+          -0.0
+        ],
+        "sky_occupied_pct": [
+          47.047,
+          44.896,
+          3.945,
+          1.732
+        ],
+        "span": [
+          2763,
+          2960,
+          198
+        ],
+        "east_tip_deltas": [
+          [
+            -295.7572,
+            -262.545
+          ],
+          [
+            -1481.3696,
+            -199.867
+          ]
+        ]
+      },
+      "below": {
+        "shaft": [
+          1057,
+          1143,
+          87
+        ],
+        "daylight": 487,
+        "arch_dv": null,
+        "dial_delta": [
+          4.2703,
+          0.9732
+        ],
+        "eave_deltas": [
+          [
+            1.1728,
+            1.7246
+          ],
+          [
+            4.2362,
+            1.1299
+          ]
+        ]
+      },
+      "above_dx": [
+        null,
+        -1302
+      ]
+    },
+    "pair_crossing": {
+      "group": [
+        "STR_RoundGrandTower",
+        "STUDY_Skyline_RoundTower",
+        "STR_SkybridgeArch",
+        "STUDY_Skyline_Bridge",
+        "STUDY_Skyline_Curtain",
+        "STR_TallGrandTower",
+        "STUDY_Skyline_ButtressedTower"
+      ],
+      "pivot": [
+        39.7,
+        28.0,
+        106.0
+      ],
+      "delta_xyz": [
+        3.4404,
+        25.5827,
+        0.0
+      ],
+      "yaw": 0,
+      "scale_xy": 1,
+      "offsets_m": {
+        "shaft": [
+          3.4404,
+          25.5827,
+          0.0
+        ],
+        "bridge": [
+          3.4404,
+          25.5827,
+          0.0
+        ],
+        "round": [
+          3.4404,
+          25.5827,
+          0.0
+        ]
+      },
+      "contact_m2": {
+        "gallery_shaft_z70": 0.0,
+        "round_span_z98": 8.6625,
+        "span_shaft_z98": 12.3125
+      },
+      "A": {
+        "axis_dx": 0.0,
+        "shaft": [
+          2127,
+          2472,
+          346
+        ],
+        "shaft_dw": 0,
+        "lip": [
+          1437,
+          1718,
+          282
+        ],
+        "lip_delta": [
+          -0.0,
+          0.0
+        ],
+        "sky_occupied_pct": [
+          7.039,
+          68.522,
+          1.834,
+          0.0
+        ],
+        "span": [
+          2497,
+          2615,
+          119
+        ],
+        "east_tip_deltas": [
+          [
+            -86.515,
+            -255.1538
+          ],
+          [
+            -937.5927,
+            -134.165
+          ]
+        ]
+      },
+      "B": {
+        "axis_dx": 204.421,
+        "shaft": [
+          2249,
+          2758,
+          510
+        ],
+        "shaft_dw": 164,
+        "lip": [
+          1399,
+          1759,
+          361
+        ],
+        "lip_delta": [
+          0.0,
+          -0.0
+        ],
+        "sky_occupied_pct": [
+          48.201,
+          48.605,
+          3.945,
+          1.732
+        ],
+        "span": [
+          2776,
+          2973,
+          198
+        ],
+        "east_tip_deltas": [
+          [
+            -295.7572,
+            -262.545
+          ],
+          [
+            -1481.3696,
+            -199.867
+          ]
+        ]
+      },
+      "below": {
+        "shaft": [
+          1054,
+          1140,
+          87
+        ],
+        "daylight": 521,
+        "arch_dv": null,
+        "dial_delta": [
+          4.2703,
+          0.9732
+        ],
+        "eave_deltas": [
+          [
+            1.1728,
+            1.7246
+          ],
+          [
+            4.2362,
+            1.1299
+          ]
+        ]
+      },
+      "above_dx": [
+        -1376,
+        -1302
+      ]
+    },
+    "east_square": {
+      "group": [
+        "STR_EastConicalTower",
+        "STR_EastSpireTower",
+        "STR_EastGothicWing",
+        "STUDY_Skyline_EastRange"
+      ],
+      "pivot": [
+        104.675,
+        20.0,
+        112.39
+      ],
+      "delta_xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 17,
+      "scale_xy": 1,
+      "offsets_m": {
+        "cone": [
+          0.7046,
+          -4.7145,
+          0.0
+        ],
+        "spire": [
+          -0.7046,
+          4.7145,
+          0.0
+        ]
+      },
+      "contact_m2": {
+        "gallery_shaft_z70": 17.4075,
+        "round_span_z98": 8.6625,
+        "span_shaft_z98": 12.3125
+      },
+      "A": {
+        "axis_dx": -203.744,
+        "shaft": [
+          1940,
+          2252,
+          313
+        ],
+        "shaft_dw": -33,
+        "lip": [
+          1437,
+          1718,
+          282
+        ],
+        "lip_delta": [
+          -0.0,
+          0.0
+        ],
+        "sky_occupied_pct": [
+          4.246,
+          7.38,
+          6.319,
+          31.74
+        ],
+        "span": [
+          2282,
+          2408,
+          127
+        ],
+        "east_tip_deltas": [
+          [
+            -135.7812,
+            -252.2948
+          ],
+          [
+            -892.1442,
+            -140.075
+          ]
+        ]
+      },
+      "B": {
+        "axis_dx": 0.0,
+        "shaft": [
+          2072,
+          2527,
+          456
+        ],
+        "shaft_dw": 110,
+        "lip": [
+          1399,
+          1759,
+          361
+        ],
+        "lip_delta": [
+          0.0,
+          -0.0
+        ],
+        "sky_occupied_pct": [
+          16.69,
+          46.764,
+          3.896,
+          1.732
+        ],
+        "span": [
+          2547,
+          2739,
+          193
+        ],
+        "east_tip_deltas": [
+          [
+            -340.942,
+            -259.597
+          ],
+          [
+            -1452.0038,
+            -208.4887
+          ]
+        ]
+      },
+      "below": {
+        "shaft": [
+          1057,
+          1149,
+          93
+        ],
+        "daylight": 1850,
+        "arch_dv": 7,
+        "dial_delta": [
+          4.2703,
+          0.9732
+        ],
+        "eave_deltas": [
+          [
+            15.4808,
+            -9.7225
+          ],
+          [
+            -13.2906,
+            12.993
+          ]
+        ]
+      },
+      "above_dx": [
+        -160,
+        -215
+      ]
+    },
+    "east_+78.3": {
+      "group": [
+        "STR_EastConicalTower",
+        "STR_EastSpireTower",
+        "STR_EastGothicWing",
+        "STUDY_Skyline_EastRange"
+      ],
+      "pivot": [
+        104.675,
+        20.0,
+        112.39
+      ],
+      "delta_xyz": [
+        -16.1518,
+        16.4067,
+        0.0
+      ],
+      "yaw": 78.33662338049685,
+      "scale_xy": 1,
+      "offsets_m": {
+        "cone": [
+          -3.2867,
+          0.6146,
+          0.0
+        ],
+        "spire": [
+          -29.017,
+          32.1987,
+          0.0
+        ]
+      },
+      "contact_m2": {
+        "gallery_shaft_z70": 17.4075,
+        "round_span_z98": 8.6625,
+        "span_shaft_z98": 12.3125
+      },
+      "A": {
+        "axis_dx": -203.744,
+        "shaft": [
+          1940,
+          2252,
+          313
+        ],
+        "shaft_dw": -33,
+        "lip": [
+          1437,
+          1718,
+          282
+        ],
+        "lip_delta": [
+          -0.0,
+          0.0
+        ],
+        "sky_occupied_pct": [
+          4.246,
+          7.38,
+          0.0,
+          31.74
+        ],
+        "span": [
+          2282,
+          2408,
+          127
+        ],
+        "east_tip_deltas": [
+          [
+            -14.5443,
+            -253.5023
+          ],
+          [
+            -7.6811,
+            -143.0195
+          ]
+        ]
+      },
+      "B": {
+        "axis_dx": 0.0,
+        "shaft": [
+          2072,
+          2527,
+          456
+        ],
+        "shaft_dw": 110,
+        "lip": [
+          1399,
+          1759,
+          361
+        ],
+        "lip_delta": [
+          0.0,
+          -0.0
+        ],
+        "sky_occupied_pct": [
+          16.69,
+          46.764,
+          14.401,
+          1.732
+        ],
+        "span": [
+          2547,
+          2739,
+          193
+        ],
+        "east_tip_deltas": [
+          [
+            -194.7128,
+            -261.5403
+          ],
+          [
+            -331.1453,
+            -229.6604
+          ]
+        ]
+      },
+      "below": {
+        "shaft": [
+          1057,
+          1149,
+          93
+        ],
+        "daylight": 1850,
+        "arch_dv": 7,
+        "dial_delta": [
+          4.2703,
+          0.9732
+        ],
+        "eave_deltas": [
+          [
+            -19.4378,
+            3.5421
+          ],
+          [
+            -228.3454,
+            75.9533
+          ]
+        ]
+      },
+      "above_dx": [
+        -160,
+        -215
+      ]
+    },
+    "east_-121.2": {
+      "group": [
+        "STR_EastConicalTower",
+        "STR_EastSpireTower",
+        "STR_EastGothicWing",
+        "STUDY_Skyline_EastRange"
+      ],
+      "pivot": [
+        104.675,
+        20.0,
+        112.39
+      ],
+      "delta_xyz": [
+        -16.4799,
+        16.5163,
+        0.0
+      ],
+      "yaw": -121.15445085587572,
+      "scale_xy": 1,
+      "offsets_m": {
+        "cone": [
+          7.9873,
+          30.3157,
+          0.0
+        ],
+        "spire": [
+          -40.9471,
+          2.717,
+          0.0
+        ]
+      },
+      "contact_m2": {
+        "gallery_shaft_z70": 17.4075,
+        "round_span_z98": 8.6625,
+        "span_shaft_z98": 12.3125
+      },
+      "A": {
+        "axis_dx": -203.744,
+        "shaft": [
+          1940,
+          2252,
+          313
+        ],
+        "shaft_dw": -33,
+        "lip": [
+          1437,
+          1718,
+          282
+        ],
+        "lip_delta": [
+          -0.0,
+          0.0
+        ],
+        "sky_occupied_pct": [
+          4.246,
+          7.38,
+          0.0,
+          31.74
+        ],
+        "span": [
+          2282,
+          2408,
+          127
+        ],
+        "east_tip_deltas": [
+          [
+            -16.3611,
+            -285.1683
+          ],
+          [
+            -4.8529,
+            -90.3593
+          ]
+        ]
+      },
+      "B": {
+        "axis_dx": 0.0,
+        "shaft": [
+          2072,
+          2527,
+          456
+        ],
+        "shaft_dw": 110,
+        "lip": [
+          1399,
+          1759,
+          361
+        ],
+        "lip_delta": [
+          0.0,
+          -0.0
+        ],
+        "sky_occupied_pct": [
+          16.69,
+          46.764,
+          5.086,
+          1.732
+        ],
+        "span": [
+          2547,
+          2739,
+          193
+        ],
+        "east_tip_deltas": [
+          [
+            -388.9192,
+            -291.8109
+          ],
+          [
+            -142.2838,
+            -159.1138
+          ]
+        ]
+      },
+      "below": {
+        "shaft": [
+          1057,
+          1149,
+          93
+        ],
+        "daylight": 1850,
+        "arch_dv": 7,
+        "dial_delta": [
+          4.2703,
+          0.9732
+        ],
+        "eave_deltas": [
+          [
+            -13.2399,
+            64.365
+          ],
+          [
+            -242.361,
+            12.8252
+          ]
+        ]
+      },
+      "above_dx": [
+        -160,
+        -215
+      ]
+    }
+  }
+}

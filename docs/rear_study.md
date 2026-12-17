@@ -1,10 +1,50 @@
 # Rear exterior study · plan for Gate 2
 
-**Start with a view of the unchanged castle.** The best first building test is the high gallery on the right. It might be the other side of the garden arcade. Resolving that question will tell us where the hill needs support, how much space remains for new buildings and whether the existing layout needs to move.
+**Lower terraces · 16 December.** [Compare the terraces](../renders/rear/revision/index.html) against the enhanced winter crop or choose “Before terrace changes” for the preceding daylight render. Inspect the [new wall line](../renders/rear/revision/terraces.jpg), [stair at eye level](../renders/rear/revision/lantern_stair.jpg) and [terraces from above](../renders/rear/revision/terrace_plan.jpg).
+
+The [crop picks](../specs/rear/lantern_steps.json) locate the stair, corner ribs and changes of level. In the enhanced crop the stair centre now swings from x 228 at the top to 144 at the turn and 185 at the bottom. Two flights of 21 rises drop 7.56 m over a bank with a 2.91 m intermediate landing. The western wall stands back from a low shelf. Three buttresses follow the projecting bend and smaller retaining walls step down into the rock where the earlier model had a tall arcade. A second stair descends beside the eastern parapet.
+
+The exact depth of the bend, ground behind the walls and tread counts are inferred. The bottom landing ends higher in the image than the last stair pick, and the separate lower descent starts 7.54 m below it. No route across that gap is established. The lighting and camera match the previous pass. Trees, snow and textures remain outside this geometry study.
+
+**Lantern detail review · 16 December.** [Compare the enhanced crop and the earlier model](../renders/rear/revision/index.html) or inspect the [full-resolution geometry](../renders/rear/revision/lantern.jpg). Select “Lantern” in the viewer and choose “Before detailing” to see the prior daylight render, which was rendered at half resolution. Both use the same camera.
+
+[The enhanced image](../reference/enhanced_crops/enhanced-winter-lantern-high.png) controls the observed details of the projecting chamber, window rhythm, east keep, spire and surrounding retaining walls. [Crop measurements](../specs/rear/lantern.json) map its pixels to rear winter. A fit across 140 patches gave a median residual of 1.51 winter pixels and a 95th percentile of 2.98. The grid remains in crop coordinates. The enhanced version suggests detail in indistinct parts of the original. The scroll profile, small turrets, parapet returns and window recesses are interpretations.
+
+HighRange now has one tall opening beneath each upper bay. The lantern balcony projects on seven consoles, with an open crown and three gabled lights. The eastern keep has a separate domed turret, flues and offsets. The work also adjusts the stepped walls and trims rock near their foot. The existing GardenArcade, its rear addition, the cone, the far peak and both rear camera poses remain unchanged. The camera and depth question remains open.
+
+**Winter massing revision · 16 December.** [See the two connections](../renders/rear/revision/links.png) or [open the comparison](../renders/rear/revision/index.html) or see the [matched plan](../renders/rear/revision/plan.png), [building crops](../renders/rear/revision/details.jpg) and [daylight view](../renders/rear/revision/daylight.jpg). Gate 2 remains open. Hold textures until the placement and support have been reviewed.
+
+The plan looks along A, with distance increasing up the page. These depths are inferred. Both camera poses, focal lengths and crops stayed fixed.
+
+| Tower axis | Pass 5 depth | Revised depth | Behind lantern |
+| --- | ---: | ---: | ---: |
+| Lantern | 220.36 m | 220.36 m | 0 m |
+| Cone | 233.36 m | 240.80 m | 20.44 m |
+| Far peak | 229.95 m | 255.30 m | 34.94 m |
+
+HighRange now runs from RightBlock to the flank of the lantern. Its end moves from U +11.90 to −7.05 m in the GardenArcade frame. At winter x 4250 the ridge and upper courses project to rows 670.0, 776.4 and 874.4 against 670, 777 and 874.
+
+The other roof is a proposed rear extension of the existing GardenArcade. Its garden elevation stays in place. The far peak rises over the pier at U 4.45 m and the return at the opposite end of the extension meets the cone. Their tips still match winter (3831, 189) and (3541, 370). Compared with the preceding revision, the peak moved 7 m back and the cone 2.5 m forward. The depth difference grew from 5 to 14.5 m. A deeper freestanding shaft in the garden obscured the aerial arches. The five wall contacts are checked below the roofline. The extension and upper tower support are inferred, and the new shells have no interior connection yet.
+
+The middle roofs now reach from approximately 203 to 261 m in depth. Their cross-gables project towards the foreground, with the seven-bay face held in place. The taller rear roof stops short of the lawn bridge opening.
+
+The foreground house and four-turret bastion turn 24° in plan. The second turret pair stands 8.77 m behind the first. The long eave rises about 61 winter pixels to the right, where it used to run level. The recess under the bastion remains blind. The [ground picks](../specs/rear/relief.json) guide separate spurs under the road and drum, the cleft between them, the open slope and the stepped right flank. The lower stair still has no confirmed link to the upper landing.
+
+The follow-up pass deepens the ravine by up to 6.03 m on the ground mesh (S −41.08, D 149.86). Smaller inclined beds now follow both sides. The stair foot has a pair of short returns, and the hillside parapet folds around the three piers at winter (4520, 1450). The transverse ridge continues inside the long roof, and the near turrets finish 0.51 m below the far pair. The paired gable lights and hidden roof intersections are inferred. The outside eye is 1.65 m above the new rock surface at Z 53.46 m.
+
+The [reopened scene checks](../renders/rear/revision/measurements.json) cover 44 foundation groups, nine rear walk strips and the original lawn-to-Hall route. The four aerial crowns and 1,850 protected bridge pixels survive. Across the full lawn plate the rear additions occupy 1,592 former sky pixels, down from 1,749 in the first revision and up from 1,532 in Pass 5. The existing east wing at the left edge, tall shaft and exposed bridge still disagree with winter. Some rock faces remain angular. A trial projection moving the east spire tip 10% towards the lawn camera held its lawn pixel but shifted its winter u from 411 to just 575. This would displace it about 25 m horizontally and still leave it well left of the winter buildings. The wing and its connection remain in place. The matched daylight renders use temporary flat colours and identical lighting.
+
+Run `make rear-revision` with the existing Pass 5 files. In a clean checkout first build the study, then run `make rear-layout` and `make rear-pass5` for the comparison inputs. Open `build/study/pass5/revision/pass5.blend` for the new geometry. The greybox, full study and previous rear viewer retain their original layouts.
+
+## Earlier passes
+
+[Open Pass 5 comparison viewer](../renders/rear/pass5/index.html) and read [the Pass 5 review & Pass 6 handoff](rear_pass5.md). Earlier phases: [Pass 4 viewer](../renders/rear/pass4/index.html) ([review](rear_pass4.md)), [Pass 3 viewer](../renders/rear/pass3/index.html) ([review](rear_pass3.md)), [Pass 2 layout viewer](../renders/rear/layout/index.html) ([recommendation](rear_pass2.md)) and [Pass 1 camera findings](rear_pass1.md) retain [A](../renders/rear/A.jpg) as the working rear view and [B](../renders/rear/B.jpg) as a depth check. Keep both [poses](../specs/rear/cameras.json) fixed. The four earlier 70 mm angles below are historical tests.
+
+[Measured landmarks](../renders/rear/details.jpg) · [Plan](../renders/rear/plan.png) · [Terrain sections](../renders/rear/sections.png) · [From the garden](../renders/rear/eye.png)
 
 [Winter original](../reference/rear-winter.png) · [Generated spring](../reference/rear-generated-spring.png) · [Current review](visual_study.md) · [Layout from above](../renders/phase1/ortho_top.png) · [Layout from the south](../renders/phase1/ortho_south.png)
 
-**Scope the next session to [pass 1](#proposed-passes).** Bring back two candidate views with the unmatched buildings labelled. Pass 2 compares footprints. Passes 3–5 build one part of the hill at a time. Pass 6 finishes the surfaces and planting.
+Run `make rear-layout` with the saved second study to reproduce the baseline and all three alternatives. Layout A leaves the high range 11.65 m behind the garden arcade. B tests a connected return and shorter foundations. C also pivots the tower group. Only the isolated copies change. Gate 2 still needs owner approval.
 
 ## What to repeat from the two studies
 
@@ -54,7 +94,7 @@ At X 40, downward rays against `TER_MainCliffCampus` alone give Z 63.95, 33.18 a
 
 ## Proposed passes
 
-### 1 · Find the rear camera without moving a building
+### 1 · Find the rear camera without moving a building (complete)
 
 Save the unchanged rear projection, a top plan and two sections through the arcade and tower line under `build/study/`. Build a study-only rear camera and depth-tested comparison at 6356 × 3256. Sweep azimuth, elevation, distance and focal length, including oblique and long-lens views. Check vertical convergence, bell faces and band spacing. Test alternate tower identities. Hold out the shaft width, the space beside it and at least one independent roof group. Compare the visible silhouettes and gaps against winter with the vegetation off.
 
@@ -62,7 +102,11 @@ Save the unchanged rear projection, a top plan and two sections through the arca
 
 ### 2 · Compare layouts in plain masses
 
-First project every existing building and mark **same building**, **new visible mass** or **unresolved**. Test a common gallery by projecting its ends, upper floor levels, roof direction and overlap with the lantern. Look back through the arches from the garden. Test three alternatives in order using the same cameras and simple closed volumes.
+Completed in the [layout comparison](rear_pass2.md). The original test brief follows.
+
+Start with the [Pass 1 classification](rear_pass1.md#which-parts-can-be-reused) and the object bounds in `build/study/rear/A.json` and `B.json`. Check the 8.96 m gap from NW wing to arcade and 27.84 m of air below the slab edge at X 39.70. On the extended back plane the winter ridge would sit near Z 107.5 m, about 14 m above the existing roof. A depth change alone cannot resolve it. A's cone ray would break lawn sky near (878,170). Check that before committing to a height. Treat the 204 px shaft offset in A and the 110 px excess width in B as competing constraints. Neither is an instruction to move the tower.
+
+For each variant project every building and mark **same building**, **new visible mass** or **unresolved**. Test a common gallery by projecting its ends, upper floor levels, roof direction and overlap with the lantern. Look back through the arches from the garden. Test three alternatives in order using the same cameras and simple closed volumes.
 
 1. **Keep all existing footprints.** Add only unmatched visible masses and plausible ground. Record impossible contacts and unwanted silhouettes.
 2. **Rework hidden depth.** Keep measured faces fixed. Try the gallery back and returns, NW wing depth, eastern roof returns and supporting rock. Test a distinct upper range if the gallery cannot reach both ends.
@@ -70,17 +114,17 @@ First project every existing building and mark **same building**, **new visible 
 
 **Compare a dimensioned plan, sections and three overlays.** For each proposed move record the XYZ and rotation change, the edges used to fit it and the before/after misses on independent checks in each view. Keep errors in each plate's own pixels. Prefer the smallest change that resolves a winter conflict and keeps both original views and the walk intact. Reject a fix that plugs the lawn bridge opening, loses an aerial crown or relies on foliage. Record any irreconcilable trade-off for the owner. Keep alternatives reversible in the study.
 
-### 3 · Build the high range and its support
+### 3 · Build the high range and its support (complete)
 
-Build the chosen return or separate gallery, the projecting lantern, flanking roofs and right block as plain shells. Agree the roof seats, ground levels and wall ends first. Replace the exposed backing only where the sections justify it. Check the right skyline, the four garden crowns, the upper garden at 1.65 m and daylight through the lawn bridge. This is the first useful standalone modelling milestone.
+Completed in [the Pass 3 review](rear_pass3.md) (`make rear-pass3`). Approved Alternative A's detached high range (11.65 m behind the garden arcade, refined 2.70 m bay pitch), cardinal projecting lantern (2.17 m upper landing clearance), grounded secondary peak, flanking cone, five-bay stepped right-hand block, lower crag outshot and flared terminal needle are built as architectural shells and verified with Alternative B's foundation and plateau cuts (eastern slab Y 52 m, garden arcade footing Z 56 m) and sculpted crags. Gate 2 remains open; the authoritative greybox is untouched.
 
-### 4 · Build the left approach and middle roofs
+### 4 · Build the left approach and middle roofs (complete)
 
-Fit the road between the turrets, gabled front, long windowed range, roof steps and central spire. Reuse the identified existing buildings. Check the road bend at eye height, the gap beside the tall shaft, the lawn's east range and the Hall roof. Split left and middle between writers once their common ridge and ground levels are fixed.
+Completed in [the Pass 4 review](rear_pass4.md) (`make rear-pass4`). Built the curved stone-parapet approach road (`4.0–5.8 m`, max grade `14.8%`), twin conical turrets (`WestCone`, `InnerCone`) tied into the blind northern shoulder of `STR_EastGothicWing` via `EastWingReturn`, pinned 3-story octagonal `LeftLantern`, crow-stepped `LeftGable` and `LeftShoulder`, seven-bay `3.40 m` `Middle` frontage, 3-dormer `BackRoof`, `Step`, crow-stepped `Cross`, four-lucarne `MiddleSpire`, `EndGable` and `RightLink` into `HighCone` while keeping Pass 3 fixed, all 1,850 bridge sky pixels and 0 upper sky loss in `below.png`, all 4 aerial arcade crowns identical, and Pass 2 foreground enclosure/lower descent isolated for Pass 5.
 
-### 5 · Bring the foreground down the hill
+### 5 · Bring the foreground down the hill (complete)
 
-Build the lower enclosure, then the stair, exposed retaining segments and rock shelves. Check the drum, gable and wall overlap from winter and the stair landings from both directions. Probe foundations and thresholds against actual surfaces. Leave obscured routes unresolved. Avoid a speculative rear cloister, continuous north curtain or rotunda.
+Completed in [the Pass 5 review](rear_pass5.md) (`make rear-pass5`). Built the foreground lower enclosure (`Drum` + side bastion, sloped 7-merlon `FrontWall` & raking terrace, twin-arch hipped `Projection`, 8-step `ChimneyGable` & peak stack, extended 4-stack `LowRoof`, machicolated `ShortReturn`, crenellated `Cluster0–3`, `RightBastion` & cliff `RightLowDrum`) resolving all three Pass 2 enclosure joints (`Drum ↔ FrontWall`, `Projection ↔ ShortReturn`, `2.22 m` clear walk behind `FrontWall`), plus the 3-bay blind `RetainingArcade`, stone-parapeted `LowerSteps` with unobstructed `LowerShelf` turn threshold, buttressed `LowerRetaining`, isolated mid-slope retaining spur and sculpted rock shelves. Obscured lower routes (`7.54 m` mid-slope drop and hidden perimeter) remain unresolved; all 9 study gates, 43 foundations (`0.000 m` air), 8 bidirectional walk strips, 1,850 bridge sky pixels and 4 aerial arcade crowns pass.
 
 ### 6 · Detail and publish
 

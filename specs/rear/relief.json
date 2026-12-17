@@ -1,0 +1,21 @@
+{
+  "frame": "rear-winter.png",
+  "units": "u,v native px, inferred horizontal depth in m from CAM_REAR_A",
+  "uncertainty_px": 60,
+  "contacts": {
+    "drum foot": [2150,2095,166],
+    "gable outcrop": [2450,2120,162],
+    "raking wall": [2900,2000,165],
+    "right return": [3310,2150,165],
+    "upper landing toe": [3800,2150,170],
+    "meadow": [3320,2600,141],
+    "gully": [1700,2940,130],
+    "road lip": [1280,2190,148],
+    "road crag": [1000,2680,134],
+    "central bastion": [4520,1780,199],
+    "outshot": [5200,1660,209],
+    "scree": [5450,1950,184],
+    "right shoulder": [5950,1600,213],
+    "foot slope": [4000,3030,121]
+  }
+}

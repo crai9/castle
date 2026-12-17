@@ -94,9 +94,11 @@ Put PNGs anywhere under `reference/`. The person supplying images only needs to 
 
 ### Rear views
 
+The [enhanced lantern crop](../reference/enhanced_crops/enhanced-winter-lantern-high.png) is routed to range, skyline and ascent. Its [fit to winter](../specs/rear/lantern.json) is specific to the isolated rear study. Its grid uses crop pixels because the original lawn plate has a different viewpoint.
+
 [Winter](../reference/rear-winter.png) (6,356 × 3,256) is the primary evidence for visible rear forms and overlaps. [Generated spring](../reference/rear-generated-spring.png) (4,280 × 2,193) is an AI reconstruction from the same viewpoint. Use it to read through snow and suggest finishes. Its windows, stonework and concealed joins are conjectural. The earlier fit to 179 winter landmarks left a median difference of 6.6 spring pixels and a maximum of 25 at the small conical turret beside the left approach. That fit measures image agreement only.
 
-Both use local pixel grids. The `below.png` routing selects the existing skyline preview. Neither rear image has a calibrated camera yet. See the [rear study plan](rear_study.md) for the initial projection tests, building groups and order of work.
+Both use local pixel grids. The `below.png` routing selects the existing skyline preview. The [rear camera study](rear_pass1.md) provides a working winter camera and an alternate for testing footprint assumptions. Run `make rear` for the separate native comparisons. The [Pass 2 viewer](../renders/rear/layout/index.html) compares three reversible layouts. Read the [spatial recommendation](rear_pass2.md) before starting [Pass 3](rear_study.md#3--build-the-high-range-and-its-support). Rebuild all four sets with `make rear-layout`.
 
 ### Measure a point on a known plane
 

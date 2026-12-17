@@ -1,0 +1,1478 @@
+{
+  "count_order": [
+    "waypoints",
+    "walk samples",
+    "stairs",
+    "sockets",
+    "volumes",
+    "west floor probes"
+  ],
+  "crown_centres_checked": [
+    [
+      279,
+      462
+    ],
+    [
+      516,
+      462
+    ],
+    [
+      308,
+      694
+    ],
+    [
+      541,
+      694
+    ]
+  ],
+  "variants": {
+    "refined": {
+      "meshes": 1249,
+      "checks": {
+        "checkpoint": true,
+        "packed_images": true,
+        "mesh": true,
+        "route": true,
+        "sockets": true,
+        "exterior_joins": true,
+        "meadow_roots": true,
+        "west_approach": true,
+        "cameras_and_phase1_renders": true
+      },
+      "counts": [
+        27,
+        825,
+        3,
+        9,
+        7,
+        7755
+      ],
+      "west": {
+        "passed": true,
+        "x_range_m": [
+          -61.5,
+          -54.5
+        ],
+        "paths": [
+          {
+            "y_m": 19.0,
+            "passed": true,
+            "samples": 15,
+            "obstructions": []
+          },
+          {
+            "y_m": 20.0,
+            "passed": true,
+            "samples": 15,
+            "obstructions": []
+          },
+          {
+            "y_m": 21.0,
+            "passed": true,
+            "samples": 15,
+            "obstructions": []
+          }
+        ],
+        "clear_width_m_by_height_m": {
+          "0.2": 3.12,
+          "1.0": 3.12,
+          "1.8": 3.12,
+          "2.2": 3.08,
+          "2.6": 2.86
+        },
+        "floor_samples_supported": 7755,
+        "floor_samples_expected": 7755,
+        "floor_range_m": [
+          64.0,
+          64.0
+        ],
+        "min_headroom_over_central_2_7_m": 2.682
+      },
+      "probes": {
+        "variant": "refined",
+        "arcade_foot_z": 56.0,
+        "arcade_min_embed": 7.999992370605469,
+        "lantern_to_landing_tread_m": 2.1744,
+        "lantern_to_landing_cheek_m": 2.0896,
+        "upper_stair_tread_m": 0.3443,
+        "road_metrics": {
+          "length_m": 127.26446370730679,
+          "max_grade_pct": 14.800000000000157,
+          "min_width_m": 4.0,
+          "max_width_m": 5.8,
+          "start_z": 57.0,
+          "end_z": 71.0
+        },
+        "east_wing_return_overlap_tris": 83,
+        "enclosure_joints": {
+          "drum_to_front_wall_overlap_tris": 100,
+          "front_wall_to_projection_overlap_tris": 198,
+          "projection_to_short_return_overlap_tris": 66,
+          "chimney_gable_to_low_roof_overlap_tris": 34,
+          "front_wall_to_chimney_gable_gap_m": 2.22
+        },
+        "foundations": {
+          "P3_HighRange": {
+            "min_z": 56.0,
+            "samples": 4,
+            "max_air": 0.0,
+            "min_embed": 8.0,
+            "max_embed": 8.777877807617188
+          },
+          "P3_HighLantern": {
+            "min_z": 56.0,
+            "samples": 8,
+            "max_air": 0.0,
+            "min_embed": 7.999992370605469,
+            "max_embed": 8.0
+          },
+          "P3_HighCone": {
+            "min_z": 56.0,
+            "samples": 16,
+            "max_air": 0.0,
+            "min_embed": 7.999992370605469,
+            "max_embed": 8.000007629394531
+          },
+          "P3_HighFarPeak": {
+            "min_z": 56.0,
+            "samples": 4,
+            "max_air": 0.0,
+            "min_embed": 7.999992370605469,
+            "max_embed": 8.0
+          },
+          "P3_HighBlock": {
+            "min_z": 54.0,
+            "samples": 20,
+            "max_air": 0.0,
+            "min_embed": 10.000007629394531,
+            "max_embed": 14.987899780273438
+          },
+          "P3_HighBlockOutshot": {
+            "min_z": 46.0,
+            "samples": 8,
+            "max_air": 0.0,
+            "min_embed": 16.039207458496094,
+            "max_embed": 23.08069610595703
+          },
+          "P3_RetainingWalls": {
+            "min_z": 46.0,
+            "samples": 8,
+            "max_air": 0.0,
+            "min_embed": 9.852607727050781,
+            "max_embed": 15.542533874511719
+          },
+          "P3_TerraceSteps": {
+            "min_z": 48.0,
+            "samples": 12,
+            "max_air": 0.0,
+            "min_embed": 8.400001525878906,
+            "max_embed": 16.00000762939453
+          },
+          "P3_UpperLanding": {
+            "min_z": 52.0,
+            "samples": 4,
+            "max_air": 0.0,
+            "min_embed": 8.711402893066406,
+            "max_embed": 15.219467163085938
+          },
+          "P3_IntermediateCourtyard": {
+            "min_z": 56.0,
+            "samples": 4,
+            "max_air": 0.0,
+            "min_embed": 7.999992370605469,
+            "max_embed": 8.0
+          },
+          "P4_ApproachRoad": {
+            "min_z": 53.0,
+            "samples": 80,
+            "max_air": 0.0,
+            "min_embed": 3.8470916748046875,
+            "max_embed": 17.840003967285156
+          },
+          "P4_ApproachParapets": {
+            "min_z": 52.20000076293945,
+            "samples": 26,
+            "max_air": 0.0,
+            "min_embed": 4.420558929443359,
+            "max_embed": 4.644412994384766
+          },
+          "P4_WestCone": {
+            "min_z": 52.0,
+            "samples": 16,
+            "max_air": 0.0,
+            "min_embed": 18.149993896484375,
+            "max_embed": 18.150009155273438
+          },
+          "P4_InnerCone": {
+            "min_z": 52.0,
+            "samples": 16,
+            "max_air": 0.0,
+            "min_embed": 18.149993896484375,
+            "max_embed": 18.785964965820312
+          },
+          "P4_EastWingReturn": {
+            "min_z": 52.0,
+            "samples": 8,
+            "max_air": 0.0,
+            "min_embed": 12.0,
+            "max_embed": 18.150009155273438
+          },
+          "P4_LeftLantern": {
+            "min_z": 50.0,
+            "samples": 12,
+            "max_air": 0.0,
+            "min_embed": 13.999992370605469,
+            "max_embed": 15.043083190917969
+          },
+          "P4_LeftGable": {
+            "min_z": 52.0,
+            "samples": 8,
+            "max_air": 0.0,
+            "min_embed": 11.999992370605469,
+            "max_embed": 14.199882507324219
+          },
+          "P4_LeftShoulder": {
+            "min_z": 52.0,
+            "samples": 4,
+            "max_air": 0.0,
+            "min_embed": 11.494682312011719,
+            "max_embed": 12.000007629394531
+          },
+          "P4_Middle": {
+            "min_z": 52.0,
+            "samples": 8,
+            "max_air": 0.0,
+            "min_embed": 11.999984741210938,
+            "max_embed": 12.000007629394531
+          },
+          "P4_BackRoof": {
+            "min_z": 52.0,
+            "samples": 4,
+            "max_air": 0.0,
+            "min_embed": 12.0,
+            "max_embed": 12.000007629394531
+          },
+          "P4_Step": {
+            "min_z": 52.0,
+            "samples": 12,
+            "max_air": 0.0,
+            "min_embed": 11.999992370605469,
+            "max_embed": 12.000007629394531
+          },
+          "P4_Cross": {
+            "min_z": 52.0,
+            "samples": 8,
+            "max_air": 0.0,
+            "min_embed": 11.721397399902344,
+            "max_embed": 12.000007629394531
+          },
+          "P4_MiddleSpire": {
+            "min_z": 52.0,
+            "samples": 12,
+            "max_air": 0.0,
+            "min_embed": 11.999992370605469,
+            "max_embed": 12.000007629394531
+          },
+          "P4_EndGable": {
+            "min_z": 52.0,
+            "samples": 8,
+            "max_air": 0.0,
+            "min_embed": 11.999992370605469,
+            "max_embed": 12.000007629394531
+          },
+          "P4_RightLink": {
+            "min_z": 52.0,
+            "samples": 4,
+            "max_air": 0.0,
+            "min_embed": 12.0,
+            "max_embed": 12.000007629394531
+          },
+          "P5_Drum": {
+            "min_z": 38.0,
+            "samples": 20,
+            "max_air": 0.0,
+            "min_embed": 11.999984741210938,
+            "max_embed": 12.000007629394531
+          },
+          "P5_DrumLeftBastion": {
+            "min_z": 38.0,
+            "samples": 16,
+            "max_air": 0.0,
+            "min_embed": 9.255134582519531,
+            "max_embed": 14.709396362304688
+          },
+          "P5_FrontWall": {
+            "min_z": 38.0,
+            "samples": 16,
+            "max_air": 0.0,
+            "min_embed": 11.999992370605469,
+            "max_embed": 12.000007629394531
+          },
+          "P5_Projection": {
+            "min_z": 38.0,
+            "samples": 4,
+            "max_air": 0.0,
+            "min_embed": 11.999992370605469,
+            "max_embed": 12.000007629394531
+          },
+          "P5_ChimneyGable": {
+            "min_z": 38.0,
+            "samples": 4,
+            "max_air": 0.0,
+            "min_embed": 11.999984741210938,
+            "max_embed": 12.0
+          },
+          "P5_LowRoof": {
+            "min_z": 38.0,
+            "samples": 4,
+            "max_air": 0.0,
+            "min_embed": 12.0,
+            "max_embed": 12.000007629394531
+          },
+          "P5_ShortReturn": {
+            "min_z": 38.0,
+            "samples": 4,
+            "max_air": 0.0,
+            "min_embed": 12.0,
+            "max_embed": 12.000007629394531
+          },
+          "P5_Cluster0": {
+            "min_z": 38.0,
+            "samples": 12,
+            "max_air": 0.0,
+            "min_embed": 11.999992370605469,
+            "max_embed": 12.000007629394531
+          },
+          "P5_Cluster1": {
+            "min_z": 38.0,
+            "samples": 12,
+            "max_air": 0.0,
+            "min_embed": 11.999992370605469,
+            "max_embed": 12.000007629394531
+          },
+          "P5_Cluster2": {
+            "min_z": 38.0,
+            "samples": 12,
+            "max_air": 0.0,
+            "min_embed": 11.999992370605469,
+            "max_embed": 12.000007629394531
+          },
+          "P5_Cluster3": {
+            "min_z": 38.0,
+            "samples": 12,
+            "max_air": 0.0,
+            "min_embed": 11.999992370605469,
+            "max_embed": 12.000007629394531
+          },
+          "P5_RightBastion": {
+            "min_z": 38.0,
+            "samples": 4,
+            "max_air": 0.0,
+            "min_embed": 12.0,
+            "max_embed": 12.000007629394531
+          },
+          "P5_RightLowDrum": {
+            "min_z": 36.0,
+            "samples": 14,
+            "max_air": 0.0,
+            "min_embed": 13.999992370605469,
+            "max_embed": 17.617103576660156
+          },
+          "P5_RetainingArcade": {
+            "min_z": 46.0,
+            "samples": 24,
+            "max_air": 0.0,
+            "min_embed": 8.842597961425781,
+            "max_embed": 10.491416931152344
+          },
+          "P5_LowerSteps": {
+            "min_z": 30.0,
+            "samples": 4,
+            "max_air": 0.0,
+            "min_embed": 11.970565795898438,
+            "max_embed": 13.126701354980469
+          },
+          "P5_LowerShelf": {
+            "min_z": 34.0,
+            "samples": 4,
+            "max_air": 0.0,
+            "min_embed": 12.915435791015625,
+            "max_embed": 15.09429931640625
+          },
+          "P5_LowerRetaining": {
+            "min_z": 32.0,
+            "samples": 28,
+            "max_air": 0.0,
+            "min_embed": 13.457794189453125,
+            "max_embed": 17.399879455566406
+          },
+          "P5_MidSlopeRetaining": {
+            "min_z": 36.0,
+            "samples": 8,
+            "max_air": 0.0,
+            "min_embed": 12.691841125488281,
+            "max_embed": 16.246322631835938
+          }
+        },
+        "stairs": {
+          "centre_obstacles": [],
+          "samples": 135,
+          "max_abs_dz": 0.17999999999999972,
+          "misses": []
+        },
+        "courtyard": {
+          "centre_obstacles": [],
+          "samples": 213,
+          "max_abs_dz": 0.0,
+          "misses": []
+        },
+        "third_arch": {
+          "centre_obstacles": [],
+          "samples": 165,
+          "max_abs_dz": 0.05999755859375,
+          "misses": []
+        },
+        "road": {
+          "centre_obstacles": [],
+          "samples": 939,
+          "max_abs_dz": 0.026230875651037877,
+          "misses": []
+        },
+        "middle_alley": {
+          "centre_obstacles": [],
+          "samples": 75,
+          "max_abs_dz": 0.0,
+          "misses": []
+        },
+        "enclosure_walk": {
+          "centre_obstacles": [],
+          "samples": 75,
+          "max_abs_dz": 4.5776366874861196e-07,
+          "misses": []
+        },
+        "lower": {
+          "centre_obstacles": [],
+          "samples": 93,
+          "max_abs_dz": 1.831054738943294e-06,
+          "misses": []
+        },
+        "lower_shelf": {
+          "centre_obstacles": [],
+          "samples": 123,
+          "max_abs_dz": 1.5258789076710855e-06,
+          "misses": []
+        },
+        "door_blockers": {
+          "SOCK_GreatHall_WestPortal": [],
+          "SOCK_GreatHall_SouthCloisterDoor": [],
+          "SOCK_GreatHall_EastKeepLink": [],
+          "SOCK_MachicolatedKeep_SouthEntry": [],
+          "SOCK_WisteriaGateway_Portal": [],
+          "SOCK_LionBastion_Guardroom": [],
+          "SOCK_HillsideGatehouse_Entry": [],
+          "SOCK_RoundGrandTower_Base": [],
+          "SOCK_ClockBellTower_Base": []
+        },
+        "slab_ground_z": {
+          "51.99": 64.0,
+          "52.01": 64.0,
+          "65.99": 64.0,
+          "66.01": 64.0,
+          "75.0": 64.0
+        }
+      },
+      "slab": {
+        "edge_y": 52.0,
+        "rock_z_at_edge": 64.0,
+        "old_cliff_z_at_66": 30.161659240722656,
+        "rock_z_at_66": 64.0,
+        "soffit": 58.0
+      },
+      "views": {
+        "A": {
+          "origin": [
+            180.02668614,
+            270.26661049,
+            97.25737365
+          ],
+          "size": [
+            6356,
+            3256
+          ],
+          "axes": [
+            [
+              -0.7431448254773942,
+              0.6691306063588582,
+              0.0
+            ],
+            [
+              0.09890380089470213,
+              0.10984379903783091,
+              -0.9890158633619168
+            ],
+            [
+              -0.6617807843498891,
+              -0.734982021172466,
+              -0.14780941112961063
+            ]
+          ],
+          "landmarks": {
+            "P4_WestConeCap": {
+              "uv": [
+                1149.9999,
+                909.9999
+              ],
+              "delta": [
+                -0.0001,
+                -0.0001
+              ],
+              "at_pick": "STR_EastConicalTower",
+              "at_projection": "STR_EastConicalTower"
+            },
+            "P4_InnerConeCap": {
+              "uv": [
+                1239.0,
+                910.0001
+              ],
+              "delta": [
+                -0.0,
+                0.0001
+              ],
+              "at_pick": "STUDY_Skyline_EastLanterns",
+              "at_projection": "STUDY_Skyline_EastLanterns"
+            },
+            "P4_LeftLanternCap": {
+              "uv": [
+                1345.9999,
+                595.0
+              ],
+              "delta": [
+                -0.0001,
+                -0.0
+              ],
+              "at_pick": "sky",
+              "at_projection": "sky"
+            },
+            "P4_MiddleSpireCap": {
+              "uv": [
+                3086.9999,
+                566.0001
+              ],
+              "delta": [
+                -0.0001,
+                0.0001
+              ],
+              "at_pick": "sky",
+              "at_projection": "sky"
+            },
+            "P3_HighConeCap": {
+              "uv": [
+                3539.141,
+                370.3918
+              ],
+              "delta": [
+                -1.859,
+                0.3918
+              ],
+              "at_pick": "sky",
+              "at_projection": "sky"
+            },
+            "P3_HighFarPeakCap": {
+              "uv": [
+                3828.2383,
+                188.2652
+              ],
+              "delta": [
+                -2.7617,
+                -0.7348
+              ],
+              "at_pick": "sky",
+              "at_projection": "sky"
+            },
+            "P3_HighLanternCap": {
+              "uv": [
+                3991.7798,
+                22.5457
+              ],
+              "delta": [
+                0.7798,
+                -0.4543
+              ],
+              "at_pick": "P3_HighLanternCap",
+              "at_projection": "sky"
+            },
+            "P3_HighNeedleCap": {
+              "uv": [
+                4989.3207,
+                93.8247
+              ],
+              "delta": [
+                0.3207,
+                -0.1753
+              ],
+              "at_pick": "sky",
+              "at_projection": "sky"
+            },
+            "P5_ProjectionCap": {
+              "uv": [
+                3016.8988,
+                1755.332
+              ],
+              "delta": [
+                1.8988,
+                0.332
+              ],
+              "at_pick": "P5_ProjectionCap",
+              "at_projection": "P5_ProjectionCap"
+            },
+            "drum_crown": {
+              "uv": [
+                2229.5345,
+                1667.1509
+              ],
+              "delta": [
+                -1.4655,
+                -0.8491
+              ],
+              "at_pick": "P5_Drum",
+              "at_projection": "P5_Drum"
+            },
+            "chimney_gable_apex": {
+              "uv": [
+                2680.1244,
+                1599.9131
+              ],
+              "delta": [
+                -7.8756,
+                0.9131
+              ],
+              "at_pick": "P5_ChimneyGable",
+              "at_projection": "P5_ChimneyGable"
+            },
+            "chimney_cap": {
+              "uv": [
+                2679.9723,
+                1528.1932
+              ],
+              "delta": [
+                -0.0277,
+                -1.8068
+              ],
+              "at_pick": "P5_ChimneyGable",
+              "at_projection": "P5_ChimneyGable"
+            },
+            "cluster0": {
+              "uv": [
+                3044.976,
+                1624.589
+              ],
+              "delta": [
+                -30.024,
+                -30.411
+              ],
+              "at_pick": "P5_Cluster0",
+              "at_projection": "P5_Cluster0"
+            },
+            "cluster3": {
+              "uv": [
+                3404.886,
+                1634.3858
+              ],
+              "delta": [
+                -7.114,
+                -30.6142
+              ],
+              "at_pick": "P5_Cluster3",
+              "at_projection": "P5_Cluster3"
+            },
+            "lower_steps_top": {
+              "uv": [
+                5534.9612,
+                2239.0648
+              ],
+              "delta": [
+                24.9612,
+                -5.9352
+              ],
+              "at_pick": "P5_LowerSteps",
+              "at_projection": "P5_LowerShelf"
+            },
+            "lower_steps_foot": {
+              "uv": [
+                5039.3822,
+                2498.0498
+              ],
+              "delta": [
+                9.3822,
+                38.0498
+              ],
+              "at_pick": "P5_LowerSteps",
+              "at_projection": "P5_LowerSteps"
+            },
+            "head": {
+              "uv": [
+                3918.7037,
+                1667.1371
+              ],
+              "delta": [
+                -1.2963,
+                27.1371
+              ],
+              "at_pick": "P3_HighLantern",
+              "at_projection": "P3_TerraceSteps"
+            },
+            "bend1": {
+              "uv": [
+                4358.1565,
+                1465.2925
+              ],
+              "delta": [
+                -5.8435,
+                0.2925
+              ],
+              "at_pick": "P3_RetainingWalls",
+              "at_projection": "P3_RetainingWalls"
+            },
+            "bend2": {
+              "uv": [
+                4976.4368,
+                1522.6432
+              ],
+              "delta": [
+                -0.5632,
+                -0.3568
+              ],
+              "at_pick": "P3_RetainingWalls",
+              "at_projection": "P3_RetainingWalls"
+            }
+          },
+          "middle_pier_x_delta": [
+            1.28,
+            0.25,
+            0.21,
+            0.17,
+            0.13,
+            -0.91,
+            0.05,
+            0.01
+          ],
+          "gallery_x4250_projected": [
+            670.852027451734,
+            777.4738360088213,
+            874.5504186780389
+          ],
+          "far_peak_cap_pixels": 10248,
+          "shaft": [
+            1940,
+            2252,
+            313
+          ],
+          "bridge": [
+            2282,
+            2408,
+            127
+          ],
+          "sky_percent": [
+            4.246,
+            7.38,
+            1.834,
+            31.74
+          ]
+        },
+        "B": {
+          "origin": [
+            125.79272324,
+            229.16211181,
+            102.93792756
+          ],
+          "size": [
+            6356,
+            3256
+          ],
+          "axes": [
+            [
+              -0.848048096156426,
+              0.5299192642332049,
+              0.0
+            ],
+            [
+              0.07832705439254656,
+              0.12534948970246873,
+              -0.9890158633619168
+            ],
+            [
+              -0.5240985586277149,
+              -0.8387330199925774,
+              -0.14780941112961063
+            ]
+          ],
+          "landmarks": {
+            "P4_WestConeCap": {
+              "uv": [
+                825.6234,
+                1017.5821
+              ],
+              "delta": [
+                -324.3766,
+                107.5821
+              ],
+              "at_pick": "sky",
+              "at_projection": "P4_LeftLantern"
+            },
+            "P4_InnerConeCap": {
+              "uv": [
+                923.909,
+                1021.2091
+              ],
+              "delta": [
+                -315.091,
+                111.2091
+              ],
+              "at_pick": "sky",
+              "at_projection": "P4_LeftLantern"
+            },
+            "P4_LeftLanternCap": {
+              "uv": [
+                891.8626,
+                581.3854
+              ],
+              "delta": [
+                -454.1374,
+                -13.6146
+              ],
+              "at_pick": "sky",
+              "at_projection": "sky"
+            },
+            "P4_MiddleSpireCap": {
+              "uv": [
+                3602.5717,
+                500.4322
+              ],
+              "delta": [
+                515.5717,
+                -65.5678
+              ],
+              "at_pick": "STR_RoundGrandTower",
+              "at_projection": "sky"
+            },
+            "P3_HighConeCap": {
+              "uv": [
+                4303.1905,
+                186.1723
+              ],
+              "delta": [
+                762.1905,
+                -183.8277
+              ],
+              "at_pick": "sky",
+              "at_projection": "sky"
+            },
+            "P3_HighFarPeakCap": {
+              "uv": [
+                4780.5314,
+                -119.0917
+              ],
+              "delta": [
+                949.5314,
+                -308.0917
+              ],
+              "at_pick": "sky",
+              "at_projection": "outside"
+            },
+            "P3_HighLanternCap": {
+              "uv": [
+                5059.1819,
+                -412.0191
+              ],
+              "delta": [
+                1068.1819,
+                -435.0191
+              ],
+              "at_pick": "sky",
+              "at_projection": "outside"
+            },
+            "P3_HighNeedleCap": {
+              "uv": [
+                6898.7837,
+                -358.6625
+              ],
+              "delta": [
+                1909.7837,
+                -452.6625
+              ],
+              "at_pick": "P3_HighLantern",
+              "at_projection": "outside"
+            },
+            "P5_ProjectionCap": {
+              "uv": [
+                3161.4472,
+                2623.5611
+              ],
+              "delta": [
+                146.4472,
+                868.5611
+              ],
+              "at_pick": "P4_Cross",
+              "at_projection": "P5_ProjectionCap"
+            },
+            "drum_crown": {
+              "uv": [
+                1894.4762,
+                2378.1493
+              ],
+              "delta": [
+                -336.5238,
+                710.1493
+              ],
+              "at_pick": "P4_Middle",
+              "at_projection": "P5_Drum"
+            },
+            "chimney_gable_apex": {
+              "uv": [
+                2612.8503,
+                2309.855
+              ],
+              "delta": [
+                -75.1497,
+                710.855
+              ],
+              "at_pick": "P4_Middle",
+              "at_projection": "P5_ChimneyGable"
+            },
+            "chimney_cap": {
+              "uv": [
+                2615.2725,
+                2187.1749
+              ],
+              "delta": [
+                -64.7275,
+                657.1749
+              ],
+              "at_pick": "P4_MiddleRoof",
+              "at_projection": "P5_ChimneyGable"
+            },
+            "cluster0": {
+              "uv": [
+                3240.2487,
+                2372.1057
+              ],
+              "delta": [
+                165.2487,
+                717.1057
+              ],
+              "at_pick": "P4_Cross",
+              "at_projection": "P5_Cluster0"
+            },
+            "cluster3": {
+              "uv": [
+                3861.1087,
+                2434.5604
+              ],
+              "delta": [
+                449.1087,
+                769.5604
+              ],
+              "at_pick": "P4_Step",
+              "at_projection": "P5_Cluster3"
+            },
+            "lower_steps_top": {
+              "uv": [
+                8119.9789,
+                3808.6426
+              ],
+              "delta": [
+                2609.9789,
+                1563.6426
+              ],
+              "at_pick": "P3_RetainingWalls",
+              "at_projection": "outside"
+            },
+            "lower_steps_foot": {
+              "uv": [
+                7099.6222,
+                4406.98
+              ],
+              "delta": [
+                2069.6222,
+                1946.98
+              ],
+              "at_pick": "P3_RetainingWalls",
+              "at_projection": "outside"
+            },
+            "head": {
+              "uv": [
+                4861.625,
+                2317.3975
+              ],
+              "delta": [
+                941.625,
+                677.3975
+              ],
+              "at_pick": "P4_EndGable",
+              "at_projection": "P3_TerraceSteps"
+            },
+            "bend1": {
+              "uv": [
+                5649.1307,
+                2042.6501
+              ],
+              "delta": [
+                1285.1307,
+                577.6501
+              ],
+              "at_pick": "P3_HighRange",
+              "at_projection": "P3_RetainingWalls"
+            },
+            "bend2": {
+              "uv": [
+                6817.5523,
+                2186.0699
+              ],
+              "delta": [
+                1840.5523,
+                663.0699
+              ],
+              "at_pick": "P3_HighLantern",
+              "at_projection": "outside"
+            }
+          },
+          "middle_pier_x_delta": [
+            -105.1,
+            -75.83,
+            -44.81,
+            -13.03,
+            19.53,
+            51.86,
+            86.99,
+            121.9
+          ],
+          "gallery_x4250_projected": [
+            672.1138930727741,
+            837.4915210954933,
+            984.9698429125564
+          ],
+          "far_peak_cap_pixels": 21409,
+          "shaft": [
+            2072,
+            2527,
+            456
+          ],
+          "bridge": [
+            2547,
+            2739,
+            193
+          ],
+          "sky_percent": [
+            16.69,
+            46.764,
+            7.657,
+            1.732
+          ]
+        },
+        "above": {
+          "origin": [
+            -99.66977,
+            -18.61782,
+            101.04617
+          ],
+          "size": [
+            4280,
+            2148
+          ],
+          "axes": [
+            [
+              0.5564668326481829,
+              -0.8308698238367425,
+              0.0
+            ],
+            [
+              -0.24596600952303072,
+              -0.16473329796279573,
+              -0.9551772938578561
+            ],
+            [
+              0.7936279898805332,
+              0.5315244833305437,
+              -0.2960343515512733
+            ]
+          ],
+          "replaced_by_additions": {
+            "STR_EastGothicWing": 5397,
+            "STUDY_Range_GardenArcade": 78418,
+            "TER_DistantValley": 242820
+          },
+          "four_aerial_crowns_identical": true
+        },
+        "below": {
+          "origin": [
+            3.8844,
+            -202.42539,
+            6.17897
+          ],
+          "size": [
+            1683,
+            935
+          ],
+          "axes": [
+            [
+              0.9988531161856845,
+              0.04787956021255145,
+              -0.0
+            ],
+            [
+              -0.007327485540851153,
+              0.15286443179079262,
+              -0.9882200025545561
+            ],
+            [
+              -0.047315539115558615,
+              0.9870866290286435,
+              0.15303995083334704
+            ]
+          ],
+          "replaced_by_additions": {
+            "sky": 1532
+          },
+          "bridge_daylight": 1850,
+          "new_sky_loss_above_v190": 0
+        },
+        "aerial_ne": {
+          "origin": [
+            128.0,
+            224.0,
+            128.0
+          ],
+          "size": [
+            1800,
+            1012
+          ],
+          "axes": [
+            [
+              -0.731055268242869,
+              0.6823182503600111,
+              0.0
+            ],
+            [
+              0.3223888623048018,
+              0.34541663818371615,
+              -0.8813357859111789
+            ],
+            [
+              -0.6013514914225809,
+              -0.6443051693813366,
+              -0.4724904575463135
+            ]
+          ]
+        },
+        "aerial_descent": {
+          "origin": [
+            72.0,
+            258.0,
+            108.0
+          ],
+          "size": [
+            1800,
+            1012
+          ],
+          "axes": [
+            [
+              -0.8288486740756482,
+              0.5594728550010625,
+              0.0
+            ],
+            [
+              0.28076792403961676,
+              0.4159524800586915,
+              -0.8649583268363326
+            ],
+            [
+              -0.4839207045720651,
+              -0.7169195623289855,
+              -0.5018436936302898
+            ]
+          ]
+        },
+        "close_drum_wall": {
+          "origin": [
+            110.0,
+            166.0,
+            78.0
+          ],
+          "size": [
+            1600,
+            1000
+          ],
+          "axes": [
+            [
+              -0.7649111981170508,
+              0.6441357457827798,
+              0.0
+            ],
+            [
+              0.1747182721147201,
+              0.20747794813623008,
+              -0.9625104812034134
+            ],
+            [
+              -0.6199874066337029,
+              -0.736235045377522,
+              -0.27124449040224496
+            ]
+          ]
+        },
+        "close_clusters": {
+          "origin": [
+            92.0,
+            186.0,
+            78.0
+          ],
+          "size": [
+            1600,
+            1000
+          ],
+          "axes": [
+            [
+              -0.7954317200324987,
+              0.6060432152628562,
+              0.0
+            ],
+            [
+              0.15532173026381713,
+              0.20385977097125996,
+              -0.9666004106596476
+            ],
+            [
+              -0.5858016207505701,
+              -0.7688646272351232,
+              -0.25628820907837435
+            ]
+          ]
+        },
+        "close_retaining_arcade": {
+          "origin": [
+            52.0,
+            198.0,
+            74.0
+          ],
+          "size": [
+            1600,
+            1000
+          ],
+          "axes": [
+            [
+              -0.8087360843031886,
+              0.5881716976750462,
+              0.0
+            ],
+            [
+              0.16594573133088109,
+              0.2281753805799615,
+              -0.9593737592566564
+            ],
+            [
+              -0.5642764926868786,
+              -0.7758801774444581,
+              -0.2821382463434393
+            ]
+          ]
+        },
+        "close_lower_steps": {
+          "origin": [
+            34.0,
+            240.0,
+            66.0
+          ],
+          "size": [
+            1600,
+            1000
+          ],
+          "axes": [
+            [
+              -0.8658650732445505,
+              0.5002775978746292,
+              0.0
+            ],
+            [
+              0.17177583315333594,
+              0.297304326611543,
+              -0.9392034926055878
+            ],
+            [
+              -0.4698624671961855,
+              -0.8132235009164749,
+              -0.3433610337202894
+            ]
+          ]
+        },
+        "enclosure_front": {
+          "origin": [
+            94.66802013395623,
+            142.5877236775412,
+            51.65
+          ],
+          "size": [
+            1589,
+            814
+          ],
+          "axes": [
+            [
+              -0.5974861466810655,
+              0.801879233129411,
+              0.0
+            ],
+            [
+              -0.3899216149250704,
+              -0.2905334788382533,
+              -0.8738143005744226
+            ],
+            [
+              -0.7006935412421306,
+              -0.5220919393650221,
+              0.4862597743096098
+            ]
+          ]
+        },
+        "enclosure_walk": {
+          "origin": [
+            83.40737173377477,
+            127.09255353947913,
+            51.65
+          ],
+          "size": [
+            1589,
+            814
+          ],
+          "axes": [
+            [
+              0.6915150709241327,
+              0.7223620329757039,
+              0.0
+            ],
+            [
+              -0.20571572087282314,
+              0.19693106062561297,
+              -0.9585923010053053
+            ],
+            [
+              -0.6924506833490502,
+              0.6628810230170112,
+              0.28478202270044034
+            ]
+          ]
+        },
+        "lower_descent_down": {
+          "origin": [
+            0.27251583993637496,
+            198.21581446128195,
+            50.55
+          ],
+          "size": [
+            1589,
+            814
+          ],
+          "axes": [
+            [
+              -0.19142990295441703,
+              -0.9815062874250284,
+              0.0
+            ],
+            [
+              -0.22784136589079843,
+              0.04443746425293166,
+              -0.9726837223680598
+            ],
+            [
+              0.9546951891802314,
+              -0.1862007505782588,
+              -0.23213439262680413
+            ]
+          ]
+        },
+        "lower_descent_up": {
+          "origin": [
+            26.305799745550644,
+            193.13836455037938,
+            45.36999999999993
+          ],
+          "size": [
+            1589,
+            814
+          ],
+          "axes": [
+            [
+              0.19142990295441714,
+              0.9815062874250284,
+              0.0
+            ],
+            [
+              -0.2844002177331762,
+              0.05546852503992297,
+              -0.9570996598490762
+            ],
+            [
+              -0.9393993338342244,
+              0.1832174950026143,
+              0.2897589362155766
+            ]
+          ]
+        },
+        "lower_shelf_eye": {
+          "origin": [
+            -17.61266568386759,
+            215.15829341678975,
+            50.55
+          ],
+          "size": [
+            1589,
+            814
+          ],
+          "axes": [
+            [
+              -0.6503487834724804,
+              -0.7596357415471344,
+              0.0
+            ],
+            [
+              0.039273399207789675,
+              -0.033623230188715755,
+              -0.9986626449939651
+            ],
+            [
+              0.7586198388854133,
+              -0.6494790362712347,
+              0.051700304579932424
+            ]
+          ]
+        },
+        "road_bend": {
+          "origin": [
+            98.10257295214086,
+            51.5718061323266,
+            71.71640625000002
+          ],
+          "size": [
+            1589,
+            814
+          ],
+          "axes": [
+            [
+              -0.580500336506346,
+              0.8142600071942739,
+              0.0
+            ],
+            [
+              -0.17393612276798662,
+              -0.12400213310898243,
+              -0.9769184695668631
+            ],
+            [
+              -0.795465640057733,
+              -0.5671015003228286,
+              0.21361250857367392
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

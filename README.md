@@ -26,6 +26,10 @@ Gaps between mature trees and younger growth reveal the grand stair, exposed roc
 
 Open [the comparison viewer](renders/study/index.html) **locally after cloning**. For a small checkout with the current images, use `git clone --depth 1 https://github.com/crai9/castle.git`. Drag the divider between the two studies, or select **Reference**, **Greybox** or **Structure**. Open any of the eight returning detail views and press **B** to switch between studies. Four new views follow the climb through the gatehouse.
 
+The [winter comparison](renders/rear/revision/index.html) shows the revised rear massing against Pass 5 and the original painting. See the [plan](renders/rear/revision/plan.png) and [build notes](docs/rear_study.md).
+
+The separate [rear layout viewer](renders/rear/layout/index.html) compares three proposals against the winter painting and both original views. See the [Pass 2 findings](docs/rear_pass2.md) for the recommended arrangement and remaining uncertainties.
+
 ## What has been verified
 
 The detailed exterior has **1,173 meshes and 6.86 million triangles**. The reopened Blender scene passed the route checks at 825 positions across 27 waypoints and three stair systems. All nine door sockets and seven reserved interior volumes remain clear. The study includes 74,000 individual roof slates. Additional probes check the opening into the Hall, the first ramp paving and glass on both eastern lantern towers.

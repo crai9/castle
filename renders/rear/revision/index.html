@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rear campus · Winter massing review</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:22px min(4vw,60px);max-width:1740px;background:#10171b;color:#edece6;font:15px/1.5 system-ui,sans-serif}
+header,nav,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+header{padding-bottom:14px;border-bottom:1px solid #344147}nav{padding:14px 0}
+small{letter-spacing:.18em;font-size:11px;color:#efc693;font-weight:650}
+h1{font:normal clamp(26px,3vw,42px) Georgia,serif;margin:4px 0}
+a{color:#efc693;text-underline-offset:4px}
+button,select{font:inherit;color:inherit;background:#1b252a;border:1px solid #414f57;border-radius:6px;padding:7px 12px;cursor:pointer}
+button:hover,select:hover{border-color:#eec997}
+button[aria-pressed=true]{background:#eec997;color:#151d21}
+figure{margin:0;position:relative;overflow:hidden;line-height:0;user-select:none}
+img{width:100%;display:block;pointer-events:none}
+#old{position:absolute;inset:0;height:100%;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#rule{position:absolute;inset:0 auto 0 var(--split);width:2px;background:white;box-shadow:0 0 5px #0008}
+#rule:after{content:'‹  ›';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#122028df;border:1px solid white;width:42px;border-radius:50%;line-height:42px;text-align:center;font-size:22px}
+input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+figure:has(#now[src="lantern.jpg"]){max-width:min(100%,98vh);margin:auto}
+figure:has(#now[src="terraces.jpg"]){max-width:min(100%,125vh);margin:auto}
+figure:focus-within{outline:2px solid #eec997}
+.solo #old,.solo #rule,.solo input,[hidden]{display:none}
+p,footer{color:#b6c6ca;font-size:14px}
+footer{margin-top:20px;border-top:1px solid #344147;padding:15px 0}
+</style>
+<header><div><small>GOTHIC HILLTOP CASTLE &nbsp; / &nbsp; GATE 2</small><h1>Rear campus in depth</h1></div>
+<div class="row" id="buttons">
+<button data-src="terraces.jpg">Terraces</button><button data-src="lantern.jpg">Lantern</button><button data-src="daylight.jpg">Daylight</button><button data-src="A.jpg">Structure</button>
+<button data-src="A_edges.jpg">Edges</button><button data-src="links.png">Connections</button><button data-src="plan.png">Plan</button>
+<button data-src="details.jpg">Details</button></div></header>
+<nav><div class="row" id="controls"><label for="source">Compare with</label>
+<select id="source"><option value="before">Pass 5</option><option value="winter">Winter reference</option></select>
+<button data-x="100">Left</button><button data-x="50">Split</button><button data-x="0">Revised</button></div>
+<div class="row"><select id="select" aria-label="View">
+<option value="terraces.jpg">Terraces · enhanced crop</option>
+<option value="lantern_stair.jpg">Lantern stair · 1.65 m</option><option value="terrace_plan.jpg">Terraces from above</option>
+<option value="lantern.jpg">Lantern · enhanced crop</option><option value="daylight.jpg">Camera A · daylight</option><option value="A.jpg">Camera A · structural</option>
+<option value="A_edges.jpg">Visible edges over winter</option><option value="links.png">Two ranges · detail plan</option><option value="plan.png">Plan comparison</option>
+<option value="details.jpg">Foreground and towers</option><option value="B.jpg">Camera B · alternate angle</option>
+<option value="aerial_ne.jpg">Oblique aerial</option><option value="close_clusters.jpg">Bastion</option>
+<option value="enclosure_front.jpg">Outside the wall · 1.65 m</option><option value="enclosure_walk.jpg">Inside the wall · 1.65 m</option>
+<option value="above.jpg">Garden check</option><option value="below.jpg">Lawn check</option>
+</select><a id="full" target="_blank" rel="noopener">Full size ↗</a></div></nav>
+<figure id="frame"><img id="now" alt="Revised rear study">
+<img id="old" alt="Comparison"><span id="rule"></span>
+<input type="range" aria-label="Percentage of left image" min="0" max="100" value="42"></figure>
+<p id="note"></p>
+<footer><span>Rear massing study · Depth inferred from winter overlaps · No texture pass</span>
+<a href="measurements.json">Measurements</a>
+<a href="../../../reference/rear-winter.png">Winter original</a><a href="../pass5/index.html">Previous review</a></footer>
+<script>
+const get=id=>document.getElementById(id), stage=get('frame'), slider=document.querySelector('input'),
+view=get('select'), source=get('source')
+function move(value){
+ slider.value=value
+ stage.style.setProperty('--split',slider.value+'%')
+ get('rule').hidden=+value===0||+value===100
+}
+function show(){
+ const file=view.value, solo=['terrace_plan.jpg','lantern_stair.jpg','links.png','plan.png','details.jpg','enclosure_front.jpg'].includes(file)
+ const terraces=file==='terraces.jpg', detail=terraces||file==='lantern.jpg'
+ const ref=detail||['A.jpg','daylight.jpg','A_edges.jpg'].includes(file)
+ stage.classList.toggle('solo',solo)
+ source.options[0].text=terraces?'Before terrace changes':detail?'Before detailing':'Pass 5'
+ source.options[1].text=detail?'Enhanced crop':'Winter reference'
+ get('controls').hidden=solo
+ source.disabled=!ref||file==='A_edges.jpg'
+ if(!ref) source.value='before'
+ if(file==='A_edges.jpg')source.value='winter'
+ get('now').src=get('full').href=file
+ get('old').src=terraces?'terraces_'+source.value+'.jpg':detail?(source.value==='winter'?
+   '../../../reference/enhanced_crops/enhanced-winter-lantern-high.png':'lantern_before.jpg'):
+   source.value==='winter'?'../../../reference/rear-winter.png':
+   file==='daylight.jpg'?'before.jpg':solo?file:'../pass5/refined/'+file
+ document.querySelectorAll('[data-src]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.src===file))
+ get('note').textContent=solo?({
+ 'lantern_stair.jpg':'Looking up the two curved flights from the lower landing, 1.65 m above the paving.',
+ 'terrace_plan.jpg':'The stair on the left curves around the projecting wall. The hillside behind the parapets is inferred.',
+ 'plan.png':'Camera A looks up the page. The numbered tower centres show horizontal distance from the camera.',
+ 'links.png':'The orange range ends at the lantern. The teal addition joins the cone and peak to the existing blue garden arcade.',
+ 'details.jpg':'Winter, previous study and revision use the same crops.',
+ 'enclosure_front.jpg':'The eye sits 1.65 m over the new outcrop at the original plan location.'})[file]:
+ source.selectedOptions[0].text+' on the left · Revision on the right · Drag the divider or use the arrow keys.'
+ move(42)
+}
+document.querySelectorAll('[data-src]').forEach(b=>b.onclick=()=>{view.value=b.dataset.src;show()})
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>move(b.dataset.x))
+slider.oninput=()=>move(slider.value)
+view.onchange=source.onchange=show
+source.value='winter'
+show()
+</script>
+</html>

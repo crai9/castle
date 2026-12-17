@@ -1,0 +1,33 @@
+{
+  "image": "rear-winter.png",
+  "size": [6356,3256],
+  "coordinates": "Native u right, v down. Approximate reading error in pixels, not model tolerance.",
+  "fit": {
+    "bell_lip": [[1448,715],[1708,715]], "lip_error": 3,
+    "bell_courses": [703,836], "course_error": 3,
+    "bell_face": [[1463,755],[1540,755],[1698,755]], "corner_error": 12,
+    "verticals": {
+      "bell": [[1565,455],[1586.5,880]],
+      "shaft": [[2299.5,10],[2303.5,185]],
+      "left_lantern": [[1347.5,608],[1366,944]],
+      "needle": [[4988.5,121],[4976.5,501]]
+    },
+    "centre_error": [3,3,6,7],
+    "shaft_axis": [2302,100], "axis_error": 4,
+    "shaft_bands": [[2325,229,408,587,747],[2465,244,419,594,750]], "band_error": 3
+  },
+  "holdout": {
+    "shaft_edges": [[2129,100],[2475,100]], "edge_error": 2,
+    "open_sky_boxes": [[2550,40,3390,390],[2640,390,2960,640],[480,220,1090,862],[1730,130,2040,606]],
+    "bell_tip": [1555,210], "bell_error": 8,
+    "left_cones": [[1150,910],[1239,910]], "lantern": [1346,595], "road": [1200,1460],
+    "middle_ridge": [[1950,1053],[2480,1052]], "middle_eave": [2190,1232], "snow_lip": [2190,1202], "middle_piers": [1920,1997,2073,2149,2225,2302,2377,2453], "middle_tip": [3087,566],
+    "right_cone": [3541,370], "distant_tip": [3831,189], "projecting_lantern": [3991,23],
+    "gallery_clip": [[4136,673],[4450,665]], "gallery_bands": [722,777,800,874,900],
+    "gallery_piers": [4156,4216,4278,4342,4405], "gallery_error": 4,
+    "right_needle": [4989,94], "drum": [2231,1668], "gable": [2688,1599],
+    "turrets": [[3075,1655],[3412,1665]], "stairs": [[3920,1640],[3920,1930]],
+    "bends": [[4364,1465],[4977,1523]],
+    "other_errors": "Tips 5–12, middle edges 10–20, road, wall and ground cues 20–40. Boxes sample sky clear of buildings."
+  }
+}

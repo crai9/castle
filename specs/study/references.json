@@ -53,6 +53,16 @@
         "ground": null
       }
     },
+    "enhanced_crops/enhanced-winter-lantern-high.png": {
+      "sha256": "ca5600e949e1044c762d7fc9caac055347025d2de620dc8cc81f4494e8209620",
+      "size_px": [1333, 1180],
+      "plate": "below.png",
+      "routes": {
+        "range": null,
+        "skyline": [0, 0, 1060, 810],
+        "ascent": [0, 525, 1050, 1180]
+      }
+    },
     "rear-winter.png": {
       "sha256": "7e6e3af1bbe016eef399c03755ea68005a2af754175290b15eab87a91e429a7a",
       "size_px": [6356, 3256],

@@ -1,0 +1,21 @@
+{
+  "source": "enhanced_crops/enhanced-winter-lantern-high.png",
+  "plate": "rear-winter.png",
+  "plate_xy_scale": [3665.92, -3.41, 1.69467, 1.69617],
+  "fit": "140 local luminance matches. Median residual 1.51 winter px, 95th percentile 2.98 px. First two enhanced rows extend above the plate.",
+  "crop_px": {
+    "lantern top": [192, 14],
+    "cupola foot": [192, 105],
+    "dormer gable": [155, 129],
+    "great arch": [158, 221],
+    "balcony left": [108, 288],
+    "balcony right": [194, 283],
+    "corbel skirt": [184, 316],
+    "forehouse eave": [122, 610],
+    "gallery window row": [348, 449],
+    "gallery arch heads": [[273, 536], [307, 536], [345, 536], [381, 536], [418, 536]],
+    "arcade ornament": [338, 620],
+    "right dome": [484, 321],
+    "needle": [781, 49]
+  }
+}

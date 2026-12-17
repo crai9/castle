@@ -17,7 +17,7 @@ check: test refs
 	"$(PYTHON)" -m src.verify.check_checkpoint
 
 test:
-	"$(PYTHON)" -m unittest -b src.study.test_references src.study.test_review src.verify.test_plate_camera
+	"$(PYTHON)" -m unittest -b src.study.test_references src.study.test_review src.verify.test_plate_camera src.rear.test_layout src.rear.test_pass3 src.rear.test_pass4 src.rear.test_pass5 src.rear.test_revision
 
 refs:
 	"$(PYTHON)" src/study/references.py
@@ -46,3 +46,67 @@ verify:
 review:
 	"$(PYTHON)" src/study/review.py
 	$(MAKE) check
+
+# Independent camera study. Requires the saved full study, never regenerates it.
+.PHONY: rear
+rear: refs
+	$(OPEN) $(BASE) $(RUN) src/rear/extract.py
+	"$(PYTHON)" -m src.rear.calibrate
+	$(OPEN) $(CAMPUS) $(RUN) src/rear/cameras.py
+	$(OPEN) build/study/rear/rear.blend $(RUN) src/study/check.py -- --geometry-only
+	"$(PYTHON)" -m src.rear.project
+	"$(PYTHON)" -m src.rear.challenges
+	"$(PYTHON)" -m src.rear.sections
+	"$(PYTHON)" -m src.rear.boards
+
+# Phase 1 comparison only. Rebuild and audit the saved copies one at a time.
+.PHONY: rear-layout
+rear-layout: rear
+	"$(PYTHON)" -m src.rear.placements
+	@set -e; for key in base A B C; do \
+		$(OPEN) build/study/rear/rear.blend $(RUN) src/rear/layout.py -- $$key; \
+	done
+	"$(PYTHON)" -m src.rear.evidence
+	"$(PYTHON)" -m src.rear.drawings
+	"$(PYTHON)" -m src.rear.publish
+
+# Pass 3: high northern range architectural shells and supporting terrain.
+.PHONY: rear-pass3
+rear-pass3:
+	@set -e; for variant in refined groundA; do \
+		$(OPEN) build/study/rear/rear.blend $(RUN) src/rear/pass3/assemble.py -- $$variant; \
+	done
+	"$(PYTHON)" -m src.rear.pass3.render_views refined groundA
+	"$(PYTHON)" -m src.rear.pass3.drawings refined groundA
+	"$(PYTHON)" -m src.rear.pass3.publish
+
+# Pass 4: left approach, road embankments and middle roofs over Pass 3 Refined.
+.PHONY: rear-pass4
+rear-pass4:
+	$(OPEN) build/study/rear/rear.blend $(RUN) src/rear/pass4/assemble.py -- refined
+	"$(PYTHON)" -m src.rear.pass4.render_views refined
+	"$(PYTHON)" -m src.rear.pass4.drawings refined
+	"$(PYTHON)" -m src.rear.pass4.publish
+
+# Pass 5: foreground enclosure, lower descent stair, retaining segments and rock shelves.
+.PHONY: rear-pass5
+rear-pass5:
+	$(OPEN) build/study/rear/rear.blend $(RUN) src/rear/pass5/assemble.py -- refined
+	"$(PYTHON)" -m src.rear.pass5.render_views refined
+	"$(PYTHON)" -m src.rear.pass5.drawings refined
+	"$(PYTHON)" -m src.rear.pass5.publish
+
+# Independent rear massing correction. Keep Pass 5 Refined as a comparison.
+.PHONY: rear-revision rear-build
+rear-build: refs
+	$(OPEN) build/study/rear/rear.blend $(RUN) src/rear/pass5/assemble.py -- revision
+
+rear-revision: rear-build
+	$(MAKE) rear-clay
+	"$(PYTHON)" -m src.rear.pass5.render_views revision
+	"$(PYTHON)" -m src.rear.revision.review
+
+.PHONY: rear-clay
+rear-clay:
+	$(OPEN) build/study/pass5/revision/pass5.blend $(RUN) src/rear/revision/clay.py
+	$(OPEN) build/study/pass5/refined/pass5.blend $(RUN) src/rear/revision/clay.py
