@@ -190,7 +190,7 @@ def step_finish(mesh, faces, name):
                     )
 
 
-def finish(scene):
+def finish(scene, out=OUT):
     groups = inventory()
     assert set(groups) == {o.name for o in scene.objects if o.name.startswith(PREFIX)}
     materials()
@@ -248,7 +248,7 @@ def finish(scene):
             if not any(p.material_index == idx for p in mesh.polygons):
                 mesh.materials.pop(index=idx)
         audit[key] = {"solids": len(parts), "faces": dict(counts)}
-    (OUT / "parts.json").write_text(json.dumps(audit, indent=2))
+    (out / "parts.json").write_text(json.dumps(audit, indent=2))
 
 
 def views():

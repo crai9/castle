@@ -1,6 +1,7 @@
 """Check current rear evidence offline and compare clean builds with the review."""
 
 import argparse
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -14,6 +15,11 @@ PUBLIC = ROOT / "renders/rear"
 MANIFEST = PUBLIC / "checkpoint.json"
 STUDY = ROOT / "build/study"
 STAMP = STUDY / "rear/inputs.sha256"
+SEAL = STUDY / "rear/verified.json"
+SCENES = [
+    finish_review.SOURCE / "rear_finish.blend",
+    landscape_review.OUT / "landscape.blend",
+]
 
 
 def read(path):
@@ -93,6 +99,21 @@ def evidence():
     return {"inputs": inputs(), "files": files}
 
 
+def sealed_inputs():
+    if STAMP.read_text() != inputs():
+        raise ValueError("Rear inputs changed since assembly")
+    return {"inputs": inputs(), "scenes": [digest(scene) for scene in SCENES]}
+
+
+def masks():
+    # Decode before hashing so PNG compression differences do not affect the check.
+    result = {}
+    for key in ("A", "B", "above", "below"):
+        with Image.open(STUDY / f"pass5/revision/{key}_mask.png") as mask:
+            result[key] = hashlib.sha256(mask.tobytes()).hexdigest()
+    return result
+
+
 def compare():
     for path, report in [
         (finish_review.SOURCE / "coverage.json", "textured/coverage.json"),
@@ -105,16 +126,23 @@ def compare():
                 raise ValueError("Material assignments changed")
         if expected != read(path):
             raise ValueError(f"Rebuilt {path.name} differs from {report}")
-    if (
-        read(landscape_review.OUT / "probes.json")
-        != read(PUBLIC / "revision/measurements.json")["probes"]
-    ):
+    if masks() != read(MANIFEST)["masks"]:
+        raise ValueError("Native rear, aerial or lawn structure changed")
+    if digest(landscape_review.OUT / "probes.json") != read(MANIFEST)["probes"]:
         raise ValueError("Rear foundations, joins or walk probes changed")
+
+    print(
+        "PASS rebuilt geometry, cameras, material assignments, planting totals and probes"
+    )
 
 
 def check():
     current = evidence()
     recorded = read(MANIFEST)
+    if set(recorded.get("masks", {})) != {"A", "B", "above", "below"}:
+        raise ValueError("Missing structural mask fingerprints")
+    if len(recorded.get("probes", "")) != 64:
+        raise ValueError("Missing probe fingerprint")
     for key in current:
         if recorded.get(key) != current[key]:
             raise ValueError(
@@ -125,17 +153,25 @@ def check():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["check", "compare", "stamp", "publish"])
+    parser.add_argument(
+        "action", choices=["check", "compare", "begin", "seal", "publish"]
+    )
     action = parser.parse_args().action
-    if action == "stamp":
+    if action == "begin":
         STAMP.parent.mkdir(exist_ok=True, parents=True)
+        SEAL.unlink(missing_ok=True)
         STAMP.write_text(inputs())
+    elif action == "seal":
+        SEAL.write_text(json.dumps(sealed_inputs()))
     elif action == "publish":
-        if STAMP.read_text() != inputs():
-            raise ValueError("Rear inputs changed since assembly")
+        if read(SEAL) != sealed_inputs():
+            raise ValueError("Rebuild and verify the rear scenes before publishing")
         finish_review.publish()
         landscape_review.publish()
-        MANIFEST.write_text(json.dumps(evidence(), indent=2) + "\n")
+        record = evidence()
+        record["masks"] = masks()
+        record["probes"] = digest(landscape_review.OUT / "probes.json")
+        MANIFEST.write_text(json.dumps(record, indent=2) + "\n")
     elif action == "compare":
         compare()
     else:

@@ -94,7 +94,7 @@ def surfaces(scene):
     return tree(soil), tree(~soil)
 
 
-def plant(scene):
+def plant(scene, out=OUT):
     terrain, stone = surfaces(scene)
 
     def ground(x, y):
@@ -254,8 +254,8 @@ def plant(scene):
     )
     stats["meshes"] = len(group.objects)
     print("Planting", stats, flush=True)
-    (OUT / "roots.json").write_text(json.dumps(roots))
-    (OUT / "planting.json").write_text(json.dumps(stats, indent=2) + "\n")
+    (out / "roots.json").write_text(json.dumps(roots))
+    (out / "planting.json").write_text(json.dumps(stats, indent=2) + "\n")
 
 
 def verify(scene):

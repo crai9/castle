@@ -117,7 +117,7 @@ def foreground_parts():
     return b5
 
 
-def assemble(scene, variant, out):
+def build_shells(scene, out):
     """Assemble the current shells in a camera-equipped copy of the campus."""
     p3_asm._apply_altB_cuts(scene)
 
@@ -154,6 +154,11 @@ def assemble(scene, variant, out):
     p3_asm.write_json(out / "dimensions.json", b5.dimensions)
     p3_asm.write_json(out / "upper.json", b3.dimensions)
     p3_asm.write_json(out / "middle.json", b4.dimensions)
+    bpy.context.view_layer.update()
+
+
+def assemble(scene, variant, out):
+    build_shells(scene, out)
     scene["pass5_variant"] = variant
     bpy.context.view_layer.update()
     bpy.context.preferences.filepaths.save_version = 0

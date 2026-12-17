@@ -18,7 +18,7 @@ check: test refs
 	"$(PYTHON)" -m src.verify.rear_checkpoint check
 
 test:
-	"$(PYTHON)" -m unittest -b src.study.test_references src.study.test_review src.verify.test_plate_camera src.rear.test_layout src.rear.test_upper src.rear.test_approach src.rear.test_foreground src.rear.test_geometry
+	"$(PYTHON)" -m unittest -b src.study.test_references src.study.test_review src.verify.test_plate_camera src.verify.test_rear_checkpoint src.rear.test_layout src.rear.test_upper src.rear.test_approach src.rear.test_foreground src.rear.test_geometry
 
 refs:
 	"$(PYTHON)" src/study/references.py
@@ -57,7 +57,7 @@ REAR_VIEWS ?= stair road
 .PHONY: rear rear-shell rear-preview rear-verify rear-render rear-review reproduce clean
 
 rear-shell: refs base-check
-	"$(PYTHON)" -m src.verify.rear_checkpoint stamp
+	"$(PYTHON)" -m src.verify.rear_checkpoint begin
 	$(OPEN) $(BASE) $(RUN) src/study/build.py -- --name rear_campus --samples 40 --views
 	$(OPEN) $(BASE) $(RUN) src/rear/extract.py
 	"$(PYTHON)" -m src.rear.calibrate
@@ -71,6 +71,7 @@ rear: rear-shell
 	$(OPEN) $(FINISH) $(RUN) src/rear/finish.py -- verify
 	$(OPEN) $(FINISH) $(RUN) src/rear/landscape.py -- build
 	$(OPEN) $(LANDSCAPE) $(RUN) src/rear/landscape.py -- verify
+	"$(PYTHON)" -m src.verify.rear_checkpoint seal
 
 rear-verify:
 	$(OPEN) $(FINISH) $(RUN) src/rear/finish.py -- verify
@@ -81,8 +82,11 @@ reproduce: check
 	$(MAKE) rear
 	"$(PYTHON)" -m src.verify.rear_checkpoint compare
 
-rear-preview:
-	$(OPEN) $(LANDSCAPE) $(RUN) src/rear/landscape.py -- preview $(REAR_VIEWS)
+rear-preview: refs
+	$(OPEN) build/study/rear/rear.blend $(RUN) src/rear/preview.py -- $(REAR_VIEWS)
+
+clean:
+	"$(PYTHON)" -m src.verify.clean
 
 rear-render:
 	$(OPEN) $(FINISH) $(RUN) src/rear/finish.py -- render stair A B lantern terraces middle road walk descent roofs below slates join above

@@ -1,5 +1,5 @@
 {
-  "inputs": "04afc906c544a66a80b7b09cd0352d8e97d9dce679df3ba83806540c5fbae23e",
+  "inputs": "a56d2654586d60c56e2ab640aab00bc4f3251eaf06f57c4dabbbdc5f562f5c98",
   "files": {
     "revision/A_edges.jpg": "145463864976eb674382e846bcc0da20da743210dfa84ebd92fc761895bf4eb7",
     "revision/B.jpg": "46bae1eb756fca7e843408201b32be2e2e291effb43bc6f730dcf26a9563a44f",
@@ -36,5 +36,12 @@
     "landscape/road.jpg": "f46cd345a6bdb60bb25bb93bff1efd861afbe84f8a0485cdceca3ae24a29bd02",
     "landscape/stair.jpg": "c92646d9363c0a94078fa52926ecd07cf1f888f85f499330d7e1812bad0b4f2f",
     "landscape/terraces.jpg": "3522357201d9d5535bc667a95ffa4d3f57f944b8c46a252ff10c55a31ef7a348"
-  }
+  },
+  "masks": {
+    "A": "878dee2b78e381e61050bc196df10a1fdb6cac65c3519474b9638b12ce238c7f",
+    "B": "5b999454db183a28a5f6af35b0076afc2e6da809a68d167222d69f7f44891b99",
+    "above": "79672831d2da79af72ef38ee066f69a0b00fb7214e2707783e3a2bd5e9b36f7d",
+    "below": "e5bdbcc690f82bb3e8594debc088c33a795a7a261674b83efb59d7f32586644b"
+  },
+  "probes": "bd41396ce7ef991cab77eec0d26021deb785d02214b7442e43a90b1f64a04be4"
 }

@@ -132,7 +132,9 @@ def verify():
     assert not east["misses"] and not east["centre_obstacles"], east
     contacts = probes["range_wall_intersections"]
     assert len(contacts) == 5 and min(contacts.values()) > 0, contacts
-    (DEST / "revision/survey.json").write_text(json.dumps(report, indent=2) + "\n")
+    (DEST / "revision/survey.json").write_text(
+        json.dumps(report, indent=2, default=lambda n: n.item()) + "\n"
+    )
 
 
 if __name__ == "__main__":
