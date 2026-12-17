@@ -98,7 +98,7 @@ The [enhanced lantern crop](../reference/enhanced_crops/enhanced-winter-lantern-
 
 [Winter](../reference/rear-winter.png) (6,356 × 3,256) is the primary evidence for visible rear forms and overlaps. [Generated spring](../reference/rear-generated-spring.png) (4,280 × 2,193) is an AI reconstruction from the same viewpoint. Use it to read through snow and suggest finishes. Its windows, stonework and concealed joins are conjectural. The earlier fit to 179 winter landmarks left a median difference of 6.6 spring pixels and a maximum of 25 at the small conical turret beside the left approach. That fit measures image agreement only.
 
-Both use local pixel grids. The `below.png` routing selects the existing skyline preview. The [rear camera study](rear_pass1.md) provides a working winter camera and an alternate for testing footprint assumptions. Run `make rear` for the separate native comparisons. The [Pass 2 viewer](../renders/rear/layout/index.html) compares three reversible layouts. Read the [spatial recommendation](rear_pass2.md) before starting [Pass 3](rear_study.md#3--build-the-high-range-and-its-support). Rebuild all four sets with `make rear-layout`.
+Both use local pixel grids. The `below.png` routing selects the existing skyline preview. For the current rear buildings, open the [rear viewer](../renders/rear/index.html), check [frozen cameras and feature ownership](rear_study.md) and read the [ranked improvements](rear_priorities.md). Run `make rear` for the landscaped study and `make rear-preview REAR_VIEWS="stair road"` for selected inspections.
 
 ### Measure a point on a known plane
 

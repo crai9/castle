@@ -7,8 +7,16 @@ Build an explorable, metre-scale Gothic campus for Unreal Engine 5. Work in dete
 ## Start a modelling pass
 
 1. Read [the current review](docs/visual_study.md) for open problems. Inspect the relevant original PNGs and open [the viewer](renders/study/index.html) locally. Compare the structure overlay and a close view. Identify the largest visible mismatch and the view that will prove it improved.
-2. Check `git status`. The tracked [greybox](build/castle_greybox.blend) defines the layout. The latest detailed scene is generated at `build/study/campus/castle_study.blend`. Read [the setup](README.md#rebuild-the-study) before running commands in a new checkout. Read [the Blender notes](docs/blender_env.md) before editing bpy or export code.
+2. Check `git status`. The tracked [greybox](build/castle_greybox.blend) defines the layout. The original seven-layer scene is generated at `build/study/campus/castle_study.blend`. Read [the setup](README.md#rebuild-the-study) before running commands in a new checkout. Read [the Blender notes](docs/blender_env.md) before editing bpy or export code.
 3. Run `make refs` before modelling. Inspect the relevant layer briefs and labelled grids under `build/study/references/`. For new, changed or unassigned PNGs, follow [reference intake](docs/visual_study.md#reference-intake). Handle registration and routing yourself. Keep originals intact.
+
+## Working on the rear campus
+
+- Begin with the [rear viewer](renders/rear/index.html), [ranked priorities](docs/rear_priorities.md) and [ownership table](docs/rear_study.md). Run `make reproduce` in a fresh checkout. The latest combined scene is `build/study/rear_landscape/landscape.blend`.
+- Mark points on [winter](reference/rear-winter.png) at 6356 × 3256. Rear A is the working angle and B checks depth. Planted plates are half size. Keep both cameras locked. Generated spring suggests finishes only. Check the aerial and lawn views, the nearest 1.65 m approach and the lawn-to-Hall walk.
+- Assign one writer per feature. Use `src/rear/geometry/` for the current ranges, stairs, terraces and enclosure, `upper/` for shared shells, `approach/` for the left wing and road and `foreground/` for lower descent and assembly. One integrator owns materials in `finish*.py`, planting in `landscape.py` and `verges.py`, shared cuts and verification. Preserve mesh names and part order used for material recovery.
+- After the first build, run `make rear-preview REAR_VIEWS="A stair"` for a quick local rebuild of rear edits. Refresh the camera base with `make rear` after campus or camera changes. For final rear work use `make rear`, then `make rear-render`. Inspect the masks under `build/study/pass5/revision/` and PNGs in `rear_finish/` and `rear_landscape/` under `build/study/`. Publish with `make rear-review` only after inspection. Repeat `make reproduce` to confirm the new checkpoint. Keep the December geometry comparisons fixed.
+- The commands below for `make study`, `make verify` and `make review` apply to the original campus. When changing shared campus inputs, check and refresh both studies.
 
 ## Measure before changing geometry
 

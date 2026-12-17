@@ -1,6 +1,6 @@
 # Rear campus · Ten priorities for reference accuracy
 
-17 December 2026 · [Rear study](rear_study.md) · [Landscaped viewer](../renders/rear/landscape/index.html) · [Geometry comparisons](../renders/rear/revision/index.html)
+17 December 2026 · [Rear study](rear_study.md) · [Rear viewer](../renders/rear/index.html)
 
 **Start with the left wing and central skyline.** They change the outline of the castle most. Resolve their visibility and depth before refining the buildings and terrain around them.
 
@@ -10,7 +10,7 @@ Use the [winter original](../reference/rear-winter.png) for architecture, ground
 
 Use [Rear A](../renders/rear/landscape/A.jpg) as the working view and [Rear B](../renders/rear/landscape/B.jpg) to check depth. Keep both cameras fixed during the initial investigation. Test proposed changes against the [aerial](../reference/above.png) and [lawn](../reference/below.png) references and preserve the walk from the lawn to the Hall. The perspectives disagree in places, so a single layout may not match every view exactly.
 
-All pixel measurements below use the 6356 × 3256 winter frame, with the origin at the top left. The landscaped rear plates are displayed at half those dimensions. See the [winter targets](../specs/rear/winter.json), [camera analysis](rear_pass1.md) and [revision measurements](../renders/rear/revision/measurements.json).
+All pixel measurements below use the 6356 × 3256 winter frame, with the origin at the top left. The landscaped rear plates are displayed at half those dimensions. See the [winter targets](../specs/rear/winter.json), [camera analysis](rear_study.md#camera-evidence) and [revision measurements](../renders/rear/revision/measurements.json).
 
 ![Current landscaped campus from Rear A](../renders/rear/landscape/A.jpg)
 
