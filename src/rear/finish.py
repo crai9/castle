@@ -32,6 +32,14 @@ PREFIX = ("P2Ctx_", "P3_", "P4_", "P5_")
 
 
 def materials():
+    # A few occupied chambers, independent of the brighter path lamps.
+    g = surfaces.Graph(bpy.data.materials.new("Rear_WarmGlass"))
+    g.link(g.bsdf, "Emission Color", (1.0, 0.46, 0.14, 1.0))
+    grain = g.noise(g.node("NewGeometry", -4).outputs["Position"], 2.5)
+    g.link(g.bsdf, "Emission Strength", g.scalar("ADD", 0.22, grain))
+    g.link(g.bsdf, "IOR", 1.51)
+    g.finish((0.064, 0.037, 0.019, 1), 0.24)
+
     g = surfaces.Graph(bpy.data.materials.new(SPECIAL["VOID"]))
     grain = g.noise(g.node("NewGeometry", -4).outputs["Position"], 4.0)
     g.finish(g.mix(grain, (0.003, 0.003, 0.004, 1), (0.016, 0.013, 0.011, 1)), 0.98)
@@ -142,11 +150,31 @@ def map_part(mesh, faces, name, role):
 
 def step_finish(mesh, faces, name):
     """Follow each local stair run, including the two swept flights."""
-    if (
-        not name.startswith(
-            ("TerraceSteps_Flag", "TerraceSteps_Nose", "Retaining_RockToeStep")
+    # Ramp and deck flags share a continuous metric grid along each run.
+    # Use a transverse section away from the mitre for the direction.
+    if name.startswith(("LowerSteps_Flag", "LowerShelf_Flag")):
+        uv = mesh.uv_layers["Study_Metres"].data
+        from src.rear.geometry.traverse import LEFT
+        from src.rear.mass import FRAME
+
+        across = Vector(
+            (*(LEFT @ FRAME if name.startswith("LowerSteps") else FRAME[1]), 0)
         )
-        and name != "LowerSteps"
+        for face in faces:
+            if face.normal.z < 0.98:
+                continue
+            run = across.cross(face.normal).normalized()
+            for i, j in zip(face.loop_indices, face.vertices):
+                p = mesh.vertices[j].co
+                uv[i].uv = (p.dot(across) / 7.8, p.dot(run) / 7.8)
+        return
+    if not name.startswith(
+        (
+            "TerraceSteps_Flag",
+            "TerraceSteps_Nose",
+            "Retaining_RockToeStep",
+            "LowerSteps_HillFlag",
+        )
     ):
         return
     for attr in ("Study_Nosing", "Study_Riser"):
@@ -157,14 +185,9 @@ def step_finish(mesh, faces, name):
         if face.normal.z < 0.999 or len(face.vertices) != 4:
             continue
         points = [mesh.vertices[i].co for i in face.vertices]
-        # The front edge is the downhill section of each tread. The lower
-        # flight is a single extruded profile, so find its descending neighbour.
-        if name == "LowerSteps":
-            front = set(face.vertices) & set(mesh.polygons[face.index + 1].vertices)
-        else:
-            front = {6, 7} if name.startswith("Terrace") else {5, 6}
-            start = min(i for f in faces for i in f.vertices)
-            front = {start + i for i in front}
+        front = {6, 7} if name.startswith("Terrace") else {5, 6}
+        start = min(i for f in faces for i in f.vertices)
+        front = {start + i for i in front}
         a, b = [p for p, i in zip(points, face.vertices) if i in front]
         along = (b - a).normalized()
         row = round(a.z * 5.4)
@@ -223,7 +246,10 @@ def finish(scene, out=OUT):
                 if (
                     role == MAT_PAVING
                     and face.normal.z < 0.7
-                    and np.ptp(v[list(indices), 2]) > 0.4
+                    and (
+                        np.ptp(v[list(indices), 2]) > 0.4
+                        or name.startswith(("LowerShelf_", "LowerSteps_"))
+                    )
                 ):
                     mat = MAT_RETAINING
                 if mat not in mesh.materials:
@@ -267,7 +293,7 @@ def views():
         "walk": ([*xy(-24, 171.05), 51.65], [*xy(-6, 170.5), 55], 21),
         "descent": (
             [*xy(*lp[-1, :2]), lp[-1, 2] + 1.65],
-            [*xy(*lp[0, :2]), lp[0, 2] + 4.5],
+            [*xy(*lp[0, :2]), lp[0, 2] + 0.65],
             25,
         ),
         "gate": ([*xy(-22, 152), 53.4615 + 1.65], [*xy(-18, 172), 63], 22),

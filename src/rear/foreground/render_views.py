@@ -123,7 +123,7 @@ def views(variant="revision"):
         814,
         None,
     )
-    # 3. Top landing of LowerSteps looking down the 28-step descent (both directions required by rear_study.md)
+    # 3. Level bend looking down the meadow approach.
     lp0, lp1 = descent.LOWER_FLIGHT[0], descent.LOWER_FLIGHT[-1]
     yield (
         "lower_descent_down",
@@ -132,7 +132,7 @@ def views(variant="revision"):
         814,
         None,
     )
-    # 4. Foot of LowerSteps looking back up the stone-parapeted flights toward LowerShelf & Pass 3 HighBlock
+    # 4. Meadow foot looking up to the bend.
     yield (
         "lower_descent_up",
         look([*xy(*lp1[:2]), lp1[2] + 1.65], [*xy(*lp0[:2]), lp0[2] + 4.5], 21.0),
@@ -140,10 +140,11 @@ def views(variant="revision"):
         814,
         None,
     )
-    # 5. Along LowerShelf terrace looking toward LowerSteps & the buttressed retaining parapet
+    # 5. Return crossing from the east abutment.
+    east, west = descent.BRIDGE[-1], descent.BRIDGE[0]
     yield (
-        "lower_shelf_eye",
-        look([*xy(110.0, 173.2), 50.55], [*xy(82.0, 172.5), 52.0], 21.0),
+        "lower_bridge_eye",
+        look([*xy(*east[:2]), east[2] + 1.65], [*xy(*west[:2]), west[2]], 21.0),
         1589,
         814,
         None,

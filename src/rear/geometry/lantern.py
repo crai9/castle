@@ -313,3 +313,66 @@ def build(b):
         z = 131.11 + i * 0.75
         r = (134.1 - z) / 3.12 * 1.09
         pier(f"SpireBand{i}", 0, 0, [(z, r + 0.04), (z + 0.09, r + 0.02)], MAT_TRIM)
+
+    # Open pointed heads spring between the balcony shafts. Each half
+    # overlaps its post at the foot and meets the coping at the crown.
+    for j in range(12):
+        centre = -4.95 + (j + 0.5) * 7 / 12
+        for k, sign in enumerate((-1, 1)):
+            taper(
+                f"Arcade{j}_{k}",
+                [
+                    (z, centre + sign * offset, 6.91, width, 0.22)
+                    for z, offset, width in (
+                        (115.20, 0.205, 0.10),
+                        (115.44, 0.154, 0.115),
+                        (115.59, 0.093, 0.13),
+                        (115.72, 0.04, 0.10),
+                    )
+                ],
+                MAT_TRIM,
+            )
+    box("IronRail", -1.45, 6.91, 7.13, 0.09, 116.14, 116.23, MAT_TRIM)
+    for j in range(5):
+        pier(
+            f"IronNewel{j}",
+            -4.95 + 1.75 * j,
+            6.91,
+            [(115.82, 0.075), (116.19, 0.065), (116.26, 0.105), (116.38, 0.024)],
+            MAT_TRIM,
+        )
+    for j in range(7):
+        x = -4.64 + j * 1.07
+        box(f"Abacus{j}", x, 6.14, 0.79, 2.08, 114.08, 114.34, MAT_TRIM)
+        pier(
+            f"Drop{j}",
+            x,
+            5.65,
+            [(111.94, 0.05), (112.40, 0.26), (113.23, 0.23)],
+            MAT_TRIM,
+        )
+    # Cap the three short gable ridges, below the measured cupola tip.
+    for j, (x, y, length, z) in enumerate(
+        (
+            (-1.12, 6.38, 4.46, 125.96),
+            (-4.56, 6.49, 2.94, 124.57),
+            (2.36, 6.49, 2.94, 124.57),
+        )
+    ):
+        box(
+            f"IronRidge{j}",
+            x,
+            y - length / 2,
+            0.20,
+            length,
+            z - 0.12,
+            z + 0.09,
+            MAT_TRIM,
+        )
+        pier(
+            f"FinialGable{j}",
+            x,
+            y - 0.12,
+            [(z, 0.12), (z + 0.32, 0.085), (z + 0.45, 0.15), (z + 0.92, 0.018)],
+            MAT_TRIM,
+        )

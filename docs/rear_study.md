@@ -2,7 +2,7 @@
 
 [Open the rear viewer](../renders/rear/index.html) · [Inspect the measured plan](../renders/rear/revision/plan.png) · [Choose the next improvement](rear_priorities.md)
 
-The current study adds the northern ranges, approaches, terraces, materials and woodland to a copy of the seven-layer campus. **Phase 1, Gate 2 remains open.** The biggest unresolved issues are the left wing and the central skyline. The greybox remains authoritative for layout. Keep all rear changes reversible.
+The current study adds the northern ranges, approaches, terraces, materials and woodland to a copy of the seven-layer campus. **Phase 1, Gate 2 remains open.** The new rear variant prioritises the winter silhouette in A. B exposes a depth conflict at the central shaft. The greybox remains authoritative for layout. Keep all rear changes reversible.
 
 ## Rebuild and inspect
 
@@ -21,7 +21,7 @@ Use the [winter targets](../specs/rear/winter.json) in native 6356 × 3256 pixel
 | A · local scale | 180.027, 270.267, 97.257 | 42° | 8.5° | 28 mm | 65.47° |
 | B · fixed spacing | 125.793, 229.162, 102.938 | 32° | 8.5° | 31 mm | 60.28° |
 
-Both use a centred 36 mm horizontal sensor, square pixels and zero roll. A preserves bell scale and comes closer to the observed shaft width of about 345 px, but misses the shaft axis by 204 px. B fits both axes better while enlarging the towers and exposing more masonry against the sky. The horizon inferred from the shaft bands is near row 883, compared with 889 in A and 810 in B. Neither camera determines a unique footprint. Keep both fixed during geometry work.
+Both use a centred 36 mm horizontal sensor, square pixels and zero roll. The previous assembly put the shaft 204 px left of the winter axis in A. The new shaft matches that axis in A, but projects too far right in B. The horizon inferred from the shaft bands is near row 883, compared with 889 in A and 810 in B. Neither camera determines a unique footprint. Keep both fixed during geometry work.
 
 Use the [enhanced lantern crop](../reference/enhanced_crops/enhanced-winter-lantern-high.png) in its own coordinates. The [crop transform](../specs/rear/lantern.json) across 140 patches has a median residual of 1.51 winter pixels and a 95th percentile of 2.98. Cross-check enhanced details against winter. Scroll profiles, parapet returns, small turrets and recesses remain inferred.
 
@@ -42,7 +42,21 @@ Assign one writer per row. Coordinate shared edges before changing geometry. One
 
 ## Why the shells sit here
 
-**Skyline and approach.** The saved east spire projects near (408,461) in A, well left of the lantern. Moving the tip 10% towards the lawn camera would displace it about 25 m horizontally and move winter x only to 575. Preserve the original connection while testing alternatives. The bell cap is provisional. Check shaft band spacing against winter rows 229, 408, 587 and 747 before changing tower height. The road rises from Z 57 to 71 m over 127.3 m in plan, tapering from 5.8 to 4 m with a maximum grade of 14.8%. Its destination is concealed.
+### Rear silhouette study · 18 December
+
+The [wing variant](../src/rear/approach/wing.py) scales the wing, towers, slate batches and applied detail about the lawn camera to 81.2% of their previous distance. A trial at 90% left the terminal spire nearly 160 px above the approach cones. The new plinth, stepped return, woodland and hidden depth are inferred. The original cone tips were already visible against taller architecture. In the revised structural mask, row 901 is sky at x 1150 and 1240 and row 915 hits the two cone caps.
+
+The [central tower](../src/rear/geometry/skyline.py) now stands at (40.93, 35.60) m. A level bridge at Z 110.04 links its landing to the round drum at (7.20, 26.00). The steep cone and visible arch increase the winter silhouette error. See the [crossings review](rear_priorities.md) for the alternative layouts, signed residuals and daylight checks.
+
+| Native measurement | Winter | Audited A | Working A | Working B |
+| --- | ---: | ---: | ---: | ---: |
+| Shaft centre at row 100 | 2302 | 2302 | 2152 | 2349 |
+| Shaft width at row 100 | ≈346 | 347 | 305 | 435 |
+| Bridge bounds at row 710 | No identifiable span | 0 | 155 | 243 |
+
+B is a separate depth test. The wider shaft and visible bridge in that view are unresolved. The [December comparison](../renders/rear/revision/measurements.json) predates these edits. Rebuild to inspect the current masks and survey under `build/study/pass5/revision/`.
+
+**Approach.** The road rises from Z 57 to 71 m over 127.3 m in plan, tapering from 5.8 to 4 m with a maximum grade of 14.8%. Its destination is concealed.
 
 **Garden and upper range.** The saved arcade ridge at Z 93.49 m cannot reach winter (4250,670). On its back plane that pixel implies Z 107.74 m in A or 107.48 m in B. Preserve the measured garden face. The working solution starts from the detached layout with an 11.65 m gap behind the backing and the shorter foundation cut to Z 56 m. The revised HighRange ends at U −7.05 m in the arcade frame beside the lantern. Five visible pier picks support a 2.70 m pitch. At x 4250 the ridge and courses project to rows 670.0, 776.4 and 874.4 against 670, 777 and 874.
 
@@ -50,15 +64,15 @@ The other roof extends GardenArcade to support the far peak over U 4.45 m and me
 
 **Middle and foreground.** The middle roofs span approximately 203–261 m in depth. Preserve the seven-bay face and the gap to the lawn bridge. A tall window alone cannot identify the Hall. The foreground house and four-turret bastion turn 24° in plan. The second pair stands 8.77 m behind the first and 0.51 m higher. The eave rises about 61 winter pixels to the right. The recess beneath the bastion stays blind. Separate rock spurs support the road and drum with a cleft between them.
 
-**Terraces.** The [stair picks](../specs/rear/lantern_steps.json) turn from crop x 228 through 144 to 185. Two flights of 21 rises drop 7.56 m around a 2.91 m intermediate landing. Three buttresses follow the bend and a second stair descends beside the eastern parapet. The bottom landing projects above the last pick. The separate lower flight starts **7.54 m below** that landing and runs from Z 48.90 to 43.72 m in two sets of 14 rises with 3.4 m clear width. No route connects the flights or links them to the lawn switchback. Wall depth, hidden ground and tread counts are inferred.
+**Terraces.** The [stair picks](../specs/rear/lantern_steps.json) turn from crop x 228 through 144 to 185. Two flights of 21 rises drop 7.56 m around a 2.91 m intermediate landing. Three buttresses follow the bend and a second stair descends beside the eastern parapet. The bottom landing projects above the last pick. The [meadow bridge](../src/rear/geometry/traverse.py) lies 7.54 m below the castle landing. A graded diagonal leads from Z 46.50 to a level crossing at 48.90 m. A single masonry arch and the three interrupted hillside flights are inferred. Both routes stay separate from the castle and lawn switchback. The former connecting staircase is recorded in the [audit](rear_priorities.md).
 
 ## Materials, planting and verification
 
 Use aerial and lawn lighting for colour and exposure. The rear walls use 21 beds per 6 m, dressings 13 per 5.4 m and flags 13 per 7.8 m. The roof shader uses a packed slate swatch with 300 mm mean width and 189 mm gauge along the pitch. The original campus retains individual slates. Preserve the blind recesses and shallow window backs. The timber gate, glazing and bronze fittings are inferred.
 
-The [material coverage](../renders/rear/textured/coverage.json) records 7,690 solids across 72 meshes. The reopened material audit checked 37,278 mapped faces including 411 slate pitches and 5,128 vertical masonry faces. The [geometry measurements](../renders/rear/revision/measurements.json) record 44 foundation groups, four protected aerial crowns, 1,850 protected bridge pixels and 1,592 former sky pixels occupied on the lawn plate.
+The [material coverage](../renders/rear/textured/coverage.json) records 8,437 solids across 72 meshes. The reopened material audit checked 40,198 mapped faces including 411 slate pitches and 5,940 vertical masonry faces. The archived [geometry measurements](../renders/rear/revision/measurements.json) record 44 foundation groups, four protected aerial crowns, 1,850 protected bridge pixels and 1,592 former sky pixels occupied on the lawn plate.
 
-The **Study • Rear planting** collection uses packed sprays and bark, yews, broadleaf crowns, ledge shoots, tussocks, daisies and climbing ivy. Positions and species are inferred. The [landscape report](../renders/rear/landscape/report.json) records 205 trees and 1,929 walk samples across nine strips. Recheck every root, geometry and camera fingerprints, foundation support, door probes and the original route after reopening. Keep the intentional ivy contact distinct from unintended foliage intersections.
+The **Study • Rear planting** collection uses packed sprays and bark, yews, broadleaf crowns, ledge shoots, tussocks, daisies and climbing ivy. Positions and species are inferred. The [landscape report](../renders/rear/landscape/report.json) records 236 trees and 2,244 walk samples across ten strips. Recheck every root, geometry and camera fingerprints, foundation support, door probes and the original route after reopening. Keep the intentional ivy contact distinct from unintended foliage intersections.
 
 
 ## Reproduction and retained evidence

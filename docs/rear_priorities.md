@@ -1,114 +1,297 @@
-# Rear campus · Ten priorities for reference accuracy
+# Rear campus · Reference audit and repair plan
 
-17 December 2026 · [Rear study](rear_study.md) · [Rear viewer](../renders/rear/index.html)
+18 December 2026 · [Live checklist](rear_checklist.md) · [Rear study](rear_study.md) · [Viewer](../renders/rear/index.html) · [Winter original](../reference/rear-winter.png) · [Lawn](../reference/below.png) · [Aerial](../reference/above.png)
 
-**Start with the left wing and central skyline.** They change the outline of the castle most. Resolve their visibility and depth before refining the buildings and terrain around them.
+## Crossings review · reviewed and resolved for this study
 
-## How to compare the views
+The original audit below records the starting condition. The current study lives under ignored `build/crossings/`. Open `index.html` for matched comparisons, sections and free views, or `working/crossings.blend` for the combined, planted scene. The frozen starting inputs in `start/` reproduced the audited assembly (`a362bd6b199702a8`). The reopened candidate has 1,761 objects and signature `c88cb95e433bc7f0`. Published plates and checkpoints still describe earlier work.
 
-Use the [winter original](../reference/rear-winter.png) for architecture, ground contours and overlap, ignoring snow and seasonal effects. Use the [enhanced lantern crop](../reference/enhanced_crops/enhanced-winter-lantern-high.png) for detail. The [generated spring image](../reference/rear-generated-spring.png) suggests planting and clearings but supplies no independent depth evidence.
+### Upper pair · U1–U4
 
-Use [Rear A](../renders/rear/landscape/A.jpg) as the working view and [Rear B](../renders/rear/landscape/B.jpg) to check depth. Keep both cameras fixed during the initial investigation. Test proposed changes against the [aerial](../reference/above.png) and [lawn](../reference/below.png) references and preserve the walk from the lawn to the Hall. The perspectives disagree in places, so a single layout may not match every view exactly.
+- **U1 · physical route verified.** The original centres placed both turret roofs across the walk. Rotating the pair's axis to 30° retained a clash at the large turret. A level trial at the audited rear bearing put the underside near lawn row 155 at the old crown height. Moving the tall end too far south conflicts with the arched gallery. See `layouts.png` for the four footprint studies. The selected centres (7.20, 26.00) and (40.93, 35.60) give a 35.07 m axis at 15.9°. The tower bases stay at Z 64. The shaft clears the gallery and rear roofs. Five stepped bays tie the low curtain into the northern turret and octagon.
+- Both landings and the walk are at Z 110.04. The measured 32.07 m strip has zero rise and crossfall, 3.23 m minimum clear width and 3.14 m minimum overhead clearance across a 3 m ribbon. The barrel spans 17.68 m between springings at Z 103.27, with soffit crown Z 108.48. The jambs return into the towers. The bolted doors mark the limits of the exterior route. The reserved spiral and upper rooms still need interior fit-out.
+- **U2 · roof support verified.** The main cone returns to Z 141. The two flanking cones peak at 120.74 and 112 m and clear the parapets. The curtain has two smaller roofs. All 17,292 replacement slate bases hit their own pitched support along the tile normal at 6.86–13.18 mm. A 0.5 mm contact test joined the 4,098 closed upper masonry and detail components into one assembly. The two obliques show no detached disc. Rebuilding the pair from the frozen camera scene reproduced the tile count and passed the per-tile bearing check.
+- **U3 · reviewed and resolved with a winter silhouette difference.** The new octagon has a 7.77 m radius, staggered lights and four independently built courses at Z 130.95, 121.86, 112.80 and 104.65. A still crops the shaft. At y 100 the centre is 2152 and width 305, errors **−150 and −41 px**. B measures 2349 and 435. At y 710 the bridge group bounds span 155 px in A and 243 in B, against 0 and 69 in the audit. The restored steep cone rises well above winter's narrow shoulder. The small left pinnacle and separate stack remain uncertain. Preserving the lawn opening, shared round stair and level bearings takes precedence over hiding the bridge in A.
+- The fixed winter columns 2325 and 2465 now miss the upper shaft. For spacing only, the corresponding drip edges at x 2175 fall at 221.7 / 404.1 / 584.7 / 744.4 (−7.3 / −3.9 / −2.3 / −2.6 px). At x 2290 they fall at 234.2 / 412.7 / 589.8 / 746.7 (−9.8 / −6.3 / −4.2 / −3.3 px). Occupied fractions of the four clear boxes in survey order are **4.246 / 7.244 / 0 / 10.129%** in A and **18.564 / 52.670 / 6.597 / 1.732%** in B.
+- **U4 · daylight verified.** First clear lawn rows at x 1000 / 1015 / 1035 / 1045 are 116 / 117 / 123 / 128, errors −5 / −1 / 0 / 0 px. The opening at row 150 spans x 997–1055 against approximately 998–1052. The entire 1,850 px rectangle stays clear, including individual slates. Compare the real tile outline and the full structural difference separately in the viewer.
 
-All pixel measurements below use the 6356 × 3256 winter frame, with the origin at the top left. The landscaped rear plates are displayed at half those dimensions. See the [winter targets](../specs/rear/winter.json), [camera analysis](rear_study.md#camera-evidence) and [revision measurements](../renders/rear/revision/measurements.json).
+### Meadow crossing · L1–L3
 
-![Current landscaped campus from Rear A](../renders/rear/landscape/A.jpg)
+- **L1 · independent routes.** Removed the three 14-rise runs, their wall, terrain grading, exclusion strip and hairpin. The upper stair stops on its own 3.2 m landing at Z 56.44. The former 7.54 m through connection remains documented in the audit and the replacement test checks the separation. On the opposite hillside, three short groups of 8, 9 and 8 steps have 184 mm rises, 480 mm treads and real landings. The four landings project near (5969,2008), (6069,2079), (6186,2163) and (6316,2248). The exact stair count and continuation into woodland are inferred.
+- **L2 · section and through rays verified.** The cut extends toward the observer through the blocking shoulder, with exposed rock retained on both sides. See `lower/sections.svg` for three sections each way. At S 96.5, D 172.5 the soffit is Z 47.50 over ground at 39.24, about 8.25 m clear. Perimeter and centre samples of the foundations embed 1.05–5.03 m for the abutments and wings, 1.10–2.21 m for the shelf and 0.81–1.51 m for the approach and steps. No backing crosses the void. The same section gives 6.27 m and 6.69 m clear at S 92 and 101. The locked B frame ends above and left of the crossing. The extra B diagnostic extends that projection on a separate camera.
+- **L3 · inferred construction, physical route verified.** A single 14 m segmental arch springs at Z 44.15. The dark gap gives no reliable intermediate pier or stream. Short splayed wings tie the 26 m deck into the banks. The low diagonal sides support a graded approach from meadow to a level turn, with a 2.40 m rise over 31.26 m and maximum grade 8.20%. Foot and bend project to (5098,2481) and (5514,2249), errors (+68,+21) and (+4,+4). The far end at (6237,2249) reaches open ground beside the independent steps. The dark interruption on the diagonal is interpreted as a masonry joint with low piers. The nature of the smaller high path remains uncertain.
+- The maximum sampled steps from grass to stone are 156 mm on the meadow side and 107 mm on the far bank. All 173 coping, wing cap and paving pieces meet their beds at three samples each. The deck at Z 48.90 has zero gradient and crossfall, 3.40 m clear width and at least 12 m headroom. At x 5650 / 5800 / 6000 / 6110, the near coping and deck edges miss by **+0.82 and +0.85 px** respectively at each column. Rays hit the bridge at both traces and masonry at y 2280. A conservative test counting leaf cards as opaque gives 606/705 visible coping pixels and 679/704 deck pixels. Maximum interruptions are 59 and 6 px including the junction. The stonework and stair groups read more clearly than in winter. Tree density and the extent of exposed bedrock remain visual judgments.
 
-## Ranked improvements
+### Skyline and regression checks
 
-### 1. Resolve the oversized left wing · Critical
+**W1 · structural check passed.** The chamber mouldings, braces and pinnacles were seated farther inside the old profile. The dial remains. With dressings included, lost sky above row 190 falls from **150 to 0**, gained sky from 3,696 to 2,532. Whole-lawn losses/gains are 1,586/2,925 against 1,735/3,943. The original structural test excludes individual tiles in both assemblies. Comparing like-for-like with real slate triangles in both assemblies also gives **zero** protected losses, 2,530 gains above row 190 and 1,586/2,916 losses/gains across the full lawn.
 
-The reference drops into woodland beyond the winding road. A long, mostly blank elevation and tall spire occupy that space in Rear A. Both small conical turret tips project to their target coordinates, but existing architecture obscures them.
+**Reopened checks.** The evaluated structural vertices, triangles, object IDs and names agree before finishing and after reopening. All 234 tree roots are seated. Both routes were swept in both directions with planting present. The decks have 161 and 109 sections, at most 0.25 m apart. Both barrels passed 31 transverse stations with three upward samples and rays at two heights across the full 5.30 m in both directions. See `working/plantedsurvey.json`, `plantedvaults.json`, `metrics.json` and `lawn-walk.json`. All four 25 × 25 aerial crown ID and edge patches match the original. Hall and formal garden IDs remain unchanged there and both rear A high peaks project within 0.001 px of their picks. The original lawn-to-Hall walk passes all 825 samples over 27 waypoints.
 
-- Test the depth, orientation and position of EastGothicWing and its connecting structures in reversible study variants.
-- Recover the hillside silhouette and reveal the two approach turrets while preserving the established lawn elevation.
-- Check which surfaces are actually visible at the turret tips, even when the projected coordinates match.
+The 36 host tests and original study checkpoint pass. The rear input checkpoint still fails on changed inputs, as it did before the repairs. The protected silhouette failure was independent and is resolved. The owner closed U1–U4, L1–L3 and W1 for this pass. Full publication checks and checkpoint renewal still require separate approval.
 
-### 2. Correct the central tower and skyline · Critical
+## Archive · 18 December starting audit
 
-The banded shaft continues beyond the top of the winter frame. Rear A shows its crown, shifts the shaft left and exposes a pointed round tower and bridge to its right.
+**Reopen all ten areas. Fix the two bridges first.** The upper crossing is a distorted arch through a turret roof. The lower crossing is a buried solid shelf joined to a speculative switchback. Neither can be accepted by matching a few image coordinates. Both must work as three-dimensional structures before detailing resumes.
 
-| Landmark | Winter | Rear A | Rear B |
-| --- | ---: | ---: | ---: |
-| Shaft centre at row 100 | x 2302 | x 2098 | x 2302 |
-| Shaft width at row 100 | ≈346 px | 313 px | 456 px |
-| First band interval | 179 px | ≈267 px | ≈375 px |
-| Visible bridge span at row 710 | None identifiable | 127 px | 193 px |
+This is an audit of the **working tree over `077322a`**, after the ten interventions. It supersedes the 17 December ranking. No fixes are claimed here. The [published A](../renders/rear/landscape/A.jpg), [B](../renders/rear/landscape/B.jpg) and standard `build/study/rear_landscape/landscape.blend` stop partway through this work. The [December geometry comparison](../renders/rear/revision/measurements.json) is older still. Do not use any of those as the current “after”.
 
-- Investigate the shaft height, band spacing and relative depth of the adjoining structures. Rear B centres the shaft but makes it about 32% too wide.
-- Use the open sky beside the shaft to test whether the round tower and bridge should be partly occluded. Protect the bridge silhouette in the lawn view.
+## Evidence and priorities
 
-### 3. Reconstruct the right-hand terraces · Critical
+**Verification status** — 35 host tests passed. The original study checkpoint passed. `make check` then stopped at the [rear checkpoint](../src/verify/rear_checkpoint.py). The working input hash starts `7376d86268be`, while the recorded review and build stamp start `a756a6419e94`. Markdown is outside this hash. The review is stale, and the current assembly also has the independent W1 silhouette failure. Keep those findings separate. Do not refresh the baseline to clear either failure.
 
-The [current terraces](../renders/rear/landscape/terraces.jpg) read as long continuous walls. The enhanced crop shows successive retaining faces, rocky shelves, landings and small openings.
+I assembled the current shells, finishes and planting from the frozen camera copy, saved and reopened an isolated scene and compared both rear views, the lawn, native detail renders, structural masks and off-axis views. The reopened geometry and camera signature starts `a362bd6b199702a8`. The 1,835 objects include 72 merged rear meshes representing 9,808 solids. Planting reports 269 trees. Part manifests and roots agree with the last local meadow study. These are identifiers, not quality scores.
 
-- Separate the visible levels with intermediate rock platforms, shorter wall returns, buttresses and recessed arches.
-- Trace the route between the upper and lower flights. The lower descent starts 7.54 m below the upper landing. Their connection remains unconfirmed.
-- Fit planting to the individual shelves and check the result from the [lantern stair](../renders/rear/landscape/stair.jpg) and [lower flight](../renders/rear/landscape/descent.jpg).
+Local working evidence lives in `build/rear_audit/` (ignored, machine-local). Open `index.html` for labelled comparisons or `audit.blend` for the inspected assembly. `A.png` is 3178 × 1628, `B.png` is 2400 × 1230. `Amask.npy` and `Bmask.npy` are native object IDs into `scene.npz` with −1 for sky. They exclude foliage, individual slate and the new distant ranges. `A.json`, `B.json`, `A.txt` and `second.log` record projections, visible bounds and contact probes. The instructions below also work without those files.
 
-### 4. Strengthen the rock formations and ravine · Very high
+| Order | Original items | Preserve | Reopen |
+| --- | --- | --- | --- |
+| P0 | 2 | Cropped shaft, four band targets and lawn daylight | [Upper bridge, detached slate, tower depth](#upper-bridge) |
+| P0 | 3, 4, 9 | Evidence for a diagonal approach and level run | [Independent lower bridge and its banks](#lower-bridge) |
+| P0 | 7 | New dial and approach tracery | [Broken lawn silhouette check](#left-approach) |
+| P1 | 1, 7 | Woodland beyond the cones | [Wing foundations, bell, road and roofs](#left-approach) |
+| P1 | 5 | Seven-bay pitch and better-built dormers | [Middle roofs, gaps and façades](#middle-campus) |
+| P1 | 10 | Tip positions and gallery levels | [Lantern, gallery, keep and eastern return](#high-range) |
+| P1 | 3, 4 | Curved upper flight and measured wall fragments | [Terrace hierarchy and exposed rock](#terraces) |
+| P1 | 8 | Main drum and chimney anchors | [Enclosure and bastion](#foreground-enclosure) |
+| P2 | 4, 6, 9 | Cleft, distant relief and open meadow | [Landscape and approaches](#landscape) |
+| All | 1–10 | Original layered study and production greybox | [Finishes](#finishes) and [acceptance](#acceptance) |
 
-The road and drum stand on distinct fractured spurs in winter. Parts of the model still read as smooth slopes beneath the foundations.
+### Evidence rules
 
-- Follow the [measured ground contacts](../specs/rear/relief.json) to sharpen the inclined beds, exposed ridges and cleft between the road and drum.
-- Expose more rock at foundation level and scatter smaller broken slabs, boulders and scree at the cliff bases.
-- Check that the road and bastion remain supported after any terrain changes.
+- Coordinates are **winter pixels from the top left, 6356 × 3256**, unless marked otherwise. Use A for image fit and B for parallax and exposed backs. B is a second hypothesis for the same painting, not a second photograph. Do not average A and B targets. Keep both cameras locked.
+- Ignore snow, winter light, season and haze. Use [above](../reference/above.png) and [below](../reference/below.png) for stone, slate, vegetation and the shared campus. Use the [lantern enhancement](../reference/enhanced_crops/enhanced-winter-lantern-high.png) for identification with the [registered transform](../specs/rear/lantern.json). Generated spring has no vote on structures or connections.
+- **Measured** means a mesh, mask, projection or sampled location. **Visual** means a difference seen in matched images. **Inferred** means a proposed three-dimensional solution. All proposed thresholds below are working acceptance tests unless part of the [project contract](blender_env.md#unreal-contract). Record ambiguous edges as ranges. Use the [pick uncertainties](../specs/rear/winter.json), usually 5–12 px for tips, 10–20 for roof edges, 20–40 for ground and 60 for [relief contacts](../specs/rear/relief.json).
+- Before moving anything, identify the same physical point on both images. A mathematical tip may land on sky at a single pixel. Check the object in a small neighbourhood, its visible outline, base and neighbours. A projected point behind another roof is not a match. Use independent holdouts away from fitted points.
 
-### 5. Add depth and variety to the middle campus · Very high
+## Upper bridge
 
-The [middle campus](../renders/rear/landscape/middle.jpg) has the principal masses. The reference shows more roof breaks, narrow gaps and overlapping ranges. The measured seven-bay front already aligns closely.
+**Blocker · former priority 2.** Inspect `span.png`, `span2.png`, `deck.png` and `lawn.png`. [The lawn painting](../reference/below.png) shows a nearly level crenellated crossing with a single arch, a slim turret beside the springing and two small roofs well below. Winter does not show a clear span at row 710. The lawn supplies positive evidence for its shape. Hiding it from A was never sufficient.
 
-- Preserve its bay spacing while refining the transverse roofs, projecting ranges and narrow spaces around it.
-- Match the visible dormer groups, chimney stacks, stepped gables, eave heights and roof pitches.
-- Check the overlaps in both rear views before inferring hidden connections.
+### U1. Remove the projective distortion
 
-### 6. Build the surrounding mountain landscape · Very high
+[Rear skyline](../src/rear/geometry/skyline.py) moves the tall tower along the lawn ray with `DEPTH = 1.117`, then uses a different scale at every world X in `span(p)`. This preserves a lawn projection while shearing the entire bridge, dressings and lower curtain. The deck is a steep, sideways-tilted plane. The arch climbs to one side, the crenellations follow the incline and the coping cuts through a conical roof.
 
-The castle sits within layered mountain ridges and forest in the references. The current distant slope is simple, with exposed terrain boundaries and large areas of empty sky.
-
-- Extend the valley beyond the campus and stagger the silhouettes of distant ridges.
-- Vary woodland density across the slopes and use atmospheric depth to separate successive ridges.
-- Check the horizon at both frame edges and beyond the lower stair under the existing study lighting.
-
-### 7. Refine the left belfry and approach towers · High
-
-The reference shows a more intricate upper silhouette around the clock and slender lantern. The [road bend](../renders/rear/landscape/road.jpg) also brings the lower masonry close to the viewer.
-
-- Detail the open bell chamber, internal supports, clock surround and projecting cornices.
-- Reproduce the corner pinnacles, flanking spires, pointed tracery and lantern roof.
-- Resolve the adjoining stepped gables where they overlap the tower bases.
-
-### 8. Detail the foreground enclosure · High
-
-The drum crown is within about two pixels of its target and the chimney-gable apex within seven. Keep those anchors and focus on the depth of the visible features.
-
-- Deepen the machicolations and corbels. Sharpen turret battlements, copings and corner dressings.
-- Refine the chimney-gable windows, projecting guard bay and smaller wall returns.
-- Tie the foundations into the rock and inspect the [enclosure walk](../renders/rear/textured/walk.jpg) for clearance.
-
-### 9. Refine the woodland, meadow and foreground paths · High
-
-The [landscaped view](../renders/rear/landscape/A.jpg) has good coverage. The spring interpretation shows a stronger contrast between dense woodland and open meadow.
-
-- Group taller narrow conifers and mature broadleaf trees around the bastion, leaving larger clearings and selected rock faces exposed.
-- Trace the faint diagonal paths across the foreground. Treat uncertain connections as inferred.
-- Add isolated specimen trees, fallen branches and scattered boulders where they help define the clearings. Keep the approaches open.
-
-### 10. Finish HighLantern and the eastern keep · High
-
-The HighLantern, HighCone, HighFarPeak and eastern needle tips all project within about one pixel of their targets. Preserve the principal proportions and compare the [current close-up](../renders/rear/textured/lantern.jpg) with the [enhanced crop](../reference/enhanced_crops/enhanced-winter-lantern-high.png).
-
-- Refine the balcony tracery, railings, projecting chamber supports, finials and ridge details.
-- Vary the eastern keep’s window surrounds and chimney stacks. Give the gallery openings more visible depth.
-- Test restrained interior lighting and metalwork without changing the overall daylight treatment.
-
-## Recommended modelling sequence
-
-| Pass | Priorities | Main check |
+| Measured in world metres | Working assembly | Required result |
 | --- | --- | --- |
-| 1. Skyline and massing | 1, 2 | Recover the left hillside and central silhouette while retaining the lawn and aerial landmarks. |
-| 2. Terrain and environment | 3, 4, 6 | Check foundation contacts, landings, the ravine and the distant horizon together. |
-| 3. Architectural detail | 5, 7, 8, 10 | Compare roof overlaps and close views while protecting the measured anchors. |
-| 4. Landscape integration | 9 | Check woodland groups, paths and exposed rock from both rear cameras and at 1.65 m eye height. |
+| Deck end midpoints | (14.82, 25.00, 108.90) and (37.97, 55.55, 121.91) | Both on a single chosen floor level |
+| Plan run and rise | 38.33 m and 13.01 m, 33.9% longitudinal grade | Level crossing. Trial Z 109 from the original deck |
+| Section perpendicular to the plan centreline | 44.8% sideways grade, about 0.95 m difference between inner parapets at midspan | ≤ 0.01 m side-to-side and end-to-end in the level study |
+| Inner parapet clearance | About 2.13 m at midspan, original nominal 3.30 m | ≥ 3 m throughout, including copings, returns and thresholds |
+| Lower curtain top | Z 85.34 to 94.78, originally 83.5 to 85.5 | Independent supported wall with deliberate levels and seated rooflets |
 
-These are proposed study changes. Gate 2 remains open for visual approval.
+1. Start each variant from the unmodified camera copy. Stop applying `span` to `STR_SkybridgeArch`, `STUDY_Skyline_Bridge`, `STUDY_Skyline_Curtain` and curtain slates. Do not flatten already transformed vertices. The [original builder](../src/greybox/campus_massing.py) batches a low wall into the arch mesh. Separate it by connected solid in the study before replacing the arch. Keep the original production generator untouched.
+2. Solve the **tower pair and bearings together**. Compare the unchanged shared pair, a rigid pair with a common plan shift/yaw, and a rebuilt span between surveyed tower faces. Use actual surfaces at spring, deck and parapet heights. The round drum centre is (7.2,26), with attached turrets at (13.6,24.5) and (17.6,28.5). The tall centre moved from (39.7,28) to (43.89,54.96). A level point at (38,55,109) projects near lawn row 157, versus row 98 at (34,27,109). Levelling the current bridge alone will wreck the opening.
+3. Plot candidate footprints, the round stair reserve, attached turret roofs, tall buttresses, gallery end and middle roofs. Pick a straight axis **normal to the end sections** with room for two real landings. Resolve conflicts by changing the study placement or shaping a supported landing within the tower envelope. Keep the shared base socket, spiral and lawn approach. If the best physically sound pair leaves more tower in A, show that residual explicitly. Do not bend the span or make camera-specific duplicate geometry.
+4. Build in a local orthonormal frame along the span, across it and world Z. Use one section for both faces. Start with the [original bridge](../src/study/skyline.py) proportions, 4.4 m outside, 0.55 m parapets, spring Z 99.5, soffit crown 104.8, deck 109. Refit the clear arch to the measured bearing distance. Derive both archivolts, voussoirs, keystone and spandrels from the same curve. Seat imposts on continuous masonry. Leave real depth beneath the paving. Return both parapets cleanly into each landing.
+5. Give each end a plausible entry through the wall, with jambs and a level threshold. Sweep the full deck and both thresholds. No turret cone, mullion, solid wall or buttress may occupy the route. If rooms remain reserved, stop at a clearly defined landing and report the interior limit. Rebuild the separate low curtain and both little roofs with vertical axes, horizontal stone beds and real bearings. Inspect the free end near (19.36,35.54), the underside and the joint with `P4_Step`.
+
+**Verify U1** — Intersect the finished walk surface and inside faces with vertical planes at 0.25 m stations normal to the XY axis. Log left, centre and right heights, clear width and headroom. Compare corresponding spring heights, opposite soffit profiles and keystone position. Inspect both sides, overhead, underneath and from both landings at eye height. A watertight mesh or an overlap count alone cannot prove a bearing.
+
+### U2. Remove the floating slate and restore the turret roofs
+
+A detached slate disc is visible above the small roof in the lawn sky and both obliques. The large attached turret at (17.6,28.5) peaks at Z 112. Vertices of `STUDY_Slate_STR_RoundGrandTower.026` near it sit at **114.13–114.49**. The underlying turret cone also penetrates the walking plane. These are two failures.
+
+- The cap transform applies a 0.31 vertical factor above 115.6. Its slate path selects whole batches by origin Z and exempts one turret by a proximity test. Resolve each roof by parent and connected component before transformation. Regenerate tiles, hip strips, finials and gablets from final slopes using [roofing](../src/study/roofing.py). Do not delete a numbered batch, hide it, or move a disc onto the roof.
+- Recover the steep main cone and gablet proportions seen in the lawn. The main peak fell from Z 141 to 123.47. Reconcile that loss with U3 using real depth and overlap. Check both subsidiary cones independently. Remove the collision at the bearing even if it requires revisiting U1.
+- **Pass** when every slate island has a supporting pitch within the original tile build-up, no isolated sky flecks remain, and solid and Cycles views agree on the cap outline. Ray-test down the local roof normal, including small batches. Structural masks omit these tiles.
+
+### U3. Recover the full tower silhouette and register spacing
+
+| Check | Winter | Original A | Working A | Working B |
+| --- | --- | --- | --- | --- |
+| Shaft centre and width at y 100 | 2302, ≈346 | 2098, 313 | 2302, 347 | 2501, 513 |
+| Span group at y 710 | No distinct span | 127 px | 0 | 69 px |
+| First two principal band rows | 229, 408 | ≈267 px interval | Fitted to 179 px interval | Inspect depth separately |
+
+- Winter has a **narrow rounded cap** beside the shaft around x 2490–2590 and a thin layered profile on the left. A shows a broad triangular cap and drum extending to x 2681, with 4.317% structural occupancy in the clear box (2640,390)–(2960,640). Identify the occluding object with the ID mask. Test reducing **exposed width** by overlap before changing any roof. Do not assume the little dome is the entire lawn tower. Check the left shoulder, small pinnacle near (2055,620) and stack near (2770,700) against winter before assigning them to a structure.
+- Replace the piecewise Z stretch on finished windows with explicit storeys. The tall tower reads as broad blank panels with tiny slots between heavy ribs. Follow both verticals in [winter.json](../specs/rear/winter.json), including rows 229/408/587/747 at x 2325 and 244/419/594/750 at x 2465. Fit projected drip edges, pilaster widths, staggered paired lights and narrow corner accents. The upper storey is cropped. Avoid extrapolating a new crown from it.
+- Check the moved shaft against `P4_BackRoof`, `P4_Step`, the original arched gallery and the low curtain. Triangle contacts with both rear ranges exist. Section them at each floor and eave to distinguish a seated return from a buried roof. In the reverse view the lower gallery now ends well ahead of the shaft. Resolve exposed end walls and the empty wedge without adding an invented wing.
+- **Pass** when the shaft stays cropped, the four sky boxes are checked in full, the two cap profiles and both tower bases read correctly, and the chosen variant includes the signed A residuals and B comparison. Preserve the lawn opening test below.
+
+### U4. Measure the lawn arch, including what the existing check misses
+
+In the 1683 × 935 lawn painting, approximate first sky beneath the arch at x 1000, 1015, 1035, 1045 is y **121, 118, 123, 128**. Current structural rows are **126, 125, 128, 132**. At y 150 the opening is about x 998–1052 in the painting and 1000–1057 now. Hand-check the antialiased edges. Trace the parapet, both springings, underside, turret tops and lower roofs separately. Keep the protected rectangle x [1005,1042), y [140,190) fully clear at **1,850 pixels**. It passes today despite U1 and U2. Compare the full lawn silhouette including real slates, plus the aerial returns and walk.
+
+## Lower bridge
+
+**Blocker · former priorities 3, 4 and 9.** Inspect winter x 4660–6356, y 1740–2790, then `lower.png` with planting off. The current model has a three-way junction. A long stair from the castle curls back on itself, meets a second stair and sends a straight shelf into the hillside. In the earlier A the long shelf was at least visible. The new shoulder buries it. The supplied interpretation is a **separate bridge across a cut in the hillside**. Keep it independent of the castle stairs, walls and lawn switchback.
+
+| Visible evidence in winter | Current result | Interpretation limit |
+| --- | --- | --- |
+| Diagonal approach from about (5030,2460) through (5400,2300) to (5510,2245) | Two conspicuous flights of 14 steps, foot centre (5039,2498), head (5535,2239) | Low raking sides are clearer than individual treads. Grade and stair count uncertain. |
+| Long, slender, nearly horizontal run. At x 5650, 5800, 6000 and 6110 the two edges read around y 2240 and 2265 | `P5_LowerShelf` visible only at x 5503–5643, **456 pixels**. `P5_LowerRetaining` at 5554–5640, **3,587 pixels** | Check both edge traces across the trees. Do not model the thickness of snow. |
+| Dark underside and interrupted rock around x 5600–6050, y 2300–2470. Nearer trees cross the face | At sampled columns x 5700–6300 every 100 px, rows 2240, 2260, 2310 and 2370 hit `P3_RockHill` even with trees excluded | A crossing is required. Number, curvature and depth of openings are uncertain. |
+| Short interrupted steps on the **far right** around (5980,2010), (6100,2100), (6210,2190) and (6290,2240) | No corresponding approach on that open slope. Horizontal deck ends out of sight | Pick each group separately. The far continuation is hidden. |
+
+### L1. Remove the invented through route at its source
+
+1. Keep the two measured fragments in separate working groups. In [traverse](../src/rear/geometry/traverse.py), retire the three groups of 14 rises, the projecting wall and the 180° hairpin. Its centreline runs through (4002,1970), (4396,2087), (4887,2191) and (5567,2232). Winter shows broken shelves, rock and open ground there. Restore a short grounded landing at the foot of the lantern stair. Do not fill the 7.54 m height difference just because the two levels exist.
+2. Remove the corresponding `traverse.build`, `grade`, ledge suppression and crag exclusions in [terrain](../src/rear/geometry/terrain.py). Replace [verge](../src/rear/verges.py) references to the old line. Inspect for a ghost trench, paved strip, row of wildflowers or clipped rocks along the removed path. Follow the reference's smaller stepped ledges separately in T3.
+3. [The current test](../src/rear/test_geometry.py) explicitly requires this connection. Preserve the old case as historical evidence. Replace the current expectation with independent landing, no-unwanted-link and bridge traversal tests. Update [assembly probes](../src/rear/foreground/assemble.py), [landscape checks](../src/rear/landscape.py), view coordinates and downstream reports together. Reassign the old traversal sampling budget to new approach and bridge strips. Do not silently lower a count or skip collision checks.
+
+**Pass** — In a labelled overhead view, trace from the upper stair to its own landing and from meadow to the far bank. There is no continuous constructed link, branch, retaining spine, shared landing or buried hairpin between them. Confirm in section and from both routes with planting off.
+
+### L2. Cut the valley before building the bridge
+
+- [Current lower descent](../src/rear/foreground/descent.py) fills the stair down to Z 34, shelf S 84.8–115.5, D 171.2–175.2 down to 34 and wall to 32. Six short buttresses and three crags fill the frontage. No through opening exists. The [shelves helper](../src/rear/shelves.py) still supplies the lower profile. Its earlier massing helper is not the final builder.
+- In A's horizontal metre frame, [xy and hit](../src/rear/mass.py) convert S,D to world XY and back-project pixels at an assumed depth. At S 90, D 155 the raised bank reaches **Z 58.8** in front of the Z 48.9 deck. At S 100, D 155 it reaches 55.6. The local cut at D 168–177 cannot reveal the crossing. Trace each target ray all the way from the camera, especially D 130–168. Shape a descending foreground lip and an actual gully. Retain the broken beds above the approach and at the right edge.
+- Start with the measured deck elevation and D ≈ 173. Those already give a coping near the desired row. Solve the **two banks** before the span. Shorten the run into a visible right abutment near x 6150–6220 as a trial. Keep a natural shoulder beyond it. Match the fall and occlusion in B, without a sheer grid edge or valley floor showing through the slope.
+
+**Pass** — Show bare terrain, then structure only. At the four measured columns, place a ray on the visible coping and a second just below the deck. The first must hit the bridge where visible, the second must see the intended masonry or recessed gully. Plot near and far bank profiles in at least three sections. No terrain prism may fill the intended void.
+
+### L3. Build a real crossing and two landings
+
+- Replace `LowerShelf_Deck`, full-height backing, six identical buttresses and infill crags across the opening. Try one low masonry arch on two rock abutments first. Test a short additional opening only if identifiable pier silhouettes demand it. Keep a thin continuous deck edge, low paired parapets, distinct coping stones, a recessed soffit and short wing walls that die into the banks. Align the near approach with the left bearing, without a T-junction.
+- Test a graded approach against the present striped 28-step silhouette. Keep visible rakes and the dark interruption near x 5240. Use short tread groups if the grade needs them. Fit the far-right interrupted steps to ground with real landings. Treat the small path above the rock at x 4900–5500 as separate evidence. Do not extend it into the bridge or create a watercourse without evidence.
+- Keep stable P5 grouping and update [finish roles](../src/rear/finish_lower.py) before merging. Use paving only on the walk, stone on the flanks, bedded voussoirs in the arch and modest staining at contact. Leave the opening physically clear. A dark panel cannot substitute for depth.
+- Place sparse, thin foreground trunks over **part** of the span after it reads bare. Retain gaps at both bearings and over the opening. Recheck `low.png`'s sightline, which currently sees almost exclusively foliage.
+
+**Pass** — In A both edges are traceable from the bend to the opposite bank even with planting on. Record visible lengths and maximum interruptions, plus signed edge errors at all four columns. B and a downhill oblique must show a deck with space beneath it and rock supporting both ends. Ray through the opening from each face and from below. Verify that the unobstructed segment exits the far face before hitting landscape. Walk across in both directions. No wall, stair or foliage leads back into the fortification.
+
+## Left approach
+
+**Owners** — [wing](../src/rear/approach/wing.py), [belfry](../src/rear/approach/belfry.py), [lantern and gable](../src/rear/approach/left_approach.py), [road](../src/rear/approach/road.py). Review x 0–1930, y 150–2450, the lawn skyline, `wing.png` and the road bend.
+
+### W1. Restore the protected lawn silhouette first
+
+The new rear dial is an improvement over the bare boss. The added pinnacles and mouldings break a different view. Against the original structural baseline, **150 former sky pixels above row 190** now belong to `Rear_BelfryDressings`, bounded by x 1216–1302, y 0–130. [The survey](../src/rear/foreground/survey.py) requires zero. The whole lawn also loses 1,735 sky pixels and gains 3,943. Gains do not cancel losses. The latter include sky exposed by the shrunken round cap.
+
+- Split the dressings by feature for diagnosis. Render IDs from below, isolate the offending pieces and adjust their actual setback, footprint or profile within the shared silhouette. Keep the south dial and chamber open. Merge back with stable names. Do not exclude the new mesh from the mask.
+- **Pass** when `((original[:190] < 0) & (current[:190] >= 0)).sum() == 0`, the arch patch still passes and the full upper skyline including newly exposed sky is reviewed. The host tests alone cannot certify this.
+
+### W2–W8. Rebuild the visible forms
+
+| ID and finding | Concrete change | Check |
+| --- | --- | --- |
+| W2 · The receding east wing reveals the twin caps but the 0.812 lawn-centred scale shrinks doors, details and slates. The oblique exposes a huge sheer box under the wing and a bare stepped strip back to the campus. | Survey the displaced footings, return and former plateau edge in plan. Replace the rectangular underbuild and bare stepped tops with fitted masonry returns, rock contacts and deliberate drainage or coping. Check metric sizes on the moved shell. Rebuild under-scale pieces from profiles. | Orbit both ends including below the plinth. Section through each step and tower. No projecting slab corners, unexplained shelf, floating trees or unprotected drops onto a route. Preserve the below façade landmarks. |
+| W3 · An extra low roof and rectangular return still poke out left of the cones. The unplanted wing reaches x 759–1072 and spire detail starts at y 923. Tall trees are doing part of the silhouette work. | Fit the real terminal roof behind a natural receding shoulder. Remove the exposed slab sliver around (990,1550). Separate the shoulder from the foreground treetops. | Bare and planted A, B and lawn. Both tips near (1150,910) and (1239,910) clear, sky at y 901, correct cap IDs around 915. Compare the full interval down to the road. |
+| W4 · Bell chamber lost contrast and daylight. Earlier bell lip and clapper were easier to read. The new nested pointed frame and braces nearly fill the opening. | Recess the braces and head beam behind the bell, reduce nested hood thickness, expose bell mouth, clapper and light slots beside the support. Keep clock surround and hands legible. | Compare native before/after x 1420–1740, y 405–850 and a diagonal from the road. Trace the cornice at x 1448–1708, y 715 and courses 703/836. Check W1 again. |
+| W5 · The cone above the clock remains the provisional `P2Ctx_BellPeakCap`. It is broad, smooth and visually flush with a chunky crenellated crown. | Replace the provisional builder in [assembly](../src/rear/foreground/assemble.py) once. Trace the narrower steep roof, ridge courses, lead tip, three visible small pinnacles and distinct corner piers. Seat them at the parapet. | Verify tip (1555,210), corner silhouette and lip together. Inspect the reverse for a second cap or daylight under the eave. |
+| W6 · The left lantern's pointed tracery improved, but heavy triangular teeth, tall black strips and plain lower glass replace the layered pointed belfry and short stacked stages. | Preserve the tip (1346,595). Trace the dark paired arches, pierced head, crisp balcony lip and successive lower sill bands. Recess the glazing inside the supports. | Native crop x 1260–1510, y 590–1570. Compare each storey's height, light gaps and cap width. At eye height glass must sit behind the stone. |
+| W7 · Twin cones have nearly identical repeated window belts. The neighbouring stepped gable has a huge blank dark light, and the shoulder reads as two tall round holes. | Distinguish the farther cone by exposure and staggered slits. Give the near gable its pointed head, subdivided tracery and stepped cap returns. Trace the low shoulder's layered eaves, projection and smaller upper apertures. | Compare overlaps from x 1100–1920, y 950–1500. From the bend inspect both jambs, the narrow return roof and concealed road end. |
+| W8 · The approach reads as a clean, uniformly curbed ribbon. The reference has scattered posts, open rocky verges and a gentler transition into woodland. The road close-up shows large black vertical faces under the belfry. | Trace both road edges against [road picks](../src/rear/shelves.py). Vary exposed coping and rough verge widths outside the walk. Place thin lamps only at visible stations. Identify the black faces by hit material, normal and overlap before changing them. Resolve blank ends, contact seams and looming return walls. | Check x 470, 875, 1190, 1240 and the bend near (1200,1460), then ride the centre and both edges at eye height. Preserve the clear grade and verify the final landing. Do not infer an entrance beyond the bend. |
+
+## Middle campus
+
+**Owner** — [middle.py](../src/rear/geometry/middle.py), with the skyline owner controlling the shaft joint. Inspect x 1740–3560, y 550–1680 and the overhead `plan.png`. The new dormers have better roofs and glazing. They sit on masses that still close too much space in A and leave surprisingly empty, grass-bottomed gaps from above. Resolve the roof volumes before adding more ornaments.
+
+| ID and finding | Repair | Acceptance view and test |
+| --- | --- | --- |
+| M1 · Long rear range | In `_back`, separate the short lower west eave, small return with stack, higher paired-dormer slope and right stepped end. The central shaft now eats the eastern part of the left pair's roof. Fit the exposed boundaries and turn the obscured slope into a flashed joint after U3. | Trace the skew near (1933,870), eave (1940,936), dormers (2005,922) and (2088,922). Compare the valley and dark gap at both ends in A, B and overhead. |
+| M2 · Missing skyline breaks | The area behind the front roofs reads as a low straight line or a broad round shaft. Trace the small crenellated block near (1940,735), narrow lantern beside it, rear ridge and tall narrow flue at ≈(2770,700). Attach only confirmed protrusions to the correct existing mass. | Overlay the sky boundary x 1750–3060, y 600–950. Each interruption needs an identifiable supporting roof and an unobstructed lawn arch. |
+| M3 · Seven-bay roof | Preserve the eight pier x values 1920, 1997, 2073, 2149, 2225, 2302, 2377, 2453. Current projected errors are ≤ 1.28 px. The right extension and uniform pale comb beneath the eave distract from a thin gutter, stepped verge and broken shadows. Shorten or set back the exposed right cheek where justified. Recess the corbels and articulate the rake. | Follow ridge (1950,1053)–(2480,1052), lower roof edge around 1202 and lip around 1232 at x 2190. Check which mesh owns the rightmost silhouette, not the combined roof bounds. |
+| M4 · Seven windows | The seven tall dark arches have single heavy dividers and little differentiation at their heads or feet. Build pointed inner heads, paired lights, sill courses and narrow outer piers with shadows. Recover the partial occlusion at the base. | Count seven glazed openings with planting off. Inspect a first, middle and last head at 1:1 and a side view showing real reveal depth. Do not hide flat windows with trees. |
+| M5 · Stepped fronts | The projections near (2130,1310) and (2800,1120) read as nearly flat stair-step triangles. Separate projecting stack, skew stones, copings, ridge, flashing, side slope and window surround. Recover the small return and dark cleft to the right of the second gable. | Trace each stepped outer edge down to its eave. In B verify the smaller roof does not run through the rear window. In plan reject slopes terminating through a chimney or open triangular end. |
+| M6 · Dormer and flue repetition | Keep the improved little hoods. The pair near (2750,900)/(2835,900) and lower triple still repeat the same highly regular framing. Match relative widths, sill depths, neighbouring flues and partial occlusion. Seat the small pair on the oblique rake rather than leaving thin fins. | Compare the two pairs and low triple individually. At roof level inspect sides, back flashing, open chimney throats, pots and valleys. No clipped mullions, floating pots or coincident planes. |
+| M7 · Middle spire | The dark outlined triangle band reads more strongly than the slender, pale, pierced crown. Its solid shaft and small adjacent pointed roofs merge visually. Refine the neck, ribs, vents, eave ring and staggered slits while keeping the finial. | Check tip (3087,566), band around 846 and visible base. Verify small roof silhouettes on both sides, including negative space. |
+| M8 · East return | The area x 3160–3530 has large uninterrupted roof rectangles, a disproportionately blunt stack and a flat-ended projecting chapel. Trace the rear hip, smaller flues, inset triangular return, alternating exposed roof and crowsteps, then the lower porch roof. | Compare at rows 900, 1020, 1150 and 1320. Inspect the return against HighCone and the raked wall from above. Each visible roof must drain to a credible eave. |
+| M9 · Ground and backs | The overhead shows isolated flat grass between ranges, bare tall returns, flat deck ends and very little arrival detail. Survey the actual alley, foundation faces and roof contacts before touching footprints. Give exposed backs appropriate openings, thresholds, edge drainage and small ground transitions where supported. | Walk the middle alley in both directions. Show plan, roof oblique and 1.65 m views from both ends. Preserve clear gaps. Do not fill them with conjectural buildings or continuous paving. |
+
+## High range
+
+**Owners** — [lantern](../src/rear/geometry/lantern.py), [cone and forehouse](../src/rear/geometry/towers.py), [ranges](../src/rear/geometry/ranges.py), [gallery](../src/rear/upper/gallery.py) and [keep](../src/rear/geometry/block.py). Use winter x 3370–5450, y 0–1460. Coordinates prefixed **E** below are native [enhanced crop](../reference/enhanced_crops/enhanced-winter-lantern-high.png) pixels. Convert with `u = 3665.92 + 1.69467x`, `v = −3.41 + 1.69617y`. The enhancement may invent small features.
+
+| ID and finding | Repair | Acceptance view and test |
+| --- | --- | --- |
+| H1 · HighLantern roof | The central roof reads as a broad, shallow cap with a flat shoulder. The three gables and tall needles merge. Refine the hip planes, springing, dormer cheeks, flanking spire spacing and the little rear corner turret. Give the crown a fine framed cage with a horizontal division and a small finial. | Preserve (3991,23), E (192,105) foot and E (155,129) central gable. Check daylight through the cage, separation of tips and real intersections in the elevated slate view. |
+| H2 · Main opening is now an orange panel | The revised `Rear_WarmGlass` fills the entire fanlight almost uniformly. The reference has a pointed arch with distinct tracery and small interior accents. Recess the glazing, split the head into a hierarchy of lights and vary interior depth. Keep most panes reflective under study daylight. | Compare the before and after detail crop around E (158,221) with identical exposure. Read the tracery at half size and separate reflections at 1:1. No uniformly emissive sheet. |
+| H3 · Balcony and shoulder | Thick upright stones and nine identical long fins per side make the entire chamber look combed. The reference separates a delicate projecting rail on strong front consoles from a shorter, irregular side corbel table. Reduce side projection and length, deepen spaces, return the rail, articulate the seven front brackets and carry their loads into the wall. | Match E (108,288)–(194,283) and skirt near (184,316). Compare the underside from the stair. No bracket should cross a slit or stop in air. |
+| H4 · Tower body | Five equal side lancets, a hard corner and near-empty lower shaft miss the heavy, coarse lower masonry, small staggered loops and slender corner detail. Compare visible counts before recutting. Add dressed recesses and a restrained vertical drainage line only where legible. | Trace both arrises from skirt to forehouse, preserving taper and shaft location. Inspect obliquely for projecting glass and stretched quoins. |
+| H5 · Cone and far peak | The correct tips sit on generic smooth cones with repeated rectangular dark panels below. Shape the flared eave, fine hip lines, corner accents, prominent belt courses and varied narrow openings. Recover the parapet in front of the far peak and its visible stepped base. | Keep (3541,370) and (3831,189) within the existing one-pixel projection guard. Compare cap widths and base rows, coverage by HighLantern and B visibility. Check the aerial arches before accepting a depth edit. |
+| H6 · Forehouse | The low roof below the lantern reads as a box pushed into its shaft. Separate three small recessed lights, sill, gable return, projecting roof and the offset stack or small terrace behind it. | Match E (122,610) eave and profile against the shaft. Inspect both corners and the lower transition to the west stair walls. |
+| H7 · Gallery upper rows | Ridge and courses at x 4250 are excellent at 670.0, 776.4 and 874.4. Equal dark round heads, large mullions and a tooth-like roof edge obscure the painting's thin inflected cornice and grouped glazing. Preserve the deeper recess where it helps. Refine sills, grouped lights, spandrels and spaced crest details. | Hold the five visible pier picks at x 4156, 4216, 4278, 4342, 4405 within 4 px. Compare rows 722, 777, 800, 874 and 900 across the width, including the clipped ends. Verify the measured 2.70 m pitch. |
+| H8 · Lower arcade | The lower openings and two bays to the east look like solid black cutouts. Check each backing, soffit, base and inner return. Give genuine openings a shaded inner bay and maintain intended blind bays with a physical recess. Resolve the pale loop ornament and its plinth as a coherent supported form. | Trace the five arch heads at E x 273, 307, 345, 381, 418 around y 536 and ornament near E (338,620). Check both sides, ground contact, the third arch approach and all five range-wall contacts. No guessed through passage. |
+| H9 · Keep skyline | The parapet and stack groups remain boxy, with repeated cap strips, an almost bare pole and weak separation of the roof behind them. Step the near and far parapets, vary chimney height, real pot groupings and shadowed openings. Refine the small dome, mast and visible fittings. | Overlay x 4440–5100, y 450–750. Count gaps and top edges, compare dome E (484,321), then inspect the roof from behind. Keep flags or fine decoration conditional on original evidence. |
+| H10 · Keep elevations | Newly lit individual vertical strips look arbitrary. The projecting round bay, central recessed bay and right return need different window rhythms, drip moulds and corner treatment. Reconcile triple lights with the actual room bays and use a few dim occupied panes. | Compare E x 450–820, y 390–560 at 1:1. Edge-on check sill depth, recessed glass and unobstructed parapet walk. Recheck from below the bastion. |
+| H11 · Needle and outshot | The needle's upper collar and boxed openings are coarse. The outshot reads as a tall two-slot screen with a small pasted-on roof. Recover the fine ribs, successive collars, battlement lip, projecting covered bay, stepped buttress caps, side arches and subdued far turret. | Preserve (4989,94). Trace both sides down to y 900, then E x 710–1030, y 530–805. Show the buttresses carrying masonry into rock, with distinct gaps behind. Check the far roof meets its wall. |
+| H12 · Garden join | The back arcade has very dark repetitive panels and an unresolved return under the peak. Verify roof and pier sections before adjusting shading. Keep the garden-facing geometry and placement fixed. | Compare [garden detail](../reference/enhanced_crops/garden-above-crop.png), aerial crown masks and a rear garden oblique. Preserve the front arcade, wall contacts and passage clearance. |
+
+## Terraces
+
+**Owners** — [banks](../src/rear/geometry/banks.py), [curtain](../src/rear/geometry/curtain.py), [steps](../src/rear/geometry/steps.py), [terrain](../src/rear/geometry/terrain.py) and [lower descent](../src/rear/foreground/descent.py). Work from the [registered paths and wall picks](../specs/rear/lantern_steps.json). Compare E x 0–1050, y 690–1180 to winter and the unplanted overhead. The painting shows successive short walls **separated by sloping ground**. The current model stacks tall, winding retaining walls, isolated dark arches and a vertical palisade of rock.
+
+| ID | Finding and action | Verify |
+| --- | --- | --- |
+| T1 · Upper stair | The reported head (4052,1672) appears 132 px right of the old (3920,1640) pick. The first enhanced stair pick actually maps to (4044,1661). The flight bends left through (3913,1840) before turning back. Preserve the curve. The foot centre (3980,1958) is about 38 px above the final crop-edge cue (3979,1996). Check the landing edge separately and extend the open apron only if the edge also falls short. | Plot both tread edges and landings against all five E picks. The current test checks only x for the last one. Report y and visible end too. Retain two runs of 21 rises at 0.18 m, a level turn and clear width unless measured evidence changes them. |
+| T2 · Wall bends | The legacy survey compares (4297,1336) with (4364,1465) and (5021,1557) with (4977,1523). The first point is the high lip near E (372,790). The lower buttress line is a different edge. Tag upper lip, outer corner, rib heads and toes separately, then adjust `CORNER` and the east crest only for verified misses. | Compare E rib heads (389,875), (465,870), (520,868) and feet (371,1027), (458,1028), (538,997). Show the same three piers in B. Never translate the whole bend by the raw residual. |
+| T3 · Missing low shelves | The added blind arches read as isolated black slots. The descending ledges and switchbacks above the lower crossing disappear into a continuous face. Recover the separate E `fore_shelf` and `lower_return` traces with varying visible wall heights, sloping rock benches and short returns. Keep the small recesses subordinate. | At x 4100, 4450, 4800 and 5100 record the top, toe and next exposed rock strip. Confirm ground is visible between tiers. Trace the small interrupted path near (5000,2100) independently of L3. |
+| T4 · Western rakes | The walls behind the stair converge into a tall blank wedge with knife-like ends. Use `west_rake` and `upper_lip` to model separate low parapets above terraced ground, stepped coping, small posts and supported turns. | Inspect A and across from the stair. No wall should end in a freestanding blade, close over a landing or vanish into the forehouse roof. |
+| T5 · Upper platform | From above the great bend encloses a broad bare stone pocket. The east descent and return parapet read as isolated zigzags. Resolve the actual paving edge, guard returns, rock pockets and higher landing. Check the route behind the buttresses before adding planting. | Walk the east run both ways. Section the turn, stair head and foot. Record whether each end opens to a platform, closed gate or reserved continuation. No unverified connection to L3. |
+| T6 · Rock and edge finish | Vertical fluted pillars and narrow grassy seams dominate the toe. Lamp standards look like thick glowing caps. The open stair shoulders show repeated tread-shaped dark strips. Break the cliff into inclined overlapping outcrops, taper the gravel shoulders independently of the steps and refine posts, lantern frames and bases. | Compare x 4350–5480, y 1570–2180 before planting and at the lowest lamp looking uphill. Check that stair nosings finish at paving, no exposed side riser floats, and no post intersects the walk. |
+
+## Foreground enclosure
+
+**Owners** — [enclosure](../src/rear/geometry/enclosure.py) and [drum profiles](../src/rear/foreground/common.py). Review x 1890–3730, y 1400–2350. Compare `build/details/{before,after}/wall.png` if present. The recent detailing largely changed small trim. It left the distribution of openings, connection to the rocks and readability of the gate unresolved.
+
+| ID and finding | Repair | Verify |
+| --- | --- | --- |
+| F1 · Main drum | Crown centre (2229.5,1667.2) is good. The revised long vertical brackets and almost black regular slots form a grille. Rebuild the underside as stepped, tapered cantilevers with a dark recessed throat, varied bearing and continuous outer lip. Shorten the exposed straight portion. | Keep (2231,1668) within 3 px. Compare underside depth, gap-to-stone ratio and actual silhouette from A and below. Reject a continuous black band or unsupported blocks. |
+| F2 · Drum crown and satellite | The parapet has evenly spaced square blocks on a flat open disc. Winter has finer cap edges, several small vertical accents and a distinct lower side turret. Trace the crown and collar in profile. Return the coping across merlons, recess the walk and refine the side turret ring. | Check above and at grazing angle. No full-size decorative cones or invented central turret. Verify small projections are seated and the wall enters below the crown. |
+| F3 · Chimney house | The paired lancets improved, but the gable reads as a bare light triangle with two identical holes. Recover deeper skew stones, chimney shoulders, separated flue caps, small variations in reveal and the side roof valley. | Hold the apex (2681,1599) close to (2688,1599) and cap near (2680,1530). Check the rightward rise of roughly 61 px across the long eave, both roof joints and every stack at roof level. |
+| F4 · Curtain and rake | The wall is an uninterrupted even stripe. The raking run below appears as a solid diagonal edge. Trace changes of level, offsets, small overhangs, stone drains and the lower roof against the drum. Establish whether each visible slope is a coping or walk before adding stairs. | Compare the full top line at x 2300–2960. Inspect behind it for retained daylight, walk clearance, unsupported cap ends and abrupt dead ends. |
+| F5 · Projecting guard bay | The two front arches and return appear flat and dark, above a hard vertical seam and a small pasted-on lean-to. Recess the paired lights behind actual piers, turn the sill, articulate the roof hips, drip line and lower skirt. | Keep tip around (3015,1755), currently (3016,1758). Check side returns from the enclosure walk and a low oblique. Preserve the gap behind the front wall. |
+| F6 · Turret positions | `cluster0` and `cluster3` project to (3050,1624) and (3399,1645) against (3075,1655) and (3412,1665). The nearer and farther crowns need separate readings. The four rings now stack into similar perforated bands. | First label all four axes, coping centres and silhouette tops in both views. If homologous, adjust the individual cluster offsets or collar heights within the turned group. Keep the measured depth order. Recheck the roughly 25/31 and 13/20 px misses, not just the outer span. |
+| F7 · Bastion face | Two square black holes, long evenly spaced teeth and uninterrupted warm walls miss the projecting side turrets, shallow panels, slit rhythm and shaded opening at the base. Shape the offsets and supports, small recessed openings and restrained shield-shaped accents only where visible. | Check the face under the crown and the dark recess near (3300,2170). Show the timber or shadow backed by stone, with a readable threshold and rock below. No invented tunnel, insignia or through gate. |
+| F8 · Rock contact and rear | The green shoulder masks the gate foot and small right return. From above the house, turrets and guard wall sit in a largely empty grassy basin. Trim the obscuring rise locally, embed the wall into ledges and resolve exposed rear surfaces, paving stops and the two flanking turrets. | Trace [ground contacts](../specs/rear/relief.json) at (2150,2095), (2450,2120), (2900,2000), (3310,2150). Check the enclosure walk both ways, including the rock projecting into the right edge. Leave the unknown rear perimeter open. |
+
+## Landscape
+
+Use the bare structural view to separate terrain mistakes from planting mistakes. Resolve L2 and the new terrace contact lines before scattering anything. Restore the non-winter palette on the existing lighting rig.
+
+| ID | Finding and repair | Verify |
+| --- | --- | --- |
+| R1 · Ravine | The cleft is stronger than before, but repeated broad tilted plates form a regular V. Winter has irregular crushed beds, small shelves and a deeper dark throat between distinct spurs. In [terrain](../src/rear/geometry/terrain.py) vary the slab extent, dip, break line and thickness by geological group. Add smaller angular talus only at plausible catches. | Trace road lip (1280,2190), crag (1000,2680), gully (1700,2940) and the separate drum spur. Show the beds crossing the frame edge naturally. B must show thickness and a continuous ravine floor. |
+| R2 · Contacts | Rock at the approach reads as thick stacked flakes. The opposite slope is much smoother. Blend the two scales with embedded ledges and fractured shoulders. Check the underside of the road, drum, guard bay and every lower bridge bearing. | Render a low view across the cleft and a bare section per contact. The existing foundation probe mostly samples low vertices. Also ray-test the exposed perimeter and corners for air, excessive burial and coplanar fighting. |
+| R3 · Mountain profiles | The new ridges fill the void but form smooth bands. The right hill climbs as a solid green wedge behind the outshot where winter drops into a more distant wooded valley. Recover the far saddle beside the central shaft, shoulder behind the lantern and falling ridge past the needle. Adjust [mountains](../src/rear/mountains.py) by depth layer. | Trace far skyline, mid-slope and near canopy separately at both frame edges, beside the shaft and beyond x 5300. Check A, B, wing orbit and lower bridge. No exposed mesh edge or vertical end cap. |
+| R4 · Valley woodland | Low-poly paired crowns and a hard density boundary remain conspicuous in the wing and bridge obliques. Vary crown envelope and scale, break the grid into clearings and mixed silhouettes, and carry the transition past both camera frusta. | Compare the right valley at native scale and through the high arch. No rows of identical green facets, abruptly cut forest or trees silhouetted as isolated floating cards. Evaluate in Cycles. |
+| R5 · Approach woodland | Tall broadleaf trees to the left close the descending slope and hide the wing defect. The reference has more distance between road crest and woodland. Lower and stagger selected crowns after W2. Keep broken rock and posts visible on the downhill verge. | Compare planted and bare x 0–1320, y 880–2020. Retain the cone tips, depth behind the road and visual separation of the spurs. |
+| R6 · Bastion and keep planting | Upper masonry remains too bare around the gallery, while trees gather low in front of the walls. Winter indicates a tall branching tree left of the drum, a group below the keep, narrow conifers at the gate and a specimen beside the right approach. Use these as placement evidence only. | Match trunk positions, canopy outline and gaps around x 1800–2050, 3140–3700, 4180–4760 and 5700–6100. Keep slits, stairs, gallery ornament and bridge edges legible. Test individual sightlines before adding density. |
+| R7 · Meadow | The clearing is more convincing, but reads as uniformly mottled turf with sparse poles and isolated props. Recover low undulations, irregular grass height, restrained rough patches, partially embedded debris and a broken line of trees through the middle distance. | Compare the negative space across x 2650–4800, y 2400–3256 and the tree silhouettes against the gate. Preserve the open diagonal. Check roots, stone contacts, shadow and repeated crown scale at 1.65 m. |
+| R8 · Path | [Meadow](../src/rear/meadow.py) creates ruler-straight exposed bars. The reference shows short partly buried bands interrupted by landings and worn ground. Fit each edge to the local contour, vary exposure, seat ends, and taper wear through the gaps. | Compare the four fragments (2490,3250)–(2720,3210), (2930,3160)–(3030,3120), (3440,3040)–(3705,2905), (3850,2880)–(4010,2805). Inspect both directions at ground level. Classify as wear or real steps and test any claimed route. No invented paved link to the bridge. |
+
+## Finishes
+
+One integrator owns [finish](../src/rear/finish.py), [upper](../src/rear/finish_upper.py), [middle](../src/rear/finish_middle.py), [lower](../src/rear/finish_lower.py) and planting. Make a swatch comparison at the join to the [original campus](../renders/study/index.html). Use the same weather and exposure. An effect visible only in a brighter lamp or darker atmosphere is not an architectural improvement.
+
+| ID and issue | Action | Pass test |
+| --- | --- | --- |
+| S1 · Stone scale | The many long, uniformly warm rectangular walls flatten depth. Keep 21 beds / 6 m on field stone, 13 / 5.4 m on dressings. Introduce local rubble, quoin and coping sizes according to construction. Reproject after changing a mesh. Inherited transformed skyline and belfry details need their own audit outside the P2–P5 prefix loop. | Measure bed count at the wing, bridge springings, drum and terrace. Check world Z across corners and the closure of round towers. Inspect sloped buttresses, arch returns and triangular fills separately from vertical quads. |
+| S2 · Openings | The visual gap between modelled original lancets and simple dark rectangles is obvious on the approach turrets, seven bays, keep and gate. Inspect the solid name before merging. Distinguish empty openings, blind recess, timber closure, soot, metal and glass. Set actual jamb depths, rebates, lintels, sills and glazing stops. | From a grazing angle the ordering must be stone, reveal, recessed backing. Inspect all new dark roles including `RetainingArcade_Back_*`, `Projection_FrontBack*` and `ShortReturn_Shadow`. Resolve solid black artefacts in both rendered and solid mode. |
+| S3 · Slate | Rear slate uses shader relief. Original roofs have individual tiles. At oblique angles the new eaves read as smooth sheets, especially the cones and dormers. Use physical laps at exposed eaves and near roofs, correct hip cuts, valleys, ridge covers, flashings and thin lead edges. Keep one visible surface with no double skin. | Measure 189 mm gauge up true pitch, about 300 mm mean width. Inspect the first three courses, all sides of cones, discontinuous faces, opposing slopes and gutters at native resolution. Verify tile-to-deck distance after reopening, including U2. |
+| S4 · Paving and coping | Continuous wall trims, striped risers and uninterrupted slabs weaken scale. Turn individual caps at mitres, use radial joints around bends, keep wear to foot traffic, and align steps by local run. Route replacement bridge flags and nosings explicitly through `step_finish` or equivalent. | Count 13 flag courses / 7.8 m. Inspect deck ends, underside, inside curves and first and last risers at 1.65 m. Check geometry and mapped joints agree, with no floating lips. |
+| S5 · Weather and light | Smooth upper ashlar, rock-facing bases, projecting stone and sheltered glass respond too similarly. Add restrained darkening at persistent moisture, soil and drip edges and lighter worn arrises. Limit ivy to supported sheltered joints. Keep selected occupied rooms secondary. | Compare exposed and sheltered faces under the original overcast and aerial rigs. No universal grime line, luminous façade, identical moss mask, visible swatch repeat or winter colour cast. |
+
+## Acceptance
+
+### Work one ticket at a time
+
+1. Pick one ID above and read its neighbours and [ownership table](rear_study.md#feature-ownership-and-constraints). Assign one writer per physical feature. Freeze a copy of the actual input scene, current source and matching crops in a new ignored build folder. Keep the original study, tracked review and production greybox untouched. Follow [project instructions](../AGENTS.md) for layout review before moving shared structures.
+2. Run `make refs`. Mark independent edges on the native winter grid. Record visible endpoints, one interior profile and a holdout on the far side. Distinguish fitted controls from independent checks. Keep S,D depths labelled inferred. Do not change cameras, crop, exposure, lighting, lens, GardenArcade placement or the protected route to improve a score.
+3. Compare at least a plain massing variant and the previous state where the solution is ambiguous. For U1 compare the three bearing layouts. For L3 compare the clear opening with the original filled shelf. Select by geometry, negative space, scale and both silhouettes. Save discarded candidates' measurements. Add ornament and planting only after the bare result works.
+4. Assemble from the frozen camera copy following [preview.py](../src/rear/preview.py). A quick `make rear-preview REAR_VIEWS="A B stair descent"` is diagnostic only. Use one Metal queue. For working pairs use identical Cycles framing at 2400 px and 12 samples or the higher baseline. For detail set A to 6356 × 3256, 100%, 16–32 samples and use a border. For a top-left crop (l,t,r,b), set horizontal bounds l/6356 and r/6356, vertical 1−b/3256 and 1−t/3256. Check output dimensions and crop the original to the same integer bounds. Never enlarge a half plate to score detail.
+5. Save to a separate study file, reopen and repeat the targeted probes and views on the saved result. Report each ID as open, improved with residuals, blocked by conflicting evidence, or ready for owner review. Include reference, baseline and candidate together, signed pixel and metre changes, the worst remaining miss, inferred choices and any regression in a neighbouring view.
+
+### Recreate the diagnostic angles
+
+Use temporary perspective cameras, 36 mm horizontal sensor, zero roll, look down local −Z with Y up, 2400 × 1350. Use the existing overcast `study.build.view(scene, "below", 1)` before setting the temporary camera. XYZ is world metres. For SDZ rows convert both positions with `(*xy(s,d),z)` first. Never overwrite a locked camera. Where planting is hidden for diagnosis, repeat with it enabled.
+
+| File and use | Frame | Camera | Look at | Lens |
+| --- | --- | --- | --- | ---: |
+| `span.png` · arch profile | XYZ | 73, 1, 139 | 26, 39, 104 | 40 |
+| `span2.png` · reverse springing | XYZ | −12, 78, 124 | 24, 39, 101 | 36 |
+| `deck.png` · roof collision | XYZ | 31, 34, 146 | 26, 39, 109 | 26 |
+| `low.png` · tree screen | SDZ | 112, 119, 67 | 78, 173, 48 | 32 |
+| `lower.png` · three-way junction | SDZ | 93, 119, 98 | 80, 175, 47 | 24 |
+| `wing.png` · plinth and gap | XYZ | 160, −70, 111 | 81, 13, 65 | 31 |
+| `plan.png` · roofs and terraces | SDZ | 5, 147, 200 | 0, 216, 72 | 26 |
+
+### Rejection tests
+
+- **Projection** — Use [visible IDs and depth](../src/rear/foreground/render_views.py) from the current evaluated triangles. Compare the full silhouette and negative spaces, then the named edges and anchor positions. Put native foreground and background IDs beside the picks. Report sky losses and gains separately. Check unchanged areas outside the crop too. The current four aerial crown patches match. Preserve those 25 × 25 patches around (279,462), (516,462), (308,694) and (541,694), the Hall, gardens and lawn aperture.
+- **Structure** — Every cap has a support, every arch has bearings, every roof has closed cheeks and a valid pitch. Check surface contacts and section cuts, including overhangs. Test no suspended detail, duplicate shell, exposed foundation underside, roof through deck, blind black sheet standing in for a void or unfinished wall at a landing. Verify the exterior in solid mode from a full orbit. Review Cycles separately for slate, glass, foliage and lighting.
+- **Traversal** — The existing strip probes sample three transverse points and cast along the centre. Add swept clearance along both edges and the centre, including before and after each threshold, landings and inside turns. Use 1.80 m capsule height, 0.34 m radius, 1.65 m eye, ≥ 3 m walk, doors ≥ 1.40 × 2.60 m, rises ≤ 0.19 m and treads ≥ 0.30 m. Check both travel directions and surface identity underfoot. Preserve the lawn-to-Hall walk, portal and all reserved sockets. A path must end deliberately, with no fictitious connection.
+- **Integration** — Keep stable mesh names and part order for material recovery. Compare geometry and camera signatures before and after finishing and before and after planting, excluding only intended additions. Recheck every root, ivy exception, verge, foundation, stair and contact. Verify the new crossing openings with and without vegetation. A masked plate cannot catch floating slate or an opaque tree screen.
+- **Release** — Run `make check` for host changes. It cannot establish scene parity. Keep the working evidence under `build/` and present unresolved conflicts for visual review. Wait for explicit owner approval before the full verification, publication suite or reproduction described in [the rear workflow](rear_study.md#reproduction-and-retained-evidence). Gate 2 remains open.
+
+**Decision rule** — Require both bridges to pass from arbitrary angles, all visible reference edges to be matched within their documented reading uncertainty or explicitly listed as exceptions, and all protected views and approaches to survive. A single painting cannot determine hidden geometry uniquely. Keep unsupported depth, interior routes, unseen wall returns and obscured arch counts labelled as inferred even after the visible match is convincing.

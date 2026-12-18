@@ -15,8 +15,8 @@ from mathutils.bvhtree import BVHTree
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 from study.foliage import _Plant, WOODLAND
-from src.rear import finish, verges
-from src.rear.mass import xy
+from src.rear import finish, meadow, mountains, verges
+from src.rear.mass import sd, xy
 from src.rear.upper.common import MAT_ROCK, MAT_CRAG
 from src.rear.foreground import assemble
 
@@ -36,13 +36,16 @@ GROVES = [
     (4, 144, 14, 14, 15, 3.4),
     (17, 166, 13, 15, 12, 4.0),
     (35, 129, 22, 17, 14, 3.6),
-    (48, 171, 13, 16, 10, 3.8),
+    (48, 177, 12, 8, 5, 1.8),
     (87, 132, 22, 16, 20, 4.1),
     (-111, 211, 16, 11, 16, 5.2),
     (-33, 158, 11, 6, 7, 3.5),
     (58, 189, 9, 9, 6, 3.1),
     (106, 189, 27, 32, 31, 4.5),
     (83, 213, 14, 22, 14, 3.6),
+    (71, 183, 15, 6, 9, 1.7),
+    (-122, 226, 22, 20, 32, 5.2),
+    (100, 143, 27, 20, 41, 4.2),
 ]
 
 
@@ -71,7 +74,9 @@ def surfaces(scene):
     data = geometry(objects)
     soil = np.zeros(len(data["f"]), bool)
     for index, name in enumerate(data["names"]):
-        if name == "TER_MainCliffCampus":
+        # The outer ranges are added during planting. On reopening they
+        # support the woodland and must not count as built obstructions.
+        if name in ("TER_MainCliffCampus", mountains.RANGES):
             soil[data["ids"] == index] = True
             continue
         if not name.startswith(finish.PREFIX):
@@ -94,6 +99,46 @@ def surfaces(scene):
     return tree(soil), tree(~soil)
 
 
+def _bank_trees(group, ground, mats, roots):
+    # Winter foreground trunks near x5400, 5470 and 6020. The crossing
+    # remains open under the crowns and between these two small stands.
+    for i, (s, d, radius, height, species) in enumerate(
+        (
+            (69.45, 150, 1.91, 14.7, 0),
+            (72.6, 152, 1.75, 14.5, 4),
+            (83.1, 147, 2.37, 8.5, 2),
+            (94.76, 160, 1.91, 14.35, 0),
+            (94.2, 155, 1.08, 6.5, 1),
+            (63.2, 136, 2.12, 5.8, 3),
+            (98.0, 140, 2.54, 5.2, 1),
+            (101.8, 146, 2.66, 6.8, 4),
+            (103.0, 133, 2.03, 5.9, 1),
+            (74.9, 135, 2.12, 5.8, 0),
+            (77.4, 143, 2.18, 5.6, 4),
+            (88.5, 147, 2.38, 6.3, 1),
+            (81.9, 154, 2.09, 7.2, 2),
+            (79.9, 150, 2.81, 8.3, 0),
+        )
+    ):
+        x, y = xy(s, d)
+        hit = ground(x, y)
+        if not hit or hit[1] < 0.48 or hit[2] < radius * 1.6:
+            continue
+        z = hit[0]
+        tree = _Plant(group, f"RearBank{i}", 9300 + i, mats, [], twigs=True)
+        tree.crown(
+            (x, y, z),
+            (x, y, z + height),
+            (radius, radius * 0.85, radius * (2.43 if height > 10 else 1.55)),
+            species,
+            1250 if height > 10 else 840,
+            sparse=True,
+            density=0.68,
+        )
+        tree.finish()
+        roots.append((x, y, z, radius))
+
+
 def plant(scene, out=OUT):
     terrain, stone = surfaces(scene)
 
@@ -113,10 +158,35 @@ def plant(scene, out=OUT):
         bpy.data.materials["STUDY_Foliage_" + name + "_Spray"]
         for name, _ in WOODLAND[:9]
     ]
-    rng = np.random.default_rng(76603)
+    # Preserve the original grove starts (PCG64 draws from seed 76603).
+    # A rejection in the new gully must not reseed the west approach.
+    starts = (
+        0,
+        2644,
+        3801,
+        4670,
+        5289,
+        5845,
+        6752,
+        7482,
+        8256,
+        8625,
+        9791,
+        11230,
+        11690,
+        12082,
+        14025,
+        14991,
+        15597,
+        18293,
+    )
     stats = Counter()
     roots = []
+    # Preserve the original scatter and random streams outside the clearings.
+    candidates = []
     for j, (s0, d0, w, h, target, scale) in enumerate(GROVES):
+        rng = np.random.default_rng(76603)
+        rng.bit_generator.advance(starts[j])
         growth = np.random.default_rng(2100 + j)
         count = 0
         for u, v in rng.uniform(-1, 1, (target * 25, 2)):
@@ -124,6 +194,12 @@ def plant(scene, out=OUT):
                 continue
             s, d = s0 + w * u, d0 + h * v
             x, y = xy(s, d)
+            # Leave the inclined beds open, retaining trees in the cleft.
+            if (-75 < s < -49 and d < 145) or (-37 < s < -22 and 135 < d < 161):
+                continue
+            woodland = s0 == -122
+            if woodland and not (103 < x < 140 and 5 < y < 40):
+                continue
             hit = ground(x, y)
             if not hit:
                 continue
@@ -140,7 +216,7 @@ def plant(scene, out=OUT):
                 continue
             if any(
                 (x - a) ** 2 + (y - b) ** 2 < (0.81 * (r + c)) ** 2
-                for a, b, _, c in roots
+                for a, b, _, c in candidates
             ):
                 continue
             depth = (
@@ -148,10 +224,14 @@ def plant(scene, out=OUT):
                 if color == 1
                 else r * rng.uniform(0.95, 1.33)
             )
+            if woodland:
+                depth = r * (3.8 if color == 1 else 2.95)
+                if 108 < x < 114 and 17 < y < 29:
+                    depth = max(depth, 16.8)
             center = z + depth + r * rng.uniform(0.38, 1.03)
             if stone.find_nearest((x, y, center), r * 1.68 + 0.6)[0] is not None:
                 continue
-            roots.append((x, y, z, r))
+            candidates.append((x, y, z, r))
             # A local origin per tree keeps millimetre branch tips accurate
             # in Blender's single-precision signed volume tests.
             tree = _Plant(
@@ -166,11 +246,20 @@ def plant(scene, out=OUT):
                 max(760, int(165 * r * depth)),
                 density=0.93,
             )
-            tree.finish()
+            # The lower gully widens into meadow. Keep scrub at the toe
+            # and the mature wood on either flank, with sparse standards below.
+            open_bank = (d < 170 and 55 < s < 109 and s > 0.37 * d - 3) or (
+                d < 196 and 100 < s < 117
+            )
+            if not (meadow.clearing(s, d) or open_bank):
+                tree.finish()
+                roots.append(candidates[-1])
             count += 1
             if count == target:
                 break
-        stats["trees"] += count
+    _bank_trees(group, ground, mats, roots)
+    meadow.woodland(group, ground, mats, roots)
+    stats["trees"] = len(roots)
     print("Canopy", stats, flush=True)
     # Seed islands of low understorey. Outliers cling to ledges where trees
     # cannot establish, avoiding a uniform green coating on steep faces.
@@ -217,7 +306,12 @@ def plant(scene, out=OUT):
                     0.72,
                     rng.normal(size=tips.shape) + (0, 0, 0.45),
                 )
-                stats["scrub"] += 1
+                if meadow.clearing(*sd(x + a, y + b)):
+                    # Discard both orders together without reseeding neighbouring banks.
+                    del shrub.leaves[-2:]
+                    del shrub.tints[-2:]
+                else:
+                    stats["scrub"] += 1
         shrub.finish()
     print("Scrub", stats, flush=True)
 
@@ -247,7 +341,9 @@ def plant(scene, out=OUT):
             [8, 8, 0, 2],
         )
     ivy.finish()
+    meadow.details(group, ground)
     verges.build(group, ground)
+    mountains.build(group)
     bpy.context.view_layer.update()
     stats["cards"] = sum(
         len(ob.data.polygons) for ob in group.objects if ob.get("foliage_cards")
@@ -271,7 +367,7 @@ def verify(scene):
         p = terrain.ray_cast((x, y, 180), (0, 0, -1))[0]
         assert p and abs(p.z - z) < 0.002
     del terrain
-    # Reuse the actual nine Pass 5 walks. Keep the structure probes
+    # Reuse the actual circulation strips. Keep the structure probes
     # independent and test the new leaf cards and wood at all three offsets.
     walks = []
     omit = (
@@ -289,7 +385,7 @@ def verify(scene):
     assert json.loads((OUT / "probes.json").read_text()) == json.loads(
         (finish.OUT / "probes.json").read_text()
     )
-    assert len(walks) == 9
+    assert len(walks) == 11
     probes = []
     for path, width in walks:
         tangent = np.gradient(path[:, :2], axis=0)
@@ -297,6 +393,7 @@ def verify(scene):
         for k in (-width, 0, width):
             probes.extend(np.column_stack((path[:, :2] + normal * k, path[:, 2])))
     stats["walk_samples"] = len(probes)
+    assert len(probes) >= 2244
     overlaps = {}
     for ob in group.objects:
         data = geometry([ob])

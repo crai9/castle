@@ -81,6 +81,31 @@ def light(b, key, u, n, sill, head, width, count=1):
             mat=MAT_TRIM,
             group=GROUP,
         )
+    if key.startswith(("Triple", "East")):
+        # Project the label past the outer jambs, with short returned stops.
+        box(
+            b,
+            key + "Label",
+            a - 0.22,
+            c + 0.22,
+            n - 0.04,
+            n + 0.42,
+            head + 0.10,
+            head + 0.25,
+            MAT_TRIM,
+        )
+        for j, x in enumerate((a - 0.13, c + 0.13)):
+            box(
+                b,
+                key + f"Stop{j}",
+                x - 0.08,
+                x + 0.08,
+                n,
+                n + 0.34,
+                head - 0.30,
+                head + 0.12,
+                MAT_TRIM,
+            )
     if count > 1:
         box(
             b, key + "Bar", a, c, n + 0.055, n + 0.17, sill + 1.1, sill + 1.18, MAT_TRIM
@@ -308,14 +333,27 @@ def _keep(b):
             h + 0.07,
             MAT_TRIM,
         )
+        belt = h - (0.76, 1.12, 0.58)[i]
+        box(
+            b,
+            k + "Course",
+            u - w / 2 - 0.08,
+            u + w / 2 + 0.08,
+            21.43,
+            23.47,
+            belt,
+            belt + 0.18,
+            MAT_TRIM,
+        )
         count = round(w / 0.72)
         for j in range(count):
             x = u + w * ((j + 0.5) / count - 0.5)
+            lip = h + (0.46, 0.32, 0.39)[i]
             ring(
                 b,
                 "HighBlock_" + k + f"Pot{j}",
                 point(x, 22.8),
-                [(h, 0.19), (h + 0.34, 0.19)],
+                [(h, 0.19), (lip - 0.13, 0.16), (lip - 0.09, 0.22), (lip, 0.22)],
                 8,
                 MAT_DARK,
             )

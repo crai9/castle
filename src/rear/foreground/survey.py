@@ -50,10 +50,12 @@ def survey(variant="refined"):
     for route_name in (
         "enclosure_walk",
         "lower",
-        "lower_shelf",
+        "lower_bridge",
+        "skybridge",
         "road",
         "middle_alley",
         "stairs",
+        "hillside",
         "courtyard",
         "third_arch",
     ):

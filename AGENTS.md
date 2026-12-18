@@ -4,6 +4,18 @@ Build an explorable, metre-scale Gothic campus for Unreal Engine 5. Work in dete
 
 **Current decision** — Phase 1, Gate 2 awaits the owner's visual approval of placement and proportions. Continue reversible work across the whole exterior while that review is open. Keep the production path separate from the visual study.
 
+## Match render quality to the decision
+
+- Before editing, preserve a matching baseline under ignored `build/`. Reuse the last reviewed scene and renders when they match the working source, framing, lighting, sampling and planting. Retain the starting scene or frozen inputs so detail crops can be rendered later.
+- Start with geometry checks, sections and solid views from both sides. Iterate on the affected parts in memory. Reuse unchanged landscape and planting where possible. Reassemble the combined scene for contact, clearance and sightline checks before review.
+- Keep one Blender render process active at a time on the laptop. Share a single queue across agents. Render only changed views and any neighbouring view needed to detect regressions. For a small feature such as the belfry, aim for four to six new Cycles renders across the pass. Reserve a wider inspection set for structural changes or unresolved defects.
+- **High-quality working renders are allowed during iteration without further approval.** Limit them to affected views and crops. Use these defaults for Cycles.
+  - For an initial composition check, use 1280 px wide at 4 samples. Quick previews alone cannot establish visual quality or reference accuracy.
+  - For before/after review, use 2400 px wide at 12 samples or match a higher-quality baseline.
+  - For detail, use 16–32 samples and render borders at the controlling reference's native resolution. Inspect at 1:1. Keep the full camera framing and crop identical pixel bounds from the original. Never upscale a preview to judge detail.
+- Show labelled reference, before and after comparisons for each changed area. Match camera, lens, lighting, crop, resolution and sampling between renders. Check joins, sightlines and walk clearance. Add a depth or eye-level view where useful. Separate measured changes from visual judgments, inferred depth and remaining misses.
+- Stop for owner feedback and repeat this loop for revisions. **Wait for explicit owner approval before the full publication render suite, full verification, publication or reproduction.** Keep working outputs under ignored `build/` and tracked review images and checkpoints untouched. Visual approval of a study pass does not grant production gate approval.
+
 ## Start a modelling pass
 
 1. Read [the current review](docs/visual_study.md) for open problems. Inspect the relevant original PNGs and open [the viewer](renders/study/index.html) locally. Compare the structure overlay and a close view. Identify the largest visible mismatch and the view that will prove it improved.
@@ -12,11 +24,18 @@ Build an explorable, metre-scale Gothic campus for Unreal Engine 5. Work in dete
 
 ## Working on the rear campus
 
-- Begin with the [rear viewer](renders/rear/index.html), [ranked priorities](docs/rear_priorities.md) and [ownership table](docs/rear_study.md). Run `make reproduce` in a fresh checkout. The latest combined scene is `build/study/rear_landscape/landscape.blend`.
-- Mark points on [winter](reference/rear-winter.png) at 6356 × 3256. Rear A is the working angle and B checks depth. Planted plates are half size. Keep both cameras locked. Generated spring suggests finishes only. Check the aerial and lawn views, the nearest 1.65 m approach and the lawn-to-Hall walk.
+- Begin with the [rear viewer](renders/rear/index.html), [checklist](docs/rear_checklist.md), [ranked priorities](docs/rear_priorities.md) and [ownership table](docs/rear_study.md). Check the latest reviewed working scene in the priority notes. The standard `build/study/rear_landscape/landscape.blend` can predate it.
+- Mark points on [winter](reference/rear-winter.png) at 6356 × 3256. Rear A is the working angle and B checks depth. Planted plates are half size. Keep both cameras locked. Generated spring suggests finishes only. Before publication, check the aerial and lawn views, the nearest 1.65 m approach and the lawn-to-Hall walk.
 - Assign one writer per feature. Use `src/rear/geometry/` for the current ranges, stairs, terraces and enclosure, `upper/` for shared shells, `approach/` for the left wing and road and `foreground/` for lower descent and assembly. One integrator owns materials in `finish*.py`, planting in `landscape.py` and `verges.py`, shared cuts and verification. Preserve mesh names and part order used for material recovery.
-- After the first build, run `make rear-preview REAR_VIEWS="A stair"` for a quick local rebuild of rear edits. Refresh the camera base with `make rear` after campus or camera changes. For final rear work use `make rear`, then `make rear-render`. Inspect the masks under `build/study/pass5/revision/` and PNGs in `rear_finish/` and `rear_landscape/` under `build/study/`. Publish with `make rear-review` only after inspection. Repeat `make reproduce` to confirm the new checkpoint. Keep the December geometry comparisons fixed.
-- The commands below for `make study`, `make verify` and `make review` apply to the original campus. When changing shared campus inputs, check and refresh both studies.
+- Use `make rear-preview REAR_VIEWS="A stair"` for a quick diagnostic only. For working comparisons, assemble the same layers in memory and use the quality settings above. Render Rear A detail borders in the 6356 × 3256 frame. If `build/study/rear/rear.blend` is missing or stale after campus or camera changes, run only the camera preparation commands in [rear-shell](Makefile) from the rear campus build through `src/rear/cameras.py`. Skip checkpoint creation and the rest of the full build.
+- For shared campus edits, preview affected areas in both studies. Refresh both studies after approval.
+
+## Retain rear revisions
+
+- Keep the latest accepted combined scene and its predecessor for rollback. Until a replacement is reviewed, keep the current candidate too. Keep the production greybox, study inputs, frozen baselines, source, measurements, comparison images and local viewers. Record the accepted scene path in the priority notes. Keep generated revisions under ignored `build/` and maintain the deterministic generators in version control.
+- After review, register only superseded experiments and redundant scene copies in [rear cleanup](src/verify/rear_clean.py). For a unique experiment record its SHA-256 and the accepted replacement's SHA-256. For a duplicate name the independent copy to retain. Never select files by age alone. Unlisted files stay in place.
+- With Blender saves and builds stopped, run `make rear-clean` for a read-only report. Use `REAR_GROUP=duplicates` or `REAR_GROUP=trials` to narrow the plan. Show the owner the exact paths, retained copies and logical sizes before removal. Shared filesystem blocks can reduce the actual space recovered.
+- Wait for explicit owner approval of that list. Only then repeat the same command with `REAR_APPLY=<plan-id>` from the dry run. A changed plan needs a fresh review. Study approval alone does not authorise deletion.
 
 ## Measure before changing geometry
 
@@ -28,12 +47,16 @@ Build an explorable, metre-scale Gothic campus for Unreal Engine 5. Work in dete
 
 - Default to a layer in `src/study/`. When a modelling pass has independent features, use parallel agents if available. Split the work using [the ownership table](docs/visual_study.md#parallel-work). Assign one writer per physical feature, even if several pictures show it. Give each writer the module, picks, neighbours, acceptance view and constraints.
 - One integrator owns shared geometry helpers, materials, camera and lighting code, reference registration and the combined build. Layer writers return changed files, measurements, inferred choices and seam risks. Keep shared edits out of simultaneous passes. Reuse existing profiles and material roles before adding a new system.
-- Run `make plan SOURCE="reference/path/to/image.png"` for a registered PNG. Preview affected modules with `make preview LAYERS="hall court"`. Run one queue per checkout. The queue uses up to two Metal processes and separate output folders. Use `WORKERS=1` under memory pressure. Inspect the results before rendering the whole scene.
+- Run `make plan SOURCE="reference/path/to/image.png"` for a registered PNG. Preview affected modules with `make preview LAYERS="hall court"`. Keep the laptop default of `WORKERS=1`. Parallelise independent modelling and measurements while the integrator runs the render queue.
 - Use `make draft` for a combined geometry check without rendering. Never save a study over the greybox. Promote accepted layout changes through its generators and refresh the layout, its seven QA images and the study together.
 
-## Finish with evidence
+## Checks during iteration
 
 - Before changing QA, read [the base audit](src/verify/audit_phase1.py), [study checks](src/study/check.py) and [current results](renders/study/metrics.json). Preserve existing failure cases. Probe actual approaches to doors, stair landings and scene joins. A clear socket can still have a wall in front of it.
-- For a model change run `make study`. Inspect the new PNGs and cyan edges in `build/study/campus/`, both full plates, the changed crop and a nearby 1.65 m view. Check the saved scene after reopening. Report remaining misses and measured changes separately from colour differences.
-- Run `make review` to refresh the tracked viewer after checking the renders. Run `make check` for documentation, registration or host tooling changes. Keep generated blends, intermediates, scratch comparisons and machine-specific reports under ignored `build/`. Commit reproducible inputs and current review evidence only.
+- Run `make check` for documentation, registration or host tooling changes. Keep generated blends, intermediates, scratch comparisons and machine-specific reports under ignored `build/`. Commit reproducible inputs and current review evidence only.
+
+## Finalise only after owner approval
+
+- **Rear campus.** Run `make rear`, then `make rear-render`. Inspect the masks under `build/study/pass5/revision/` and PNGs in `rear_finish/` and `rear_landscape/` under `build/study/`. Publish with `make rear-review` only after inspection. Repeat `make reproduce` to confirm the new checkpoint. Keep the December geometry comparisons fixed.
+- **Original campus.** Run `make study`. Inspect the new PNGs and cyan edges in `build/study/campus/`, both full plates, the changed crop and a nearby 1.65 m view. Check the saved scene after reopening. Report remaining misses and measured changes separately from colour differences. Run `make review` to refresh the tracked viewer after inspection.
 - Before modular assets, LODs, bakes or export, read [the kit contract](specs/kit_catalog.json) and [UE constraints](docs/blender_env.md#unreal-contract). Require automated checks and human visual sign-off at each production gate. After layout approval, tackle Z01 modules first, then baked materials and export verification. Expand to Z02, Z03 and walkable interiors in that order.

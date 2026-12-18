@@ -164,6 +164,7 @@ def _recess(x, d, *rest):
 
 
 def build(b):
+    _shelf_details(b)
     for name, path, width, bands in (
         ("West", WEST, 1.03, (-3.1,)),
         ("WestFoot", WEST_LOW, 0.89, (-2.18,)),
@@ -302,9 +303,8 @@ def build(b):
                 (42, 180, 61.45),
                 (46.1, 177.45, 62.56),
                 (51.2, 177.15, 62.35),
-                (55.8, 177.5, 62.88),
-                (60.2, 179.1, 61.71),
-                (62, 182, 61.75),
+                (54.6, 178.2, 62.58),
+                (55.3, 181.8, 62.75),
             ],
             [
                 (38, 177.5, 58.65),
@@ -355,3 +355,102 @@ def apron(b):
         base=46,
         group="LowerDescent",
     )
+
+
+def _shelf_details(b):
+    """Blind lights and short returns on the stepped forebank.
+
+    Small dark openings at lantern crop (278,955), (658,958) and (929,999)
+    inform the scale. The reveals, sill depths and hidden backs are inferred.
+    """
+    from ..approach.common import sd_pointed_arch_spandrel
+    from ..upper.common import MAT_DARK
+
+    for i, (x, y, h, w) in enumerate(
+        (
+            (20.1, 194.58, 67.12, 0.85),
+            (23.1, 195.18, 67.06, 0.71),
+            (38.8, 183.45, 61.29, 0.73),
+            (48.37, 176.35, 62.36, 0.63),
+            (52.24, 183.25, 75.22, 0.58),
+            (56.28, 181.62, 73.73, 0.45),
+            (75.51, 185.66, 69.81, 0.51),
+            (78.12, 185.64, 69.28, 0.48),
+        )
+    ):
+        name = f"Retaining_Reveal{i}"
+
+        def stone(key, a, c, p, q, lo, hi, mat=MAT_RETAINING):
+            sd_box(
+                b,
+                name + key,
+                x + a,
+                x + c,
+                y + p,
+                y + q,
+                h + lo,
+                h + hi,
+                mat,
+                "Terrain",
+            )
+
+        stone("Base", -w - 0.5, w + 0.5, 0, 1.52, 45 - h, -3.37)
+        stone("Inset", -w, w, 0.42, 0.56, -3.4, -0.48, MAT_DARK)
+        stone("Back", -w, w, 0.55, 1.54, -3.4, -0.37)
+        for j, sign in enumerate((-1, 1)):
+            p = sign * (w + 0.25)
+            stone(f"Jamb{j}", p - 0.25, p + 0.25, 0, 1.52, -3.41, -1.72)
+        sd_pointed_arch_spandrel(
+            b,
+            name + "Arch",
+            x - w - 0.5,
+            x + w + 0.5,
+            y,
+            y + 1.52,
+            h - 1.72,
+            h - 0.55,
+            h - 0.25,
+            2 * w,
+            group="Terrain",
+        )
+        for j, z in enumerate((-3.48, -0.27)):
+            stone(f"Cap{j}", -w - 0.59, w + 0.59, -0.13, 1.55, z, z + 0.23, MAT_TRIM)
+
+    for i, path in enumerate(
+        (
+            [
+                (58, 180, 64.4),
+                (62, 178.2, 64.41),
+                (65, 178.2, 64.68),
+                (66.1, 181.3, 65.08),
+            ],
+            [
+                (68.7, 184.86, 63.42),
+                (71.65, 182.4, 63.18),
+                (76, 182.86, 63.21),
+                (78.65, 185.7, 63.52),
+            ],
+            [
+                (80, 188.5, 64.36),
+                (82, 186.2, 64.04),
+                (85.7, 186.2, 63.9),
+                (87.58, 189.8, 63.42),
+            ],
+            [
+                (59.95, 177.2, 57.8),
+                (62.58, 175.86, 57.8),
+                (67.1, 175.86, 57.1),
+                (68.6, 178.25, 57.1),
+            ],
+        )
+    ):
+        wall(b, f"Retaining_Spur{i}_", path, 0.82, base=40, bands=(-1.38,))
+    for i, p in enumerate(
+        (
+            (41, 185, 61.4, 1.6, -17),
+            (61.97, 178.3, 64.31, 1.63, -16),
+            (72, 182.45, 62.98, 1.92, -23),
+            (85.4, 186.35, 63.78, 1.75, 12),
+        )
+    ):
+        pier(b, f"ShelfFin{i}", *p)

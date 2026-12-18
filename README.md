@@ -26,11 +26,11 @@ Gaps between mature trees and younger growth reveal the grand stair, exposed roc
 
 Open [the comparison viewer](renders/study/index.html) **locally after cloning**. For a small checkout with the current images, use `git clone --depth 1 https://github.com/crai9/castle.git`. Drag the divider between the two studies, or select **Reference**, **Greybox** or **Structure**. Open any of the eight returning detail views and press **B** to switch between studies. Four new views follow the climb through the gatehouse.
 
-## Rear campus · 17 December 2026
+## Rear campus · 18 December 2026
 
 ![Landscaped northern ranges, road and terraces from Rear A](renders/rear/landscape/A.jpg)
 
-Open the [rear viewer](renders/rear/index.html) locally to compare the planting, materials and geometry with the winter painting. Use Rear B to check depth, then inspect the stair and road at eye level. The [rear study](docs/rear_study.md) records the camera assumptions and unresolved joins. The [ranked improvements](docs/rear_priorities.md) begin with the left wing and central skyline.
+Open the [rear viewer](renders/rear/index.html) locally to compare the planting, materials and geometry with the winter painting. Use Rear B to check depth, then inspect the stair and road at eye level. The [rear study](docs/rear_study.md) records the camera assumptions and unresolved joins. The new study tests the [first three priorities](docs/rear_priorities.md). It moves the east wing, refits the banded shaft and connects the two visible stair fragments with an inferred traverse.
 
 ## What has been verified
 

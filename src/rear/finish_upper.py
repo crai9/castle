@@ -5,9 +5,17 @@ from src.rear.upper.common import MAT_DARK, MAT_PAVING, MAT_SLATE, MAT_TRIM, MAT
 
 def role(name, original):
     """Resolve a ShellBuilder part name, including inset faces behind the arches."""
+    if name in {
+        "HighLantern_GreatGlass",
+        "HighBlock_Triple0Glass1",
+        "HighBlock_Triple1Glass2",
+    }:
+        return "Rear_WarmGlass"
     if name.startswith("Retaining_Lamp"):
         return "STUDY_LanternGlass"
-    if name.startswith(("HighLantern_Finial", "Retaining_PathPost")) or name in {
+    if name.startswith(
+        ("HighLantern_Finial", "HighLantern_Iron", "Retaining_PathPost")
+    ) or name in {
         "HighBlock_DomeTip",
         "HighBlock_Mast",
         "HighNeedle_Rod",

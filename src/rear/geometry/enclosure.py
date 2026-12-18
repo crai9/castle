@@ -165,6 +165,28 @@ def _house(b):
         name = f"ChimneyGable_Lancet{i}"
         _box(p, name, x - 0.43, x + 0.43, -0.55, -0.1, 65.25, 68.19, MAT_DARK)
         _box(p, name + "_Sill", x - 0.67, x + 0.67, -0.8, -0.12, 65.07, 65.3, MAT_TRIM)
+        _box(
+            p,
+            name + "_Mullion",
+            x - 0.055,
+            x + 0.055,
+            -0.64,
+            -0.48,
+            65.26,
+            68.12,
+            MAT_TRIM,
+        )
+        _box(
+            p,
+            name + "_Transom",
+            x - 0.44,
+            x + 0.44,
+            -0.62,
+            -0.49,
+            67.22,
+            67.35,
+            MAT_TRIM,
+        )
         sd_pointed_arch_spandrel(
             p,
             name + "_Hood",
@@ -291,10 +313,21 @@ def _bastion(b):
                 f"ShortReturn_Corbel{i}_{j}",
                 u - 0.135,
                 u + 0.135,
-                -0.68,
+                -0.84,
                 0.47,
-                64.51,
+                64.11,
                 66,
+                MAT_TRIM,
+            )
+            _box(
+                a,
+                f"ShortReturn_Bearing{i}_{j}",
+                u - 0.2,
+                u + 0.2,
+                -0.91,
+                0.34,
+                65.53,
+                65.98,
                 MAT_TRIM,
             )
         for j, u in enumerate((2.1, length / 2, length - 2.1)):
@@ -395,6 +428,28 @@ def _bastion(b):
     _box(wing, "RightBastion_ReturnCap", -4.6, 0.5, -1.21, 1.21, 64.3, 64.59, MAT_TRIM)
     _box(wing, "RightBastion_LowerWall", 0, 6.4, -0.95, 0.95, 38, 58.05)
     _box(wing, "RightBastion_LowerCap", 0, 6.4, -1.06, 1.06, 57.98, 58.24, MAT_TRIM)
+    for i, u in enumerate((2.3, 4.4)):
+        _box(
+            wing,
+            f"RightBastion_Buttress{i}",
+            u - 0.31,
+            u + 0.31,
+            -1.38,
+            -0.8,
+            36,
+            57.75,
+        )
+        _box(
+            wing,
+            f"RightBastion_Offset{i}",
+            u - 0.38,
+            u + 0.38,
+            -1.45,
+            -0.88,
+            57.65,
+            58.02,
+            MAT_TRIM,
+        )
     _place(b, wing, (10.1, 174.2), 46)
     crenellated_drum(
         b,
@@ -467,6 +522,67 @@ def _wall(b):
             bay.solid(name, v, f, source.materials[name], GROUP)
         elif name in ("FrontWall_Body", "FrontWall_Cornice", "FrontWall_InnerApron"):
             b.solid(name, v, f, source.materials[name], GROUP)
+    # Bridge the 15 cm joint above the footing. The battered skirt continues
+    # into rock below the apron, on the outside of the inner walk.
+    left, right, front = (P5_DATUMS["projection_" + key] for key in ("s0", "s1", "d0"))
+    back = P5_DATUMS["projection_d1"]
+    bay.loft(
+        "Projection_Plinth",
+        *[
+            [
+                (*xy(u, v), z)
+                for u, v in (
+                    (left - r, front - r),
+                    (right + r, front - r),
+                    (right + r, back),
+                    (left - r, back),
+                )
+            ]
+            for z, r in ((46, 0.52), (54.4, 0.06))
+        ],
+        MAT_RETAINING,
+        GROUP,
+    )
+    # Winter lights at (3032,1870) and (3064,1870). Keep the glazing
+    # recessed behind dressed jambs and the projecting sill.
+    for i, u in enumerate((left + 0.18, (left + right) / 2, right - 0.18)):
+        _box(
+            bay,
+            f"Projection_Jamb{i}",
+            u - 0.17,
+            u + 0.17,
+            front - 0.12,
+            front + 0.14,
+            62.1,
+            65.28,
+            MAT_TRIM,
+        )
+        _box(
+            bay,
+            f"Projection_Impost{i}",
+            u - 0.24,
+            u + 0.24,
+            front - 0.2,
+            front + 0.15,
+            63.63,
+            63.83,
+            MAT_TRIM,
+        )
+    for i, u in enumerate((left, right)):
+        for j in range(6):
+            inset = 0.26 if j % 2 else 0.41
+            z = 58.24 + j * 0.6
+            _box(
+                bay,
+                f"Projection_Quoin{i}_{j}",
+                u - inset,
+                u + inset,
+                front - 0.15,
+                front + 0.32,
+                z,
+                z + 0.56,
+                MAT_TRIM,
+            )
     _shed(bay, "Projection_Apron", -5.6, 165.05, 4.37, 1.93, 58.3, 1.2)
     for i in range(4):
         x = -7.1 + i

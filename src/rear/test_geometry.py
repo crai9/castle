@@ -18,6 +18,7 @@ from .geometry import (
     steps,
     terraces,
     towers,
+    traverse,
 )
 
 
@@ -38,6 +39,7 @@ class WinterRevision(unittest.TestCase):
             banks,
             curtain,
             steps,
+            traverse,
         ):
             b = ShellBuilder()
             module.build(b)
@@ -161,6 +163,72 @@ class WinterRevision(unittest.TestCase):
         for target in picks[:-1]:
             self.assertLess(np.linalg.norm(pixels - target, axis=1).min(), 12)
         self.assertAlmostEqual(pixels[-1, 0], picks[-1][0], delta=4)
+
+    def test_independent_landings(self):
+        # Historical 42-rise, 7.54 m through route retired in L1. Keep
+        # the measured level difference and the upper stair's own apron.
+        from .geometry import terrain
+
+        self.assertAlmostEqual(steps.HEIGHTS[-1] - traverse.DECK, 7.54)
+        self.assertAlmostEqual(steps.RUNS[-1], 3.2)
+        self.assertEqual(steps.HEIGHTS[-2], steps.HEIGHTS[-1])
+        b = ShellBuilder()
+        terrain.build(b)
+        self.assertFalse(
+            any(k.startswith("Retaining_") and "Link" in k for k in b.parts)
+        )
+        self.assertFalse(any(k.startswith("Lower") for k in b.parts))
+        for line in (traverse.WALK, traverse.HILLSIDE):
+            gaps = np.linalg.norm(line[:, :2] - steps.EDGES[-1], axis=1)
+            self.assertGreater(gaps.min(), 30)
+
+    def test_lower_walk_and_vault(self):
+        from .finish_lower import role
+        from .upper.common import MAT_PAVING
+
+        t = traverse
+        np.testing.assert_allclose(t.LOWER_FLIGHT[0], t.BRIDGE[0])
+        self.assertGreaterEqual(len(t.WALK), 200)
+        delta = np.diff(t.WALK, axis=0)
+        grade = delta[:, 2] / np.linalg.norm(delta[:, :2], axis=1)
+        self.assertLessEqual(abs(grade).max(), 1 / 12)
+        np.testing.assert_allclose(t.BRIDGE[:, 2], t.DECK)
+        self.assertGreaterEqual(np.ptp(t.BRIDGE[:, 0]), 24)
+        b = ShellBuilder()
+        t.build(b)
+        # Look for an actual clear central corridor, including the old
+        # buried retaining core. A surface-only walk cannot detect it.
+        ring = []
+        for name, (v, _) in b.parts.items():
+            q = plan(v)
+            if q[:, 0].min() < t.CENTRE + 4 and q[:, 0].max() > t.CENTRE - 4:
+                self.assertGreater(v[:, 2].min(), t.SPRING, name)
+            if "Voussoir" in name:
+                self.assertGreater(np.ptp(q[:, 1]), 4)
+                ring.append(v[:, 2].min())
+            if "Flag" in name:
+                self.assertEqual(role(name, b.materials[name]), MAT_PAVING)
+                self.assertGreaterEqual(
+                    np.ptp(
+                        q
+                        @ (
+                            t.SIDE
+                            if "Hill" in name
+                            else t.LEFT
+                            if "Steps" in name
+                            else [0, 1]
+                        )
+                    ),
+                    3.0,
+                )
+        self.assertGreater(len(ring), 15)
+        np.testing.assert_allclose(ring, ring[::-1])
+        self.assertAlmostEqual(min(ring), t.SPRING)
+        self.assertAlmostEqual(max(ring), t.SPRING + t.RISE, delta=0.02)
+        heights = np.array([h for a, b, h in t.HILL_PROFILE])
+        self.assertLessEqual(np.abs(np.diff(heights)).max(), 0.19)
+        self.assertGreaterEqual(min(b - a for a, b, h in t.HILL_PROFILE), 0.30)
+        self.assertEqual(sum(b - a > 1.5 for a, b, h in t.HILL_PROFILE), 4)
 
     def test_terrace_corner(self):
         import json

@@ -2,12 +2,11 @@
 
 import numpy as np
 
-from . import banks, curtain, landing, steps, terraces
+from . import banks, curtain, landing, steps, terraces, traverse
 from ..mass import A, FRAME, xy
 from ..upper import terrain
 from ..upper.common import MAT_CRAG, MAT_ROCK
 from ..approach.road import ROAD_CENTRELINE
-from ..foreground.descent import LOWER_FLIGHT
 
 # Cross sections at different distances down the hill. Compare specs/rear/relief.json.
 # Left rock spur, cleft, drum spur, open fan, two right shelves. Past the skyline
@@ -196,17 +195,20 @@ def field(s, d):
     ):
         z += 1.7 * ridge(x, y, w, h)
 
+    # Retain the wooded shoulder only beyond the right bank.
+    bank = ease((s - 110) / 18) * ease((146 - s) / 24)
+    bank *= ease((d - 96) / 26) * ease((168 - d) / 12)
+    z += bank * (13 + 5 * variation(11) + 1.8 * variation(4))
+
     def cut(mask, height):
         z[mask] = np.minimum(z[mask], np.broadcast_to(height, z.shape)[mask])
 
     for path, width in [
         (ROAD_CENTRELINE, 4.0),
-        (LOWER_FLIGHT, 3.5),
         (curtain.FLIGHT, 2.7),
     ]:
         for x, y, h in path:
             cut((s - x) ** 2 + (d - y) ** 2 < width**2, h - 0.38)
-    cut((s > 81) & (d > 168) & (d < 177), 48.45)
     cut((s > 26) & (s < 40) & (d > 209.5) & (d < 216), 63.91)
     # Expose the west ledge, then let the bank climb behind its coping.
     west = ease((s - 10) / 6) * ease((29 - s) / 4) * ease((d - 182) / 8)
@@ -220,7 +222,173 @@ def field(s, d):
     cut((s > 40) & (s < 60) & (d > 184) & (d < 208), 75.22)
     # Seat the paved walk without the slope breaking through its sides.
     cut((s > -28) & (s < 0) & (d >= 169.25) & (d < 177), 49.96)
-    return np.maximum(-8, z)
+    return np.maximum(-8, _crossing(s, d, z, variation(4), variation(1.7)))
+
+
+def _crossing(s, d, z, rough, seams):
+    """Cut an oblique dry gully through both shoulders, down to the valley."""
+    # A recessed bed under the vault. Separate rock shoulders turn
+    # towards the camera and splay apart at the foot of the slope.
+    centre = traverse.CENTRE + 0.5 * (d - traverse.DEPTH)
+    centre += 1.4 * np.sin((d - 171) / 6) + rough * 1.2
+    away = np.abs(s - centre)
+    floor = np.interp(
+        d, [107, 130, 147, 163, 174, 180, 186], [34, 36, 37, 38, 39.4, 42, 52]
+    )
+    toe = ease((away - 2.7) / 9.8)
+    bed = floor + toe * (9.7 + 0.8 * rough) + 0.50 * rough + 0.36 * seams
+    throat = ease((d - 103) / 20) * ease((188 - d) / 11)
+    z += throat * ease((19 - away) / 7) * np.minimum(0, bed - z)
+
+    # Low shoulders along the meadow rake and the two independent
+    # landings. Flatten only the last metre or two beyond each threshold.
+    def bench(a, c, ha, hc, settle, width, feather):
+        nonlocal z
+        x, y = c - a
+        t = np.clip(((s - a[0]) * x + (d - a[1]) * y) / (x * x + y * y), 0, 1)
+        dist = np.hypot(s - a[0] - x * t, d - a[1] - y * t)
+        fade = ease((dist - width) / feather)
+        lip = (1 - t) * ha + t * hc - settle
+        z += (1 - fade) * (lip + fade * (1.25 * rough + seams * 0.4) - z)
+
+    bench(traverse.FOOT, traverse.BEND, traverse.BOTTOM, traverse.DECK, 0.47, 2.35, 5)
+    bench(
+        traverse.FOOT - 1.5 * traverse.UP,
+        traverse.FOOT,
+        traverse.BOTTOM,
+        traverse.BOTTOM,
+        0.045,
+        2.3,
+        4.25,
+    )
+    for a, c in ((83.8, 85.3), (107.8, 111.8)):
+        bench(
+            np.array([a, traverse.DEPTH]),
+            np.array([c, traverse.DEPTH]),
+            traverse.DECK,
+            traverse.DECK,
+            0.1 if a > 100 else 0.53,
+            2.35,
+            3.6,
+        )
+    # The hillside flights follow the contours. The full landing lengths
+    # are included so the last tread never projects over a vertical drop.
+    start = traverse.HILL_HEAD
+    u, v = traverse.DOWN
+    station = (s - start[0]) * u + (d - start[1]) * v
+    abscissa, grade = [], []
+    for a, c, h in traverse.HILL_PROFILE:
+        abscissa.extend((a, c))
+        grade.extend((h, h))
+    t = np.clip(station, 0, c)
+    dist = np.hypot(s - start[0] - u * t, d - start[1] - v * t)
+    fade = ease((dist - 2.25) / 6.5)
+    height = np.interp(station, abscissa, grade)
+    cut = 0.23 * ease(station / 2) * ease((c - station) / 2) + 0.055
+    z += (1 - fade) * (height - cut + fade * rough - z)
+    # The top landing opens onto a grassy shoulder instead of ending
+    # against the steep uphill side of a trench. Keep the eastern spur
+    # clear of masonry, with no assumed onward route.
+    shoulder = ease((d - 190.8) / 1.8) * ease((207 - d) / 10)
+    shoulder *= ease((s - 104) / 4.5) * ease((132 - s) / 10)
+    bench_top = grade[0] - 0.055 + 0.12 * np.maximum(0, d - 193)
+    bench_top += ease((s - 112) / 8) * (0.7 * rough + 0.35 * seams)
+    z += shoulder * (bench_top - z)
+    # Expose both skewbacks. Keep a low bench beyond the vault faces
+    # so the opening exits onto actual ground, including at the imposts.
+    y = np.abs(d - traverse.DEPTH)
+    x = np.abs(s - traverse.CENTRE)
+    skirt = (
+        39.7
+        + 0.43 * rough
+        + 0.34 * seams
+        + 8.35 * ease((x - 5.65) / 5.3)
+        + 0.24 * np.maximum(y - 3.4, 0)
+    )
+    z += ease((8.6 - y) / 4) * np.minimum(0, skirt - z) * ease((14 - x) / 3)
+    # Only the ground beyond the east threshold returns to sill height.
+    lip = traverse.DECK - 0.38 + 0.30 * ease((s - 108.2) / 1.6)
+    z += (
+        ease((5.5 - y) / 2.5)
+        * ease((112.5 - s) / 1.6)
+        * ease((s - 100) / 3)
+        * np.minimum(0, lip - z)
+    )
+    # Bring the far landing flush with the turf between it and the
+    # hillside steps. Each end is independently accessible on foot.
+    edge = ease((s - 107.7) / 1.35) * ease((115.3 - s) / 1.8) * ease((3.4 - y) / 1.1)
+    z += edge * (traverse.DECK - 0.045 - z)
+
+    # Retain the lantern stair's existing full landing. Ease the grass
+    # against its last flag, with no new hard surface beyond the edge.
+    a = steps.EDGES[-1]
+    side = steps.SIDES[-1]
+    x = (s - a[0]) * side[0] + (d - a[1]) * side[1]
+    y = (s - a[0]) * side[1] - (d - a[1]) * side[0]
+    verge = ease((3.6 - np.abs(x)) / 1.4) * ease((y + 1.5) / 1.2) * ease((4 - y) / 2.5)
+    z += verge * (steps.HEIGHTS[-1] - 0.085 - z)
+    return z
+
+
+def _dry_banks(b, s, d, z):
+    """Irregular tilted strata exposed where the bridge cuts into the banks."""
+    rng = np.random.default_rng(14677)
+    # S,D centre, strike length, visible height, dip, count.
+    for i, (x, y, length, h, dip, n) in enumerate(
+        (
+            (84, 166, 3.3, 0.8, -0.21, 12),
+            (87, 168, 2.5, 0.7, -0.42, 14),
+            (89, 178, 3.8, 0.84, -0.46, 14),
+            (93, 179, 3.4, 0.56, -0.39, 9),
+            (99, 166, 4.2, 0.63, 0.34, 12),
+            (104, 168, 3.9, 0.85, 0.38, 14),
+            (103, 179, 4.2, 0.76, 0.31, 14),
+            (79, 168, 3.5, 0.7, -0.20, 10),
+            (95, 162, 3.5, 0.72, 0.31, 11),
+            (96, 179, 4.2, 0.86, 0.16, 9),
+            (83, 161, 4.2, 0.62, -0.18, 10),
+            (105, 163, 4.8, 0.64, 0.19, 12),
+        )
+    ):
+        for j in range(n):
+            u, v = rng.integers((x - 2, y - 2), (x + 3, y + 3))
+            row, col = v - 82, u + 150
+            a, c, level = s[row, col], d[row, col], z[row, col]
+            angle = np.arange(9) * 2 * np.pi / 9 + rng.uniform(0, 0.5)
+            r = 0.5 * length * rng.uniform(0.42, 1.12)
+            edge = np.column_stack((np.cos(angle), np.sin(angle)))
+            edge *= rng.uniform(0.72, 1.16, (9, 1)) * [r, 0.62 * r]
+            strike = dip + rng.uniform(-0.1, 0.1)
+            lean = rng.uniform(-0.28, 0.28)
+            edge[:, 1] += lean * edge[:, 0]
+            height = level + rng.uniform(0.25, 1) * h
+            if (
+                169 < c < 176
+                or np.linalg.norm(traverse.LOWER_FLIGHT[:, :2] - [a, c], axis=1).min()
+                < 2.65 + r
+                or np.linalg.norm(traverse.HILLSIDE[:, :2] - [a, c], axis=1).min()
+                < 2.65 + r
+            ):
+                continue
+
+            def bed(scale, shift, dz):
+                pts = edge * scale * rng.uniform(0.92, 1.10, (9, 1))
+                return [
+                    (*xy(a + p, c + q + shift), height + dz + p * strike + 0.14 * q)
+                    for p, q in pts
+                ]
+
+            b.loft_chain(
+                f"RockCrag_Dry{i}_{j}",
+                [
+                    bed(0.78, -0.18, -4.25),
+                    bed(1, -0.27, -0.65),
+                    bed(1.04, -0.12, -0.25),
+                    bed(0.78, 0, 0),
+                ],
+                MAT_CRAG if j % 4 else MAT_ROCK,
+                "Terrain",
+            )
 
 
 def ledges(b):
@@ -325,6 +493,19 @@ def ledges(b):
         (71, 181, 60.7, 5, 3, 6, 0.31),
         (56, 176, 59, 3, 4, 5, -0.37),
         (48, 175, 56.7, 3, 4, 5, 0.34),
+        # Broken platforms at the feet of the curtain and return walls.
+        (44, 182, 67.5, 4, 3, 7, -0.23),
+        (50, 181, 65.2, 4, 3, 7, 0.18),
+        (55, 180, 66.6, 4, 3, 8, 0.32),
+        (59, 181, 68.2, 3, 3, 7, 0.24),
+        (66, 183, 69.4, 4, 4, 9, -0.37),
+        (68, 182, 66.8, 3, 4, 8, -0.22),
+        (74, 185, 66.9, 3, 3, 8, 0.31),
+        (80, 186, 65.4, 3, 3, 7, -0.35),
+        (56, 176, 61.3, 3, 3, 8, 0.37),
+        (59, 176, 60.4, 3, 2, 8, -0.22),
+        (63, 175, 57.5, 3, 2, 7, -0.33),
+        (49, 165, 53.7, 5, 3, 6, -0.21),
     ]
     for k, (s, d, h, w, r, drop, dip) in enumerate(sites):
         # Subordinate flakes share the dip of the larger beds. The outer edge
@@ -368,6 +549,10 @@ def ledges(b):
             # The road sits on diagonally sheared beds. Carry the same
             # dip through the tall exposed base, across the face of the cut.
             lean = 5.1 if s < -45 and d < 170 else 1.4
+            # Re-bed the three foreground outcrop clusters in the new
+            # gully. Preserve RNG order for all neighbouring landforms.
+            if (s, d) in ((95, 164), (110, 165), (85, 160)):
+                z -= {(95, 164): 6.2, (110, 165): 1.7, (85, 160): 6.8}[s, d]
             b.loft_chain(
                 f"RockCrag_Bed{k}_{j}",
                 [
@@ -469,5 +654,151 @@ def build(b):
     b.grid_solid("RockHill", np.dstack((plane, z)), base_z=-9)
     ledges(b)
     _outcrops(b, s, d, z)
+    _dry_banks(b, s, d, z)
     terraces.build(b)
     landing.build(b)
+    _ravine(b, s, d, z)
+
+
+def _ravine(b, s, d, z):
+    """Jointed beds dipping into the cleft and debris fans below their toes."""
+    rng = np.random.default_rng(14201)
+    fracture = np.random.default_rng(4150)
+
+    def slab(name, x, y, h, width, run, thickness, dip, rake, mat):
+        # Break the corners of each joint. The sheared rings share a plane
+        # normal so even the thin loose flakes keep their edges in order.
+        shape = np.array(
+            [
+                (-1, -0.63),
+                (-0.78, -1),
+                (0.61, -1),
+                (1, -0.47),
+                (1, 0.72),
+                (0.53, 1),
+                (-0.69, 1),
+                (-1, 0.54),
+            ]
+        ) * rng.uniform(0.85, 1.08, (8, 1))
+        shape *= (width, run)
+        shape[:, 1] += rake * shape[:, 0]
+
+        def rim(scale, depth, shift, outline=shape):
+            return [
+                (*xy(x + u, y + v), h + dip * u + 0.18 * v - depth * thickness)
+                for u, v in outline * scale + (0, shift * run)
+            ]
+
+        cap = rng.uniform(0.63, 0.88)
+        if thickness > 4:
+            # Divide the outer face into beds along the dip. Keep the
+            # buried spine continuous so overhanging lips remain attached.
+            # The strongest seams in the road cut are 15–50 winter px
+            # apart at (1000,2700), about 0.4–1.3 m at this inferred depth.
+            rings = [rim(0.69, 1 + 8 / thickness, 0.74), rim(0.78, 1, 0.23)]
+            spacing = fracture.uniform(0.35, 1.35, fracture.integers(5, 9))
+            levels = np.r_[1, 1 - spacing.cumsum() / spacing.sum()]
+            for bottom, top in zip(levels, levels[1:]):
+                span = bottom - top
+                # Stagger joints both across strike and into the face.
+                # Keep each chipped outline star-shaped about its centre.
+                edge = shape * fracture.uniform(0.81, 1.16, (8, 1))
+                edge[:, 0] += fracture.uniform(-0.19, 0.19) * width
+                shift = fracture.uniform(-0.20, 0.06) + 0.19 * bottom
+                foot = fracture.uniform(0.85, 1.11)
+                rings.extend(
+                    [
+                        rim(foot, bottom - 0.24 * span, shift, edge),
+                        rim(foot * 0.96, top + 0.15 * span, shift - 0.08, edge),
+                        rim(foot * cap, top, shift + 0.06, edge),
+                    ]
+                )
+        else:
+            rings = [
+                rim(0.82, 1, 0.18),
+                rim(1, 0.69, 0),
+                rim(0.97, 0.18, -0.09),
+                rim(cap, 0, 0),
+            ]
+        b.loft_chain(name, rings, mat, "Terrain")
+
+    # Winter: the long fractures fall right from (740,2430) towards
+    # (1150,2900), left from (2190,2330) towards (1960,2670).
+    # Depth and the continuation behind the visible edges are inferred.
+    # S, D, crest Z, half strike length, dip, number of exposed courses.
+    for i, (x, y, h, w, dip, count) in enumerate(
+        [
+            (-74, 117, 53, 5, -0.69, 3),
+            (-66, 119, 53, 6, -0.92, 4),
+            (-60, 121, 51, 5, -0.82, 4),
+            (-58, 128, 55, 5, -0.85, 3),
+            (-53, 132, 54, 5, -0.82, 3),
+            (-50, 139, 54, 4, -0.86, 3),
+            (-54, 146, 57, 3, -0.62, 2),
+            (-36, 158, 55, 3, 0.66, 2),
+            (-34, 148, 52, 4, 0.93, 3),
+            (-32, 139, 48, 4, 0.97, 2),
+            (-29, 144, 50, 4, 0.72, 3),
+            (-24, 153, 54, 5, 0.47, 3),
+            (-22, 139, 48, 4, 0.50, 2),
+            # Shallower cross-beds beneath the road lip at (890,2380)
+            # to (1410,2260). Their broken ends overlie the steep ribs.
+            (-55, 129, 58, 4.2, 0.16, 1),
+            (-52, 136, 58.5, 4.7, 0.21, 1),
+            (-49, 141, 58.2, 3.4, 0.11, 1),
+        ]
+    ):
+        for j in range(count):
+            # Offset each seam across the strike, with shorter broken ends.
+            split = rng.uniform(-0.56, 0.56)
+            for k, (a, c) in enumerate([(-1, split), (split, 1)]):
+                u = w * (a + c) / 2
+                slab(
+                    f"RockCrag_Fault{i}_{j}_{k}",
+                    x + u,
+                    y - 2.25 * j + rng.uniform(-0.65, 0.65),
+                    h + dip * u - 2.9 * j + rng.uniform(-0.55, 0.55),
+                    w * (c - a) * 0.56,
+                    rng.uniform(2.4, 3.7),
+                    rng.uniform(4.4, 6.2),
+                    dip + rng.uniform(-0.13, 0.13),
+                    rng.uniform(-0.4, 0.4),
+                    MAT_CRAG,
+                )
+
+    # Seat the scree at actual jittered grid vertices, keeping the throat
+    # open between the two deposits.
+    for i, (x, y) in enumerate(
+        [
+            (-71, 108),
+            (-62, 107),
+            (-55, 112),
+            (-49, 121),
+            (-46, 129),
+            (-36, 129),
+            (-29, 132),
+            (-22, 131),
+            (-17, 140),
+            (-54, 115),
+            (-48, 125),
+            (-26, 132),
+            (-21, 134),
+        ]
+    ):
+        for j in range(62):
+            u, v = np.rint(rng.normal((x, y), (2.3, 2.0))).astype(int)
+            row, col = v - 82, u + 150
+            size = rng.uniform(0.18, 1.48) if j < 10 else rng.uniform(0.09, 0.43)
+            depth = size * fracture.uniform(0.47, 1.1)
+            slab(
+                f"RockCrag_Talus{i}_{j}",
+                s[row, col],
+                d[row, col],
+                z[row, col] + depth * rng.uniform(0.45, 0.88),
+                size,
+                size * rng.uniform(0.45, 1.07),
+                depth,
+                rng.uniform(-0.8, 0.8),
+                rng.uniform(-0.7, 0.7),
+                MAT_ROCK if j % 5 == 0 else MAT_CRAG,
+            )

@@ -50,7 +50,6 @@ P5_BUCKET_RULES = [
     ("RightLowDrum", "P5_RightLowDrum"),
     ("Enclosure_Crag", "P5_RockEnclosureCrags"),
     ("RetainingArcade", "P5_RetainingArcade"),
-    ("LowerSteps_FootApron", "P5_LowerSteps"),
     ("LowerSteps", "P5_LowerSteps"),
     ("LowerShelf", "P5_LowerShelf"),
     ("LowerRetaining", "P5_LowerRetaining"),
@@ -84,6 +83,8 @@ def _add_provisional_bell_cap(scene):
         assert not mesh.validate(), f"BellPeak mesh failed: {name}"
         obj = bpy.data.objects.new(mesh.name, mesh)
         ctx_col.objects.link(obj)
+    from src.rear.approach import belfry
+    belfry.build(ctx_col)
 
 
 def upper_parts():
@@ -117,9 +118,39 @@ def foreground_parts():
     return b5
 
 
+def _cut_valley(scene):
+    """Keep the coarse background relief below the meadow and dry gully.
+
+    The inherited valley has 12 m cells. Include a full cell beyond the
+    abutments so a diagonal triangle cannot rise through either wing wall.
+    """
+    from src.rear.mass import A, FRAME
+    from src.rear.geometry.terrain import ease
+
+    valley = scene.objects["TER_DistantValley"]
+    local = valley.matrix_world.inverted()
+    for vertex in valley.data.vertices:
+        p = valley.matrix_world @ vertex.co
+        if p.z <= 28:
+            continue
+        s, d = (np.asarray(p.xy) - A.origin[:2]) @ FRAME.T
+        distance = max(54 - s, s - 123, 110 - d, d - 188, 0)
+        if distance < 19:
+            p.z = 28 + (p.z - 28) * ease(distance / 19)
+            vertex.co = local @ p
+    valley.data.update()
+
+
 def build_shells(scene, out):
     """Assemble the current shells in a camera-equipped copy of the campus."""
     p3_asm._apply_altB_cuts(scene)
+    _cut_valley(scene)
+    from src.rear.geometry import skyline
+
+    skyline.apply(scene)
+    from src.rear.approach import wing
+
+    wing.apply()
 
     def merge(builder, number, groups, bucket):
         collections = {}
@@ -192,7 +223,9 @@ def probes(data, variant, visit_strip=None):
         return float(hit_pt.z) if hit_pt else -100.0
 
     # 1. Foundation support probes beneath every Pass 3, Pass 4 and Pass 5 ground-bearing mass
+    from . import crossings
     foundations = {}
+    crossing_feet = crossings.bearings()
     check_objs = [
         # Pass 3
         "P3_HighRange",
@@ -252,6 +285,10 @@ def probes(data, variant, visit_strip=None):
         if len(low_pts) > 80:
             idx = np.linspace(0, len(low_pts) - 1, 80, dtype=int)
             low_pts = low_pts[idx]
+        # A vault is hollow. Probe all bed perimeters in the evaluated
+        # mesh, including the high side and both ends of the raked foot.
+        if oname in crossing_feet:
+            low_pts = crossings.perimeter(v, crossing_feet[oname])
         centre = low_pts[:, :2].mean(0)
         dz = np.array(
             [bed_z(*(pt[:2] * 0.998 + centre * 0.002)) - pt[2] for pt in low_pts]
@@ -317,10 +354,6 @@ def probes(data, variant, visit_strip=None):
     # Pass 5 enclosure inner walk behind FrontWall (at S=-24..-10, D=171.0, Z=50.02 -> verifies 1.8m clearance!)
     enclosure_walk = np.array(
         [[*xy(s, 171.05), 50.02] for s in np.linspace(-23.0, -11.8, 25)]
-    )
-    # Pass 5 lower retaining shelf walkway (S=85.5..114.5, D=173.2, Z=48.90)
-    lower_shelf = np.array(
-        [[*xy(s, 173.2), 48.90] for s in np.linspace(85.5, 114.5, 41)]
     )
     third_arch = np.array(
         [[*point(15.795, t), 64.0] for t in np.linspace(-9.3, 4.0, 55)]
@@ -460,14 +493,15 @@ def probes(data, variant, visit_strip=None):
         ),
         foundations=foundations,
         stairs=strip(world_sd(stairs.UPPER_FLIGHT), 1.35),
+        **{key: strip(path, 1.35) for key, path, _ in crossings.walkways()},
+        bridge_sections=crossings.survey(whole, names[data["ids"]]),
+        vault_sections=crossings.vaults(whole, names[data["ids"]]),
         **secondary_stairs,
         courtyard=strip(inter_courtyard, 1.35),
         third_arch=strip(third_arch, 1.35),
         road=strip(world_sd(road_pts), 1.45),
         middle_alley=strip(middle_alley, 1.20),
         enclosure_walk=strip(enclosure_walk, 0.55),
-        lower=strip(world_sd(descent.LOWER_FLIGHT), 1.35),
-        lower_shelf=strip(lower_shelf, 1.10),
         door_blockers=doors,
         slab_ground_z={
             str(y): round(bed_z(39.7, y), 4) for y in (51.99, 52.01, 65.99, 66.01, 75.0)

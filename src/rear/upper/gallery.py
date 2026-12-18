@@ -62,9 +62,9 @@ def build(b, *, lantern_end=None):
     b.gbox("HighRange_Plinth", u0, u1, n_back - 0.25, n_front + 0.25, z_terr, z_plinth, MAT_TRIM, GROUP)
 
     # 2. Recessed masonry cores (lower grand arcade stage + upper twin-row stage)
-    # Recessed 1.05 m on NE face (lower) and 0.65 m (upper), 0.70 m on SW garden face.
+    # Recessed 1.05 m on NE face (lower) and 0.95 m (upper), 0.70 m on SW garden face.
     b.gbox("HighRange_LowerCore", u0, u1, n_back + 0.70, n_front - 1.05, z_plinth, z_arc_top, MAT_WALL, GROUP)
-    b.gbox("HighRange_UpperCore", u0, u1, n_back + 0.65, n_front - 0.65, z_arc_top, z_eave, MAT_WALL, GROUP)
+    b.gbox("HighRange_UpperCore", u0, u1, n_back + 0.65, n_front - 0.95, z_arc_top, z_eave, MAT_WALL, GROUP)
 
     # Solid interior wall floor slab & cornice band at gallery floor (Z=96.8..97.9)
     b.gbox("HighRange_FloorBand", u0, u1, n_back - 0.22, n_front + 0.30, z_arc_top, z_low, MAT_TRIM, GROUP)
@@ -84,7 +84,7 @@ def build(b, *, lantern_end=None):
 
     # Build both NE (rear) and SW (garden-facing) upper elevations
     for side, n_in, n_out, dark_n0, dark_n1 in [
-        ("NE", n_front - 0.65, n_front, n_front - 0.68, n_front - 0.56),
+        ("NE", n_front - 0.95, n_front, n_front - 0.98, n_front - 0.86),
         ("SW", n_back, n_back + 0.65, n_back + 0.56, n_back + 0.68),
     ]:
         # Continuous sill ledges
@@ -110,7 +110,7 @@ def build(b, *, lantern_end=None):
 
             # Central mullion pier inside each 2.70 m bay (bifora rhythm seen in winter)
             um = (a + c) / 2.0
-            m_n0, m_n1 = (n_in + 0.12, n_out - 0.14) if side == "NE" else (n_in + 0.14, n_out - 0.12)
+            m_n0, m_n1 = (n_in + 0.12, n_out - 0.28) if side == "NE" else (n_in + 0.14, n_out - 0.12)
             b.gbox(f"HighRange_{side}_LowMul_{idx}", um - 0.11, um + 0.11, m_n0, m_n1, z_low + 0.20, z_low_h - 0.10, MAT_TRIM, GROUP)
             b.gbox(f"HighRange_{side}_UpMul_{idx}", um - 0.11, um + 0.11, m_n0, m_n1, z_mid + 0.18, z_up_h - 0.10, MAT_TRIM, GROUP)
 

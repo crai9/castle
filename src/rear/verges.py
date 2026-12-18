@@ -5,8 +5,9 @@ import numpy as np
 
 from study.foliage import _Plant
 from .mass import xy
+from .meadow import TRACE, clearing
 from .approach.road import ROAD_CENTRELINE, ROAD_WIDTHS
-from .foreground.descent import LOWER_FLIGHT
+from .foreground.descent import BRIDGE, HILLSIDE, LOWER_FLIGHT
 from .geometry import curtain, steps
 
 
@@ -34,10 +35,11 @@ def build(collection, ground):
     # Prefer the sheltered shoulders of the two stair runs. The wider road
     # ribbon includes its irregular rocky bench beyond the stone parapets.
     strips = [
+        (HILLSIDE, 3.4, 3900, 2.6),
         (steps.EDGES, 3.48, 2800, 1.8),
         (LOWER_FLIGHT, 4.44, 2400, 2.1),
         (curtain.FLIGHT, 4.42, 1200, 1.9),
-        ([(84.8, 173.2), (115.5, 173.2)], 4.0, 1500, 2.6),
+        (BRIDGE, 4.5, 1500, 2.6),
         (curtain.FRONT + curtain.LOW, 1.4, 950, 2.6),
         (ROAD_CENTRELINE, ROAD_WIDTHS, 5300, 2.7),
     ]
@@ -66,6 +68,28 @@ def build(collection, ground):
             flowering.append(len(anchors) - 1)
         if len(anchors) == 7500:
             break
+    # Sparse, short meadow tufts between denser colonies on either path edge.
+    field = rng.uniform((-16, 113), (35, 148), (18000, 2))
+    field = field[[clearing(s, d) for s, d in field]]
+    distance = np.full(len(field), np.inf)
+    for a, b in zip(TRACE, TRACE[1:]):
+        v = b - a
+        t = np.clip((field - a) @ v / (v @ v), 0, 1)
+        distance = np.minimum(
+            distance, np.linalg.norm(field - a - t[:, None] * v, axis=1)
+        )
+    for (s, d), gap in zip(field, distance):
+        if gap < 1 or (gap > 2 and rng.random() < 0.44):
+            continue
+        x, y = xy(s, d)
+        hit = ground(x, y)
+        if not hit or hit[1] < 0.76 or hit[2] < 0.8:
+            continue
+        anchors.append((x, y, hit[0] - 0.018))
+        heights.append(rng.uniform(0.09, 0.22) * (1.38 if gap < 2 else 1))
+        tones.append(rng.choice([1, 2, 2, 3, 4]))
+        if np.sin(0.6 * s + d) * np.cos(s - 0.48 * d) > 0.71 and rng.random() < 0.36:
+            flowering.append(len(anchors) - 1)
     if not anchors:
         return
 

@@ -7,7 +7,7 @@ CAMPUS = build/study/campus/castle_study.blend
 OPEN = "$(BLENDER)" -b
 RUN = --python-exit-code 1 -P
 VIEWS = above below wp2 court garden entry wp12 lancets flyers bridge wp3 wp5 wp6 wp7
-WORKERS ?= 2
+WORKERS ?= 1
 SELECT = $(if $(SOURCE),--source "$(SOURCE)",--layers $(LAYERS))
 LAYERS ?= hall court
 
@@ -18,7 +18,7 @@ check: test refs
 	"$(PYTHON)" -m src.verify.rear_checkpoint check
 
 test:
-	"$(PYTHON)" -m unittest -b src.study.test_references src.study.test_review src.verify.test_plate_camera src.verify.test_rear_checkpoint src.rear.test_layout src.rear.test_upper src.rear.test_approach src.rear.test_foreground src.rear.test_geometry
+	"$(PYTHON)" -m unittest -b src.study.test_references src.study.test_review src.verify.test_plate_camera src.verify.test_rear_checkpoint src.verify.test_rear_clean src.rear.test_layout src.rear.test_upper src.rear.test_approach src.rear.test_foreground src.rear.test_geometry
 
 refs:
 	"$(PYTHON)" src/study/references.py
@@ -54,7 +54,7 @@ REAR_SHELL = build/study/pass5/revision/pass5.blend
 FINISH = build/study/rear_finish/rear_finish.blend
 LANDSCAPE = build/study/rear_landscape/landscape.blend
 REAR_VIEWS ?= stair road
-.PHONY: rear rear-shell rear-preview rear-verify rear-render rear-review reproduce clean
+.PHONY: rear rear-shell rear-preview rear-verify rear-render rear-review reproduce clean rear-clean
 
 rear-shell: refs base-check
 	"$(PYTHON)" -m src.verify.rear_checkpoint begin
@@ -87,6 +87,15 @@ rear-preview: refs
 
 clean:
 	"$(PYTHON)" -m src.verify.clean
+
+# Only an explicit command-line plan ID can enable removal.
+export REAR_GROUP ?= all
+rear-clean:
+ifeq ($(origin REAR_APPLY),command line)
+	"$(PYTHON)" -m src.verify.rear_clean --group "$$REAR_GROUP" --apply "$$REAR_APPLY"
+else
+	"$(PYTHON)" -m src.verify.rear_clean --group "$$REAR_GROUP"
+endif
 
 rear-render:
 	$(OPEN) $(FINISH) $(RUN) src/rear/finish.py -- render stair A B lantern terraces middle road walk descent roofs below slates join above

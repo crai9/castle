@@ -133,6 +133,10 @@ def exterior_joins(rc, layers):
         for tower, x, z in (("cone", 88.55, 96.8), ("spire", 120.8, 103.4)):
             ray = Vector((0, 1, 0))
             origin = Vector((x, 14, z))
+            scene = bpy.context.scene
+            if "rear_wing_scale" in scene:
+                eye = scene.objects["CAM_REF_BELOW"].matrix_world.translation
+                origin = eye + scene["rear_wing_scale"] * (origin - eye)
             _, _, _, _, name, _ = rc.ray_cast(origin, ray, 6)
             material = None
             if name == "STUDY_Skyline_EastLanterns":

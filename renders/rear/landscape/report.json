@@ -1,11 +1,11 @@
 {
-  "trees": 205,
-  "scrub": 10716,
-  "cards": 931850,
-  "meshes": 422,
-  "walk_samples": 1929,
-  "geometry": "5326f0d33cdd79a543b45c91cda35f5c3bc7dbccfe01208d2ef0a6c299e59e60",
-  "walks": 9,
+  "trees": 236,
+  "scrub": 10744,
+  "cards": 1061147,
+  "meshes": 484,
+  "walk_samples": 2244,
+  "geometry": "7e283c7b45ffec8d3f7f7d1b76708453b6e0fd483796715ac7373bfe37775b2c",
+  "walks": 10,
   "checks": {
     "checkpoint": true,
     "packed_images": true,

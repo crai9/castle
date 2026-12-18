@@ -389,7 +389,7 @@ def _build_left_gable_and_shoulder(b):
         d0 + 0.78,
         z_eave,
         z_ridge,
-        steps=7,
+        steps=9,
         cross=True,
         parapet_extra=0.35,
         finial_h=0.45,

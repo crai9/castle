@@ -106,6 +106,40 @@ def _lights(b, name, centres, d, sill, head, width=1.1):
             )
 
 
+def _stack(b, name, s, d, w, depth, bottom, top, *, pots=0):
+    """Retain the measured top. The paired flues and neck courses are inferred."""
+    cap = top - (0.48 if pots else 0)
+    sd_chimney(b, name, s, d, w, depth, bottom, cap, group=GROUP)
+    _block(
+        b,
+        name + "_Neck",
+        s - w / 2 - 0.08,
+        s + w / 2 + 0.08,
+        d - depth / 2 - 0.09,
+        d + depth / 2 + 0.09,
+        cap - 0.63,
+        cap - 0.48,
+        MAT_TRIM,
+    )
+    for i in range(pots):
+        x = s + (i - (pots - 1) / 2) * w / pots
+        r = min(0.29, 0.35 * w / pots)
+        b.profile_tower(
+            name + f"_Pot{i}",
+            *xy(x, d),
+            [
+                (cap - 0.05, r, r),
+                (top - 0.12, r * 0.83, r * 0.83),
+                (top - 0.1, r, r),
+                (top, r, r),
+            ],
+            sides=8,
+            yaw_deg=VIEW_ANGLE,
+            mat=MAT_WALL,
+            group=GROUP,
+        )
+
+
 def _range(b, name, a, c, front, back, eave, ridge, *, cross=False, steps=0):
     """Solid body with a pitched cap and either one front or two end skews."""
     _block(b, name + "_Body", a, c, front, back, 43 if front < 219 else 52, eave)
@@ -132,6 +166,41 @@ def _range(b, name, a, c, front, back, eave, ridge, *, cross=False, steps=0):
         cross=cross,
         group=GROUP,
     )
+    if not cross:
+        _block(
+            b,
+            name + "_Ridge",
+            a,
+            c,
+            (front + back) / 2 - 0.15,
+            (front + back) / 2 + 0.15,
+            ridge - 0.23,
+            ridge + 0.09,
+            MAT_TRIM,
+        )
+        _block(
+            b,
+            name + "_Drip",
+            a - 0.18,
+            c + 0.18,
+            front - 0.32,
+            front + 0.12,
+            eave - 0.17,
+            eave - 0.05,
+            MAT_TRIM,
+        )
+    else:
+        _block(
+            b,
+            name + "_Ridge",
+            (a + c) / 2 - 0.15,
+            (a + c) / 2 + 0.15,
+            front,
+            back,
+            ridge - 0.23,
+            ridge + 0.09,
+            MAT_TRIM,
+        )
     if not steps:
         return
     ends = (
@@ -156,29 +225,126 @@ def _range(b, name, a, c, front, back, eave, ridge, *, cross=False, steps=0):
 
 def _dormers(b, name, centres, d, z, size=1.0):
     for i, s in enumerate(centres):
+        # Winter has narrow peaked openings, with projecting dark rakes on
+        # the upper pair (2750,900), (2835,900) and on the low triple.
+        key = f"{name}_Dormer{i}"
+        half = (0.95 if name.startswith("BackRoof") else 1.075) * size
+        spring, peak = z + 1.35 * size, z + 2.82 * size
         sd_dormer(
             b,
-            f"{name}_Dormer{i}",
+            key,
             s,
             d - 0.24,
             d + 3.05,
-            2.15 * size,
+            2 * half,
             z - 0.48,
-            z + 1.35 * size,
-            z + 2.82 * size,
+            spring,
+            peak,
             group=GROUP,
         )
+        # Bed the pointed head against the stone pediment. Give
+        # each half of the slate hood a real underside and an overhang.
+        sd_gable(
+            b,
+            key + "_Tympanum",
+            s - half + 0.37,
+            s + half - 0.37,
+            d - 0.34,
+            d - 0.16,
+            spring - 0.02,
+            peak - 0.46,
+            cross=True,
+            mat=MAT_DARK,
+            group=GROUP,
+        )
+        _block(
+            b,
+            key + "_Lintel",
+            s - half - 0.04,
+            s + half + 0.04,
+            d - 0.33,
+            d + 0.16,
+            spring - 0.17,
+            spring + 0.015,
+            MAT_TRIM,
+        )
+        for side in (-1, 1):
+            x = s + side * (half + 0.22)
+            rim = np.array(
+                [
+                    (*xy(s, d - 0.54), peak - 0.12),
+                    (*xy(x, d - 0.54), spring - 0.2),
+                    (*xy(x, d - 0.54), spring + 0.02),
+                    (*xy(s, d - 0.54), peak + 0.1),
+                ]
+            )
+            b.loft(
+                key + f"_Rake{side}",
+                rim,
+                rim + [*(xy(0, 1.3) - xy(0, 0)), 0],
+                MAT_SLATE,
+                GROUP,
+            )
+        if name in ("Step", "Cross_ForeBay"):
+            _block(
+                b,
+                key + "_Mullion",
+                s - 0.055,
+                s + 0.055,
+                d - 0.16,
+                d + 0.03,
+                z - 0.27,
+                spring,
+                MAT_TRIM,
+            )
+            _block(
+                b,
+                key + "_Transom",
+                s - half + 0.36,
+                s + half - 0.36,
+                d - 0.14,
+                d + 0.04,
+                spring - 0.54,
+                spring - 0.44,
+                MAT_TRIM,
+            )
 
 
 def _back(b):
     # The west eave overlaps the shoulder at x=1800. Keep this end low in
     # the lawn view, then step the inner half behind it toward the shaft.
-    _range(b, "BackRoof", -66, -52, 235.9, 244.2, 93.15, 99.55, steps=8)
+    # The nearer pair at (2005,922), (2088,922) sits on one slope.
+    # Carry the rake past both lights before dropping back to the recess.
+    _range(b, "BackRoof", -66, -49.55, 235.9, 244.2, 93.15, 99.55, steps=8)
+    # Short overlapping pitch ends at the tall skew (1933,870),
+    # above the west eave (1940,936). Keep the D=234 alley clear.
+    _block(b, "BackRoof_WestAttic", -66, -58.5, 235.56, 238.7, 91.7, 95.05)
+    sd_gable(
+        b, "BackRoof_WestPitch", -66.08, -58.47, 235.46, 242, 95.02, 98.16, group=GROUP
+    )
+    sd_crow_stepped_gable(
+        b,
+        "BackRoof_WestSkew",
+        -58.98,
+        -58.46,
+        235.47,
+        242,
+        95.05,
+        98.16,
+        steps=5,
+        parapet_extra=0.18,
+        finial_h=0.28,
+        group=GROUP,
+    )
+    _block(
+        b, "BackRoof_WestDrip", -66.12, -58.4, 235.38, 235.78, 94.82, 95.08, MAT_TRIM
+    )
+    _stack(b, "BackRoof_WestStack", -60.35, 240, 1.62, 1.14, 96.8, 101.29, pots=2)
     _range(b, "BackRoof_Recess", -53.4, -41.9, 243.7, 253.4, 93.15, 99.65)
     _lights(b, "BackRoof_Lights", [-64, -60.4, -56.8, -53.5], 235.9, 88.75, 92, 1.72)
     _lights(b, "BackRoof_RearLights", [-52.2, -49.3, -45.6], 243.7, 88.75, 92, 1.72)
-    _dormers(b, "BackRoof", [-59.3, -55.65], 235.9, 93.15, 0.86)
-    _dormers(b, "BackRoof_Recess", [-50.4], 243.7, 93.15, 0.9)
+    _dormers(b, "BackRoof", [-55.37, -51.45], 235.9, 93.15, 0.92)
+    _dormers(b, "BackRoof_Recess", [-46.9], 243.7, 93.15, 0.82)
     sd_chimney(b, "BackRoof_Stack", -43.25, 248.1, 1.15, 1.1, 96.8, 102.5, group=GROUP)
 
     sd_crow_stepped_gable(
@@ -206,19 +372,22 @@ def _back(b):
         b, "Step_WestCoping", -46.05, -40.85, 253.05, 258.65, 104.22, 104.64, MAT_TRIM
     )
     _lights(b, "Step_WestSlits", [-44.41, -42.42], 253.2, 100.21, 102.98, 0.68)
-    _range(b, "Step", -30.1, -12.8, 242.8, 252.5, 93.1, 99.65, steps=9)
-    _dormers(b, "Step", [-24.45, -19.9], 242.8, 93.1, 1.3)
-    _lights(b, "Step_Lights", [-28, -24.4, -20.5, -16.6], 242.8, 88.55, 91.55, 1.45)
-    _lights(b, "Step_Lower", [-28, -24.4, -20.5, -16.6], 242.8, 83.3, 86.3)
-    sd_chimney(b, "Step_Stack", -16.85, 247.8, 1.6, 1.2, 97.7, 101.55, group=GROUP)
+    # Winter left skew x=2660. Recess the upper storey behind the
+    # crenellations, leaving the west end of the roof in profile.
+    _range(b, "Step", -25.5, -12.8, 242.8, 252.5, 93.1, 99.65, steps=9)
+    _dormers(b, "Step", [-20.78, -16.65], 242.8, 93.1, 1.29)
+    centres = [-23.95, -20.78, -16.65, -14.15]
+    _lights(b, "Step_Lights", centres, 242.8, 88.55, 91.55, 1.45)
+    _lights(b, "Step_Lower", centres, 242.8, 83.3, 86.3)
+    _stack(b, "Step_Stack", -15.7, 247.8, 1.6, 1.2, 97.7, 101.1, pots=2)
     _range(b, "Step_RightShoulder", -13.2, -8.2, 238, 248.7, 90.65, 95.8, cross=True)
     # Parapeted tie behind the right return. Leave the D=234 alley open.
-    _block(b, "Step_Link", -33.9, -28.1, 234.6, 252.5, 52, 92.2)
-    _block(b, "Step_LinkCap", -34.1, -27.9, 234.4, 252.7, 91.9, 92.4, MAT_TRIM)
-    for i in range(5):
+    _block(b, "Step_Link", -33.9, -25.1, 234.6, 252.5, 52, 92.2)
+    _block(b, "Step_LinkCap", -34.1, -24.9, 234.4, 252.7, 91.9, 92.4, MAT_TRIM)
+    for i in range(7):
         s = -33.86 + i * 1.26
         _block(b, f"Step_Merlon{i}", s, s + 0.68, 234.6, 235.2, 92.4, 93.23)
-    _lights(b, "Step_LinkLight", [-32.5, -29.6], 234.6, 86.4, 89.7)
+    _lights(b, "Step_LinkLight", [-32.5, -29.6, -26.7], 234.6, 86.4, 89.7)
 
 
 def _front(b):
@@ -260,10 +429,14 @@ def _front(b):
             wing, "Middle_FlankCill", -52.3, -48.3, 209.46, 210, 69.1, 69.46, MAT_TRIM
         )
         _range(wing, "Middle_ForeFlank", -52.2, -48.4, 209.7, 219.5, 74.6, 78.5)
+        # Second stack behind the low gable (2030,1285).
+        sd_chimney(
+            wing, "Middle_FlankStack", -49.1, 214, 1.72, 1.46, 76.6, 80.25, group=GROUP
+        )
 
     # Front gable x=2800, top v=1120. The exposed right slope identifies
     # a separate rake behind the stair and above the low three dormers.
-    with _turned(b, -16.1, 212.5, -7.4) as wing:
+    with _turned(b, -16.1, 212.5, -12.0) as wing:
         _range(
             wing,
             "Cross",
@@ -276,13 +449,17 @@ def _front(b):
             cross=True,
             steps=10,
         )
-        sd_chimney(wing, "Cross_Stack", -16.1, 213.65, 1.9, 1.5, 84, 87.86, group=GROUP)
-        sd_chimney(
-            wing, "Cross_StackBack", -16.1, 222.6, 1.7, 1.5, 84, 87.95, group=GROUP
-        )
+        _stack(wing, "Cross_Stack", -16.1, 213.65, 1.9, 1.5, 84, 87.86)
+        _stack(wing, "Cross_StackBack", -16.1, 222.6, 1.7, 1.5, 84, 88.4, pots=2)
         _lights(wing, "Cross_Slits", [-19.6, -15.95, -12.45], 212.5, 73, 76.4)
+        # Pair on the exposed rake at x=2900–2950, v≈1195. The
+        # setback along the rake is inferred from the rear stack.
+        with _turned(wing, -10.85, 216, 90) as side:
+            _dormers(side, "Cross_Side", [-10.85, -6.75], 217.6, 81.42, 0.92)
+            _lights(side, "Cross_Flank", [-10.85, -6.75, -2.65], 216, 74.6, 78.4)
+        _lights(wing, "Cross_Attic", [-16.1], 212.28, 80.15, 83.4, 1.34)
     _range(b, "Cross_ForeBay", -25.5, -10.35, 204.9, 213.8, 75.35, 78.9, steps=5)
-    _dormers(b, "Cross_ForeBay", [-23.2, -19.55, -15.85], 204.9, 75.35, 0.8)
+    _dormers(b, "Cross_ForeBay", [-22.96, -19.43, -15.69], 204.9, 75.35, 0.92)
     _lights(
         b, "Cross_ForeLight", [-23.2, -19.55, -15.85, -12.4], 204.9, 70.75, 74.12, 1.38
     )
@@ -307,8 +484,10 @@ def _east(b):
         group=GROUP,
     )
     sd_chimney(
-        b, "RightLink_Stack", 7.68, 238.55, 1.15, 1.45, 94.75, 100.9, group=GROUP
+        b, "RightLink_Stack", 6.03, 238.55, 0.88, 1.15, 94.75, 100.74, group=GROUP
     )
+    # Twin flue tips on the hip just right of the high stack, x≈3355.
+    _stack(b, "RightLink_Flues", 8.32, 238.55, 1.12, 1, 95.1, 98.12, pots=2)
     _range(b, "RightLink_Return", 1.5, 9.9, 226.1, 234.8, 89.35, 94.5, cross=True)
     sd_gable(
         b,
@@ -321,6 +500,22 @@ def _east(b):
         94.5,
         cross=True,
         mat=MAT_WALL,
+        group=GROUP,
+    )
+    # A narrow stepped return rises in front of the hip near (3305,925).
+    sd_crow_stepped_gable(
+        b,
+        "RightLink_Skew",
+        1.5,
+        9.9,
+        225.76,
+        226.34,
+        89.35,
+        94.5,
+        steps=7,
+        cross=True,
+        parapet_extra=0.34,
+        finial_h=0.8,
         group=GROUP,
     )
     _lights(b, "RightLink_Lights", [3.6, 7.8], 226.1, 84.7, 88.1, 1.45)
@@ -491,6 +686,34 @@ def _spire(b):
 def build(b):
     middle_roofs._build_middle_seven_bay(b)
     _spire(b)
+    # The painting separates a narrow ridge at v=1050, the dark gutter
+    # at v=1204 and the projecting lip at v=1232.
+    _block(b, "Middle_Ridge", -56.67, -32.03, 226.32, 226.68, 89.61, 90.02, MAT_TRIM)
+    _block(b, "Middle_Gutter", -57.43, -31.27, 220.47, 221.14, 83.14, 83.43, MAT_SLATE)
+    _block(b, "Middle_Drip", -57.51, -31.19, 220.42, 221.08, 81.99, 82.19, MAT_TRIM)
+    for i, s in enumerate(np.linspace(-56.25, -32.45, 8)):
+        _block(
+            b,
+            f"Middle_PierCap{i}",
+            s - 0.34,
+            s + 0.34,
+            220.43,
+            221.05,
+            78.39,
+            78.61,
+            MAT_TRIM,
+        )
+        _block(
+            b,
+            f"Middle_Shaft{i}",
+            s - 0.13,
+            s + 0.13,
+            220.55,
+            221.02,
+            78.59,
+            81.93,
+            MAT_TRIM,
+        )
     # Narrow corbels under the measured long lip (v=1202).
     for i, s in enumerate(np.linspace(-56.7, -32, 34)):
         _block(
@@ -503,6 +726,12 @@ def build(b):
             82.2,
             83.26,
             MAT_TRIM,
+        )
+    # The two chimney caps interrupt the otherwise unbroken seven-bay
+    # ridge. Seat each on the existing skew, preserving the facade pitch.
+    for i, s in enumerate((-56.9, -31.8)):
+        sd_chimney(
+            b, f"Middle_EndStack{i}", s, 226.5, 1.12, 1.35, 88.2, 92.8, group=GROUP
         )
     _back(b)
     _front(b)

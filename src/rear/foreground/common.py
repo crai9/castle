@@ -110,7 +110,7 @@ def crenellated_drum(
     cx, cy = float(cx), float(cy)
     r_plinth = r_shaft + 0.35
 
-    # 1. Foundation, battered plinth, shaft & stepped corbelled crown flare
+    # Hold the shaft back until the lip to leave deep slots between brackets.
     b.profile_tower(
         f"{name}_Shaft",
         cx,
@@ -120,7 +120,7 @@ def crenellated_drum(
             (50.00, r_plinth + 0.08, r_plinth + 0.08),
             (54.50, r_shaft, r_shaft),
             (z_corbel_bot, r_shaft, r_shaft),
-            (z_corbel_bot + (z_parapet_bot - z_corbel_bot) * 0.45, r_shaft + (r_crown - r_shaft) * 0.55, r_shaft + (r_crown - r_shaft) * 0.55),
+            (z_parapet_bot - 0.29, r_shaft, r_shaft),
             (z_parapet_bot, r_crown, r_crown),
             (z_parapet_bot + 0.55, r_crown, r_crown),
         ],
@@ -157,20 +157,24 @@ def crenellated_drum(
     # 2. Rhythmic corbel brackets ringing the underside of the overhang
     for j in range(n_corbels):
         ang = VIEW_ANGLE + j * (360.0 / n_corbels)
-        rm = r_shaft + (r_crown - r_shaft) * 0.48
+        rm = (r_shaft + r_crown) / 2
         bx, by = local_xy(cx, cy, rm, 0.0, ang)
         b.box(
             f"{name}_Corbel_{j}",
             bx,
             by,
-            max(0.45, (r_crown - r_shaft) * 1.15),
+            r_crown - r_shaft + 0.16,
             0.28,
-            z_corbel_bot + 0.05,
+            z_corbel_bot - 0.11,
             z_parapet_bot - 0.15,
             ang,
             MAT_TRIM,
             group,
         )
+
+        # Narrow foot, wider bearing at the projecting course.
+        b.box(f"{name}_Bearing_{j}", bx, by, r_crown - r_shaft + 0.22,
+              0.40, z_parapet_bot - 0.43, z_parapet_bot - 0.22, ang, MAT_TRIM, group)
 
     # 3. Bold crenellated merlons with overhanging dressed coping stones
     merlon_base = z_parapet_bot + 0.48
@@ -184,8 +188,8 @@ def crenellated_drum(
             f"{name}_MerlonCap_{j}",
             mx,
             my,
-            merlon_t + 0.10,
-            merlon_w + 0.12,
+            merlon_t + 0.18,
+            merlon_w + 0.18,
             z_crown - 0.18,
             z_crown,
             ang,

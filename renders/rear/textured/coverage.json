@@ -1,10 +1,10 @@
 {
-  "mapped_faces": 37278,
-  "walls": 5128,
-  "solids": 7690,
+  "mapped_faces": 40198,
+  "walls": 5940,
+  "solids": 8437,
   "slopes": 411,
   "meshes": 72,
-  "geometry": "5326f0d33cdd79a543b45c91cda35f5c3bc7dbccfe01208d2ef0a6c299e59e60",
+  "geometry": "7e283c7b45ffec8d3f7f7d1b76708453b6e0fd483796715ac7373bfe37775b2c",
   "checks": {
     "checkpoint": true,
     "packed_images": true,
@@ -165,14 +165,14 @@
       }
     },
     "P3_RetainingWalls": {
-      "solids": 1162,
+      "solids": 1630,
       "faces": {
         "MAT_Greybox_Metal_Bronze": 300,
         "STUDY_LanternGlass": 60,
-        "MAT_GB_StoneWall": 2276,
-        "MAT_Greybox_Stone_Trim": 6310,
-        "MAT_Greybox_Paving": 100,
-        "Rear_Recess": 54,
+        "MAT_GB_StoneWall": 3562,
+        "Rear_Recess": 102,
+        "MAT_Greybox_Stone_Trim": 7326,
+        "MAT_Greybox_Paving": 718,
         "MAT_Greybox_Stone_Warm": 246,
         "Rear_Slate": 6,
         "MAT_Greybox_Glass_Window": 30
@@ -185,10 +185,10 @@
       }
     },
     "P3_RockCrags": {
-      "solids": 2655,
+      "solids": 2934,
       "faces": {
-        "MAT_GB_TerrainRock": 30264,
-        "MAT_GB_CragOutcrop": 98313
+        "MAT_GB_TerrainRock": 34008,
+        "MAT_GB_CragOutcrop": 109338
       }
     },
     "P4_ApproachRoad": {
