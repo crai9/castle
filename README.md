@@ -36,7 +36,7 @@ Open the [rear viewer](renders/rear/index.html) locally to compare the planting,
 
 The original seven-layer campus has **1,173 meshes and 6.86 million triangles**. The reopened Blender scene passed the route checks at 825 positions across 27 waypoints and three stair systems. All nine door sockets and seven reserved interior volumes remain clear. The study includes 74,000 individual roof slates. Additional probes check the opening into the Hall, the first ramp paving and glass on both eastern lantern towers.
 
-**Phase 1, Gate 2 awaits visual approval of placement and proportions.** The authoritative greybox is unchanged. The interiors remain reserved. Window backs, intersecting masonry and foliage close to the walk still need work before modular production, material baking, collision and Unreal import. See [the review and measurements](docs/visual_study.md) and [machine-readable results](renders/study/metrics.json).
+**Phase 1, Gate 2 awaits visual approval of placement and proportions.** The latest owner-accepted detailed assembly defines the visual design for reviewed features. The lightweight greybox records the last promoted layout. See [pending layout changes](docs/rear_checklist.md#greybox-sync) and [how the two builds stay in sync](AGENTS.md#keep-the-greybox-current). The interiors remain reserved. Window backs, intersecting masonry and foliage close to the walk still need work before modular production, material baking, collision and Unreal import. See [the review and measurements](docs/visual_study.md) and [machine-readable results](renders/study/metrics.json).
 
 ## Rebuild the study
 

@@ -8,7 +8,7 @@ The gallery has twelve perspectives. Open a view and use the arrows to move betw
 
 Run [the build](../README.md#rebuild-the-study) to generate `build/study/campus/castle_study.blend`. Open it in Blender 5.3.1. It starts on the aerial camera in Solid view. Render with F12 for the actual surface and foliage appearance. Six extra cameras are in **Study • Inspection**. The original **CAM_PLAYER_EYE** still follows the waypoint frames. The script switches lighting, atmosphere and framing when rendering another view.
 
-**Gate 2 remains open for visual review.** The authoritative campus is still [build/castle_greybox.blend](../build/castle_greybox.blend). It includes the formal garden revision used in these renders. The study is a derived scene. Rebuild it to try another combination of layers. Some layers replace geometry, hide proxies or change materials in the copy, so hiding a collection alone cannot restore the previous state.
+**Gate 2 remains open for visual review.** The [tracked greybox](../build/castle_greybox.blend) records the last promoted layout. Later accepted visual changes are tracked in the [rear checklist](rear_checklist.md#greybox-sync). It includes the formal garden revision used in these renders. The study is a derived scene. Rebuild it to try another combination of layers. Some layers replace geometry, hide proxies or change materials in the copy, so hiding a collection alone cannot restore the previous state.
 
 ## What changed
 
@@ -150,6 +150,8 @@ After visual inspection, `make review` checks the saved inputs and full-resoluti
 For the formal garden, run `"$blender" -b build/castle_greybox.blend --python-exit-code 1 -P src/verify/garden_views.py` for three eye-level approaches and a plan view under `build/qa/garden/`.
 
 ### Layout changes
+
+Follow the [greybox workflow](../AGENTS.md#keep-the-greybox-current). Share dimensions between the lightweight layout and the detailed study. Compare both against the reviewed design before promotion.
 
 The following command **replaces the tracked layout and its QA images**. Use it only to promote a reviewed layout revision after editing the generators. Check the diff, rerun `make study` and inspect the new results before updating the gallery.
 

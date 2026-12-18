@@ -2,7 +2,7 @@
 
 [Open the rear viewer](../renders/rear/index.html) · [Inspect the measured plan](../renders/rear/revision/plan.png) · [Choose the next improvement](rear_priorities.md)
 
-The current study adds the northern ranges, approaches, terraces, materials and woodland to a copy of the seven-layer campus. **Phase 1, Gate 2 remains open.** The new rear variant prioritises the winter silhouette in A. B exposes a depth conflict at the central shaft. The greybox remains authoritative for layout. Keep all rear changes reversible.
+The current study adds the northern ranges, approaches, terraces, materials and woodland to a copy of the seven-layer campus. **Phase 1, Gate 2 remains open.** The new rear variant prioritises the winter silhouette in A. B exposes a depth conflict at the central shaft. Use the latest accepted assembly for the reviewed design. The greybox records the last promoted layout. Check [pending structural changes](rear_checklist.md#greybox-sync) before rebuilding and keep rear changes reversible.
 
 ## Rebuild and inspect
 

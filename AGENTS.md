@@ -2,7 +2,7 @@
 
 Build an explorable, metre-scale Gothic campus for Unreal Engine 5. Work in deterministic Blender Python. Each pass should make a visible, reference-backed improvement and preserve the walk from the lawn to the Hall.
 
-**Current decision** — Phase 1, Gate 2 awaits the owner's visual approval of placement and proportions. Continue reversible work across the whole exterior while that review is open. Keep the production path separate from the visual study.
+**Current decision** — Phase 1, Gate 2 awaits the owner's visual approval of placement and proportions. Continue reversible work across the whole exterior while that review is open. The latest owner-accepted detailed assembly sets the visual design for the features reviewed. Keep its lightweight layout and detailed presentation in sync through shared dimensions and separate builds.
 
 ## Match render quality to the decision
 
@@ -16,10 +16,18 @@ Build an explorable, metre-scale Gothic campus for Unreal Engine 5. Work in dete
 - Show labelled reference, before and after comparisons for each changed area. Match camera, lens, lighting, crop, resolution and sampling between renders. Check joins, sightlines and walk clearance. Add a depth or eye-level view where useful. Separate measured changes from visual judgments, inferred depth and remaining misses.
 - Stop for owner feedback and repeat this loop for revisions. **Wait for explicit owner approval before the full publication render suite, full verification, publication or reproduction.** Keep working outputs under ignored `build/` and tracked review images and checkpoints untouched. Visual approval of a study pass does not grant production gate approval.
 
+## Keep the greybox current
+
+- Treat the tracked [greybox](build/castle_greybox.blend) as the last promoted layout for scale, circulation, collision planning, sockets and interior reserves. It can lag the reviewed design. Check the feature notes and accepted source before reusing its geometry. Preserve reviewed changes when rebuilding from an older base.
+- After each accepted batch, record which structural changes still need promotion in the relevant study notes. For rear work use the [greybox checklist](docs/rear_checklist.md#greybox-sync). Record purely decorative changes as detail only. Keep visual acceptance, layout promotion and production gate approval separate.
+- Promote structural changes in small batches. Define footprints, centre lines, floor and roof heights, walking widths, openings, landings and terrain contacts once in shared metre-scale parameters or geometry helpers. Have both generators consume them. Keep simplified roof masses, load-bearing forms and real traversable voids in the greybox. Leave individual tiles, ornament, finishes and planting in the detailed assembly.
+- Test the proposed layout under ignored `build/` first. Compare the same sections and landmarks in both versions. Check for duplicate shells or study transforms applied twice. Verify sockets, interior reserves, stairs, headroom, the lawn-to-Hall walk and locked views. Follow the [layout promotion procedure](docs/visual_study.md#layout-changes) after owner approval and record the verified revision against the checklist.
+- Before Unreal integration, reconcile all outstanding accepted structural changes and verify the reopened layout against the accepted detailed assembly. Keep the greybox reproducible from its generators. Never replace it with a detailed scene.
+
 ## Start a modelling pass
 
 1. Read [the current review](docs/visual_study.md) for open problems. Inspect the relevant original PNGs and open [the viewer](renders/study/index.html) locally. Compare the structure overlay and a close view. Identify the largest visible mismatch and the view that will prove it improved.
-2. Check `git status`. The tracked [greybox](build/castle_greybox.blend) defines the layout. The original seven-layer scene is generated at `build/study/campus/castle_study.blend`. Read [the setup](README.md#rebuild-the-study) before running commands in a new checkout. Read [the Blender notes](docs/blender_env.md) before editing bpy or export code.
+2. Check `git status`. Compare the tracked layout with the latest accepted assembly and any pending promotions. The original seven-layer scene is generated at `build/study/campus/castle_study.blend`. Read [the setup](README.md#rebuild-the-study) before running commands in a new checkout. Read [the Blender notes](docs/blender_env.md) before editing bpy or export code.
 3. Run `make refs` before modelling. Inspect the relevant layer briefs and labelled grids under `build/study/references/`. For new, changed or unassigned PNGs, follow [reference intake](docs/visual_study.md#reference-intake). Handle registration and routing yourself. Keep originals intact.
 
 ## Working on the rear campus

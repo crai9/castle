@@ -6,6 +6,18 @@
 
 **Suggested next batch — W4 then W5.** Check the bell chamber after W1 before changing it further. Replace the provisional cap and inspect the whole belfry from the road and the reverse side. Repeat W1 after each change.
 
+## Greybox sync
+
+The [reviewed crossings](rear_priorities.md) are the visual baseline for these features. The local scene is `build/crossings/working/crossings.blend`. The reviewed generators are in commit `8ade249`. These layout tasks are separate from the 63 study priorities.
+
+| Accepted features | Layout status | What to carry forward |
+| --- | --- | --- |
+| U1–U4 | Pending promotion | Tower footprints and roof profiles, level upper bridge, open arch, landings, curtain and stair reserve. Preserve lawn daylight. |
+| L1–L3 | Pending promotion | Independent castle landing, rocky banks, open lower span, graded approach and separate hillside steps. Keep the removed hairpin out. |
+| W1 | Detail only | Retain the belfry dressings in the study and repeat the protected skyline check when the tower mass changes. |
+
+Update this table after each accepted batch. Record the verified layout revision when promoted. Reconcile pending items [before Unreal integration](../AGENTS.md#keep-the-greybox-current).
+
 ## P0 · [Upper bridge and towers](rear_priorities.md#upper-bridge)
 
 - [x] U1 — Level bridge, bearings, landings and lower curtain
