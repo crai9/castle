@@ -3,39 +3,17 @@
 import numpy as np
 from ..mass import xy
 from ..upper.common import MAT_DARK, MAT_PAVING, MAT_TRIM, MAT_ROCK, VIEW_ANGLE
+try:
+    from greybox import promoted_layout as pl
+except ImportError:
+    from src.greybox import promoted_layout as pl
 
 
-def _flight():
-    # Equal arc length treads on two cubic sweeps, separated by a straight
-    # resting place. The end normals match at every landing.
-    def curve(a, b, c, d):
-        t = np.linspace(0, 1, 401)[:, None]
-        pts = np.column_stack(
-            ((1 - t) ** 3, 3 * t * (1 - t) ** 2, 3 * t * t * (1 - t), t**3)
-        ) @ np.array([a, b, c, d])
-        arc = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]
-        q = np.linspace(0, arc[-1], 22)
-        return np.column_stack([np.interp(q, arc, x) for x in pts.T])
-
-    upper = curve((36.32, 208.9), (33.4, 206.65), (30.8, 204.4), (30.25, 200.8))
-    lower = curve((29.81, 197.92), (29.26, 194.32), (29.94, 191.36), (30.6, 188.5))
-    vec = np.diff(np.vstack((upper, lower)), axis=0)
-    unit = vec / np.linalg.norm(vec, axis=1)[:, None]
-    edges = np.vstack(
-        (upper[0] - unit[0] * 3.2, upper, lower, lower[-1] + unit[-1] * 3.2)
-    )
-    tangent = np.vstack((unit[0], unit[0], unit[1:] + unit[:-1], unit[-1], unit[-1]))
-    tangent /= np.linalg.norm(tangent, axis=1)[:, None]
-    sides = np.column_stack((-tangent[:, 1], tangent[:, 0]))
-    heights = 64 - 0.18 * np.r_[0, np.arange(1, 22), 21, np.arange(22, 43), 42]
-    return edges, sides, heights
-
-
-EDGES, SIDES, HEIGHTS = _flight()
+EDGES, SIDES, HEIGHTS = pl.compute_castle_stair_flight()
 UPPER_FLIGHT = np.column_stack(((EDGES[:-1] + EDGES[1:]) / 2, HEIGHTS))
 RUNS = np.linalg.norm(np.diff(EDGES, axis=0), axis=1)
 UPPER_TREAD = float(RUNS.min())
-WIDTH = 3.4
+WIDTH = pl.CASTLE_STAIR_WIDTH
 
 
 def grade(s, d, z):

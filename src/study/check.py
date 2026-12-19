@@ -129,15 +129,18 @@ def exterior_joins(rc, layers):
         }
     if "skyline" in layers:
         # A misplaced taper can bury the glazed surrounds inside an intact
-        # tower. Look through the middle of each south-facing lancet.
-        for tower, x, z in (("cone", 88.55, 96.8), ("spire", 120.8, 103.4)):
+        # tower. Look through the middle of each south-facing lancet using the
+        # shared promoted east-tower positions (1:1 world metres).
+        from greybox import promoted_layout as pl
+
+        probes = (
+            ("cone", pl.EAST_CONICAL_XY[0], pl.EAST_CONICAL_XY[1] - 6.0, 79.30),
+            ("spire", pl.EAST_SPIRE_XY[0], pl.EAST_SPIRE_XY[1] - 6.0, 85.40),
+        )
+        for tower, x, y, z in probes:
             ray = Vector((0, 1, 0))
-            origin = Vector((x, 14, z))
-            scene = bpy.context.scene
-            if "rear_wing_scale" in scene:
-                eye = scene.objects["CAM_REF_BELOW"].matrix_world.translation
-                origin = eye + scene["rear_wing_scale"] * (origin - eye)
-            _, _, _, _, name, _ = rc.ray_cast(origin, ray, 6)
+            origin = Vector((x, y, z))
+            _, _, _, _, name, _ = rc.ray_cast(origin, ray, 8)
             material = None
             if name == "STUDY_Skyline_EastLanterns":
                 obj = bpy.data.objects[name]

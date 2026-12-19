@@ -51,6 +51,52 @@ class Pass4Tests(unittest.TestCase):
                 ]
                 self.assertGreater(np.linalg.det(tri).sum(), 0)
 
+    def test_approach_tips_and_reveals(self):
+        from .mass import A, FRAME
+
+        b = ShellBuilder()
+        left_approach.build(b)
+        for name, uv in (
+            ("LeftLanternCap", (1346, 595)),
+            ("WestConeCap", (1150, 910)),
+            ("InnerConeCap", (1239, 910)),
+        ):
+            vertices, _ = b.parts[name]
+            np.testing.assert_allclose(A.project(vertices[vertices[:, 2].argmax()]), uv, atol=1)
+
+        def front(name):
+            vertices, _ = b.parts[name]
+            return ((vertices[:, :2] - A.origin[:2]) @ FRAME[1]).min()
+
+        for pane, jamb in (
+            ("LeftLantern_PaneStage1_6", "LeftLantern_Stage1Jamb0_6"),
+            ("LeftLantern_PaneTwin0_6", "LeftLantern_Twin0Jamb0_6"),
+            ("LeftGable_Win_Glass", "LeftGable_Win_Jamb1"),
+        ):
+            self.assertGreater(front(pane) - front(jamb), 0.30, pane)
+        core, _ = b.parts["LeftLantern_BelfryCore"]
+        foil, _ = b.parts["LeftLantern_Foil0_6"]
+        self.assertLess(core[:, 2].max(), foil[:, 2].min())
+
+    def test_road_lights_and_level_stop(self):
+        from .finish_middle import role
+        from .mass import A, FRAME
+
+        b = ShellBuilder()
+        road.build(b)
+        for i, (_, _, uv) in enumerate(road._LAMPS):
+            name = f"ApproachRoad_Lamp{i}"
+            v, _ = b.parts[name]
+            self.assertEqual(role(name, b.materials[name]), "STUDY_LanternGlass")
+            np.testing.assert_allclose(A.project(v.mean(0)), uv, atol=20)
+        deck, _ = b.parts["ApproachRoad_Deck"]
+        floor = deck[deck[:, 2] > 70.99]
+        stop, _ = b.parts["ApproachRoad_Stop"]
+        near = ((stop[:, :2] - A.origin[:2]) @ FRAME[1]).min()
+        self.assertGreater(near, road.ROAD_CENTRELINE[-1, 1] + 0.34)
+        self.assertGreater(((floor[:, :2] - A.origin[:2]) @ FRAME[1]).max(), near)
+        self.assertAlmostEqual(deck[:, 2].max(), 71.0)
+
     def test_archived_pass4_evidence(self):
         records = json.loads(
             (

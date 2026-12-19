@@ -69,17 +69,6 @@ def inventory():
         for name, (v, f) in builder.parts.items():
             orig = builder.materials[name]
             groups[bucket(name)].append((name, v, f, orig, resolve(name, orig)))
-    bell = assembly.Masses()
-    assembly.fronts.build(bell, "A")
-    for name in sorted(assembly.PASS2_BELL_KEEP):
-        groups["P2Ctx_" + name].append(
-            (
-                name,
-                *bell.parts[name],
-                MAT_SLATE,
-                MAT_SLATE if name.endswith("Cap") else MAT_WALL,
-            )
-        )
     return groups
 
 
@@ -213,10 +202,37 @@ def step_finish(mesh, faces, name):
                     )
 
 
+def bell_metal(obj):
+    """Weathered bronze on the casting, burnished edges on raised mouldings."""
+    mesh = obj.data
+    assert len(mesh.materials) == 1 and mesh.materials[0].name == masonry.LEAD
+    for name, dark, bright, rough, metallic in (
+        ("Rear_CastBell", (0.08, 0.047, 0.027, 1), (0.28, 0.21, 0.11, 1), 0.42, 0.72),
+        ("Rear_BellLip", (0.33, 0.20, 0.077, 1), (0.64, 0.47, 0.21, 1), 0.29, 0.81),
+    ):
+        material = bpy.data.materials.new(name)
+        g = surfaces.Graph(material)
+        grain = g.noise(g.node("NewGeometry", -4).outputs["Position"], 9.0, 4)
+        g.bump(grain, 0.005)
+        g.finish(g.mix(g.spread(grain, 0.3, 0.7), dark, bright), rough, metallic)
+        mesh.materials.append(material)
+
+    for face in mesh.polygons:
+        x, y, z = obj.matrix_world @ face.center
+        radius = np.hypot(x - 65, y - 16)
+        if radius < 0.35:
+            continue  # Keep the darker clapper and spindle.
+        polished = (radius > 1.68 and z < 112.58) or (
+            radius > 1 and (112.69 < z < 112.77 or 114.54 < z < 114.78)
+        )
+        face.material_index = 2 if polished else 1
+
+
 def finish(scene, out=OUT):
     groups = inventory()
     assert set(groups) == {o.name for o in scene.objects if o.name.startswith(PREFIX)}
     materials()
+    bell_metal(scene.objects["Rear_Bell"])
     audit = {}
     for key, parts in groups.items():
         ob = scene.objects[key]
@@ -358,6 +374,9 @@ def render(scene, names, preview, out=OUT, scale=1.0):
 
 def verify(scene):
     """Check saved assignments, metric beds, slate pitch and rear contacts."""
+    from src.rear.approach import belfry
+
+    belfry.verify(scene)
     parts = json.loads((OUT / "parts.json").read_text())
     assert set(parts) == {ob.name for ob in scene.objects if ob.name.startswith(PREFIX)}
     stats = Counter()

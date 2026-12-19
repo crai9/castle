@@ -661,13 +661,15 @@ def _eval_main_terrain_z(X: np.ndarray, Y: np.ndarray, spec: dict) -> np.ndarray
     d_t4_s = _sdf_box(X, Y, -48.0, -14.0, -1.0, 4.5)
     Z = np.maximum(Z, 60.42 * _smoothstep(40.0, 0.0, d_t4_s))
 
-    # 6. T5_UpperCampusPlateau (Z=64.0m, main castle plateau supporting Z01 upper + all Z03)
+    # 6. T5_UpperCampusPlateau (Z=64.0m, main castle plateau supporting Z01 upper + Z03 courtyard)
     # Carefully shaped so T4 (60.6m) stays exact at Formal Gardens (X < -62.5), Hollow Turret,
     # Lion Bastion (Y < 3.0), Wisteria Gateway (X in [-11,-1], Y < 6.2), while T5 (64.0m) covers:
     #   - Great Hall, WP13/WP14/WP15 (X >= -62.5, Y >= 5.0), NW Connecting Wing (Y up to 64)
     #   - Machicolated Keep, Skylit Corridor, North Round Turret, Ivy Wing/Turret, East Court Turret
-    #   - ALL of Z03 east to STR_EastSpireTower (X up to +132, Y in [6.5, 42])
-    d_t5_main = _sdf_box(X, Y, -62.5, 5.2, 132.0, 44.0)
+    #   - Z03 courtyard east to the stepped connecting gallery (X <= EAST_PLATEAU_MAX_X = 85.0)
+    from greybox import promoted_layout as pl
+
+    d_t5_main = _sdf_box(X, Y, -62.5, 5.2, pl.EAST_PLATEAU_MAX_X, 44.0)
     # Tight 2.2m step along the T4/T5 courtyard boundaries; broad 44m cliff drop on South/East/North flanks
     near_t4_west = _smoothstep(-67.0, -62.5, X) * _smoothstep(-58.0, -62.5, X) * _smoothstep(10.0, 14.0, Y)
     near_t4_south = _smoothstep(-50.0, -45.0, X) * _smoothstep(1.0, -2.0, X) * _smoothstep(0.0, 5.5, Y)
@@ -694,7 +696,7 @@ def _eval_main_terrain_z(X: np.ndarray, Y: np.ndarray, spec: dict) -> np.ndarray
     flat_mask = np.maximum(flat_mask, _smoothstep(3.5, 0.0, _sdf_box(X, Y, -36.0, -202.0, 40.0, -118.0)))  # T0 + south cam
     flat_mask = np.maximum(flat_mask, _smoothstep(2.5, 0.0, _sdf_box(X, Y, -86.0, -14.0, -63.0, 58.0)))    # T4 W
     flat_mask = np.maximum(flat_mask, _smoothstep(2.5, 0.0, _sdf_box(X, Y, -48.0, -14.0, -1.0, 4.5)))      # T4 S
-    flat_mask = np.maximum(flat_mask, _smoothstep(2.5, 0.0, _sdf_box(X, Y, -62.5, 5.2, 132.0, 44.0)))      # T5 main
+    flat_mask = np.maximum(flat_mask, _smoothstep(2.5, 0.0, _sdf_box(X, Y, -62.5, 5.2, pl.EAST_PLATEAU_MAX_X, 44.0)))      # T5 main
     flat_mask = np.maximum(flat_mask, _smoothstep(2.5, 0.0, _sdf_box(X, Y, -36.0, 46.0, -12.0, 86.0)))     # T5 NW
     # Protect pavilion, gatehouse, drum bastions
     flat_mask = np.maximum(flat_mask, _smoothstep(5.0, 3.2, np.hypot(X + 5.0, Y + 72.0)))
@@ -745,6 +747,13 @@ def _eval_main_terrain_z(X: np.ndarray, Y: np.ndarray, spec: dict) -> np.ndarray
     # Flatten garden support where the rear enclosure turns behind the wing.
     support = _smoothstep(12,0,_sdf_box(X,Y,-48,70,-27,83))
     Z = np.maximum(Z,63.8*support)
+
+    # Promoted W2-W3 eastern hillside shoulder (receding east of X=85) and south
+    # bedrock promontory under the 1:1 east wing, towers and stepped gallery.
+    shoulder_z, east_mask = pl.eval_east_hillside_shoulder_z(X, Y)
+    Z = np.where(east_mask > 1e-4, Z + east_mask * np.maximum(0.0, shoulder_z - Z), Z)
+    prom_z, prom_env = pl.eval_east_promontory_z(X, Y)
+    Z = np.where(prom_env > 1e-4, np.maximum(Z, prom_z), Z)
 
     # 8. Strict Walkable Corridor Clamp (guarantees terrain NEVER pokes through stairs or ramps!)
     wps = _get_waypoints(spec)
@@ -872,8 +881,82 @@ def _build_main_terrain(spec: dict, collection: bpy.types.Collection, mats: dict
     )
 
 
+def _build_closed_grid_slab(
+    name: str,
+    X: np.ndarray,
+    Y: np.ndarray,
+    Z: np.ndarray,
+    z_bottom: float,
+    collection: bpy.types.Collection,
+    mat: bpy.types.Material,
+) -> bpy.types.Object:
+    """Watertight closed manifold terrain slab from arbitrary 2D meshgrids X, Y, Z."""
+    ny, nx = Z.shape
+    bm = bmesh.new()
+
+    top_grid: list[list[bmesh.types.BMVert]] = [
+        [bm.verts.new((float(X[j, i]), float(Y[j, i]), float(Z[j, i]))) for i in range(nx)]
+        for j in range(ny)
+    ]
+    for j in range(ny - 1):
+        for i in range(nx - 1):
+            bm.faces.new((
+                top_grid[j][i],
+                top_grid[j][i + 1],
+                top_grid[j + 1][i + 1],
+                top_grid[j + 1][i],
+            ))
+
+    perim_top: list[bmesh.types.BMVert] = []
+    for i in range(nx):
+        perim_top.append(top_grid[0][i])
+    for j in range(1, ny):
+        perim_top.append(top_grid[j][nx - 1])
+    for i in range(nx - 2, -1, -1):
+        perim_top.append(top_grid[ny - 1][i])
+    for j in range(ny - 2, 0, -1):
+        perim_top.append(top_grid[j][0])
+
+    perim_bot = [bm.verts.new((v.co.x, v.co.y, z_bottom)) for v in perim_top]
+    n_p = len(perim_top)
+    for k in range(n_p):
+        kn = (k + 1) % n_p
+        bm.faces.new((perim_top[k], perim_bot[k], perim_bot[kn], perim_top[kn]))
+
+    cx = float(np.mean(X))
+    cy = float(np.mean(Y))
+    v_center = bm.verts.new((cx, cy, z_bottom))
+    for k in range(n_p):
+        kn = (k + 1) % n_p
+        bm.faces.new((v_center, perim_bot[kn], perim_bot[k]))
+
+    return _finalize_bmesh(bm, name, collection, mat=mat, merge_dist=0.0)
+
+
+def _build_rear_crossing_bank(collection: bpy.types.Collection, mats: dict) -> bpy.types.Object:
+    """Promoted L1-L3 rear crossing terrain banks, dry valley gully cut and stair grades."""
+    from greybox import promoted_layout as pl
+
+    s_vals = np.linspace(-4.0, 132.0, 69)
+    d_vals = np.linspace(116.0, 222.0, 54)
+    S, D = np.meshgrid(s_vals, d_vals)
+    Z = pl.eval_rear_crossing_bank_z(S, D)
+    plane = pl.REAR_ORIGIN_XY + np.stack((S, D), axis=-1) @ pl.REAR_FRAME
+    return _build_closed_grid_slab(
+        "TER_RearCrossingBank",
+        plane[:, :, 0],
+        plane[:, :, 1],
+        Z,
+        z_bottom=-10.0,
+        collection=collection,
+        mat=mats["terrain_rock"],
+    )
+
+
 def _build_distant_valley(collection: bpy.types.Collection, mats: dict) -> bpy.types.Object:
     """Surrounding distant forested valley & hillside horizon for CAM_REF_BELOW & CAM_REF_ABOVE."""
+    from greybox import promoted_layout as pl
+
     xs = np.linspace(-520.0, 560.0, 91)
     ys = np.linspace(-380.0, 420.0, 73)
     X, Y = np.meshgrid(xs, ys)
@@ -900,6 +983,13 @@ def _build_distant_valley(collection: bpy.types.Collection, mats: dict) -> bpy.t
     # Keep CAM_REF_BELOW (4, -193, 7.2) sightline totally unobstructed
     near_south_cam = _smoothstep(65.0, 30.0, np.hypot(X - 4.0, Y + 193.0))
     Z = np.minimum(Z, -6.0 * near_south_cam + Z * (1.0 - near_south_cam))
+
+    # Keep coarse background relief below the promoted L2 rear meadow & dry valley gully
+    pts = np.stack((X, Y), axis=-1) - pl.REAR_ORIGIN_XY
+    S = pts[:, :, 0] * pl.REAR_FRAME[0, 0] + pts[:, :, 1] * pl.REAR_FRAME[0, 1]
+    D = pts[:, :, 0] * pl.REAR_FRAME[1, 0] + pts[:, :, 1] * pl.REAR_FRAME[1, 1]
+    gully_dist = np.maximum.reduce([54.0 - S, S - 123.0, 110.0 - D, D - 188.0, np.zeros_like(S)])
+    Z = np.where((Z > 28.0) & (gully_dist < 19.0), 28.0 + (Z - 28.0) * pl.ease(gully_dist / 19.0), Z)
 
     return _build_closed_heightfield_slab(
         "TER_DistantValley", xs, ys, Z, z_bottom=-26.0, collection=collection, mat=mats["terrain_valley"]
@@ -1883,12 +1973,12 @@ def _build_crag_outcrops_and_trees(
             (40.10, -94.00, 3.10, 4.20, 0.40, True),
             (43.20, -86.00, 3.90, 5.15, 0.40, True),
             (47.80, -76.00, 5.50, 7.75, 0.40, True),
-            # Upper-east cliff shoulder below East Conical Tower, East Gothic Wing & East Spire Tower
-            (76.23, -4.00, 6.80, 4.95, 0.40, True),
-            (83.02, -2.00, 7.80, 6.15, 0.40, True),
-            (91.29, 0.00, 8.60, 8.20, 0.40, True),
-            (100.20, 1.00, 7.80, 8.90, 0.40, True),
-            (106.40, 1.50, 6.20, 8.70, 0.40, True),
+            # Upper-east cliff shoulder seated on receding eastern hillside (clear of stepped gallery)
+            (95.50, -2.50, 6.80, 4.95, 0.40, True),
+            (102.00, 23.00, 7.80, 6.15, 0.40, True),
+            (109.50, 9.50, 8.60, 8.20, 0.40, True),
+            (101.00, 0.50, 7.80, 8.90, 0.40, True),
+            (107.00, 1.50, 6.20, 8.70, 0.40, True),
             # Mid-foreground dense eastern forest wall filling behind T13, T14, T15
             (45.44, -95.00, 6.50, 10.60, 0.40, True),
             (49.20, -100.00, 6.80, 13.80, 3.18, True),
@@ -2012,11 +2102,12 @@ def build_terrain_and_ascent(spec: dict, parent_collection) -> dict:
     stair_specs: dict[str, dict] = {}
     human_figures: list[bpy.types.Object] = []
 
-    # 1. Multi-tier cliff terrain (T0..T5, zero T6/night) + distant valley silhouette
+    # 1. Multi-tier cliff terrain (T0..T5, zero T6/night) + rear crossing bank + distant valley
     main_terrain = _build_main_terrain(spec, col_terrain, mats)
+    rear_bank = _build_rear_crossing_bank(col_terrain, mats)
     distant_valley = _build_distant_valley(col_terrain, mats)
-    all_objects.extend([main_terrain, distant_valley])
-    walkable_surfaces.append(main_terrain)
+    all_objects.extend([main_terrain, rear_bank, distant_valley])
+    walkable_surfaces.extend([main_terrain, rear_bank])
 
     # 2. Sunken Lawn court, walls, hedges, STR_SunkenLawnLeftSteps & 24 robed figures
     lawn_objs, lawn_walk, ls_spec, figs = _build_sunken_lawn_complex(col_z02, col_scale, mats)

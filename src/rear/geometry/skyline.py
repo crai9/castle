@@ -4,23 +4,27 @@ from math import atan2, cos, degrees, hypot, pi, sin
 
 import bpy
 
+try:
+    from greybox import promoted_layout as pl
+except ImportError:
+    from src.greybox import promoted_layout as pl
 from study.masonry import Block, Face, LEAD, SLATE, TRIM, WALL, corbels, radial
 from study.skyline import lead_spire, tabernacle
 from study.surfaces import project
 
-# World metres. Local u starts at the reserved stair, v points to the curtain.
-DRUM = (7.2, 26.0)
-SHAFT = (40.93, 35.6)
-LENGTH = hypot(SHAFT[0] - DRUM[0], SHAFT[1] - DRUM[1])
-ANGLE = atan2(SHAFT[1] - DRUM[1], SHAFT[0] - DRUM[0])
-AXIS = (cos(ANGLE), sin(ANGLE))
-DECK = 110.04
-WALK = (0.0, LENGTH - 3.0)
+# World metres shared with the promoted greybox. Local u starts at the reserved stair, v points to the curtain.
+DRUM = pl.UPPER_DRUM
+SHAFT = pl.UPPER_SHAFT
+LENGTH = pl.UPPER_LENGTH
+ANGLE = pl.UPPER_ANGLE
+AXIS = pl.UPPER_AXIS
+DECK = pl.UPPER_DECK_Z
+WALK = pl.UPPER_WALK
 FLAGS = "MAT_Greybox_Paving"
 # The measured interval controls the visible drip, not a stretch of the walls.
-COURSES = (76.0, 87.0, 96.0, 104.65, 112.80, 121.86, 130.95, 140.5)
-LEFT, RIGHT = 9.67, LENGTH - 7.72
-SPRING, CROWN = 103.27, 108.48
+COURSES = pl.UPPER_COURSES
+LEFT, RIGHT = pl.UPPER_LEFT, pl.UPPER_RIGHT
+SPRING, CROWN = pl.UPPER_SPRING_Z, pl.UPPER_CROWN_Z
 
 
 def point(u, v, z):

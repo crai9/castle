@@ -16,10 +16,9 @@ sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 
 from greybox.plate_visibility import evaluated_triangles
 from study import check
-from src.rear import fronts
-from src.rear.mass import Masses, xy
+from src.rear.mass import xy
 from src.rear.upper import assemble as p3_asm
-from src.rear.upper.common import MAT_WALL, ShellBuilder, point, rect_ring
+from src.rear.upper.common import ShellBuilder, point, rect_ring
 from src.rear.approach import assemble as p4_asm
 from src.rear.approach import left_approach as p4_left
 from src.rear.approach import road as p4_road
@@ -27,9 +26,6 @@ from src.rear.foreground import descent
 from src.rear.foreground.common import DEST
 
 SOURCE = ROOT / "build/study/rear/rear.blend"
-
-# Only the provisional BellPeak cap remains from Pass 2 context (clock-tower crown deferred).
-PASS2_BELL_KEEP = {"BellPeak", "BellPeakCap"}
 
 P5_BUCKET_RULES = [
     ("DrumLeftBastion", "P5_DrumLeftBastion"),
@@ -63,28 +59,6 @@ def _p5_bucket_name(part_name):
         if part_name.startswith(prefix):
             return bucket
     return "P5_" + part_name
-
-
-def _add_provisional_bell_cap(scene):
-    """Retain only Pass 2's provisional BellPeak cap so existing clock-tower skyline remains unchanged."""
-    ctx_col = bpy.data.collections.new("Rear • Pass 2 • Context")
-    scene.collection.children.link(ctx_col)
-    m = Masses()
-    fronts.build(m, "A")
-    mat_wall = bpy.data.materials.get(MAT_WALL)
-    mat_slate = bpy.data.materials.get("MAT_Greybox_Roof_Slate")
-    for name, (v, f) in m.parts.items():
-        if name not in PASS2_BELL_KEEP:
-            continue
-        mesh = bpy.data.meshes.new("P2Ctx_" + name)
-        mesh.from_pydata(v.tolist(), [], f)
-        mesh.materials.append(mat_slate if mat_slate else mat_wall)
-        mesh.update()
-        assert not mesh.validate(), f"BellPeak mesh failed: {name}"
-        obj = bpy.data.objects.new(mesh.name, mesh)
-        ctx_col.objects.link(obj)
-    from src.rear.approach import belfry
-    belfry.build(ctx_col)
 
 
 def upper_parts():
@@ -143,12 +117,23 @@ def _cut_valley(scene):
 
 def build_shells(scene, out):
     """Assemble the current shells in a camera-equipped copy of the campus."""
+    try:
+        from greybox import promoted_layout as pl
+    except ImportError:
+        from src.greybox import promoted_layout as pl
+
+    # Retire greybox-promoted rear layout proxies before building detailed P3/P4/P5 shells
+    # so the rear scene never duplicates promoted geometry.
+    for obj in list(scene.objects):
+        if obj.name in pl.PROMOTED_REAR_PROXIES or obj.name.startswith("STUDY_Slate_STR_EastWingReturn"):
+            bpy.data.objects.remove(obj, do_unlink=True)
+
     p3_asm._apply_altB_cuts(scene)
     _cut_valley(scene)
     from src.rear.geometry import skyline
 
     skyline.apply(scene)
-    from src.rear.approach import wing
+    from src.rear.approach import belfry, wing
 
     wing.apply()
 
@@ -180,7 +165,8 @@ def build_shells(scene, out):
     b5 = foreground_parts()
     merge(b5, 5, ("ForegroundEnclosure", "LowerDescent"), _p5_bucket_name)
 
-    _add_provisional_bell_cap(scene)
+    wing.seat_trees(scene)
+    belfry.build(scene)
 
     p3_asm.write_json(out / "dimensions.json", b5.dimensions)
     p3_asm.write_json(out / "upper.json", b3.dimensions)

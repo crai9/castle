@@ -74,6 +74,14 @@ class WinterRevision(unittest.TestCase):
                 {
                     "LeftLantern_BelfryCore": "VOID",
                     "MiddleSpireCap": "METAL",
+                    "Middle_LeadGutter": "METAL",
+                    "Middle_LitEye": "Rear_WarmGlass",
+                    "BackRoof_LeadValley": "METAL",
+                    "BackRoof_Yard_Oak": "WOOD",
+                    "Cross_Stack_Soot0": "VOID",
+                    "MiddleSpire_VentCore": "VOID",
+                    "Step_Dormer1_Glass": "Rear_WarmGlass",
+                    "EndGable_Gutter": "METAL",
                     "WestCone_Slit_0_0": "GLASS",
                 },
             ),
@@ -257,6 +265,78 @@ class WinterRevision(unittest.TestCase):
         self.assertAlmostEqual(along.min(), -26)
         self.assertLess(along.max(), -6)
         self.assertFalse(any(k.startswith("HighLeftRidge") for k in b.parts))
+
+    def test_middle_roof_and_glazing(self):
+        from .approach.common import P4_DATUMS, xy
+
+        b = ShellBuilder()
+        middle.build(b)
+
+        def front(name):
+            return plan(b.parts[name][0])[:, 1].min()
+
+        for i, target in enumerate((1920, 1997, 2073, 2149, 2225, 2302, 2377, 2453)):
+            shaft = plan(b.parts[f"Middle_Shaft{i}"][0])
+            axis = xy(shaft[:, 0].mean(), P4_DATUMS["middle_d0"])
+            self.assertAlmostEqual(A.project([*axis, 79])[0], target, delta=1.3)
+
+        for i in range(7):
+            glass = front(f"Middle_WinBack_{i}")
+            self.assertAlmostEqual(glass - front(f"Middle_Pier{i}_1"), 0.59)
+            for side in (-1, 1):
+                self.assertGreater(glass - front(f"Middle_Light{side}_{i}_1"), 0.40)
+            self.assertLess(front(f"Middle_SillDrip_{i}"), front(f"Middle_Mul_{i}"))
+
+        for i, target in enumerate((2005, 2088)):
+            rake = b.parts[f"BackRoof_Dormer{i}_Rake1"][0]
+            crown = rake[np.isclose(rake[:, 2], rake[:, 2].max())].mean(0)
+            np.testing.assert_allclose(A.project(crown), [target, 922], atol=3)
+        self.assertFalse(any(k.startswith("BackRoof_Recess_Dormer") for k in b.parts))
+        self.assertGreater(front("Middle_RightReturn"), front("Middle_FrontEndR") + 4)
+        self.assertLess(front("BackRoof_LeadSkew"), front("BackRoof_Body"))
+
+    def test_middle_fronts_and_spire(self):
+        b = ShellBuilder()
+        middle.build(b)
+        tip = b.parts["MiddleSpireCap"][0]
+        np.testing.assert_allclose(
+            A.project(tip[tip[:, 2].argmax()]), [3087, 566], atol=1
+        )
+        for key, target in (
+            ("Middle_ForeStack", (2130, 1310)),
+            ("Cross_Stack", (2800, 1120)),
+        ):
+            cap = b.parts[key + "_Cap"][0]
+            pixels = np.array([A.project(p) for p in cap])
+            self.assertTrue(np.all(pixels.min(0) <= target))
+            self.assertTrue(np.all(pixels.max(0) >= target))
+            for side in range(2):
+                pot = b.parts[f"{key}_Pot{side}"][0]
+                self.assertLess(pot[:, 2].min(), cap[:, 2].max())
+                self.assertGreater(pot[:, 2].max(), cap[:, 2].max())
+        for i, x in enumerate((2750, 2835)):
+            v = b.parts[f"Step_Dormer{i}_GableFront"][0]
+            apex = v[np.isclose(v[:, 2], v[:, 2].max())].mean(0)
+            np.testing.assert_allclose(A.project(apex), [x, 900], atol=9)
+
+    def test_middle_alley_and_porch(self):
+        b = ShellBuilder()
+        middle.build(b)
+        for name, (v, _) in b.parts.items():
+            if v[:, 2].max() <= 64 or v[:, 2].min() >= 66.2:
+                continue
+            s, d = plan(v).T
+            if s.max() > -56 and s.min() < -45:
+                self.assertTrue(d.max() <= 232.5 or d.min() >= 235.5, name)
+        for key in ("Middle", "BackRoof"):
+            step = b.parts[key + "_Yard_Threshold"][0]
+            self.assertLess(step[:, 2].min(), 64)
+            self.assertAlmostEqual(step[:, 2].max(), 64.1)
+        # The raked walls divide the forward porch from the stepped bay.
+        self.assertLess(plan(b.parts["EndGableRoof_Porch"][0])[:, 1].max(), 204)
+        self.assertGreater(
+            plan(b.parts["EndGable_RightBayRoof"][0])[:, 1].min(), 210.05
+        )
 
     def test_roof_return_and_middle_depth(self):
         b = ShellBuilder()

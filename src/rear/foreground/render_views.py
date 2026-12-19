@@ -16,6 +16,7 @@ from .common import DEST, P5_DATUMS, ROOT, VIEWS, point, xy
 from . import descent
 
 TARGET = PICKS["holdout"]
+BELL_PREFIXES = ("P2Ctx_", "Rear_Belfry", "Rear_Bell")
 
 
 def look(p, q, lens=24.0):
@@ -176,7 +177,7 @@ def _face_colors(data):
     for i, n in enumerate(names):
         if n.startswith(("TER_", "P3_Rock", "P4_ApproachRockBench", "P5_Rock")):
             obj_rgb[i] = [152, 168, 158]
-        elif n.startswith("P2Ctx_"):
+        elif n.startswith(BELL_PREFIXES):
             obj_rgb[i] = [194, 152, 118]
         elif n.startswith(("P3_", "P4_", "P5_")):
             obj_rgb[i] = [218, 199, 172]
@@ -241,7 +242,7 @@ def inventory(data, cam, ids):
     index = {}
     for i, (name, s0, s1) in enumerate(zip(names, start, start[1:])):
         if not name.startswith(
-            ("STR_", "STUDY_", "P3_", "P4_", "P5_", "P2Ctx_", "TER_")
+            ("STR_", "STUDY_", "P3_", "P4_", "P5_", *BELL_PREFIXES, "TER_")
         ):
             continue
         pts = data["v"][data["f"][s0:s1].ravel()]
@@ -470,7 +471,7 @@ def render_variant(variant="revision"):
             )
             if original.shape == ids.shape:
                 new_mask = np.array(
-                    [n.startswith(("P3_", "P4_", "P5_", "P2Ctx_")) for n in names]
+                    [n.startswith(("P3_", "P4_", "P5_", *BELL_PREFIXES)) for n in names]
                 )[ids]
                 counts = np.bincount(original[new_mask] + 1, minlength=len(base_names))
                 report["replaced_by_additions"] = {

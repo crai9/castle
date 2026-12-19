@@ -1,17 +1,8 @@
-"""Middle roofs: 7-bay windowed frontage, BackRoof, Step, Cross, EndGable & RightLink.
+"""Seven-bay frontage and the original Pass 4 roof studies.
 
-Built at coherent primary architectural shell detail matching native winter grids:
-- Middle: seven recessed pointed-arch Gothic window bays at measured 3.40 m pitch
-  (S=-56.25..-32.45), corbelled eave cornice (2190, 1232), parapet lip (2190, 1202),
-  steep slate roof (1950, 1053)-(2480, 1052), and crow-stepped end gables with finial.
-- BackRoof: higher rear range (D=236..245.5, ridge Z=99.65 -> v=838) preserving the 4 m
-  service alley behind Middle and 19 m clearance in front of the tall grand tower shaft,
-  articulated with crow-stepped end gables and three steep roof dormers.
-- Step & Cross: stepped upper range (v=840) with two dormers, crenellated connecting wall,
-  and forward crow-stepped cross-gable seated cleanly into Step (apex 2805, 1120).
-- EndGable & RightLink: prominent crow-stepped cross-gable (apex ~3265, 925) and rear
-  linking roof bridging seamlessly from MiddleSpire into P3_HighCone's SE flank while
-  keeping the 11.65 m intermediate courtyard, Great Hall and lawn sky completely untouched.
+The current assembly uses _build_middle_seven_bay for the common frontage.
+The remaining ranges in this file belong to Pass 4. For the paired dormers,
+ridge lantern, flue and stepped roofs see geometry/middle.py.
 """
 
 from .common import (
@@ -27,9 +18,82 @@ from .common import (
     sd_gable,
     sd_hip_roof,
     sd_pointed_arch_spandrel,
+    xy,
 )
 
+from .gable import _arc
+
 GROUP = "MiddleRoofs"
+
+
+def _bay(b, i, centre, face, sill, top, span):
+    """Two lancets under a common hood. Depths measured inward from the pier."""
+    radius = span - 0.36
+    spring = top - 2.37
+    rise = 1.58
+
+    def at(x, y, z):
+        return (*xy(centre + x, face + y), z)
+
+    def block(name, x, half, front, back, z0, z1, mat=MAT_TRIM):
+        sd_box(b, f"Middle_{name}_{i}", centre + x - half, centre + x + half,
+               face + front, face + back, z0, z1, mat, GROUP)
+
+    def arch(name, x, r, z, height, width, front, back):
+        for side in (-1, 1):
+            inner = _arc(r, z, height, side)
+            outer = _arc(r + width, z, height + 1.35 * width, side)
+            rings = [
+                [at(x + a, front, h), at(x + c, front, k),
+                 at(x + c, back, k), at(x + a, back, h)]
+                for (a, h), (c, k) in zip(inner, outer)
+            ]
+            b.loft_chain(f"Middle_{name}_{i}_{side}", rings, MAT_TRIM, GROUP)
+
+    # Two-centred arch cut through the entire facing down to the glass.
+    for side in (-1, 1):
+        edge = side * span
+        profile = [(side * radius, sill), *_arc(radius, spring, rise, side), (0, top)]
+        b.loft_chain(
+            f"Middle_Pier{i}_{side}",
+            [[at(x, 0, z), at(edge, 0, z), at(edge, .75, z), at(x, .75, z)]
+             for x, z in profile],
+            MAT_WALL, GROUP,
+        )
+        block(f"Roll{side}", side * (radius - .02), .07, -.09, .17, sill, spring)
+        block(f"Jamb{side}", side * (radius - .12), .075, .19, .65, sill, spring)
+    arch("Hood", 0, radius - .09, spring, rise, .14, -.09, .17)
+    arch("Order", 0, radius - .195, spring, rise, .15, .19, .65)
+
+    # The lights share one narrow spine. Leave a glazed eye above their heads.
+    block("Mul", 0, .077, .18, .65, sill, spring + .03)
+    block("Fillet", 0, .034, .13, .20, sill, spring)
+    for side in (-1, 1):
+        arch(f"Light{side}", side * .57, .50, spring, .82, .114, .18, .65)
+        for j, height in enumerate((1.47, 2.22, 2.97)):
+            block(f"Lead{side}_{j}", side * .57, .51, .51, .61,
+                  sill + height, sill + height + .04, MAT_DARK)
+        # Divide the low glazing into three quarries per light. The warm
+        # reflections are strongest at the east end in winter.
+        for j in (-1, 1):
+            block(f"LeadBar{side}_{j}", side * .57 + .17 * j, .023, .52, .60,
+                  sill + .96, sill + 1.49, MAT_DARK)
+        if i == 6 or (i == 5 and side == 1):
+            block(f"Lit{side}", side * .57, .49, .56, .62,
+                  sill + .97, sill + 1.49, MAT_DARK)
+
+    block("WinBack", 0, radius + .02, .59, .74, sill, spring + rise + .02, MAT_DARK)
+    if i == 6:
+        # A small lozenge in the glazed eye above the paired arches.
+        eye = ((0, .41), (.21, .78), (0, 1.12), (-.21, .78))
+        b.loft("Middle_LitEye", *[[at(x, d, spring + z) for x, z in eye]
+                                   for d in (.555, .62)], MAT_DARK, GROUP)
+
+    # Keep the lower wall and pier datums. Raise the stepped breast to
+    # interrupt the foot of the glazing around winter row 1340.
+    block("Breast", 0, radius + .01, -.03, .74, sill + .06, sill + .86, MAT_WALL)
+    block("Stool", 0, radius + .06, -.19, .66, sill + .78, sill + .94)
+    block("SillDrip", 0, radius + .12, -.27, .67, sill + .91, sill + 1.02)
 
 
 def _build_middle_seven_bay(b):
@@ -56,93 +120,57 @@ def _build_middle_seven_bay(b):
     # Rear (SW) wall articulated simply with pilasters & recessed bays
     sd_box(b, "Middle_RearWall", s0, s1, d1 - 0.55, d1, z_sill, z_eave, MAT_WALL, GROUP)
 
-    # 3. Seven measured Gothic window bays on the front (NE) elevation (S=-56.25..-32.45)
+    # Winter A x 1920, 1997, 2073, 2149, 2225, 2302, 2377, 2453.
     piers = [pier0 + k * pitch for k in range(8)]
-    sd_box(b, "Middle_FrontEndL", s0, piers[0], d0, d0 + 0.75, z_sill, z_eave, MAT_WALL, GROUP)
-    sd_box(b, "Middle_FrontEndR", piers[-1], s1, d0, d0 + 0.75, z_sill, z_eave, MAT_WALL, GROUP)
+    sd_box(b, "Middle_FrontEndL", s0, piers[0], d0, d0 + .75, z_sill, z_eave, MAT_WALL, GROUP)
+    sd_box(b, "Middle_FrontEndR", piers[-1], s1, d0, d0 + .75, z_sill, z_eave, MAT_WALL, GROUP)
+    for i, s in enumerate(piers):
+        if i < 7:
+            _bay(b, i, s + pitch / 2, d0, z_sill, z_eave, pitch / 2)
+        for part, half, out, bottom, top, material in (
+            ("Butt", .235, .22, 71, 78.48, MAT_WALL),
+            ("PierCap", .35, .47, 78.39, 78.61, MAT_TRIM),
+            ("Shaft", .145, .37, 78.59, z_eave, MAT_TRIM),
+            ("Abacus", .28, .42, z_eave - .46, z_eave - .24, MAT_TRIM),
+        ):
+            sd_box(b, f"Middle_{part}{i}", s - half, s + half, d0 - out,
+                   d0 + .05, bottom, top, material, GROUP)
 
-    pier_hw = 0.42
-    for idx, (pa, pc) in enumerate(zip(piers, piers[1:])):
-        # Vertical stone piers framing each bay
-        sd_box(b, f"Middle_PierL_{idx}", pa, pa + pier_hw, d0, d0 + 0.75, z_sill, z_eave, MAT_WALL, GROUP)
-        sd_box(b, f"Middle_PierR_{idx}", pc - pier_hw, pc, d0, d0 + 0.75, z_sill, z_eave, MAT_WALL, GROUP)
-        # Projecting shallow buttress strip on each pier face (catches raking light & winter rhythm)
-        sd_box(b, f"Middle_Butt_{idx}", pa - 0.18, pa + 0.18, d0 - 0.18, d0 + 0.04, 71.0, z_eave - 0.25, MAT_TRIM, GROUP)
-        # Central stone mullion (2-light Gothic window)
-        pm = (pa + pc) / 2.0
-        sd_box(b, f"Middle_Mul_{idx}", pm - 0.12, pm + 0.12, d0 + 0.20, d0 + 0.64, z_sill + 0.10, z_eave - 1.05, MAT_TRIM, GROUP)
-        # Dark recessed glazing backing
-        sd_box(b, f"Middle_WinBack_{idx}", pa + pier_hw - 0.04, pc - pier_hw + 0.04, d0 + 0.58, d0 + 0.74, z_sill + 0.08, z_eave - 0.45, MAT_DARK, GROUP)
-        # Pointed Gothic arch spandrel above each bay
-        sd_pointed_arch_spandrel(
-            b,
-            f"Middle_Arch_{idx}",
-            pa + pier_hw,
-            pc - pier_hw,
-            d0,
-            d0 + 0.75,
-            z_spring=z_eave - 1.95,
-            z_head=z_eave - 0.55,
-            z_top=z_eave,
-            open_width=(pc - pa) - 2.0 * pier_hw - 0.06,
-            segs=4,
-            along_d=False,
-            mat=MAT_WALL,
-            group=GROUP,
+    # Separate the metal lip (y 1202) from the lower drip (y 1232).
+    sd_box(b, "Middle_EaveCornice", s0 - .17, s1 + .17, d0 - .26, d1 + .25,
+           z_eave - .32, z_eave + .12, MAT_WALL, GROUP)
+    sd_box(b, "Middle_Drip", s0 - .21, s1 + .21, d0 - .45, d0 + .12,
+           z_eave - .09, z_eave + .14, MAT_TRIM, GROUP)
+    sd_box(b, "Middle_FrontParapet", s0, s1, d0, d0 + 1.16,
+           z_eave + .1, z_par - .10, MAT_WALL, GROUP)
+    sd_box(b, "Middle_LeadGutter", s0 - .13, s1 + .13, d0 - .39, d0 + 1.14,
+           z_par - .17, z_par + .02, MAT_SLATE, GROUP)
+    # Four short brackets per bay and one deeper bearing over each pier.
+    for i in range(36):
+        s = pier0 + pitch * i / 5
+        half, extent = (.105, .23) if i % 5 else (.19, .32)
+        sd_box(b, f"Middle_Corbel{i}", s - half, s + half, d0 - extent, d0 + .04,
+               z_par - extent * 2.6, z_par - .14, MAT_TRIM, GROUP)
+
+    ridge_d = (d0 + d1) / 2
+    sd_gable(b, "MiddleRoof", s0 + .55, s1 - .55, d0 + .22, d1 - .22,
+             z_eave + .10, z_ridge, group=GROUP)
+    sd_box(b, "Middle_Ridge", s0 + .53, s1 - .53, ridge_d - .18, ridge_d + .18,
+           z_ridge - .29, z_ridge + .12, MAT_TRIM, GROUP)
+    for side, s, height in (("L", s0 + .30, 92.8), ("R", s1 - .30, 93.10)):
+        sd_crow_stepped_gable(
+            b, "Middle_Gable" + side, s - .38, s + .38, d0 - .12, d1 + .12,
+            z_eave, z_ridge, steps=10, parapet_extra=.23, finial_h=0, group=GROUP,
         )
-    # Final right pier buttress strip
-    sd_box(b, "Middle_Butt_7", piers[-1] - 0.18, piers[-1] + 0.18, d0 - 0.18, d0 + 0.04, 71.0, z_eave - 0.25, MAT_TRIM, GROUP)
+        sd_chimney(b, "Middle_EndStack" + side, s, ridge_d, 1.04, 1.25,
+                   z_ridge - 1.7, height, group=GROUP)
 
-    # 4. Corbelled eave cornice (Z=82.05 -> winter 1232) & parapet/snow lip (Z=83.40 -> winter 1202)
-    sd_box(b, "Middle_EaveCornice", s0 - 0.25, s1 + 0.25, d0 - 0.30, d1 + 0.25, z_eave - 0.32, z_eave + 0.12, MAT_TRIM, GROUP)
-    # Low parapet / gutter curb along the front eave
-    sd_box(b, "Middle_FrontParapet", s0 - 0.12, s1 + 0.12, d0 - 0.16, d0 + 0.38, z_eave + 0.10, z_par - 0.18, MAT_WALL, GROUP)
-    sd_box(b, "Middle_FrontParapetCap", s0 - 0.18, s1 + 0.18, d0 - 0.22, d0 + 0.44, z_par - 0.18, z_par, MAT_TRIM, GROUP)
-
-    # 5. Steep pitched slate roof matching winter ridge (1950, 1053)-(2480, 1052)
-    sd_gable(b, "MiddleRoof", s0 + 0.55, s1 - 0.55, d0 + 0.22, d1 - 0.22, z_eave + 0.10, z_ridge, cross=False, mat=MAT_SLATE, group=GROUP)
-
-    # 6. Crow-stepped end gables at both ends of Middle (winter right stepped gable x=2450..2530)
-    sd_crow_stepped_gable(
-        b,
-        "Middle_GableL",
-        s0 - 0.08,
-        s0 + 0.68,
-        d0 - 0.12,
-        d1 + 0.12,
-        z_eave,
-        z_ridge,
-        steps=6,
-        cross=False,
-        parapet_extra=0.38,
-        finial_h=0.55,
-        mat=MAT_WALL,
-        trim_mat=MAT_TRIM,
-        group=GROUP,
-    )
-    sd_crow_stepped_gable(
-        b,
-        "Middle_GableR",
-        s1 - 0.68,
-        s1 + 0.08,
-        d0 - 0.12,
-        d1 + 0.12,
-        z_eave,
-        z_ridge,
-        steps=6,
-        cross=False,
-        parapet_extra=0.40,
-        finial_h=0.95,  # Taller chimney/finial peak visible at winter (2475, 1020)
-        mat=MAT_WALL,
-        trim_mat=MAT_TRIM,
-        group=GROUP,
-    )
-
-    # 7. Recessed stepped right return wing linking Middle (S=-31.5) cleanly toward Step & Cross
-    sd_box(b, "Middle_RightReturn", -31.90, -27.20, 224.20, 235.00, z_found, 80.80, MAT_WALL, GROUP)
-    sd_box(b, "Middle_RightReturnCornice", -32.00, -27.10, 224.00, 235.10, 80.50, 80.95, MAT_TRIM, GROUP)
-    sd_gable(b, "Middle_RightReturnRoof", -31.80, -27.30, 224.30, 234.80, 80.80, 86.10, cross=True, mat=MAT_SLATE, group=GROUP)
-    sd_box(b, "Middle_RightReturnWin", -30.50, -28.60, 224.05, 224.30, 75.50, 79.40, MAT_DARK, GROUP)
+    # Inferred hipped cheek. Retain the tie into Step_Link behind the alley.
+    sd_box(b, "Middle_RightReturn", -31.90, -28.85, 226, 235, z_found, 80.8, MAT_WALL, GROUP)
+    sd_box(b, "Middle_RightReturnCornice", -32, -28.75, 225.8, 235.1, 80.5, 80.95, MAT_TRIM, GROUP)
+    sd_hip_roof(b, "Middle_RightReturnRoof", -31.8, -28.8, 225.85, 234.8,
+                80.80, 85.95, inset_s=1.35, inset_d=2.55, group=GROUP)
+    sd_box(b, "Middle_RightReturnWin", -30.9, -29.6, 225.85, 226.3, 75.5, 79.4, MAT_DARK, GROUP)
 
 
 def _build_back_roof(b):

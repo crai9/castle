@@ -3207,20 +3207,20 @@
             "clinging_bartizan_turrets": [
               {
                 "center_xy": [
-                  13.6,
-                  24.5
+                  13.5,
+                  22.74
                 ],
-                "radius": 1.75,
+                "radius": 1.49,
                 "base_z": 64.0,
-                "eave_z": 117.0,
-                "peak_z": 122.5
+                "eave_z": 116.0,
+                "peak_z": 120.74
               },
               {
                 "center_xy": [
-                  17.6,
-                  28.5
+                  17.96,
+                  36.0
                 ],
-                "radius": 3.9,
+                "radius": 3.6,
                 "base_z": 64.0,
                 "eave_z": 106.0,
                 "peak_z": 112.0
@@ -3228,13 +3228,13 @@
             ],
             "wall_thickness_m": 2.0
           },
-          "notes": "Colossal cylindrical main tower in the center of below.png and upper-right background of above.png, with stacked arched lancet stories, machicolated ring, two asymmetrically placed conical-capped bartizans, and a steep conical slate spire.",
+          "notes": "Colossal cylindrical main tower in the center of below.png and upper-right background of above.png, promoted with U1-U4 level bridge landing at Z=110.04m, steep conical slate spire to 141m, and two flanking bartizan turrets.",
           "blender_bounds_xyz": [
             1.65,
             20.45,
             63.2,
-            21.7,
-            32.6,
+            21.76,
+            39.8,
             141.0
           ]
         },
@@ -3242,48 +3242,48 @@
           "id": "STR_SkybridgeArch",
           "shape": "rect",
           "center_xy": [
-            24.5,
-            26.0
+            24.06,
+            30.8
           ],
           "size_xy": [
-            19.4,
-            4.4
+            35.07,
+            4.52
           ],
-          "base_z": 104.8,
-          "eave_z": 109.0,
-          "peak_z": 110.1,
+          "base_z": 63.0,
+          "eave_z": 110.04,
+          "peak_z": 114.16,
           "roof_type": "bridge_arch",
           "visible_in": [
             "below.png"
           ],
           "architectural_features": {
-            "clear_span_m": 16.2,
-            "arch_spring_z": 99.5,
-            "arch_soffit_crown_z": 104.8,
-            "walkway_deck_z": 109.0,
-            "crenellated_parapet_z": 110.1
+            "clear_span_m": 17.68,
+            "arch_spring_z": 103.27,
+            "arch_soffit_crown_z": 108.48,
+            "walkway_deck_z": 110.04,
+            "crenellated_parapet_z": 110.94
           },
-          "notes": "Monumental high-altitude flying stone skybridge arch spanning a wide open void directly from STR_RoundGrandTower to STR_TallGrandTower.",
+          "notes": "Promoted U1-U4 level high-altitude stone skybridge arch spanning a clear 17.68m open void on a 15.89 deg axis between STR_RoundGrandTower and STR_TallGrandTower, with grounded piers and stepped 5-bay lower curtain.",
           "blender_bounds_xyz": [
-            14.66,
-            23.03,
+            3.63,
+            20.6,
             63.0,
-            34.34,
-            32.0,
-            110.1
+            40.6,
+            37.6,
+            114.16
           ]
         },
         {
           "id": "STR_TallGrandTower",
           "shape": "octagon",
           "center_xy": [
-            39.7,
-            28.0
+            40.93,
+            35.6
           ],
-          "radius": 8.6,
+          "radius": 7.77,
           "base_z": 64.0,
-          "eave_z": 138.0,
-          "peak_z": 142.0,
+          "eave_z": 145.0,
+          "peak_z": 148.1,
           "roof_type": "crenellated_flat",
           "visible_in": [
             "below.png",
@@ -3292,18 +3292,18 @@
           "architectural_features": {
             "sides": 8,
             "full_height_vertical_buttress_strips": 8,
-            "horizontal_stringcourses": 5,
+            "horizontal_stringcourses": 8,
             "recessed_twin_lancet_bays": true,
             "wall_thickness_m": 2.0
           },
-          "notes": "Tallest landmark peak in below.png (rising cleanly past the top frame edge) and visible at the far upper-right edge (u=0.92\u20130.99) of above.png; articulated with vertical buttress pilasters and tall recessed Gothic lancet windows.",
+          "notes": "Promoted U1-U4 octagonal tower peak at (40.93, 35.60) with r=7.77m, vaulted bridge landing at Z=110.04m, corner ribs, and crenellated crown to 148.1m.",
           "blender_bounds_xyz": [
-            30.5,
-            18.8,
+            32.6,
+            27.2,
             64.0,
-            48.9,
-            37.2,
-            142.0
+            49.3,
+            44.0,
+            148.1
           ]
         },
         {
@@ -3353,9 +3353,9 @@
             9.8
           ],
           "base_z": 64.0,
-          "eave_z": 118.5,
-          "peak_z": 120.0,
-          "roof_type": "open_belfry",
+          "eave_z": 119.72,
+          "peak_z": 131.15,
+          "roof_type": "open_belfry_octagonal_spire",
           "visible_in": [
             "below.png"
           ],
@@ -3368,16 +3368,17 @@
             ],
             "hanging_bronze_bell": true,
             "top_balustrade_cornice": true,
+            "octagonal_slate_roof_radius_m": 3.24,
             "wall_thickness_m": 2.0
           },
-          "notes": "Slender tall square open Clock & Belfry Tower rising right of the Arched Gallery, featuring a carved circular clock face below and a tall open Gothic pointed-arch bell chamber housing a visible bronze bell.",
+          "notes": "Slender tall square open Clock & Belfry Tower with promoted W5 low parapet, four corner piers, and steep octagonal slate crown (eave 119.72m, slate apex 131.15m; lead finial 132.29m in detailed study).",
           "blender_bounds_xyz": [
             59.7,
             10.7,
             63.2,
             70.3,
             21.3,
-            120.0
+            131.15
           ]
         },
         {
@@ -3413,13 +3414,13 @@
           "id": "STR_EastConicalTower",
           "shape": "circle",
           "center_xy": [
-            88.55,
-            20.0
+            72.63,
+            -21.82
           ],
-          "radius": 4.0,
-          "base_z": 64.0,
-          "eave_z": 96.0,
-          "peak_z": 107.5,
+          "radius": 3.15,
+          "base_z": 30.0,
+          "eave_z": 82.36,
+          "peak_z": 88.45,
           "roof_type": "conical_slate",
           "visible_in": [
             "below.png"
@@ -3427,84 +3428,90 @@
           "architectural_features": {
             "steep_conical_slate_roof": true,
             "narrow_lancet_windows": true,
+            "battered_bedrock_plinth": true,
+            "floor_z": 53.13,
             "wall_thickness_m": 1.6
           },
-          "notes": "Conical-roofed round flanking tower anchoring the western end of the East Gothic Wing on the far-right skyline of below.png.",
+          "notes": "Promoted W2 1:1 metre conical flanking tower at (72.63, -21.82) with 24-sided battered plinth embedded in the south bedrock promontory.",
           "blender_bounds_xyz": [
-            84.25,
-            15.7,
-            64.0,
-            92.85,
-            24.3,
-            107.5
+            68.49,
+            -25.96,
+            30.0,
+            76.77,
+            -17.68,
+            88.45
           ]
         },
         {
           "id": "STR_EastGothicWing",
           "shape": "rect",
           "center_xy": [
-            106.0,
-            20.0
+            86.8,
+            -21.82
           ],
           "size_xy": [
-            26.0,
-            14.0
+            21.12,
+            11.36
           ],
           "plan_yaw_deg": -17.0,
-          "base_z": 64.0,
-          "eave_z": 84.5,
-          "ridge_z": 92.5,
-          "peak_z": 97.05,
+          "base_z": 30.0,
+          "eave_z": 73.88,
+          "ridge_z": 78.33,
+          "peak_z": 79.97,
           "roof_type": "gable_slate_with_cross_gable",
           "visible_in": [
             "below.png"
           ],
           "architectural_features": {
             "stories": 2,
-            "west_cross_gable_peak_z": 97.05,
-            "west_cross_gable_local_center_x": 94.13,
-            "east_clerestory_arched_bays": 4,
+            "floor_z": 53.13,
+            "west_cross_gable_peak_z": 79.97,
+            "west_cross_gable_local_center_x": -9.64,
+            "east_clerestory_arched_bays": 5,
+            "stepped_connecting_gallery": true,
             "wall_thickness_m": 1.6
           },
-          "notes": "2-story arched Gothic east wing with slate gable roof and tall west cross-gable bay spanning between STR_EastConicalTower and STR_EastSpireTower.",
+          "notes": "Promoted W2 1:1 metre Gothic east wing at (86.80, -21.82) yaw -17 deg with battered cliff basement, unified cross-gable, and two-stage stepped pitched-slate connecting gallery enclosing the Z=64m courtyard edge.",
           "blender_bounds_xyz": [
-            88.3,
-            9.31,
-            64.0,
-            120.54,
-            32.17,
-            97.05
+            72.4,
+            -31.3,
+            30.0,
+            99.1,
+            33.1,
+            79.97
           ]
         },
         {
           "id": "STR_EastSpireTower",
           "shape": "octagon",
           "center_xy": [
-            120.8,
-            20.0
+            98.82,
+            -21.82
           ],
-          "radius": 4.6,
-          "base_z": 64.0,
-          "eave_z": 99.0,
-          "peak_z": 115.0,
+          "radius": 3.7,
+          "base_z": 30.0,
+          "eave_z": 88.1,
+          "peak_z": 94.54,
           "roof_type": "octagonal_spire_with_lantern",
           "visible_in": [
             "below.png"
           ],
           "architectural_features": {
             "sides": 8,
+            "floor_z": 53.13,
             "arched_lantern_cupola_tier": true,
             "steep_octagonal_slate_spire": true,
+            "battered_bedrock_plinth": true,
             "wall_thickness_m": 1.6
           },
-          "notes": "Tall octagonal/round spire tower with arched lantern cupola tier terminating the far-right eastern skyline of below.png.",
+          "notes": "Promoted W2 1:1 metre octagonal spire tower at (98.82, -21.82) with 8-sided battered bedrock plinth, lantern tier, and steep octagonal slate spire.",
           "blender_bounds_xyz": [
-            116.32,
-            15.52,
-            64.0,
-            125.28,
-            24.48,
-            115.0
+            94.12,
+            -26.52,
+            30.0,
+            103.52,
+            -17.12,
+            94.54
           ]
         }
       ]
@@ -3986,5 +3993,5 @@
     }
   ],
   "authoritative_geometry_source": "build/castle_greybox.blend",
-  "plan_sync_note": "Use the saved campus for evaluated bounds and placement. This file supplies the camera lock, sockets, path and selected builder parameters. The two active references are the full plates. See specs/study/references.json for detail routes."
+  "plan_sync_note": "Use the saved campus for evaluated bounds and placement. This file supplies the camera lock, sockets, path and selected builder parameters. Promoted rear batches U1-U4, L1-L3, W5 and W2-W3 are driven by shared metre-scale parameters in src/greybox/promoted_layout.py (including STR_EastWingReturn, STR_RearCastleStair, STR_RearLowerBridge, STR_RearHillsideSteps and TER_RearCrossingBank). See specs/study/references.json for detail routes."
 }

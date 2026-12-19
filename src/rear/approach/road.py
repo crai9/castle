@@ -19,7 +19,6 @@ from .common import (
     MAT_ROCK,
     MAT_TRIM,
     VIEW_ANGLE,
-    hit,
     sd_box,
     xy,
 )
@@ -73,7 +72,11 @@ def _catmull_rom(pts, samples_per_seg=4):
     # Linearly interpolate width cleanly (avoiding spline overshoot below 4.00 m)
     w_lin = []
     for i in range(n - 1):
-        w_lin.extend(np.linspace(arr[i, 3], arr[i + 1, 3], samples_per_seg, endpoint=False).tolist())
+        w_lin.extend(
+            np.linspace(
+                arr[i, 3], arr[i + 1, 3], samples_per_seg, endpoint=False
+            ).tolist()
+        )
     w_lin.append(float(arr[-1, 3]))
     res[:, 3] = w_lin
     # Enforce smooth, gentle grade <= 15.5% up to the flat Z=71.0 arrival terrace (D >= 226.5)
@@ -93,7 +96,12 @@ def _catmull_rom(pts, samples_per_seg=4):
         if res[i, 1] >= 226.5:
             res[i, 2] = 71.00
         else:
-            res[i, 2] = min(71.00, max(res[i - 1, 2], min(res[i, 2], res[i - 1, 2] + max_slope * ds[i - 1])))
+            res[i, 2] = min(
+                71.00,
+                max(
+                    res[i - 1, 2], min(res[i, 2], res[i - 1, 2] + max_slope * ds[i - 1])
+                ),
+            )
     return res
 
 
@@ -132,38 +140,263 @@ def _ribbon_normals(pts_sd):
     return mitre
 
 
-def _build_ribbon_wall(b, name, pts_sdz, normals, offset_in, offset_out, z_bot_fn, z_top_fn, mat, group):
-    """Build a continuous closed masonry retaining wall or coping parapet along a curve."""
-    m = len(pts_sdz)
-    assert m >= 2
-    ring_in_top, ring_out_top = [], []
-    ring_in_bot, ring_out_bot = [], []
-    for i, ((s, d, z), n) in enumerate(zip(pts_sdz, normals)):
-        pi = np.array([s, d]) + n * offset_in(i)
-        po = np.array([s, d]) + n * offset_out(i)
-        zt = float(z_top_fn(i, z))
-        zb = float(z_bot_fn(i, z))
-        ring_in_top.append((*xy(pi[0], pi[1]), zt))
-        ring_out_top.append((*xy(po[0], po[1]), zt))
-        ring_in_bot.append((*xy(pi[0], pi[1]), zb))
-        ring_out_bot.append((*xy(po[0], po[1]), zb))
+# Native winter lamp heads (px, top left). Stations are fractional indices
+# along the surveyed line. Keep the poles outside the full paved section.
+_LAMPS = (
+    (8.46, -1, (487, 2211)),
+    (8.39, 1, (496, 2264)),
+    (17.0, -1, (1056, 1990)),
+    (16.98, 1, (1237, 1984)),
+    (26.5, -1, (1125, 1760)),
+    (25.8, 1, (1357, 1758)),
+    (31.35, -1, (1068, 1622)),
+    (32.3, 1, (1257, 1583)),
+    (39.15, -1, (1145, 1476)),
+)
 
-    # Vertices: 0..m-1 in_bot, m..2m-1 out_bot, 2m..3m-1 out_top, 3m..4m-1 in_top
-    verts = ring_in_bot + ring_out_bot + ring_out_top + ring_in_top
-    faces = []
-    # Start & end caps
-    faces.append((0, 3 * m, 2 * m, m))
-    faces.append((m - 1, 2 * m - 1, 3 * m - 1, 4 * m - 1))
-    for i in range(m - 1):
-        # Bottom
-        faces.append((i, m + i, m + i + 1, i + 1))
-        # Outer side
-        faces.append((m + i, 2 * m + i, 2 * m + i + 1, m + i + 1))
-        # Top
-        faces.append((2 * m + i, 3 * m + i, 3 * m + i + 1, 2 * m + i + 1))
-        # Inner side
-        faces.append((3 * m + i, i, i + 1, 3 * m + i + 1))
-    b.solid(name, verts, faces, mat=mat, group=group)
+
+def _lamp(b, i, p, z):
+    """Socketed iron standard with a tapered glazed cage and a folded cap."""
+
+    # The two short lights at the woodland entry are roughly half-height.
+    def elevation(h):
+        return z + (h - 1.35 if i < 2 and h > 2 else h)
+
+    def profile(part, stages, material=MAT_TRIM):
+        b.profile_tower(
+            f"ApproachRoad_{part}{i}",
+            *xy(*p),
+            [(elevation(h), r, r) for h, r in stages],
+            8,
+            VIEW_ANGLE,
+            mat=material,
+            group=GROUP,
+        )
+
+    profile("Socket", [(-1.15, 0.26), (0.12, 0.24), (0.21, 0.19)], MAT_RETAINING)
+    profile(
+        "IronStem",
+        [
+            (0.17, 0.152),
+            (0.35, 0.15),
+            (0.49, 0.088),
+            (0.56, 0.092),
+            (0.63, 0.063),
+            (2.47, 0.047),
+            (2.53, 0.104),
+            (2.60, 0.17),
+        ],
+    )
+    profile("Lamp", [(2.58, 0.141), (2.96, 0.199)])
+    profile("IronCap", [(2.94, 0.228), (2.99, 0.228), (3.16, 0.043), (3.25, 0.025)])
+    for j in range(4):
+        angle = np.deg2rad(VIEW_ANGLE + j * 90)
+        u = np.array([np.cos(angle), np.sin(angle)])
+        b.loft_chain(
+            f"ApproachRoad_IronRib{i}_{j}",
+            [
+                [
+                    (*xy(*(p + r * u + (a, c))), elevation(h))
+                    for a, c in (
+                        (-0.016, -0.016),
+                        (0.016, -0.016),
+                        (0.016, 0.016),
+                        (-0.016, 0.016),
+                    )
+                ]
+                for h, r in ((2.57, 0.141), (2.97, 0.199))
+            ],
+            MAT_TRIM,
+            GROUP,
+        )
+
+
+def _edges(b, normals):
+    """Retain the drops in short runs, leaving room for broken rock and turf."""
+    pts = ROAD_CENTRELINE
+    rng = np.random.default_rng(881)
+    for side, runs in (
+        (1, ((0, 11, 0.39), (13, 21, 0.55), (23, 29, 0.40), (33, 38, 0.28))),
+        (-1, ((21, 26, 0.28), (30, 34, 0.36), (37, 41, 0.32))),
+    ):
+        edge = pts[:, :2] + normals * side * ROAD_WIDTHS[:, None] / 2
+        bank = side * normals
+
+        def station(t, setback):
+            j = min(int(t), len(pts) - 2)
+            f = t - j
+            point = (1 - f) * edge[j] + f * edge[j + 1]
+            outward = (1 - f) * bank[j] + f * bank[j + 1]
+            return point + outward * setback, (1 - f) * pts[j, 2] + f * pts[j + 1, 2]
+
+        for k, (t, sign, _) in enumerate(_LAMPS):
+            if side == sign:
+                _lamp(b, k, *station(t, 0.46))
+
+        for start, stop, height in runs:
+            # A restrained batter and sloped ends run out into the bank.
+            def section(t, cap=False):
+                h = height * min(1, t - start, stop - t)
+                flare = 0.065 * np.sin(t * 1.7)
+                if cap:
+                    profile = (
+                        (0.02, h - 0.052),
+                        (0.66 + flare, h - 0.052),
+                        (0.63 + flare, h + 0.105),
+                        (0.04, h + 0.105),
+                    )
+                else:
+                    profile = (
+                        (-0.025, -4.8),
+                        (0.87 + flare, -4.8),
+                        (0.57 + flare, h),
+                        (0.09, h),
+                    )
+                row = []
+                for offset, dz in profile:
+                    p, z = station(t, offset)
+                    row.append((*xy(*p), z + dz))
+                return row
+
+            tag = f"{side}_{start}"
+            b.loft_chain(
+                f"ApproachRoad_Wall{tag}",
+                [section(j) for j in range(start, stop + 1)],
+                MAT_RETAINING,
+                GROUP,
+            )
+            for j in range(start, stop):
+                length = np.linalg.norm(edge[j + 1] - edge[j])
+                n = max(1, round(length / 1.16))
+                for k in range(n):
+                    a, c = j + k / n + 0.007 / length, j + (k + 1) / n - 0.007 / length
+                    b.loft(
+                        f"ApproachRoad_Coping{tag}_{j}_{k}",
+                        section(a, True),
+                        section(c, True),
+                        MAT_TRIM,
+                        GROUP,
+                    )
+
+        # Tilted beds outside the carriageway. Let the continuous bench
+        # show through between outcrops instead of lining both sides.
+        for j in range(5, 42):
+            wall = any(a <= j < c for a, c, _ in runs)
+            if wall and rng.random() < 0.52:
+                continue
+            for k in range(rng.integers(2, 5)):
+                t = j + rng.uniform(0.20, 0.80)
+                half = rng.uniform(0.14, 0.40)
+                inner = rng.uniform(0.68, 1.2) if wall else rng.uniform(0.04, 0.37)
+                width = rng.uniform(0.48, 1.65)
+                h = rng.uniform(0.04, 0.51) - 0.26 * inner
+                top, foot = [], []
+                for dt, r in (
+                    (-1, 0.18),
+                    (-0.63, 0),
+                    (0.56, 0.05),
+                    (1, 0.42),
+                    (0.47, 1),
+                    (-0.8, 0.85),
+                ):
+                    p, z = station(t + dt * half, inner + r * width)
+                    top.append((*xy(*p), z + h - r * 0.32 + rng.uniform(-0.085, 0.085)))
+                    foot.append((*xy(*p), z - 2.45))
+                b.loft(
+                    f"ApproachRoad_CragVerge{side}_{j}_{k}", foot, top, MAT_CRAG, GROUP
+                )
+
+
+def _landing(b, rows):
+    """Splay the level paving into the two plinths, stopping at a low parapet."""
+    # Preserve the entire surveyed Z71 strip. Beyond the inner cone the
+    # original narrow deck left an exposed vertical edge on three sides.
+    for i, (_, d, z) in enumerate(ROAD_CENTRELINE):
+        # Run the inside edge into the cone before its widest section.
+        # Waiting until the level turn leaves a raised wedge at the foot.
+        for k, limit, start in ((0, -86.24, 223.0), (2, -79.37, 226.5)):
+            if d < start:
+                continue
+            f = min(1.0, (d - start) / 3.5)
+            end = np.array([*xy(limit, d), z])
+            rows[i][k] = tuple((1 - f) * np.array(rows[i][k]) + f * end)
+    rows.append([(*xy(s, 233.24), 71.0) for s in (-86.24, -82.2, -79.37)])
+    # Close the small gap between the round plinth and the hipped return.
+    sd_box(
+        b,
+        "ApproachRoad_Cheek",
+        -87.36,
+        -85.98,
+        227.12,
+        229.57,
+        66.0,
+        71.48,
+        MAT_RETAINING,
+        GROUP,
+    )
+    sd_box(
+        b,
+        "ApproachRoad_CheekCap",
+        -87.42,
+        -85.91,
+        227.06,
+        229.63,
+        71.45,
+        71.63,
+        MAT_TRIM,
+        GROUP,
+    )
+    sd_box(
+        b,
+        "ApproachRoad_Stop",
+        -86.14,
+        -79.34,
+        232.92,
+        233.56,
+        66.0,
+        71.80,
+        MAT_RETAINING,
+        GROUP,
+    )
+    for i in range(6):
+        s = -86.14 + i * 1.14
+        sd_box(
+            b,
+            f"ApproachRoad_StopCap{i}",
+            s,
+            s + 1.13,
+            232.85,
+            233.63,
+            71.78,
+            71.96,
+            MAT_TRIM,
+            GROUP,
+        )
+    for i, s in enumerate((-85.69, -79.79)):
+        sd_box(
+            b,
+            f"ApproachRoad_StopPier{i}",
+            s - 0.4,
+            s + 0.4,
+            232.76,
+            233.72,
+            66,
+            72.09,
+            MAT_RETAINING,
+            GROUP,
+        )
+        sd_box(
+            b,
+            f"ApproachRoad_StopHood{i}",
+            s - 0.46,
+            s + 0.46,
+            232.70,
+            233.78,
+            72.07,
+            72.28,
+            MAT_TRIM,
+            GROUP,
+        )
 
 
 def build(b):
@@ -198,109 +431,102 @@ def build(b):
             ]
         )
 
-    b.grid_solid("ApproachRoad_Deck", deck_rows, base_z=53.0, mat=MAT_PAVING, group=GROUP)
-    b.grid_solid("ApproachRoad_RockBench", bench_rows, base_z=15.0, mat=MAT_ROCK, group=GROUP)
-
-    # 2. Outer (right / downslope, +normal) stone retaining embankment & low parapet wall
-    # Runs continuously from bottom-left of frame up to LeftLantern's rock shoulder (D <= 212)
-    outer_mask = pts[:, 1] <= 213.5
-    o_pts = pts[outer_mask]
-    o_norm = normals[outer_mask]
-    o_w = widths[outer_mask]
-
-    # Battered masonry retaining wall supporting the outer road edge
-    _build_ribbon_wall(
-        b,
-        "ApproachRoad_OuterRetaining",
-        o_pts,
-        o_norm,
-        offset_in=lambda i: o_w[i] / 2.0 - 0.05,
-        offset_out=lambda i: o_w[i] / 2.0 + 0.85,
-        z_bot_fn=lambda i, z: z - 4.80,
-        z_top_fn=lambda i, z: z + 0.02,
-        mat=MAT_RETAINING,
-        group=GROUP,
+    _landing(b, deck_rows)
+    b.grid_solid(
+        "ApproachRoad_Deck", deck_rows, base_z=53.0, mat=MAT_PAVING, group=GROUP
     )
-    # Low stone parapet wall (0.72 m high) visible along the winter bend
-    _build_ribbon_wall(
-        b,
-        "ApproachRoad_OuterParapet",
-        o_pts,
-        o_norm,
-        offset_in=lambda i: o_w[i] / 2.0 + 0.06,
-        offset_out=lambda i: o_w[i] / 2.0 + 0.62,
-        z_bot_fn=lambda i, z: z - 0.20,
-        z_top_fn=lambda i, z: z + 0.70,
-        mat=MAT_RETAINING,
-        group=GROUP,
-    )
-    # Dressed stone coping cap along the outer parapet
-    _build_ribbon_wall(
-        b,
-        "ApproachRoad_OuterCoping",
-        o_pts,
-        o_norm,
-        offset_in=lambda i: o_w[i] / 2.0 + 0.01,
-        offset_out=lambda i: o_w[i] / 2.0 + 0.68,
-        z_bot_fn=lambda i, z: z + 0.68,
-        z_top_fn=lambda i, z: z + 0.84,
-        mat=MAT_TRIM,
-        group=GROUP,
+    b.grid_solid(
+        "ApproachRoad_RockBench", bench_rows, base_z=15.0, mat=MAT_ROCK, group=GROUP
     )
 
-    # 3. Inner (left / upslope, -normal) stone kerb & low parapet along the upper rocky curve
-    # Visible in winter from D=162 up to InnerCone/WestCone plinth (D=221.0)
-    inner_mask = (pts[:, 1] >= 162.0) & (pts[:, 1] <= 221.0)
-    i_pts = pts[inner_mask]
-    i_norm = normals[inner_mask]
-    i_w = widths[inner_mask]
+    _edges(b, normals)
 
-    _build_ribbon_wall(
-        b,
-        "ApproachRoad_InnerRetaining",
-        i_pts,
-        i_norm,
-        offset_in=lambda i: -(i_w[i] / 2.0 + 0.75),
-        offset_out=lambda i: -(i_w[i] / 2.0 - 0.05),
-        z_bot_fn=lambda i, z: z - 4.20,
-        z_top_fn=lambda i, z: z + 0.02,
-        mat=MAT_RETAINING,
-        group=GROUP,
-    )
-    _build_ribbon_wall(
-        b,
-        "ApproachRoad_InnerParapet",
-        i_pts,
-        i_norm,
-        offset_in=lambda i: -(i_w[i] / 2.0 + 0.54),
-        offset_out=lambda i: -(i_w[i] / 2.0 + 0.06),
-        z_bot_fn=lambda i, z: z - 0.20,
-        z_top_fn=lambda i, z: z + 0.56,
-        mat=MAT_RETAINING,
-        group=GROUP,
-    )
-    _build_ribbon_wall(
-        b,
-        "ApproachRoad_InnerCoping",
-        i_pts,
-        i_norm,
-        offset_in=lambda i: -(i_w[i] / 2.0 + 0.60),
-        offset_out=lambda i: -(i_w[i] / 2.0 + 0.01),
-        z_bot_fn=lambda i, z: z + 0.54,
-        z_top_fn=lambda i, z: z + 0.68,
-        mat=MAT_TRIM,
-        group=GROUP,
-    )
+    # Sculpted rocky arrival shoulder supporting the upper road bend, WestCone, InnerCone
+    # and EastWingReturn without exposing a rectangular cube left of WestCone.
+    def _seat_ring(pts_sdz):
+        return [(*xy(s_v, d_v), float(z_v)) for s_v, d_v, z_v in pts_sdz]
 
-    # 4. Upper arrival terrace rock & masonry seat (Z=70.15 cleanly below the Z=71.0 arrival deck)
-    # Supports the upper road bend and WestCone/InnerCone approach without breaking the cambered deck.
-    sd_box(b, "ApproachRoad_ArrivalSeat", -98.0, -78.5, 223.0, 235.0, 56.0, 70.15, mat=MAT_ROCK, group=GROUP)
+    seat_rings = [
+        _seat_ring(
+            [
+                (-104.5, 221.0, 48.0),
+                (-93.0, 220.5, 48.0),
+                (-77.5, 221.5, 48.0),
+                (-77.5, 237.5, 48.0),
+                (-95.0, 240.5, 48.0),
+                (-105.0, 232.0, 48.0),
+            ]
+        ),
+        _seat_ring(
+            [
+                (-101.0, 222.5, 59.5),
+                (-93.2, 222.2, 62.5),
+                (-78.5, 222.8, 63.0),
+                (-78.5, 236.5, 63.0),
+                (-94.2, 238.5, 62.0),
+                (-101.8, 231.5, 59.0),
+            ]
+        ),
+        _seat_ring(
+            [
+                (-97.5, 224.2, 66.2),
+                (-93.4, 223.8, 68.8),
+                (-79.2, 223.8, 69.2),
+                (-79.2, 235.5, 69.2),
+                (-93.8, 236.8, 68.4),
+                (-97.8, 231.0, 65.8),
+            ]
+        ),
+        _seat_ring(
+            [
+                (-94.6, 225.8, 69.6),
+                (-92.8, 224.8, 70.15),
+                (-80.0, 224.5, 70.15),
+                (-80.0, 234.6, 70.15),
+                (-93.2, 235.2, 70.15),
+                (-94.8, 230.8, 69.4),
+            ]
+        ),
+    ]
+    b.loft_chain("ApproachRoad_ArrivalSeat", seat_rings, mat=MAT_ROCK, group=GROUP)
 
-    # 5. Sculpted rock crag outcrops hugging the bend below LeftLantern and WestCone
+    # Sculpted rock crag outcrops hugging the bend below LeftLantern and receding road shoulder
     for cname, sc, dc, rx, ry, zb, zm, zp, yaw_off in [
-        ("ApproachRoad_CragLanternFoot", -74.0, 198.0, 6.2, 4.8, 48.0, 61.5, 65.4, 12.0),
+        (
+            "ApproachRoad_CragLanternFoot",
+            -74.0,
+            198.0,
+            6.2,
+            4.8,
+            48.0,
+            61.5,
+            65.4,
+            12.0,
+        ),
         ("ApproachRoad_CragBendOuter", -69.5, 173.0, 6.8, 5.2, 42.0, 58.0, 62.0, -18.0),
         ("ApproachRoad_CragWestSlope", -95.0, 214.0, 6.4, 5.0, 44.0, 61.0, 66.8, 8.0),
+        (
+            "ApproachRoad_CragShoulderMid",
+            -98.2,
+            222.5,
+            5.2,
+            4.4,
+            46.0,
+            62.0,
+            67.2,
+            -12.0,
+        ),
+        (
+            "ApproachRoad_CragShoulderFar",
+            -103.5,
+            219.5,
+            5.6,
+            4.6,
+            44.0,
+            58.5,
+            64.2,
+            16.0,
+        ),
     ]:
         cx, cy = xy(sc, dc)
         angles = np.deg2rad([0, 48, 102, 154, 208, 260, 314])

@@ -198,7 +198,11 @@ def plant(scene, out=OUT):
             if (-75 < s < -49 and d < 145) or (-37 < s < -22 and 135 < d < 161):
                 continue
             woodland = s0 == -122
-            if woodland and not (103 < x < 140 and 5 < y < 40):
+            if woodland and not (99 < x < 140 and 4 < y < 40):
+                continue
+            # Keep the rocky approach shoulder left of WestCone clearly separated
+            # from foreground treetops (W3) without reseeding other groves.
+            if j in (0, 10) and -101.5 < s < -93.0 and 214.0 < d < 231.0:
                 continue
             hit = ground(x, y)
             if not hit:
@@ -225,9 +229,12 @@ def plant(scene, out=OUT):
                 else r * rng.uniform(0.95, 1.33)
             )
             if woodland:
-                depth = r * (3.8 if color == 1 else 2.95)
-                if 108 < x < 114 and 17 < y < 29:
-                    depth = max(depth, 16.8)
+                depth = r * (2.55 if color == 1 else 2.05)
+                # Keep eastern hillside crowns staggered naturally below the
+                # below.png east wing roofline (never protruding above the roof).
+                max_top = 83.5 + 0.25 * max(0.0, x - 110.0)
+                if z + 2.0 * depth > max_top:
+                    depth = max(r * 1.15, (max_top - z) * 0.46)
             center = z + depth + r * rng.uniform(0.38, 1.03)
             if stone.find_nearest((x, y, center), r * 1.68 + 0.6)[0] is not None:
                 continue

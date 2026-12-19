@@ -986,8 +986,9 @@ def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
     tb.add_box(-64.0, -50.0, 6.5, 35.0, 58.0, 64.0, mat="MAT_Greybox_Paving")
     tb.add_box(-50.0, -10.5, 6.5, 66.0, 58.0, 64.0, mat="MAT_Greybox_Paving")
     tb.add_box(-28.52,-23.0,2.0,6.5,58.0,64.0,mat="MAT_Greybox_Paving")
+    from greybox import promoted_layout as pl
     tb.add_box(-10.5, -2.0, 7.6, 66.0, 58.0, 64.0, mat="MAT_Greybox_Paving")
-    tb.add_box(-2.0, 132.0, 7.0, 66.0, 58.0, 64.0, mat="MAT_Greybox_Paving")
+    tb.add_box(-2.0, pl.EAST_PLATEAU_MAX_X, 7.0, 66.0, 58.0, 64.0, mat="MAT_Greybox_Paving")
 
     # Retaining wall & pierced Gothic balustrade with small pinnacle posts along south T5 walkway
     # Stops cleanly at X=-34.35 (meeting STR_CourtyardStairs north edge; >=0.94m clear of WP13->WP14!)
@@ -2545,82 +2546,125 @@ def _build_z03(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
     cac.add_crenellations_circle(-1.7,16.4,2.25,75.4,count=12)
     objs.append(cac.finish(col))
 
-    # 2. STR_RoundGrandTower: [11, 26], circle R_out=8.8m, R_in=6.8m (2.0m thick!), Z=64..108..128m
-    # Unobstructed SOCK_RoundGrandTower_Base at [11.0, 17.2, 64.0], normal=[0,-1], 2.4W x 3.8H
-    # + 2 tightened clinging bartizans at [4.5, 23.0] & [17.5, 23.0] (r=2.2m, 86->107->114.5m)!
+    from greybox import promoted_layout as pl
+    import numpy as np
+
+    # 2. STR_RoundGrandTower (promoted U1-U4): (7.20, 26.00), hollow R_in=3.05 R_out=5.05 (2.0m wall)
+    # Preserves SOCK_RoundGrandTower_Base (7.2, 20.95, 64.0) & INT_RoundGrandTower_Spiral,
+    # opens level vaulted bridge landing at Z=110.04 facing UPPER_ANGLE, steep cone Z=115.6..141.0
+    # and two flanking bartizan stair turrets.
     rgt = SolidMeshBuilder("STR_RoundGrandTower")
-    tower = _get_structure_spec(spec, "STR_RoundGrandTower")
-    cx,cy = tower["center_xy"]
-    r_out = tower["radius"]
-    r_in = r_out-tower["architectural_features"]["wall_thickness_m"]
-    zb,ze,zp = (tower[key] for key in ("base_z","eave_z","peak_z"))
-    half_door=26.0
-    rgt.add_hollow_cylinder_arc(cx,cy,r_in,r_out,zb,68.2,270+half_door,630-half_door,segments=56)
-    rgt.add_hollow_cylinder_arc(cx,cy,r_in,r_out,68.2,ze,0,360,segments=64)
-    rgt.add_cylinder(cx,cy,zb-.8,zb,r_in+.06,r_in+.06,segments=48,mat="MAT_Greybox_Paving")
-    for level in [77,87,98,109.2]:
-        rgt.add_hollow_cylinder_arc(cx,cy,r_out-.12,r_out+.25,level,level+.45,0,360,segments=48)
-    rgt.add_hollow_cylinder_arc(cx,cy,r_out-.2,r_out+.50,ze-2,ze,0,360,segments=48)
-    rgt.add_crenellations_circle(cx,cy,r_out+.5,ze,merlon_h=.75,count=24)
-    rgt.add_cylinder(cx,cy,ze,zp,r_out+.15,0,segments=40,mat="MAT_Greybox_Roof_Slate")
-    for shaft in tower["architectural_features"]["clinging_bartizan_turrets"]:
-        bx,by = shaft["center_xy"]
-        r = shaft["radius"]
-        e = shaft["eave_z"]
-        rgt.add_cylinder(bx,by,shaft["base_z"],e,r,r,segments=24)
-        rgt.add_cylinder(bx,by,e-.7,e+.2,r,r+.20,segments=24)
-        rgt.add_cylinder(bx,by,e+.2,shaft["peak_z"],r+.18,0,segments=24,mat="MAT_Greybox_Roof_Slate")
-    # Stacked arched lancet window recesses around south/west facade (visible in below.png & above.png)
-    for deg in (200.0, 225.0, 250.0, 270.0, 290.0, 315.0):
-        rad = math.radians(deg)
-        wx = cx + (r_out + 0.06) * math.cos(rad)
-        wy = cy + (r_out + 0.06) * math.sin(rad)
-        for wz in (70.0, 80.0, 91.0, 100.0):
-            rgt.add_oriented_box((wx, wy, wz + 1.8), (0.25, 1.15, 3.6), rot_z=rad, mat="MAT_Greybox_Glass_Window")
+    cx, cy = pl.UPPER_DRUM
+    r_in, r_out = pl.ROUND_TOWER_R_IN, pl.ROUND_TOWER_R_OUT
+    deck = pl.UPPER_DECK_Z
+    ang_deg = math.degrees(pl.UPPER_ANGLE)
+    rgt.add_hollow_cylinder_arc(cx, cy, r_in, r_out, 64.0, 68.2, 296.0, 604.0, segments=56)
+    rgt.add_cylinder(cx, cy, 63.2, 64.0, r_in + 0.06, r_in + 0.06, segments=48, mat="MAT_Greybox_Paving")
+    rgt.add_hollow_cylinder_arc(cx, cy, r_in, r_out, 68.2, deck - 0.04, 0.0, 360.0, segments=64)
+    for lo, hi in ((deck - 0.04, deck + 0.91), (deck + 3.28, deck + 4.13)):
+        rgt.add_hollow_cylinder_arc(cx, cy, r_in, r_out, lo, hi, ang_deg + 34.0, ang_deg + 326.0, segments=56)
+    for lo_a, hi_a in ((34.0, 94.0), (122.0, 238.0), (266.0, 326.0)):
+        rgt.add_hollow_cylinder_arc(
+            cx, cy, r_in, r_out, deck + 0.91, deck + 3.28,
+            ang_deg + lo_a, ang_deg + hi_a, segments=round((hi_a - lo_a) / 5.0),
+        )
+    rgt.add_hollow_cylinder_arc(cx, cy, r_in, r_out, deck + 4.13, pl.ROUND_TOWER_EAVE_Z, 0.0, 360.0, segments=64)
+    rgt.add_cylinder(cx, cy, pl.ROUND_TOWER_EAVE_Z - 0.2, pl.ROUND_TOWER_EAVE_Z, 5.16, 5.16, segments=48)
+    for level in (77.0, 87.0, 98.0):
+        rgt.add_hollow_cylinder_arc(cx, cy, r_out - 0.12, r_out + 0.25, level, level + 0.45, 0.0, 360.0, segments=48)
+    rgt.add_hollow_cylinder_arc(cx, cy, r_out - 0.20, r_out + 0.50, pl.ROUND_TOWER_EAVE_Z - 1.27, pl.ROUND_TOWER_EAVE_Z, 0.0, 360.0, segments=48)
+    rgt.add_crenellations_circle(cx, cy, r_out + 0.50, pl.ROUND_TOWER_EAVE_Z, merlon_h=0.75, count=24)
+    rgt.add_cylinder(cx, cy, pl.ROUND_TOWER_EAVE_Z, pl.ROUND_TOWER_PEAK_Z, 5.20, 0.0, segments=40, mat="MAT_Greybox_Roof_Slate")
+    for bx, by, br, bz, be, bp in pl.ROUND_TOWER_BARTIZANS:
+        rgt.add_cylinder(bx, by, bz, be, br, br, segments=24)
+        rgt.add_cylinder(bx, by, be - 0.7, be + 0.2, br, br + 0.20, segments=24)
+        rgt.add_cylinder(bx, by, be + 0.2, bp, br + 0.18, 0.0, segments=24, mat="MAT_Greybox_Roof_Slate")
     objs.append(rgt.finish(col))
 
-    # 3. STR_SkybridgeArch: [26.5, 27.0], spanning clear 13.6m void between RoundGrandTower (11,26) and TallGrandTower (41.5,28)
+    # 3. STR_SkybridgeArch (promoted U1-U4): level Z=110.04 crossing on 15.89 deg axis from
+    # RoundGrandTower (7.2,26.0) to TallGrandTower (40.93,35.6), clear 17.68m open arch
+    # (spring 103.27, crown 108.48), grounded piers, landings & 5-bay stepped curtain.
     sba = SolidMeshBuilder("STR_SkybridgeArch")
-    bridge = _get_structure_spec(spec, "STR_SkybridgeArch")
-    feat = bridge["architectural_features"]
-    sba.add_arched_bridge_span(
-        cx=bridge["center_xy"][0],cy=bridge["center_xy"][1],
-        length=bridge["size_xy"][0],width=bridge["size_xy"][1],
-        clear_span=feat["clear_span_m"],z_spring=feat["arch_spring_z"],
-        z_crown=feat["arch_soffit_crown_z"],z_deck=feat["walkway_deck_z"],
-        parapet_h=bridge["peak_z"]-bridge["eave_z"],rot_z=.08,arch_segments=28)
-    # Low rising curtain visible across the bottom of the sky aperture.
-    sba.loft([(19,30,63),(33,30,63),(33,32,63),(19,32,63)],
-             [(19,30,83.5),(33,30,85.5),(33,32,85.5),(19,32,83.5)],"MAT_Greybox_Stone_Warm")
-    objs.append(sba.finish(col))
+    u_len = pl.UPPER_LENGTH
+    u_left, u_right = pl.UPPER_LEFT, pl.UPPER_RIGHT
+    u_end = u_len - 7.1
+    for start, stop in ((3.06, u_left), (u_right, u_end + 0.4)):
+        sba.add_box(start, stop, -2.26, 2.26, 64.0, deck - 0.14, mat="MAT_Greybox_Stone_Warm")
+    sba.add_box(3.35, 6.85, -4.15, -1.96, 64.0, deck - 0.05, mat="MAT_Greybox_Stone_Warm")
+    # Reserved stair enclosure stop inside RoundGrandTower landing
+    sba.add_box(-3.14, -2.18, -2.03, 2.03, deck - 0.02, deck + 4.14, mat="MAT_Greybox_Stone_Warm")
+    # Continuous level flagstone deck across drum landing, bridge span and shaft landing
+    cut_u = 2.31
+    land_r = 3.25
+    prof_land = []
+    for i in range(49):
+        a_l = math.pi / 4.0 + i * 1.5 * math.pi / 48.0
+        prof_land.append((min(cut_u, land_r * math.cos(a_l)), land_r * math.sin(a_l)))
+    prof_land[0] = (cut_u, prof_land[0][1])
+    prof_land[-1] = (cut_u, prof_land[-1][1])
+    sba.loft([(u, v, 109.02) for u, v in prof_land], [(u, v, deck) for u, v in prof_land], "MAT_Greybox_Paving")
+    sba.add_box(cut_u, u_len - 1.42, -2.20, 2.20, deck - 0.16, deck, mat="MAT_Greybox_Paving")
+    sba.add_box(u_end, u_len - 1.42, -2.20, 2.20, deck - 0.28, deck - 0.12, mat="MAT_Greybox_Stone_Warm")
+    # Elliptical open barrel vault (17.68 m clear span preserving 1,850/1,850 lawn daylight)
+    u_mid = 0.5 * (u_left + u_right)
+    u_half = 0.5 * (u_right - u_left)
+    vault_rings = []
+    for i in range(67):
+        t = i * math.pi / 66.0
+        ux = u_mid + u_half * math.cos(t)
+        uz = pl.UPPER_SPRING_Z + (pl.UPPER_CROWN_Z - pl.UPPER_SPRING_Z) * math.sin(t)
+        vault_rings.append([(ux, -2.20, uz), (ux, 2.20, uz), (ux, 2.20, deck - 0.145), (ux, -2.20, deck - 0.145)])
+    sba.loft_chain(vault_rings, "MAT_Greybox_Stone_Warm")
+    # Simplified continuous bridge parapets leaving >=3.40 m clear width
+    for side in (-1.0, 1.0):
+        y0, y1 = sorted((side * 1.70, side * 2.24))
+        sba.add_box(5.0, u_end, y0, y1, deck - 0.14, deck + 0.90, mat="MAT_Greybox_Stone_Warm")
+    # Low 5-bay stepped curtain & 2 simplified turret roofs transformed into bridge local frame
+    c_ba, s_ba = math.cos(-pl.UPPER_ANGLE), math.sin(-pl.UPPER_ANGLE)
 
-    # 4. STR_TallGrandTower: [41.5, 28.0], octagon r=8.6m, Z=64..138..142m (tallest peak in below.png!)
+    def _to_bridge(wx: float, wy: float, wz: float) -> tuple[float, float, float]:
+        dx, dy = wx - cx, wy - cy
+        return (dx * c_ba - dy * s_ba, dx * s_ba + dy * c_ba, wz)
+
+    for j in range(pl.UPPER_CURTAIN_BAYS):
+        x0 = pl.UPPER_CURTAIN_X0 + j * pl.UPPER_CURTAIN_BAY_W
+        x1 = x0 + pl.UPPER_CURTAIN_BAY_W
+        z_top = pl.UPPER_CURTAIN_Z0 + j * pl.UPPER_CURTAIN_STEP
+        cy0, cy1 = pl.UPPER_CURTAIN_Y
+        sba.loft(
+            [_to_bridge(x, y, 63.0) for x, y in ((x0, cy0), (x1, cy0), (x1, cy1), (x0, cy1))],
+            [_to_bridge(x, y, z_top) for x, y in ((x0, cy0), (x1, cy0), (x1, cy1), (x0, cy1))],
+            "MAT_Greybox_Stone_Warm",
+        )
+    for tx, ty, teave, tpeak, tr_c in pl.UPPER_CURTAIN_TURRETS:
+        tu, tv, _ = _to_bridge(tx, ty, 0.0)
+        sba.add_cylinder(tu, tv, 83.35, teave, tr_c, tr_c, segments=8, phase_rad=math.pi / 8.0, mat="MAT_Greybox_Stone_Warm")
+        sba.add_cylinder(tu, tv, teave, tpeak, tr_c * 1.24, 0.0, segments=8, phase_rad=math.pi / 8.0, mat="MAT_Greybox_Roof_Slate")
+    bridge_obj = sba.finish(col)
+    bridge_obj.location = (cx, cy, 0.0)
+    bridge_obj.rotation_euler = (0.0, 0.0, pl.UPPER_ANGLE)
+    objs.append(bridge_obj)
+
+    # 4. STR_TallGrandTower (promoted U1-U4): (40.93, 35.60), octagon r=7.77m, Z=64..145..148.1m
+    # Built in bridge axis frame at u=UPPER_LENGTH so the vaulted landing aligns cleanly with the deck.
     tgt = SolidMeshBuilder("STR_TallGrandTower")
-    tcx, tcy = _get_structure_spec(spec, "STR_TallGrandTower")["center_xy"]
-    tr = 8.6
-    tgt.add_cylinder(tcx, tcy, 64.0, 138.0, tr, tr * 0.96, segments=8, phase_rad=math.pi / 8, mat="MAT_Greybox_Stone_Warm")
-    # 8 full-height vertical buttress pilasters
+    tr = pl.TALL_TOWER_R
+    tgt.add_cylinder(u_len, 0.0, 64.0, deck - 0.03, tr, tr, segments=8, phase_rad=math.pi / 8.0, mat="MAT_Greybox_Stone_Warm")
+    tgt.add_cylinder(u_len, 0.0, deck + 4.08, pl.TALL_TOWER_EAVE_Z, tr, tr, segments=8, phase_rad=math.pi / 8.0, mat="MAT_Greybox_Stone_Warm")
+    tgt.add_box(u_len - 1.66, u_len + 2.11, -5.31, 5.31, deck - 0.05, deck + 4.11, mat="MAT_Greybox_Stone_Warm")
+    for lo, hi in ((deck - 0.05, deck + 0.91), (deck + 3.28, deck + 4.10)):
+        tgt.add_hollow_cylinder_arc(u_len, 0.0, 5.61, tr, lo, hi, 202.5, 517.5, segments=7)
+    tgt.add_hollow_cylinder_arc(u_len, 0.0, 5.61, tr, deck + 0.91, deck + 3.28, 247.5, 472.5, segments=5)
+    tgt.add_cylinder(u_len, 0.0, deck - 0.07, deck - 0.004, 5.73, 5.73, segments=8, phase_rad=math.pi / 8.0, mat="MAT_Greybox_Paving")
+    tgt.add_cylinder(u_len, 0.0, 144.3, 145.8, tr + 0.33, tr + 0.33, segments=8, phase_rad=math.pi / 8.0, mat="MAT_Greybox_Stone_Trim")
+    tgt.add_crenellations_circle(u_len, 0.0, 7.61, 145.8, merlon_h=2.3, parapet_t=0.85, count=16, mat="MAT_Greybox_Stone_Trim")
     for k in range(8):
-        ang = math.pi / 8 + k * (math.pi / 4)
-        bx = tcx + (tr + 0.1) * math.cos(ang)
-        by = tcy + (tr + 0.1) * math.sin(ang)
-        tgt.add_cylinder(bx, by, 64.0, 138.5, 1.0, 0.85, segments=6, mat="MAT_Greybox_Stone_Trim")
-    # 5 horizontal stringcourses
-    for sz in (78.0, 92.0, 106.0, 120.0, 134.0):
-        tgt.add_cylinder(tcx, tcy, sz, sz + 0.9, tr + 0.35, tr + 0.35, segments=8, phase_rad=math.pi / 8, mat="MAT_Greybox_Stone_Trim")
-    # Crenellated flat crown (Z=138..142m)
-    tgt.add_cylinder(tcx, tcy, 137.2, 139.5, tr + 0.6, tr + 0.6, segments=8, phase_rad=math.pi / 8, mat="MAT_Greybox_Stone_Trim")
-    tgt.add_crenellations_circle(tcx, tcy, tr + 0.6, 139.5, merlon_h=2.5, parapet_t=0.9, count=16, mat="MAT_Greybox_Stone_Trim")
-    # Recessed twin-lancet window bays up the faces
-    for k in range(8):
-        ang = k * (math.pi / 4)
-        wx = tcx + (tr - 0.6) * math.cos(ang)
-        wy = tcy + (tr - 0.6) * math.sin(ang)
-        tx_dir, ty_dir = -math.sin(ang), math.cos(ang)
-        for wz in (70.0, 83.0, 96.0, 110.0, 124.0):
-            for off in (-1.2, 1.2):
-                tgt.add_oriented_box((wx + off * tx_dir, wy + off * ty_dir, wz + 3.0), (0.35, 1.3, 6.0), rot_z=ang, mat="MAT_Greybox_Glass_Window")
-    objs.append(tgt.finish(col))
+        ang = math.pi / 8.0 + k * (math.pi / 4.0)
+        tgt.add_cylinder(u_len + tr * math.cos(ang), tr * math.sin(ang), 64.0, pl.TALL_TOWER_EAVE_Z, 0.68, 0.55, segments=6, mat="MAT_Greybox_Stone_Trim")
+    tall_obj = tgt.finish(col)
+    tall_obj.location = (cx, cy, 0.0)
+    tall_obj.rotation_euler = (0.0, 0.0, pl.UPPER_ANGLE)
+    objs.append(tall_obj)
 
     # 5. STR_ArchedGalleryWing: [56, 24], 26x10m (X in [43, 69], Y in [19, 29]), Z=64..82..87.5m
     agw = SolidMeshBuilder("STR_ArchedGalleryWing")
@@ -2684,9 +2728,20 @@ def _build_z03(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
     cbt.add_disk_xz(bx, by + hw - 0.05, by + hw + 0.25, 103.0, radius=1.95, segments=24, mat="MAT_Greybox_Stone_Trim")
 
     # Tall OPEN 4-sided Gothic Bell Arch Chamber (Z=107..117m) — open void between the 4 corner piers!
-    # Belfry entablature cornice & balustrade crown (Z=117.0..120.0m)
-    cbt.add_box(bx - hw - 0.4, bx + hw + 0.4, by - hw - 0.4, by + hw + 0.4, z_belfry_top, 118.6, mat="MAT_Greybox_Stone_Trim")
-    cbt.add_crenellations_rect(bx - hw - 0.35, bx + hw + 0.35, by - hw - 0.35, by + hw + 0.35, 118.6, merlon_h=1.4, parapet_t=0.7, pitch=2.1, mat="MAT_Greybox_Stone_Trim")
+    # Belfry entablature cornice (Z=117.0..118.6m)
+    cbt.add_box(bx - hw - 0.4, bx + hw + 0.4, by - hw - 0.4, by + hw + 0.4, z_belfry_top, pl.BELFRY_TABLE_Z, mat="MAT_Greybox_Stone_Trim")
+    # Promoted W5 crown (all solids strictly z >= BELFRY_TABLE_Z so rear belfry retires them cleanly):
+    # low square parapet, 4 corner stone piers, octagonal curb & steep narrow octagonal slate roof.
+    pr = pl.BELFRY_PARAPET_R
+    cbt.add_box(bx - 4.69, bx + 4.69, by - pr - 0.31, by - pr + 0.32, pl.BELFRY_TABLE_Z, 119.61, mat="MAT_Greybox_Stone_Warm")
+    cbt.add_box(bx - 4.69, bx + 4.69, by + pr - 0.32, by + pr + 0.31, pl.BELFRY_TABLE_Z, 119.61, mat="MAT_Greybox_Stone_Warm")
+    cbt.add_box(bx - pr - 0.31, bx - pr + 0.32, by - pr + 0.32, by + pr - 0.32, pl.BELFRY_TABLE_Z, 119.61, mat="MAT_Greybox_Stone_Warm")
+    cbt.add_box(bx + pr - 0.32, bx + pr + 0.31, by - pr + 0.32, by + pr - 0.32, pl.BELFRY_TABLE_Z, 119.61, mat="MAT_Greybox_Stone_Warm")
+    for px_c, py_c in pl.BELFRY_PIERS:
+        cbt.add_box(px_c - 0.99, px_c + 0.99, py_c - 0.99, py_c + 0.99, pl.BELFRY_TABLE_Z, 120.96, mat="MAT_Greybox_Stone_Trim")
+        cbt.add_cylinder(px_c, py_c, 120.96, 124.02, 0.54, 0.04, segments=8, mat="MAT_Greybox_Stone_Trim")
+    cbt.add_cylinder(bx, by, pl.BELFRY_TABLE_Z, pl.BELFRY_EAVE_Z, pl.BELFRY_CURB_RADIUS, pl.BELFRY_RADIUS, segments=8, mat="MAT_Greybox_Stone_Trim")
+    cbt.add_cylinder(bx, by, pl.BELFRY_EAVE_Z, pl.BELFRY_APEX_Z, pl.BELFRY_RADIUS, 0.0, segments=8, mat="MAT_Greybox_Roof_Slate")
     # Hanging Bronze Bell clearly silhouetted in the open bell arch (Z=110.2..115.2m)
     cbt.add_cylinder(bx, by, 110.2, 113.4, 1.65, 0.85, segments=18, mat="MAT_Greybox_Metal_Bronze")
     cbt.add_cylinder(bx, by, 113.4, 114.6, 0.85, 0.30, segments=18, mat="MAT_Greybox_Metal_Bronze")
@@ -2702,51 +2757,225 @@ def _build_z03(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
     stair_turret.location.x = -1.2
     objs.append(stair_turret)
 
-    # 8. STR_EastConicalTower: [90, 20], circle r=4.0m, Z=64..96..107.5m
+    # 8. STR_EastConicalTower (promoted W2): 1:1 metre scale at (72.63, -21.82) w/ 24-sided battered plinth
     ectw = SolidMeshBuilder("STR_EastConicalTower")
-    ectw.add_cylinder(90.0, 20.0, 64.0, 96.0, 4.0, 3.85, segments=24, mat="MAT_Greybox_Stone_Warm")
-    ectw.add_cylinder(90.0, 20.0, 95.0, 96.2, 4.3, 4.3, segments=24, mat="MAT_Greybox_Stone_Trim")
-    ectw.add_cylinder(90.0, 20.0, 96.0, 107.5, 4.2, 0.0, segments=24, mat="MAT_Greybox_Roof_Slate")
-    for deg in (235.0, 270.0, 305.0):
-        rad = math.radians(deg)
-        for wz in (74.0, 85.0):
-            ectw.add_oriented_box((90.0 + 4.0 * math.cos(rad), 20.0 + 4.0 * math.sin(rad), wz + 1.6), (0.25, 0.8, 3.2), rot_z=rad, mat="MAT_Greybox_Glass_Window")
-    east_cone = ectw.finish(col)
-    east_cone.location.x = -1.45
-    objs.append(east_cone)
+    ecx, ecy = pl.EAST_CONICAL_XY
+    ectw.add_cylinder(ecx, ecy, pl.EAST_FOOTING_Z, pl.EAST_PLINTH_MID_Z, 4.14, 3.68, segments=24, mat="MAT_Greybox_Stone_Warm")
+    ectw.add_cylinder(ecx, ecy, pl.EAST_PLINTH_MID_Z - 0.14, pl.EAST_PLINTH_MID_Z + 0.24, 3.82, 3.72, segments=24, mat="MAT_Greybox_Stone_Trim")
+    ectw.add_cylinder(ecx, ecy, pl.EAST_PLINTH_MID_Z, pl.EAST_FLOOR_Z, 3.62, 3.38, segments=24, mat="MAT_Greybox_Stone_Warm")
+    ectw.add_cylinder(ecx, ecy, pl.EAST_FLOOR_Z - 0.24, pl.EAST_FLOOR_Z + 0.18, 3.52, 3.32, segments=24, mat="MAT_Greybox_Stone_Trim")
+    ectw.add_cylinder(ecx, ecy, pl.EAST_FLOOR_Z, pl.EAST_CONICAL_EAVE_Z - 0.82, pl.EAST_CONICAL_R_BASE, pl.EAST_CONICAL_R_TOP, segments=24, mat="MAT_Greybox_Stone_Warm")
+    ectw.add_cylinder(ecx, ecy, pl.EAST_CONICAL_EAVE_Z - 0.84, pl.EAST_CONICAL_EAVE_Z, pl.EAST_CONICAL_R_TOP + 0.20, pl.EAST_CONICAL_R_EAVE + 0.02, segments=24, mat="MAT_Greybox_Stone_Trim")
+    ectw.add_cylinder(ecx, ecy, pl.EAST_CONICAL_EAVE_Z, pl.EAST_CONICAL_PEAK_Z, pl.EAST_CONICAL_R_EAVE, 0.0, segments=24, mat="MAT_Greybox_Roof_Slate")
+    objs.append(ectw.finish(col))
 
-    # 9. STR_EastGothicWing: [106, 20], 26x14m (X in [93, 119], Y in [13, 27]), Z=64..84.5..92.5m + west cross-gable 96.5m
+    # 9. STR_EastGothicWing (promoted W2): 1:1 metre scale hall at (86.80, -21.82) yaw -17 deg,
+    # fitted battered cliff basement, cross-gable & 2-stage stepped pitched-slate connecting gallery.
     egw = SolidMeshBuilder("STR_EastGothicWing")
-    egw.add_box(93.0, 119.0, 13.0, 27.0, 64.0, 84.5, mat="MAT_Greybox_Stone_Warm")
-    egw.add_gable_roof(93.0, 119.0, 12.8, 27.2, 84.5, 92.5, ridge_axis="X", mat="MAT_Greybox_Roof_Slate")
-    # Tall west cross-gable bay (X in [93.5, 102.0], peak Z=96.5m matching below.png far-right!)
-    east_detail = _get_structure_spec(spec,"STR_EastGothicWing")["architectural_features"]
-    cross = east_detail["west_cross_gable_local_center_x"]
-    egw.add_box(cross-4.25, cross+4.25, 12.4, 27.6, 64.0, 86.5, mat="MAT_Greybox_Stone_Warm")
-    egw.add_gable_roof(cross-4.25, cross+4.25, 12.2, 27.8, 86.5, east_detail["west_cross_gable_peak_z"], ridge_axis="Y", mat="MAT_Greybox_Roof_Slate")
-    # 4 east clerestory arched window bays + west cross-gable window
-    egw.add_box(cross-1.35, cross+1.35, 12.22, 12.46, 73.5, 83.5, mat="MAT_Greybox_Glass_Window")
-    for i in range(4):
-        wx = 104.2 + i * 3.8
-        egw.add_box(wx - 1.0, wx + 1.0, 12.82, 13.08, 74.5, 82.2, mat="MAT_Greybox_Glass_Window")
+
+    def _battered_rect(b, x0, x1, y0, y1, z0, z1, f0, f1, mat):
+        b.loft(
+            [(x0 - f0, y0 - f0, z0), (x1 + f0, y0 - f0, z0), (x1 + f0, y1 + f0, z0), (x0 - f0, y1 + f0, z0)],
+            [(x0 - f1, y0 - f1, z1), (x1 + f1, y0 - f1, z1), (x1 + f1, y1 + f1, z1), (x0 - f1, y1 + f1, z1)],
+            mat,
+        )
+
+    hl, hw_e = pl.EAST_WING_HALF_L, pl.EAST_WING_HALF_W
+    _battered_rect(egw, -hl, hl, -hw_e, hw_e, pl.EAST_FOOTING_Z, pl.EAST_PLINTH_MID_Z, 0.56, 0.32, "MAT_Greybox_Stone_Warm")
+    _battered_rect(egw, -hl, hl, -hw_e, hw_e, pl.EAST_PLINTH_MID_Z - 0.16, pl.EAST_PLINTH_MID_Z + 0.24, 0.50, 0.42, "MAT_Greybox_Stone_Trim")
+    _battered_rect(egw, -hl, hl, -hw_e, hw_e, pl.EAST_PLINTH_MID_Z, pl.EAST_FLOOR_Z, 0.30, 0.08, "MAT_Greybox_Stone_Warm")
+    _battered_rect(egw, -hl, hl, -hw_e, hw_e, pl.EAST_FLOOR_Z - 0.28, pl.EAST_FLOOR_Z + 0.14, 0.36, 0.24, "MAT_Greybox_Stone_Trim")
+    egw.add_box(-hl, hl, -hw_e, hw_e, pl.EAST_FLOOR_Z, pl.EAST_WING_EAVE_Z, mat="MAT_Greybox_Stone_Warm")
+    egw.add_gable_roof(-hl, hl, -hw_e - 0.18, hw_e + 0.18, pl.EAST_WING_EAVE_Z, pl.EAST_WING_RIDGE_Z, ridge_axis="X", mat="MAT_Greybox_Roof_Slate")
+
+    cg_u0, cg_u1 = pl.EAST_CROSS_U - pl.EAST_CROSS_HALF_U, pl.EAST_CROSS_U + pl.EAST_CROSS_HALF_U
+    cv = pl.EAST_CROSS_HALF_V
+    _battered_rect(egw, cg_u0, cg_u1, -cv, cv, pl.EAST_FOOTING_Z, pl.EAST_PLINTH_MID_Z, 0.56, 0.32, "MAT_Greybox_Stone_Warm")
+    _battered_rect(egw, cg_u0, cg_u1, -cv, cv, pl.EAST_PLINTH_MID_Z, pl.EAST_FLOOR_Z, 0.30, 0.08, "MAT_Greybox_Stone_Warm")
+    egw.add_box(cg_u0, cg_u1, -cv, cv, pl.EAST_FLOOR_Z, pl.EAST_CROSS_EAVE_Z, mat="MAT_Greybox_Stone_Warm")
+    egw.add_gable_roof(cg_u0, cg_u1, -cv - 0.16, cv + 0.16, pl.EAST_CROSS_EAVE_Z, pl.EAST_CROSS_PEAK_Z, ridge_axis="Y", mat="MAT_Greybox_Roof_Slate")
+
+    # 2-stage stepped pitched-slate connecting gallery (replaces old 51 m stepped wall)
+    c_ew, s_ew = math.cos(-pl.EAST_WING_YAW_RAD), math.sin(-pl.EAST_WING_YAW_RAD)
+
+    def _to_wing(wx: float, wy: float, wz: float) -> tuple[float, float, float]:
+        dx, dy = wx - pl.EAST_WING_XY[0], wy - pl.EAST_WING_XY[1]
+        return (dx * c_ew - dy * s_ew, dx * s_ew + dy * c_ew, wz)
+
+    for seg in (pl.EAST_LINK_LOWER, pl.EAST_LINK_UPPER):
+        pa, pb = seg["pa"], seg["pb"]
+        vx, vy = pb[0] - pa[0], pb[1] - pa[1]
+        seg_len = math.hypot(vx, vy)
+        tx, ty = vx / seg_len, vy / seg_len
+        nx, ny = ty, -tx
+        shw = 0.5 * seg["width"]
+
+        def _seg_ring(s0, s1, n0, n1, z_val):
+            return [
+                _to_wing(pa[0] + tx * s + nx * n, pa[1] + ty * s + ny * n, z_val)
+                for s, n in ((s0, n0), (s1, n0), (s1, n1), (s0, n1))
+            ]
+
+        egw.loft(_seg_ring(-0.55, seg_len + 0.55, -shw - 0.55, shw + 0.55, seg["z_foot"]),
+                 _seg_ring(-0.14, seg_len + 0.14, -shw - 0.14, shw + 0.14, seg["z_plinth"]), "MAT_Greybox_Stone_Warm")
+        egw.loft(_seg_ring(0.0, seg_len, -shw, shw, seg["z_plinth"]),
+                 _seg_ring(0.0, seg_len, -shw, shw, seg["z_eave"]), "MAT_Greybox_Stone_Warm")
+        ov = 0.22
+        r_a = [
+            _to_wing(pa[0] + nx * (-shw - ov), pa[1] + ny * (-shw - ov), seg["z_eave"]),
+            _to_wing(pa[0] + nx * (shw + ov), pa[1] + ny * (shw + ov), seg["z_eave"]),
+            _to_wing(pa[0], pa[1], seg["z_ridge"]),
+        ]
+        r_b = [
+            _to_wing(pb[0] + nx * (-shw - ov), pb[1] + ny * (-shw - ov), seg["z_eave"]),
+            _to_wing(pb[0] + nx * (shw + ov), pb[1] + ny * (shw + ov), seg["z_eave"]),
+            _to_wing(pb[0], pb[1], seg["z_ridge"]),
+        ]
+        egw.loft(r_a, r_b, "MAT_Greybox_Roof_Slate")
+
     east_wing = egw.finish(col)
-    place_at_angle(east_wing, _get_structure_spec(spec,"STR_EastGothicWing"), -17)
+    east_wing.location = (*pl.EAST_WING_XY, 0.0)
+    east_wing.rotation_euler = (0.0, 0.0, pl.EAST_WING_YAW_RAD)
     objs.append(east_wing)
 
-    # 10. STR_EastSpireTower: [123, 20], octagon r=4.6m, Z=64..99..115m w/ arched lantern cupola tier!
+    # 10. STR_EastSpireTower (promoted W2): 1:1 metre scale at (98.82, -21.82) w/ 8-sided battered plinth
     est = SolidMeshBuilder("STR_EastSpireTower")
-    ecx, ecy = _get_structure_spec(spec,"STR_EastSpireTower")["center_xy"]
-    est.add_cylinder(ecx, ecy, 64.0, 94.0, 4.6, 4.4, segments=8, phase_rad=math.pi / 8, mat="MAT_Greybox_Stone_Warm")
-    est.add_cylinder(ecx, ecy, 93.2, 94.4, 4.85, 4.85, segments=8, phase_rad=math.pi / 8, mat="MAT_Greybox_Stone_Trim")
-    # Arched lantern cupola tier (Z=94.4..100.2m)
-    est.add_cylinder(ecx, ecy, 94.4, 99.6, 3.9, 3.8, segments=8, phase_rad=math.pi / 8, mat="MAT_Greybox_Stone_Trim")
-    for k in range(8):
-        ang = k * (math.pi / 4)
-        est.add_oriented_box((ecx + 3.85 * math.cos(ang), ecy + 3.85 * math.sin(ang), 97.0), (0.3, 1.3, 3.6), rot_z=ang, mat="MAT_Greybox_Glass_Window")
-    est.add_cylinder(ecx, ecy, 99.4, 100.4, 4.25, 4.25, segments=8, phase_rad=math.pi / 8, mat="MAT_Greybox_Stone_Trim")
-    # Steep octagonal slate spire (Z=100.2 -> 115.0m)
-    est.add_cylinder(ecx, ecy, 100.2, 115.0, 4.15, 0.0, segments=8, phase_rad=math.pi / 8, mat="MAT_Greybox_Roof_Slate")
+    scx, scy = pl.EAST_SPIRE_XY
+    phase = math.pi / 8.0
+    est.add_cylinder(scx, scy, pl.EAST_FOOTING_Z, pl.EAST_PLINTH_MID_Z, 4.70, 4.20, segments=8, phase_rad=phase, mat="MAT_Greybox_Stone_Warm")
+    est.add_cylinder(scx, scy, pl.EAST_PLINTH_MID_Z - 0.15, pl.EAST_PLINTH_MID_Z + 0.25, 4.36, 4.24, segments=8, phase_rad=phase, mat="MAT_Greybox_Stone_Trim")
+    est.add_cylinder(scx, scy, pl.EAST_PLINTH_MID_Z, pl.EAST_FLOOR_Z, 4.14, 3.88, segments=8, phase_rad=phase, mat="MAT_Greybox_Stone_Warm")
+    est.add_cylinder(scx, scy, pl.EAST_FLOOR_Z - 0.24, pl.EAST_FLOOR_Z + 0.18, 4.02, 3.80, segments=8, phase_rad=phase, mat="MAT_Greybox_Stone_Trim")
+    est.add_cylinder(scx, scy, pl.EAST_FLOOR_Z, pl.EAST_SPIRE_SHAFT_TOP_Z - 0.60, pl.EAST_SPIRE_R_BASE, pl.EAST_SPIRE_R_TOP, segments=8, phase_rad=phase, mat="MAT_Greybox_Stone_Warm")
+    est.add_cylinder(scx, scy, pl.EAST_SPIRE_SHAFT_TOP_Z - 0.72, pl.EAST_SPIRE_SHAFT_TOP_Z + 0.16, pl.EAST_SPIRE_R_TOP + 0.22, pl.EAST_SPIRE_R_TOP + 0.24, segments=8, phase_rad=phase, mat="MAT_Greybox_Stone_Trim")
+    est.add_cylinder(scx, scy, pl.EAST_SPIRE_SHAFT_TOP_Z + 0.14, pl.EAST_SPIRE_EAVE_Z - 0.62, pl.EAST_SPIRE_R_LANTERN + 0.06, pl.EAST_SPIRE_R_LANTERN, segments=8, phase_rad=phase, mat="MAT_Greybox_Stone_Trim")
+    est.add_cylinder(scx, scy, pl.EAST_SPIRE_EAVE_Z - 0.66, pl.EAST_SPIRE_EAVE_Z + 0.02, pl.EAST_SPIRE_R_SPIRE + 0.04, pl.EAST_SPIRE_R_SPIRE + 0.04, segments=8, phase_rad=phase, mat="MAT_Greybox_Stone_Trim")
+    est.add_cylinder(scx, scy, pl.EAST_SPIRE_EAVE_Z, pl.EAST_SPIRE_PEAK_Z, pl.EAST_SPIRE_R_SPIRE, 0.0, segments=8, phase_rad=phase, mat="MAT_Greybox_Roof_Slate")
     objs.append(est.finish(col))
+
+    # 11. STR_EastWingReturn (promoted W3): tucked behind P4_WestCone under dual hipped slate roofs
+    ewr = SolidMeshBuilder("STR_EastWingReturn")
+    s0_r, s1_r = pl.EAST_RETURN_S
+
+    def _sd_rect(sa, sb, da, db, z_val):
+        return [(*pl.rear_xy(s, d), z_val) for s, d in ((sa, da), (sb, da), (sb, db), (sa, db))]
+
+    def _hip_roof(sa, sb, da, db, z_eave, z_peak, inset_s=1.8, inset_d=2.2):
+        sc_m, dc_m = 0.5 * (sa + sb), 0.5 * (da + db)
+        rs0 = min(sc_m - 0.15, sa + inset_s)
+        rs1 = max(sc_m + 0.15, sb - inset_s)
+        rd0 = min(dc_m - 0.15, da + inset_d)
+        rd1 = max(dc_m + 0.15, db - inset_d)
+        ewr.loft(_sd_rect(sa - 0.18, sb + 0.18, da - 0.18, db + 0.18, z_eave),
+                 _sd_rect(rs0, rs1, rd0, rd1, z_peak), "MAT_Greybox_Roof_Slate")
+
+    d0_m, d1_m = pl.EAST_RETURN_MAIN_D
+    ewr.loft(_sd_rect(s0_r - 0.25, s1_r + 0.25, d0_m - 0.25, d1_m + 0.25, pl.EAST_RETURN_BASE_Z),
+             _sd_rect(s0_r, s1_r, d0_m, d1_m, 64.0), "MAT_Greybox_Stone_Warm")
+    ewr.loft(_sd_rect(s0_r, s1_r, d0_m, d1_m, 64.0),
+             _sd_rect(s0_r, s1_r, d0_m, d1_m, pl.EAST_RETURN_MAIN_EAVE_Z), "MAT_Greybox_Stone_Warm")
+    _hip_roof(s0_r, s1_r, d0_m, d1_m, pl.EAST_RETURN_MAIN_EAVE_Z, pl.EAST_RETURN_MAIN_PEAK_Z)
+
+    ss0_r, ss1_r = pl.EAST_RETURN_SOUTH_S
+    d0_s, d1_s = pl.EAST_RETURN_SOUTH_D
+    ewr.loft(_sd_rect(ss0_r - 0.25, ss1_r + 0.25, d0_s - 0.25, d1_s + 0.25, pl.EAST_RETURN_BASE_Z),
+             _sd_rect(ss0_r, ss1_r, d0_s, d1_s, 64.0), "MAT_Greybox_Stone_Warm")
+    ewr.loft(_sd_rect(ss0_r, ss1_r, d0_s, d1_s, 64.0),
+             _sd_rect(ss0_r, ss1_r, d0_s, d1_s, pl.EAST_RETURN_SOUTH_EAVE_Z), "MAT_Greybox_Stone_Warm")
+    _hip_roof(ss0_r, ss1_r, d0_s, d1_s, pl.EAST_RETURN_SOUTH_EAVE_Z, pl.EAST_RETURN_SOUTH_PEAK_Z)
+    objs.append(ewr.finish(col))
+
+    # 12. STR_RearCastleStair (promoted L1): independent 42-rise curved stair + 3.2m landing at Z=56.44
+    rcs = SolidMeshBuilder("STR_RearCastleStair")
+    edges_st, sides_st, heights_st = pl.compute_castle_stair_flight()
+    hw_st = 0.5 * pl.CASTLE_STAIR_WIDTH
+    for i, h_st in enumerate(heights_st):
+        a_st, c_st = edges_st[i], edges_st[i + 1]
+        l_st, r_st = sides_st[i], sides_st[i + 1]
+        pts_sd = [
+            a_st - hw_st * l_st,
+            a_st + hw_st * l_st,
+            c_st + hw_st * r_st,
+            c_st - hw_st * r_st,
+        ]
+        rcs.loft([(*pl.rear_xy(*p), 49.0) for p in pts_sd], [(*pl.rear_xy(*p), float(h_st)) for p in pts_sd], "MAT_Greybox_Paving")
+    objs.append(rcs.finish(col))
+
+    # 13. STR_RearLowerBridge (promoted L2-L3): 14m open segmental arch vault, rock-founded piers/wings,
+    # level Z=48.90 bridge deck & 31.26m graded meadow approach (46.50->48.90, <=8.2% grade).
+    rlb = SolidMeshBuilder("STR_RearLowerBridge")
+    l_rad = (pl.LOWER_HALF_SPAN**2 + pl.LOWER_RISE_Z**2) / (2.0 * pl.LOWER_RISE_Z)
+    l_cz = pl.LOWER_SPRING_Z + pl.LOWER_RISE_Z - l_rad
+    l_theta = math.asin(pl.LOWER_HALF_SPAN / l_rad)
+    l_edge, l_back = pl.LOWER_DEPTH - 2.20, pl.LOWER_DEPTH + 2.20
+    l_top = pl.LOWER_DECK_Z - 0.16
+
+    def _l_arc(a_rad: float, off: float = 0.0) -> tuple[float, float]:
+        return (pl.LOWER_CENTRE + (l_rad + off) * math.sin(a_rad), l_cz + (l_rad + off) * math.cos(a_rad))
+
+    def _l_prism(prof, mat, d_front=l_edge, d_rear=l_back):
+        rlb.loft([(*pl.rear_xy(s, d_front), z) for s, z in prof],
+                 [(*pl.rear_xy(s, d_rear), z) for s, z in prof], mat)
+
+    ang_arch = np.linspace(-l_theta, l_theta, 33)
+    for a0, a1 in zip(ang_arch[:-1], ang_arch[1:]):
+        p0, p1 = _l_arc(float(a0), 0.0), _l_arc(float(a1), 0.0)
+        _l_prism([p0, p1, (p1[0], l_top), (p0[0], l_top)], "MAT_Greybox_Stone_Warm")
+    for sign in (-1.0, 1.0):
+        s_a, z_a = _l_arc(sign * l_theta, 0.0)
+        s_out = s_a + sign * 3.5
+        _l_prism([(s_a, 39.75), (s_a, l_top), (s_out, l_top), (s_out, 43.3)], "MAT_Greybox_Stone_Warm")
+        for side in (-1.0, 1.0):
+            root_w = np.array([s_a + 1.55 * sign, pl.LOWER_DEPTH + side * 2.20])
+            tip_w = root_w + np.array([sign * 1.87, side * 2.54])
+            pts_w = (root_w, tip_w, tip_w + np.array([sign * 0.67, 0.0]), root_w + np.array([sign * 0.67, 0.0]))
+            rlb.loft(
+                [(*pl.rear_xy(*p), z) for p, z in zip(pts_w, (43.55, 44.8, 44.8, 43.55))],
+                [(*pl.rear_xy(*p), z) for p, z in zip(pts_w, (47.95, 45.9, 45.9, 47.95))],
+                "MAT_Greybox_Stone_Warm",
+            )
+
+    def _add_lower_strip(pa_sd, pb_sd, left_a, left_b, ha, hc, foot_pair, rail_pair):
+        def _course(u, v, z_pair):
+            return [
+                (*pl.rear_xy(*((1.0 - t) * (pa_sd + w * left_a) + t * (pb_sd + w * left_b))), (1.0 - t) * z_pair[0] + t * z_pair[1])
+                for t, w in ((0.0, u), (1.0, u), (1.0, v), (0.0, v))
+            ]
+
+        if foot_pair is not None:
+            rlb.loft(_course(-2.20, 2.20, foot_pair), _course(-2.20, 2.20, (ha - 0.16, hc - 0.16)), "MAT_Greybox_Stone_Warm")
+        rlb.loft(_course(-1.74, 1.74, (ha - 0.16, hc - 0.16)), _course(-1.74, 1.74, (ha, hc)), "MAT_Greybox_Paving")
+        for sign in (-1.0, 1.0):
+            u0, u1 = sorted((sign * 1.74, sign * 2.20))
+            rlb.loft(_course(u0, u1, (ha - 0.16, hc - 0.16)), _course(u0, u1, (ha + rail_pair[0], hc + rail_pair[1])), "MAT_Greybox_Stone_Warm")
+
+    ramp_st = (0.0, 3.4, pl.LOWER_RUN)
+    ramp_rl = (0.19, 0.75, 0.75)
+    for idx_r, (t0_r, t1_r) in enumerate(zip(ramp_st[:-1], ramp_st[1:])):
+        p0_r = pl.lower_ramp_sdz(t0_r)
+        p1_r = pl.lower_ramp_sdz(t1_r)
+        _add_lower_strip(
+            np.array(p0_r[:2]), np.array(p1_r[:2]),
+            pl.LOWER_LEFT, pl.LOWER_MITRE if t1_r == pl.LOWER_RUN else pl.LOWER_LEFT,
+            p0_r[2], p1_r[2], (p0_r[2] - 1.55, p1_r[2] - 1.55), (ramp_rl[idx_r], ramp_rl[idx_r + 1]),
+        )
+    deck_st = (84.0, 86.0, 107.0, 110.0)
+    deck_rl = (0.75, 0.75, 0.75, 0.21)
+    for idx_d, (s0_d, s1_d) in enumerate(zip(deck_st[:-1], deck_st[1:])):
+        _add_lower_strip(
+            np.array([s0_d, pl.LOWER_DEPTH]), np.array([s1_d, pl.LOWER_DEPTH]),
+            pl.LOWER_MITRE if idx_d == 0 else np.array([0.0, 1.0]), np.array([0.0, 1.0]),
+            pl.LOWER_DECK_Z, pl.LOWER_DECK_Z,
+            None if idx_d == 1 else (46.65, 46.65), (deck_rl[idx_d], deck_rl[idx_d + 1]),
+        )
+    objs.append(rlb.finish(col))
+
+    # 14. STR_RearHillsideSteps (promoted L1/L3): 3 short flights (8, 9, 8 steps) + 4 real landings
+    rhs = SolidMeshBuilder("STR_RearHillsideSteps")
+    for a_h, c_h, z_h in pl.compute_hill_profile():
+        ring_sd = [pl.HILL_HEAD_SD + t * pl.HILL_DOWN_SD + w * pl.HILL_SIDE_SD for t, w in ((a_h, -1.70), (c_h, -1.70), (c_h, 1.70), (a_h, 1.70))]
+        rhs.loft([(*pl.rear_xy(*p), z_h - 1.55) for p in ring_sd], [(*pl.rear_xy(*p), z_h) for p in ring_sd], "MAT_Greybox_Paving")
+    objs.append(rhs.finish(col))
 
     return objs
 

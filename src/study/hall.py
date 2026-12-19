@@ -1,14 +1,15 @@
 """Great Hall detail for the frozen Phase 1 shell.
 
 Stations in metres follow _build_z01 in greybox/campus_massing.py. The front
-lights, gallery and aisle mouldings land on the *actual* reveal edges. The two
+lights, gallery and aisle mouldings land on the *actual* reveal edges. The paired
 rosettes, cusps and crocket profiles interpret forms from above.png where the
 painting cannot resolve their precise sections. The arched passage and open
 oak leaves below the crop are inferred from the existing west portal socket.
-Only the study's private mesh receives the opening, lining join and bevel.
+The study pairs the right-hand fabric about the portal axis, including the
+obscured north aisle. Only the private study mesh receives these changes.
 """
 
-from math import cos, sin, pi, tau, sqrt, radians
+from math import atan2, cos, sin, pi, tau, sqrt, radians
 
 import bmesh
 import bpy
@@ -124,6 +125,10 @@ def _chamfer_exposed_edges(bm, slots):
         if any(f.material_index not in stone or len(f.verts) != 4 for f in (a, b)):
             return False
         v, w = edge.verts
+        # The rose facing is fitted later. Its bedding joints are internal,
+        # even though they are exposed to the shell-only ray test here.
+        if v.co.x == w.co.x == -57 and v.co.z == w.co.z and v.co.z in (ROSE_SILL, 75):
+            return False
         if min(v.co.z, w.co.z) < 70.5:
             return False
         if any(e.calc_length() < 0.16 for vertex in (v, w) for e in vertex.link_edges):
@@ -181,6 +186,121 @@ def _refit_westwork(bm):
     bmesh.ops.delete(bm, geom=panels, context="VERTS")
 
 
+# The aerial study fitted each exposed edge independently. In a frontal view
+# the belfries should instead sit over the end bays of the eleven-light arcade.
+BELFRY_Y = 15.40
+BAY_PITCH = (PORTAL_Y - 17.15) / 2.5
+
+
+def _mirror_shell(bm):
+    """Pair whole closed solids, keeping the portal and roof free of centre seams.
+
+    Use the saved south fabric as the master. The north wall stays blind
+    behind the reflected cloister surround, preserving the three sockets.
+    """
+    seen, remove, south = set(), [], set()
+    for v in bm.verts:
+        if v in seen:
+            continue
+        group, bounds = _island(v)
+        seen.update(group)
+        x0, x1, y0, y1, z0, z1 = bounds
+        if (z0 >= 83.8 and -46 < x0 and x1 < -41) or z1 == NAVE_RIDGE:
+            continue  # lantern and roof deck are centred separately
+        if (x0, x1, y0, y1) == (-55.4, -25, 27.4, 29):
+            for q in group:
+                q.co.z = min(q.co.z, 76.47)
+            continue
+        if (y0, y1) == (11, 12.6) and z1 == 76.47:
+            continue  # existing south door and its lintel
+        # Re-space the five blind heads and intervening strips, with the
+        # middle head centred exactly above the open entrance.
+        if z0 == BAY_BAND and x0 <= -58.96 and 17.15 <= y0 and y1 <= 22.4:
+            for q in group:
+                q.co.y = 17.15 + (q.co.y - 17.15) * BAY_PITCH / 1.05
+            continue
+        if y0 >= PORTAL_Y:
+            remove.extend(group)
+            continue
+        if y1 > PORTAL_Y:
+            if y0 >= 19.33:  # centre lancet, transoms and mullion
+                for q in group:
+                    q.co.y += PORTAL_Y - 19.99
+            else:
+                # Continuous courses and hip roof. Each hip station has
+                # its own reflected end, the two slopes share one deck.
+                for q in group:
+                    if q.co.y > PORTAL_Y:
+                        start = 18.40 if z1 == 82.55 and q.co.z > 82 else y0
+                        if y0 == 16.34:
+                            start = BELFRY_Y
+                        q.co.y = 2 * PORTAL_Y - start
+                    elif y0 == 16.34:
+                        q.co.y = BELFRY_Y
+            continue
+        if y1 == 19.33 and z0 == 70.98:
+            for q in group:
+                if q.co.y > 19:
+                    q.co.y = 19.34
+        if x0 >= -55.80 and x1 <= -53.20 and y0 >= 15.04 and z0 >= 79.4:
+            for q in group:
+                q.co.y += BELFRY_Y - 16.34
+        south.update(group)
+    bmesh.ops.delete(bm, geom=remove, context="VERTS")
+    # Duplicate complete islands only. Welding coincident vertices between
+    # adjacent voussoirs would destroy their individual closed boundaries.
+    faces = [f for f in bm.faces if f.verts[0] in south]
+    copies = bmesh.ops.duplicate(bm, geom=faces)["geom"]
+    for q in copies:
+        if isinstance(q, bmesh.types.BMVert):
+            q.co.y = 2 * PORTAL_Y - q.co.y
+    bmesh.ops.reverse_faces(bm, faces=[f for f in copies if isinstance(f, bmesh.types.BMFace)])
+
+
+ROSES = ((15.85, 77.85, 0.78, 10), (15.82, 75.20, 0.68, 7))
+ROSE_SILL = 74.0
+ROSE_GLASS_DEPTH = 0.24
+
+
+def _open_roses(bm):
+    """Exchange the projected discs for recessed glass and a pierced facing.
+
+    The lower circle straddles the 75 m bed joint. Stop both masonry courses
+    at the new facing, preserving the backing and the portal jambs below.
+    Work on the south originals before the shell is paired.
+    """
+    seen, discs, glass, courses = set(), [], 0, 0
+    for v in bm.verts:
+        if v in seen or not (-57.14 < v.co.x < -56.99 and 74 < v.co.z < 81):
+            continue
+        group, bounds = _island(v)
+        seen.update(group)
+        x0, x1, y0, y1, z0, z1 = bounds
+        if bounds == (-57, -55.4, 11, 18.2, 64, 75):
+            for q in group:
+                if q.co.z > ROSE_SILL:
+                    q.co.z = ROSE_SILL
+            courses += 1
+        elif bounds == (-57, -56.72, 14.35, 25.82, 75, 80.25):
+            for q in group:
+                if q.co.y < PORTAL_Y:
+                    q.co.y = 18.2
+            courses += 1
+        elif len(group) == 48 and any(
+            abs(y0 + y1 - 2 * u) < 0.001 and abs(z0 + z1 - 2 * z) < 0.001
+            for u, z, _, _ in ROSES
+        ):
+            if (x0, x1) == (-57.1, -56.98):
+                discs.extend(group)
+            elif (x0, x1) == (-57.13, -57.1):
+                for q in group:
+                    q.co.x += 0.13 + ROSE_GLASS_DEPTH
+                glass += 1
+    if len(discs) != 96 or glass != 2 or courses != 2:
+        raise ValueError("Recheck the west rose windows against the saved Hall")
+    bmesh.ops.delete(bm, geom=discs, context="VERTS")
+
+
 def _prepare_shell():
     """Open the projection and chamfer the stone in the study scene only."""
     hall = bpy.data.objects.get("STR_GreatHall")
@@ -192,6 +312,9 @@ def _prepare_shell():
         _join_bay_lining(bm)
         _open_bay(bm)
         _refit_westwork(bm)
+        _open_roses(bm)
+        _mirror_shell(bm)
+        _centre_nave(bm)
         _chamfer_exposed_edges(bm, hall.data.materials)
         if any(not e.is_contiguous or not e.is_manifold for e in bm.edges):
             raise ValueError("Open or inconsistently wound edge in the finished Hall shell")
@@ -237,6 +360,15 @@ class _Work:
         self.sweep(
             [[(x + r * dx, y + r * dy, z) for dx, dy in directions] for z, r in profile], material
         )
+
+    def mirror(self):
+        """Pair the south-side detail before adding any shared centre pieces."""
+        n = len(self.vertices)
+        if any(y >= PORTAL_Y for x, y, z in self.vertices):
+            raise ValueError("A paired Hall detail crosses the portal axis")
+        self.vertices += [(x, 2 * PORTAL_Y - y, z) for x, y, z in self.vertices]
+        self.faces += [tuple(n + i for i in reversed(face)) for face in self.faces]
+        self.slots *= 2
 
     def finish(self, collection, name):
         # Keeping world placement on the object protects centimetre-scale lead
@@ -461,30 +593,52 @@ class _Elevation:
         )
 
 
-def _rosette(face, u, z, r, count):
-    # The visible dark backing is already present in the checkpoint.
-    face.ring(
+def _rose_panel(wall, u, z, r, bottom, top):
+    """Sweep a closed ashlar panel from the circular opening to its four edges."""
+    left, right = 14.35, 18.2
+    # Include the four corners exactly so neighbouring courses meet all the
+    # way to the jamb. The stone rebate overlaps the trim inside the wall.
+    angles = [tau * i / 96 for i in range(96)]
+    angles.extend(atan2(h - z, y - u) % tau for y in (left, right) for h in (bottom, top))
+    rings = []
+    for angle in sorted(angles):
+        dy, dz = cos(angle), sin(angle)
+        outer = 1 / max(dy / (right - u), dy / (left - u), dz / (top - z), dz / (bottom - z))
+        rings.append([
+            wall.xyz(u + d * dy, z + d * dz, depth)
+            for d, depth in ((1.13 * r, 0), (outer, 0), (outer, -0.28), (1.13 * r, -0.28))
+        ])
+    wall.work.sweep(rings, STONE, loop=True)
+
+
+def _rosette(wall, u, z, r, count):
+    # Step down from the ashlar into the glass. The outer bevel starts
+    # just inside the wall and the inner roll beds against the tracery.
+    wall.ring(
         u,
         z,
         [
             (r * a, d)
             for a, d in (
-                (0.695, 0.105),
-                (0.70, 0.17),
-                (0.77, 0.205),
-                (0.85, 0.205),
-                (0.87, 0.148),
-                (0.93, 0.148),
-                (0.96, 0.225),
-                (1.045, 0.225),
-                (1.13, 0.155),
-                (1.13, -0.035),
-                (0.99, -0.035),
-                (0.99, 0.085),
+                (0.695, -0.26),
+                (0.70, -0.20),
+                (0.77, -0.156),
+                (0.85, -0.156),
+                (0.87, -0.113),
+                (0.93, -0.113),
+                (0.96, -0.066),
+                (1.045, -0.066),
+                (1.13, -0.012),
+                (1.15, -0.012),
+                (1.15, -0.28),
+                (0.78, -0.28),
+                (0.78, -0.26),
             )
         ],
         96,
     )
+    # Retain the carved profiles relative to the original glass surface.
+    face = _Elevation.west(wall.work, wall.point[0] + ROSE_GLASS_DEPTH + 0.13)
     face.ring(
         u,
         z,
@@ -583,12 +737,30 @@ def _finial(work, x, y, base, tip, radius, levels=3):
 
 def _west_bay(collection):
     w = _Work()
+    for x, y in ((-59.22, 17.02), (-57.20, 17.25)):
+        _finial(w, x, y, 82.05, 83.35, 0.25)
+    wall = _Elevation.west(w, -57)
+    # Restore the solid portions of the course below the old 75 m joint.
+    w.box(-57, -55.4, 11, 14.35, ROSE_SILL, 75, STONE)
+    w.box(-56.72, -55.4, 14.35, 18.2, ROSE_SILL, 75, STONE)
+    for (u, z, r, petals), (bottom, top) in zip(ROSES, ((76.5, 80.25), (ROSE_SILL, 76.5))):
+        _rose_panel(wall, u, z, r, bottom, top)
+        _rosette(wall, u, z, r, petals)
+    u, z = 13.91, 75.50
+    wall.hood(u, 0.28, z, z + 1.45, z + 2.02, 0.116)
+    wall.ring(u, z + 1.53, [(0.10, -0.1), (0.10, -0.018), (0.15, -0.018), (0.15, -0.1)], 14)
+    wall.moulding(u - 0.45, u + 0.45, z - 0.065, 0.145, 0.64)
+    for height in (0.42, 0.90):
+        wall.block(u - 0.28, u + 0.28, z + height - 0.019, z + height + 0.019, -0.22, -0.139)
+    w.mirror()
+    north = _Elevation(w, (0, 23.15), (1, 0), (0, 1))
     front, side = _Elevation.west(w, -59.3), _Elevation.south(w, 16.85)
-    # Three full lights across the front, one on the south return.
+    # Three full lights across the front, one on each return.
     for face, u, r, spring, recess in (
         (front, 18.16, 0.59, 78, 0.32),
-        (front, 19.99, 0.61, 78, 0.32),
-        (front, 21.80, 0.60, 78, 0.32),
+        (front, PORTAL_Y, 0.61, 78, 0.32),
+        (front, 21.84, 0.59, 78, 0.32),
+        (north, -58.25, 0.67, 77.98, 0.30),
         (side, -58.25, 0.67, 77.98, 0.30),
     ):
         face.hood(u, r, 70.98, spring, spring + 1.02, 0.171)
@@ -616,30 +788,19 @@ def _west_bay(collection):
             z = 70.98 + level * 0.434
             if level not in (6, 12):
                 face.block(u - r, u + r, z - 0.009, z + 0.009, -recess - 0.004, -recess + 0.022, BRONZE)
-    for face, a, b in ((front, 16.73, 22.66), (side, -59.44, -57.00)):
+    for face, a, b in ((front, 16.73, 23.27), (side, -59.44, -57.00), (north, -59.44, -57.00)):
         face.moulding(a, b, 80.48, 0.19, 0.83)
         face.moulding(a, b, 79.70, 0.11, 0.53)
         face.moulding(a, b, 70.67, 0.18, 0.76)
         face.moulding(a, b, 69.80, 0.18, 0.76)
-    for u in (17.04, 19.06, 20.90, 22.48):
+    for u in (17.04, 19.06, 20.94, 22.96):
         front.block(u - 0.048, u + 0.048, 70.93, 78.02, -0.02, 0.085)
         front.moulding(u - 0.11, u + 0.11, 78.0, 0.147, 0.59)
         front.moulding(u - 0.10, u + 0.10, 71.11, 0.113, 0.41)
     # Punched slots on the coping beneath the recessed slate roof.
     for i in range(8):
-        u = 17.54 + i * 0.625
+        u = PORTAL_Y + (i - 3.5) * 0.625
         front.block(u - 0.035, u + 0.035, 81.10, 81.23, 0.014, 0.029, DARK)
-    for x, y in ((-59.22, 22.45), (-59.22, 17.02), (-57.20, 22.55), (-57.20, 17.25)):
-        _finial(w, x, y, 82.05, 83.35, 0.25)
-    wall = _Elevation.west(w, -57)
-    _rosette(wall, 15.85, 77.85, 0.78, 10)
-    _rosette(wall, 15.82, 75.20, 0.68, 7)
-    for u, z in ((13.91, 75.50), (26.15, 75.78)):
-        wall.hood(u, 0.28, z, z + 1.45, z + 2.02, 0.116)
-        wall.ring(u, z + 1.53, [(0.10, -0.1), (0.10, -0.018), (0.15, -0.018), (0.15, -0.1)], 14)
-        wall.moulding(u - 0.45, u + 0.45, z - 0.065, 0.145, 0.64)
-        for height in (0.42, 0.90):
-            wall.block(u - 0.28, u + 0.28, z + height - 0.019, z + height + 0.019, -0.22, -0.139)
     return w.finish(collection, "WestBay")
 
 
@@ -659,18 +820,19 @@ def _blind_arcade(face, a, b, count, r, foot, spring, crown, width):
 
 
 def _gallery(west):
-    """Eleven heads at x=1224/1278/1334/1391/1449/1508/1568/1627/1689/1750/1813.
+    """Aerial targets at x=1224/1278/1334/1391/1449/1508/1568/1627/1689/1750/1813.
 
     At X=-56.4 m the picks give a 1.03 m pitch and 85.6 m average crown.
-    A shallow blind stone arcade replaces the deep greybox recesses.
+    Fit eleven heads on a centred 1 m pitch between the mirrored returns.
     """
     radius, spring, crown = 0.411, 85.09, 85.61
-    pitch, first = 1.031, 15.324
-    west.block(14.35, 26.49, 83.52, 86.35, -0.55, -0.165, STONE)
+    pitch = 1.0
+    first = PORTAL_Y - 5 * pitch
+    west.block(14.35, 25.65, 83.52, 86.35, -0.55, -0.165, STONE)
     for i in range(11):
         u = first + i * pitch
         left = 14.35 if i == 0 else u - pitch / 2
-        right = 26.49 if i == 10 else u + pitch / 2
+        right = 25.65 if i == 10 else u + pitch / 2
         west.block(left, u - radius, 83.52, 86.35, -0.165, 0, STONE)
         west.block(u + radius, right, 83.52, 86.35, -0.165, 0, STONE)
         rings = []
@@ -712,53 +874,31 @@ def _gallery(west):
 def _shoulders(w):
     """Raking stone copes tie the gallery to the two open corner turrets."""
     wall = _Elevation.west(w, -57.0)
-    for a, b, low, high, foot in (
-        (11.68, 14.45, 78.81, 80.52, 78.54),
-        (26.44, 28.19, 80.52, 79.73, 79.15),
-    ):
+    a, b, low, high, foot = 11.68, 14.45, 78.81, 80.52, 78.54
+    w.sweep(
+        [
+            [wall.xyz(u, z, d) for z, d in ((foot, -1.61), (foot, 0), (h, 0), (h, -1.61))]
+            for u, h in ((a, low), (b, high))
+        ],
+        STONE,
+    )
+    for i in range(5):
         w.sweep(
             [
-                [wall.xyz(u, z, d) for z, d in ((foot, -1.61), (foot, 0), (h, 0), (h, -1.61))]
-                for u, h in ((a, low), (b, high))
-            ],
-            STONE,
-        )
-        for i in range(5):
-            w.sweep(
                 [
-                    [
-                        wall.xyz(a + (b - a) * t, low + (high - low) * t + z, d)
-                        for z, d in (
-                            (-0.045, -1.65),
-                            (-0.045, 0.08),
-                            (0.042, 0.105),
-                            (0.112, 0.053),
-                            (0.112, -1.59),
-                            (0.04, -1.65),
-                        )
-                    ]
-                    for t in ((i + 0.008) / 5, (i + 0.992) / 5)
+                    wall.xyz(a + (b - a) * t, low + (high - low) * t + z, d)
+                    for z, d in (
+                        (-0.045, -1.65),
+                        (-0.045, 0.08),
+                        (0.042, 0.105),
+                        (0.112, 0.053),
+                        (0.112, -1.59),
+                        (0.04, -1.65),
+                    )
                 ]
-            )
-    # Rainwater goods follow the junctions beside the narrow cheek lights.
-    for y in (14.49, 26.63):
-        top = 80.42
-        w.turn(
-            -57.10,
-            y,
-            [
-                (70.78, 0.036),
-                (top - 0.34, 0.036),
-                (top - 0.28, 0.078),
-                (top - 0.15, 0.124),
-                (top - 0.12, 0.124),
-            ],
-            8,
-            material=BRONZE,
+                for t in ((i + 0.008) / 5, (i + 0.992) / 5)
+            ]
         )
-        for z in (71.15, 73.32, 75.46, 77.59, 79.89):
-            wall.block(y - 0.038, y + 0.038, z - 0.037, z + 0.037, -0.02, 0.13, BRONZE)
-            w.turn(-57.10, y, [(z - 0.03, 0.052), (z + 0.03, 0.052)], 8, material=BRONZE)
 
 
 def _westwork(collection):
@@ -766,54 +906,42 @@ def _westwork(collection):
     # The gallery sill has two returned shadow lines. The lower drip sits
     # clear of the four blind lights either side of the hip roof.
     west, south = _Elevation.west(w, -56.40), _Elevation.south(w, 14.23)
-    _gallery(west)
     _shoulders(w)
     _blind_arcade(south, -56.34, -54.66, 3, 0.195, 83.52, 85.39, 85.79, 0.074)
-    for face, a, b in ((west, 14.06, 26.74), (south, -56.68, -54.08)):
-        face.moulding(a, b, 83.27, 0.292, 1.16)
-        face.moulding(a, b, 82.84, 0.202, 0.78)
-        face.moulding(a, b, 86.34, 0.121, 0.67)
-        face.block(a, b, 83.60, 83.66, -0.01, 0.085)
-    for y in (15.22, 25.63):
-        west.course(
-            y - 0.11,
-            y + 0.11,
-            [(85.99, -0.01), (86.02, 0.32), (86.18, 0.56), (86.32, 0.56), (86.32, -0.01)],
-            STONE,
-        )
+    face, a, b = south, -56.68, -54.08
+    face.moulding(a, b, 83.27, 0.292, 1.16)
+    face.moulding(a, b, 82.84, 0.202, 0.78)
+    face.moulding(a, b, 86.34, 0.121, 0.67)
+    face.block(a, b, 83.60, 83.66, -0.01, 0.085)
+    y = 15.22
+    west.course(
+        y - 0.11,
+        y + 0.11,
+        [(85.99, -0.01), (86.02, 0.32), (86.18, 0.56), (86.32, 0.56), (86.32, -0.01)],
+        STONE,
+    )
     lower = _Elevation.west(w, -56.50)
-    for a, b in ((14.70, 17.08), (23.85, 26.25)):
-        _blind_arcade(lower, a, b, 2, 0.36, 80.55, 81.90, 82.52, 0.144)
-    lower.moulding(14.06, 26.74, 80.38, 0.259, 0.78)
+    a, b = 14.70, 17.08
+    _blind_arcade(lower, a, b, 2, 0.36, 80.55, 81.90, 82.52, 0.144)
     south.moulding(-56.73, -53.46, 80.38, 0.14, 0.78)
-    # Five blind lower arches on the bay and three on either side.
-    for x, a, b, n, r, spring in (
-        (-59.30, 17.15, 22.40, 5, 0.38, 68.58),
-        (-59.05, 11.10, 16.45, 3, 0.54, 68.22),
-        (-59.05, 23.15, 28.05, 3, 0.54, 68.42),
-    ):
-        face = _Elevation.west(w, x)
-        sill = BAY_BAND if n == 5 else 64.42
-        _blind_arcade(
-            face,
-            a,
-            b,
-            n,
-            r,
-            sill,
-            spring,
-            spring + (0.84 if n == 5 else 0.90),
-            0.102 if n == 5 else 0.165,
-        )
-        face.moulding(a - 0.11, b + 0.11, spring + 1.105, 0.18, 0.71)
-        face.moulding(a - 0.11, b + 0.11, sill, 0.123, 0.65)
-    for x, y, z, tip in (
-        (-59.32, 22.73, 70.45, 72.78),
-        (-59.32, 16.89, 70.18, 72.46),
-        (-59.07, 28.45, 70.45, 72.82),
-        (-59.07, 11.45, 70.25, 72.62),
-    ):
-        _finial(w, x, y, z + 0.60, tip, 0.26)
+    side = _Elevation.west(w, -59.05)
+    _blind_arcade(side, 11.10, 16.45, 3, 0.54, 64.42, 68.22, 69.12, 0.165)
+    side.moulding(10.99, 16.56, 69.325, 0.18, 0.71)
+    side.moulding(10.99, 16.56, 64.42, 0.123, 0.65)
+    _finial(w, -59.32, 16.89, 70.78, 72.46, 0.26)
+    _finial(w, -59.07, 11.45, 70.85, 72.62, 0.26)
+    w.mirror()
+
+    _gallery(west)
+    west.moulding(14.06, 25.94, 83.27, 0.292, 1.16)
+    west.moulding(14.06, 25.94, 82.84, 0.202, 0.78)
+    west.moulding(14.06, 25.94, 86.34, 0.121, 0.67)
+    west.block(14.06, 25.94, 83.60, 83.66, -0.01, 0.085)
+    lower.moulding(14.06, 25.94, 80.38, 0.259, 0.78)
+    face = _Elevation.west(w, -59.30)
+    _blind_arcade(face, 17.15, 22.85, 5, 0.38 * BAY_PITCH / 1.05, BAY_BAND, 68.58, 69.42, 0.102)
+    face.moulding(17.04, 22.96, 69.685, 0.18, 0.71)
+    face.moulding(17.04, 22.96, BAY_BAND, 0.123, 0.65)
     return w.finish(collection, "WestArcades")
 
 
@@ -1064,7 +1192,7 @@ def _inner_returns(w):
         for j in range(5):
             x = -53.0 + j * 5.48
             inner = _Elevation(w, (0, 20 + side * 7.4), (1, 0), (0, -side))
-            if side == -1 and -36 < x < -31:
+            if -36 < x < -31:
                 continue
             inner.block(x - 0.168, x + 0.168, 64.0, 74.17, -0.035, 0.115, STONE)
             for z in (64.56, 68.44, 73.11):
@@ -1080,7 +1208,7 @@ def _portal(collection):
     face = _Elevation.west(w, -59.30)
     u, r = PORTAL_Y, PORTAL_RADIUS
     for side in (-1, 1):
-        a, b = (17.15, u - r) if side == -1 else (u + r, 22.40)
+        a, b = (17.15, u - r) if side == -1 else (u + r, 22.85)
         face.block(a, b, 64.0, BAY_BAND - 0.16, -0.62, 0, STONE)
         face.block(a - 0.045, b + 0.045, 64.0, 64.38, -0.62, 0.105)
         center = u + side * (r + 0.204)
@@ -1142,89 +1270,117 @@ def _portal(collection):
 
 def _belfries(collection):
     w = _Work()
-    for x, y, shoulder, neck in ((-54.50, 16.34, 88.35, 88.95), (-54.50, 25.73, 88.57, 89.04)):
-        for axis in ("west", "south"):
-            make, wall, u = (_Elevation.west, x, y) if axis == "west" else (_Elevation.south, y, x)
-            face = make(w, wall - 1.20)
-            face.moulding(u - 1.34, u + 1.34, shoulder - 0.047, 0.19, 0.81)
-            face.moulding(u - 1.29, u + 1.29, 86.39, 0.135, 0.68)
-            for sign in (-1, 1):
-                mid = u + sign * 1.05 * 0.71 * 0.5
-                face.hood(mid, 0.245, 86.41, 87.34, 87.72, 0.126)
-                face.block(mid - 0.266, mid + 0.266, 86.40, 87.79, -0.389, -0.351, GLASS)
-            face = make(w, wall - 0.96)
-            mid = u + (0.12 if axis == "west" else -0.07)
-            face.hood(mid, 0.38, neck + 0.06, 89.71, 90.29, 0.14)
-            face.block(mid - 0.397, mid + 0.397, neck + 0.052, 90.35, -0.39, -0.355, GLASS)
-            face.paired_lights(mid, 0.38, neck + 0.06, 89.71, 90.29, -0.16, mullion=False)
-            face.moulding(u - 1.13, u + 1.13, 91.19, 0.165, 0.97)
-            face.moulding(u - 1.02, u + 1.02, neck + 0.03, 0.084, 0.48)
-        # Shaft seat and finial around the existing spire, preserving the tip.
-        w.turn(x, y, [(91.17, 1.13), (91.26, 1.13), (91.38, 1.06)], 4, pi / 4)
-        # Fine crosses at (1267,27) and (1820,66), within the spire tips.
-        w.box(x - 0.025, x + 0.025, y - 0.167, y + 0.167, 96.557, 96.593)
+    x, y, shoulder, neck = -54.50, BELFRY_Y, 88.35, 88.95
+    for axis in ("west", "south"):
+        make, wall, u = (_Elevation.west, x, y) if axis == "west" else (_Elevation.south, y, x)
+        face = make(w, wall - 1.20)
+        face.moulding(u - 1.34, u + 1.34, shoulder - 0.047, 0.19, 0.81)
+        face.moulding(u - 1.29, u + 1.29, 86.39, 0.135, 0.68)
         for sign in (-1, 1):
-            w.turn(x, y + sign * 0.151, [(96.519, 0.026), (96.575, 0.053), (96.63, 0.026)], 6)
-        w.turn(
-            x,
-            y,
-            [
-                (96.17, 0.081),
-                (96.31, 0.092),
-                (96.35, 0.16),
-                (96.41, 0.16),
-                (96.45, 0.105),
-                (96.49, 0.042),
-                (96.785, 0.029),
-            ],
-        )
-        for ox in (-0.78, 0.78):
-            for oy in (-0.78, 0.78):
-                w.turn(
-                    x + ox,
-                    y + oy,
-                    [(92.16, 0.25), (92.22, 0.313), (92.31, 0.313), (92.37, 0.215)],
-                    4,
-                    pi / 4,
-                )
-                w.turn(
-                    x + ox,
-                    y + oy,
-                    [
-                        (93.14, 0.085),
-                        (93.21, 0.145),
-                        (93.27, 0.145),
-                        (93.31, 0.054),
-                        (93.53, 0.033),
-                    ],
-                    6,
-                )
+            mid = u + sign * 1.05 * 0.71 * 0.5
+            face.hood(mid, 0.245, 86.41, 87.34, 87.72, 0.126)
+            face.block(mid - 0.266, mid + 0.266, 86.40, 87.79, -0.389, -0.351, GLASS)
+        face = make(w, wall - 0.96)
+        mid = u + (0.12 if axis == "west" else -0.07)
+        face.hood(mid, 0.38, neck + 0.06, 89.71, 90.29, 0.14)
+        face.block(mid - 0.397, mid + 0.397, neck + 0.052, 90.35, -0.39, -0.355, GLASS)
+        face.paired_lights(mid, 0.38, neck + 0.06, 89.71, 90.29, -0.16, mullion=False)
+        face.moulding(u - 1.13, u + 1.13, 91.19, 0.165, 0.97)
+        face.moulding(u - 1.02, u + 1.02, neck + 0.03, 0.084, 0.48)
+    # Shaft seat and finial around the existing spire, preserving the tip.
+    w.turn(x, y, [(91.17, 1.13), (91.26, 1.13), (91.38, 1.06)], 4, pi / 4)
+    # Fine crosses at (1267,27) and (1820,66), within the spire tips.
+    w.box(x - 0.025, x + 0.025, y - 0.167, y + 0.167, 96.557, 96.593)
+    for sign in (-1, 1):
+        w.turn(x, y + sign * 0.151, [(96.519, 0.026), (96.575, 0.053), (96.63, 0.026)], 6)
+    w.turn(
+        x,
+        y,
+        [
+            (96.17, 0.081),
+            (96.31, 0.092),
+            (96.35, 0.16),
+            (96.41, 0.16),
+            (96.45, 0.105),
+            (96.49, 0.042),
+            (96.785, 0.029),
+        ],
+    )
+    for ox in (-0.78, 0.78):
+        for oy in (-0.78, 0.78):
+            w.turn(
+                x + ox,
+                y + oy,
+                [(92.16, 0.25), (92.22, 0.313), (92.31, 0.313), (92.37, 0.215)],
+                4,
+                pi / 4,
+            )
+            w.turn(
+                x + ox,
+                y + oy,
+                [
+                    (93.14, 0.085),
+                    (93.21, 0.145),
+                    (93.27, 0.145),
+                    (93.31, 0.054),
+                    (93.53, 0.033),
+                ],
+                6,
+            )
     # Four open sides are already present in the two corner turrets. Mould
     # visible arch heads and cap each stage without filling the openings.
-    for x, y, start, mid, top, tip in (
-        (-56.60, 28.70, 79.60, 80.80, 81.95, 83.60),
-        (-57.15, 11.20, 79.80, 80.85, 81.85, 83.48),
-    ):
-        for width, r, a, b in ((0.54, 0.36, start, mid), (0.50, 0.34, mid, top)):
-            head = b - (0.22 if y > 20 else 0.20)
-            for face, u in (
-                (_Elevation.west(w, x - width), y),
-                (_Elevation.south(w, y - width), x),
-            ):
-                face.hood(u, r, a + 0.10, head - 0.24, head, 0.091)
-                face.moulding(u - width - 0.08, u + width + 0.08, b - 0.057, 0.113, 0.51)
-        _finial(w, x, y, top + 0.28, tip, 0.32)
-        for z in (75.12, start):
-            face = _Elevation.south(w, y - 0.56)
-            face.moulding(x - 0.65, x + 0.65, z, 0.14, 0.60)
-            face = _Elevation.west(w, x - 0.56)
-            face.moulding(y - 0.65, y + 0.65, z, 0.14, 0.60)
+    x, y, start, mid, top, tip = -57.15, 11.20, 79.80, 80.85, 81.85, 83.48
+    for width, r, a, b in ((0.54, 0.36, start, mid), (0.50, 0.34, mid, top)):
+        head = b - 0.20
+        for face, u in (
+            (_Elevation.west(w, x - width), y),
+            (_Elevation.south(w, y - width), x),
+        ):
+            face.hood(u, r, a + 0.10, head - 0.24, head, 0.091)
+            face.moulding(u - width - 0.08, u + width + 0.08, b - 0.057, 0.113, 0.51)
+    _finial(w, x, y, top + 0.28, tip, 0.32)
+    for z in (75.12, start):
+        face = _Elevation.south(w, y - 0.56)
+        face.moulding(x - 0.65, x + 0.65, z, 0.14, 0.60)
+        face = _Elevation.west(w, x - 0.56)
+        face.moulding(y - 0.65, y + 0.65, z, 0.14, 0.60)
+    w.mirror()
     return w.finish(collection, "Belfries")
+
+
+NAVE_AXIS = PORTAL_Y
+NAVE_RIDGE = 86.95
+NAVE_RUN = NAVE_AXIS - 13.15
+# On the centred ridge, the painted cap at x ≈ 2230 in above.png
+# projects at X = -39.4 m. The original off-axis foot was 4 m west.
+FLECHE_X = -39.4
+FLECHE_PHASE = pi / 8
+
+
+def _centre_nave(bm):
+    """Refit the saved asymmetric deck and rotate the whole lantern as one unit."""
+    ridge = []
+    lantern = []
+    for v in bm.verts:
+        x, y, z = v.co
+        if abs(y - 17.35) < 0.0001 and abs(z - NAVE_RIDGE) < 0.0001:
+            ridge.append(v)
+        if -46 < x < -41 and z > 83.79:
+            lantern.append(v)
+    if sorted(round(v.co.x, 3) for v in ridge) != [-54.1, -23.0] or not lantern:
+        raise ValueError("Recheck the saved nave roof and lantern before centring")
+    for v in ridge:
+        v.co.y = NAVE_AXIS
+    delta = FLECHE_PHASE - radians(34)
+    for v in lantern:
+        x, y = v.co.x - (-43.4), v.co.y - 17.38
+        v.co.x = FLECHE_X + x * cos(delta) - y * sin(delta)
+        v.co.y = NAVE_AXIS + x * sin(delta) + y * cos(delta)
 
 
 def _lantern(collection):
     w = _Work()
-    x, y, phase = -43.4, 17.38, radians(34)
+    x, y, phase = FLECHE_X, NAVE_AXIS, FLECHE_PHASE
     for i in range(8):
         a = phase + tau * i / 8 + pi / 8
         n = (cos(a), sin(a))
@@ -1264,7 +1420,7 @@ def _roof(collection):
     w = _Work()
     # Close the 0.5 m gap between the hip's east cut and the westwork.
     # A turned-up apron follows both inclines back into the mortar chase.
-    w.box(-57.02, -56.48, 17.19, 22.23, 80.29, 81.19, STONE)
+    w.box(-57.02, -56.48, 17.19, 22.81, 80.29, 81.19, STONE)
     back = _Elevation.west(w, -56.50)
     w.sweep(
         [
@@ -1274,9 +1430,9 @@ def _roof(collection):
                     (17.19, 81.15),
                     (17.19, 81.18),
                     (18.40, 82.55),
-                    (21.35, 82.55),
-                    (22.23, 81.18),
-                    (22.23, 81.15),
+                    (21.60, 82.55),
+                    (22.81, 81.18),
+                    (22.81, 81.15),
                 )
             ]
             for d in (-0.017, 0.50)
@@ -1296,12 +1452,12 @@ def _roof(collection):
                     (0.189, -0.03),
                 )
             ]
-            for y, z in ((17.22, 81.18), (18.4, 82.55), (21.35, 82.55), (22.20, 81.18))
+            for y, z in ((17.22, 81.18), (18.4, 82.55), (21.60, 82.55), (22.78, 81.18))
         ],
         DARK,
     )
     # Fold the lead along the mitres and turn it over the ridge cap.
-    for lo, hi in ((17.22, 18.40), (22.20, 21.35)):
+    for lo, hi in ((17.22, 18.40), (22.78, 21.60)):
         w.sweep(
             [
                 [
@@ -1312,8 +1468,8 @@ def _roof(collection):
             ],
             DARK,
         )
-    w.box(-57.607, -57.47, 18.39, 21.36, 82.477, 82.607, DARK)
-    for a, b, ridge in ((10.66, 16.79, 70.88), (22.96, 28.39, 71.05)):
+    w.box(-57.607, -57.47, 18.39, 21.61, 82.477, 82.607, DARK)
+    for a, b, ridge in ((10.66, 16.79, 70.88), (23.21, 29.34, 70.88)):
         _Elevation.west(w, -57).course(
             a,
             b,
@@ -1327,26 +1483,27 @@ def _roof(collection):
             ],
             DARK,
         )
-    # Segmented saddles on the nave ridge. Leave the lantern footing intact.
+    # Stop the ridge saddles under the lantern apron on both pitches.
+    pitch = 31.10 / 52
     for i in range(52):
-        x = -54.10 + i * 31.10 / 52
-        if -44.82 <= x <= -42.04:
+        x = -54.10 + i * pitch
+        if abs(x + pitch / 2 - FLECHE_X) < 1.31:
             continue
         w.sweep(
             [
                 [
-                    (a, y, z)
-                    for y, z in (
-                        (17.11, 86.53),
-                        (17.11, 86.70),
-                        (17.31, 86.996),
-                        (17.42, 86.996),
-                        (17.73, 86.805),
-                        (17.73, 86.66),
-                        (17.35, 86.865),
+                    (a, NAVE_AXIS + offset, NAVE_RIDGE + height)
+                    for offset, height in (
+                        (-0.30, -0.31),
+                        (-0.30, -0.18),
+                        (-0.055, 0.046),
+                        (0.055, 0.046),
+                        (0.30, -0.18),
+                        (0.30, -0.31),
+                        (0, -0.085),
                     )
                 ]
-                for a in (x + 0.005, x + 31.10 / 52 - 0.005)
+                for a in (x + 0.005, x + pitch - 0.005)
             ],
             DARK,
         )
@@ -1355,7 +1512,7 @@ def _roof(collection):
     for j in range(20):
         x = -54.50 + (j + 0.5) * 31.50 / 20
         for side in (-1, 1):
-            out = 20 + side * 7.4
+            out = NAVE_AXIS + side * 7.4
             w.sweep(
                 [
                     [
@@ -1374,23 +1531,25 @@ def _roof(collection):
                 ],
                 STONE,
             )
-    _Elevation.south(w, 12.60).moulding(-54.47, -23.05, 80.40, 0.135, 0.73)
+    for side in (-1, 1):
+        eave = _Elevation(w, (0, NAVE_AXIS + side * 7.4), (1, 0), (0, side))
+        eave.moulding(-54.47, -23.05, 80.40, 0.135, 0.73)
     # Continuous apron flashing turns up the eight faces of the stone
     # lantern. Split at the ridge where the two roof pitches meet.
-    lantern_x, lantern_y = -43.4, 17.38
+    lantern_x, lantern_y = FLECHE_X, NAVE_AXIS
     points = [
         (lantern_x + 1.485 * cos(a), lantern_y + 1.485 * sin(a))
-        for a in (radians(34) + j * pi / 4 for j in range(8))
+        for a in (FLECHE_PHASE + j * pi / 4 for j in range(8))
     ]
     for (x0, y0), (x1, y1) in zip(points, points[1:] + points[:1]):
         ts = [0, 1]
-        if (y0 - 17.35) * (y1 - 17.35) < 0:
-            ts.insert(1, (17.35 - y0) / (y1 - y0))
+        if (y0 - NAVE_AXIS) * (y1 - NAVE_AXIS) < 0:
+            ts.insert(1, (NAVE_AXIS - y0) / (y1 - y0))
         rings = []
         for t in ts:
             x = x0 + (x1 - x0) * t
             y = y0 + (y1 - y0) * t
-            z = 86.95 - 6 * abs(y - 17.35) / (4.2 if y < 17.35 else 9.5)
+            z = NAVE_RIDGE - 6 * abs(y - NAVE_AXIS) / NAVE_RUN
             rings.append(
                 [
                     (x + (x - lantern_x) * d, y + (y - lantern_y) * d, z + h)
@@ -1407,7 +1566,7 @@ def _roof(collection):
         w.sweep(rings, DARK)
     # Stone verge at the exposed east gable. Crowning pieces return
     # over both slate slopes, covering the cut ends.
-    for y in (13.15, 26.85):
+    for y in (NAVE_AXIS - NAVE_RUN, NAVE_AXIS + NAVE_RUN):
         w.sweep(
             [
                 [
@@ -1421,7 +1580,7 @@ def _roof(collection):
                         (-23.19, 0.045),
                     )
                 ]
-                for yy, zz in ((y, 80.95), (17.35, 86.95))
+                for yy, zz in ((y, 80.95), (NAVE_AXIS, NAVE_RIDGE))
             ]
         )
     return w.finish(collection, "RoofCopings")
@@ -1530,6 +1689,8 @@ def _aisle(collection):
                 ],
                 STONE,
             )
+    w.mirror()
+    # Preserve the existing object name for material recovery.
     return w.finish(collection, "SouthLights")
 
 
@@ -1629,6 +1790,7 @@ def _flyers(collection):
     for y, h in ((8.04, 0.65), (10.38, 0.72)):
         z = 69.27 + (y - 7.88) * (1.5 / 2.72)
         _finial(w, -38.02, y, z + 0.26, z + h, 0.18, 2)
+    w.mirror()
     return w.finish(collection, "Flyers")
 
 

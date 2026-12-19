@@ -104,23 +104,36 @@ def field(s, d):
         z = np.maximum(
             z, h - 0.55 - np.maximum(run - 4, 0) ** 1.22 * 0.52 + warp * variation_road
         )
-    # Earth tapers into the blind north edge of the inherited east plateau.
-    z = np.maximum(
-        z,
-        63.86
-        - 1.6 * np.maximum(0, 216 - d)
-        - np.maximum(0, -130 - s) * 2.3
-        - np.maximum(0, d - 234) * 1.7
-        - np.maximum(0, s + 102) * 1.25,
-    )
+    # Replace the former flat Z=64 east plateau shelf with a natural receding
+    # eastern hillside shoulder shared with the promoted greybox terrain.
+    try:
+        from greybox import promoted_layout as pl
+    except ImportError:
+        from src.greybox import promoted_layout as pl
+
     x, y = np.moveaxis(A.origin[:2] + np.stack((s, d), axis=-1) @ FRAME, -1, 0)
-    z = np.maximum(
-        z,
-        64.09
-        - 1.32 * np.maximum(0, np.maximum(x - 133, y - 54))
-        - 2 * np.maximum(0, 99 - x)
-        - 2 * np.maximum(0, 9 - y),
+    shoulder_z, east_mask = pl.eval_east_hillside_shoulder_z(x, y)
+    undul = (
+        1.45 * np.sin(0.11 * x + 0.08 * y)
+        + 0.95 * np.cos(0.19 * x - 0.14 * y + 0.7)
+        + 0.45 * np.sin(0.37 * x + 0.29 * y)
     )
+    z = np.where(east_mask > 1e-4, z + east_mask * np.maximum(0.0, shoulder_z - z), z)
+    # Trim the former high plateau ridge strictly on the vacated eastern shelf (X > 92, Y < 44)
+    # where SECTIONS alone still held a flat 64 m table, so the slope recedes naturally.
+    vacated = (
+        ease((x - 91.0) / 6.0)
+        * ease((142.0 - x) / 10.0)
+        * ease((46.0 - y) / 8.0)
+        * ease((y + 6.0) / 10.0)
+    )
+    recede_cap = (
+        64.6
+        - 0.36 * np.maximum(0.0, x - 92.0)
+        - 0.18 * np.maximum(0.0, 30.0 - y)
+        + 0.9 * undul
+    )
+    z -= vacated * np.maximum(0.0, z - recede_cap)
     # Cross sections through the stair banks. A narrow green at the foot,
     # the two stepped spurs under the ribs and a diagonal ridge below the
     # eastern flight. Do not propagate the grade into the garden or road.
@@ -638,6 +651,83 @@ def _outcrops(b, s, d, z):
             )
 
 
+def _east_promontory(b):
+    """Natural rocky cliff promontory and fractured outcrops under the moved east wing.
+
+    Extends the south-east cliff slope (TER_MainCliffCampus) organically beneath
+    STR_EastConicalTower (72.63, -21.82), STR_EastGothicWing (86.80, -21.82) and
+    STR_EastSpireTower (98.82, -21.82) up to Z~47..50.5 m so the fitted battered
+    masonry plinths and buttresses seat directly into bedrock instead of dropping
+    32 m to the valley floor.
+    """
+    try:
+        from greybox import promoted_layout as pl
+    except ImportError:
+        from src.greybox import promoted_layout as pl
+
+    rng = np.random.default_rng(77101)
+    xs = np.linspace(62.0, 118.0, 29)
+    ys = np.linspace(-38.0, 6.0, 23)
+    gx, gy = np.meshgrid(xs, ys)
+    z, _ = pl.eval_east_promontory_z(gx, gy)
+    b.grid_solid("RockCrag_EastPromontory", np.dstack((gx, gy, z)), base_z=-6.0, mat=MAT_ROCK, group="Terrain")
+
+    # Fractured inclined rock outcrops bedding into the south & east plinth toes
+    outcrop_sites = [
+        # Around EastConicalTower (72.6, -21.8)
+        (69.5, -24.5, 48.0, 4.4, 3.8, -0.28),
+        (72.5, -26.5, 47.2, 4.8, 4.0, -0.22),
+        (76.0, -26.8, 47.6, 4.6, 3.8, -0.15),
+        # Along EastGothicWing south cliff toe
+        (80.5, -27.2, 47.0, 5.4, 4.2, -0.18),
+        (86.2, -28.0, 46.6, 5.6, 4.4, -0.12),
+        (91.8, -28.6, 46.4, 5.4, 4.2, 0.16),
+        # Around EastSpireTower (98.8, -21.8) & east cliff drop
+        (97.5, -27.2, 47.2, 5.0, 4.0, 0.24),
+        (102.5, -24.0, 47.8, 5.0, 4.2, 0.32),
+        (103.5, -19.0, 48.2, 4.8, 4.0, 0.28),
+        (99.5, -15.0, 49.0, 4.6, 3.8, 0.18),
+        # Along east flank of stepped connecting gallery
+        (84.5, -11.5, 51.6, 4.4, 4.0, 0.25),
+        (86.0, -4.5, 54.8, 4.6, 4.0, 0.22),
+        (87.2, 2.0, 57.4, 4.4, 3.8, 0.18),
+        # Lower cliff ledges beneath the south face flaring naturally into the lower slope
+        (74.0, -30.5, 39.2, 6.2, 4.8, -0.20),
+        (83.5, -31.8, 38.5, 6.6, 5.0, -0.14),
+        (93.5, -31.5, 39.0, 6.4, 4.8, 0.22),
+        (104.5, -27.5, 40.2, 5.8, 4.8, 0.30),
+    ]
+    for i, (cx, cy, top_z, rx, ry, dip) in enumerate(outcrop_sites):
+        for j in range(3):
+            ox = cx + rng.uniform(-1.6, 1.6)
+            oy = cy + rng.uniform(-1.4, 1.4)
+            hz = top_z + rng.uniform(-1.4, 0.8) - 1.3 * j
+            a_rad = rx * rng.uniform(0.58, 0.96)
+            b_rad = ry * rng.uniform(0.58, 0.96)
+            ang = np.arange(8) * (2.0 * np.pi / 8.0) + rng.uniform(0, 0.4)
+            shape = np.column_stack((np.cos(ang) * a_rad, np.sin(ang) * b_rad))
+            shape *= rng.uniform(0.76, 1.18, (8, 1))
+
+            def ring(sc, dy_off, dz):
+                pts = shape * sc
+                return [
+                    (float(ox + px), float(oy + py + dy_off), float(hz + dz + dip * px + 0.16 * py))
+                    for px, py in pts
+                ]
+
+            b.loft_chain(
+                f"RockCrag_EastPromBed{i}_{j}",
+                [
+                    ring(1.42, -2.0, -12.5),
+                    ring(1.22, -0.95, -4.6),
+                    ring(0.98, -0.22, -1.2),
+                    ring(0.66, 0.0, 0.0),
+                ],
+                MAT_CRAG if j % 2 else MAT_ROCK,
+                "Terrain",
+            )
+
+
 def build(b):
     terrain._court_and_landing(b, "refined", landing_start=210.45)
     steps.build(b)
@@ -655,6 +745,7 @@ def build(b):
     ledges(b)
     _outcrops(b, s, d, z)
     _dry_banks(b, s, d, z)
+    _east_promontory(b)
     terraces.build(b)
     landing.build(b)
     _ravine(b, s, d, z)

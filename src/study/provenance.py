@@ -29,6 +29,7 @@ def model(layers):
         [
             "src/greybox/build_greybox.py",
             "src/greybox/campus_massing.py",
+            "src/greybox/promoted_layout.py",
             "src/greybox/terrain_and_ascent.py",
             *(f"src/study/{name}.py" for name in modules),
         ]

@@ -9,28 +9,32 @@ import numpy as np
 
 from ..mass import xy
 from ..upper.common import MAT_PAVING, MAT_RETAINING, MAT_TRIM, MAT_WALL
+try:
+    from greybox import promoted_layout as pl
+except ImportError:
+    from src.greybox import promoted_layout as pl
 
 GROUP = "LowerDescent"
-DECK = 48.90
-DEPTH = 172.5
-CENTRE = 96.5
-HALF_SPAN = 7.0
-SPRING = 44.15
-RISE = 3.35
-FOOT = np.array([60.4, 152.0])
-BEND = np.array([84.0, DEPTH])
-END = np.array([110.0, DEPTH])
-RUN = np.linalg.norm(BEND - FOOT)
-UP = (BEND - FOOT) / RUN
-LEFT = np.array([-UP[1], UP[0]])
+DECK = pl.LOWER_DECK_Z
+DEPTH = pl.LOWER_DEPTH
+CENTRE = pl.LOWER_CENTRE
+HALF_SPAN = pl.LOWER_HALF_SPAN
+SPRING = pl.LOWER_SPRING_Z
+RISE = pl.LOWER_RISE_Z
+FOOT = pl.LOWER_FOOT_SD.copy()
+BEND = pl.LOWER_BEND_SD.copy()
+END = pl.LOWER_END_SD.copy()
+RUN = pl.LOWER_RUN
+UP = pl.LOWER_UP.copy()
+LEFT = pl.LOWER_LEFT.copy()
 # Intersection of the two parallel offsets at the level turn.
-MITRE = np.array([-UP[1] / (1 + UP[0]), 1.0])
-BOTTOM = 46.50
-GRADE = (DECK - BOTTOM) / (RUN - 2.0)
+MITRE = pl.LOWER_MITRE.copy()
+BOTTOM = pl.LOWER_BOTTOM_Z
+GRADE = pl.LOWER_GRADE
 
 
 def _ramp(t):
-    return [*(FOOT + t * UP), min(DECK, BOTTOM + GRADE * t)]
+    return list(pl.lower_ramp_sdz(t))
 
 
 LOWER_FLIGHT = np.array([_ramp(t) for t in np.linspace(RUN, 0.12, 133)])
@@ -38,28 +42,12 @@ BRIDGE = np.linspace([*BEND, DECK], [109.88, DEPTH, DECK], 109)
 WALK = np.vstack((LOWER_FLIGHT[::-1], BRIDGE[1:]))
 
 # Distinct turf-side steps. Landings at each end open directly onto bank.
-HILL_HEAD = np.array([110.2, 192.0])
-DOWN = np.array([0.138, -0.99043])
-DOWN /= np.linalg.norm(DOWN)
-SIDE = np.array([-DOWN[1], DOWN[0]])
-TREAD = 0.48
-RISER = 0.184
-
-
-def _hill_profile():
-    a, h = 0.0, DECK + 25 * RISER
-    yield a, 1.9, h
-    a = 1.9
-    for count, landing in ((8, 1.95), (9, 2.05), (8, 3.3)):
-        for _ in range(count):
-            h -= RISER
-            yield a, a + TREAD, h
-            a += TREAD
-        yield a, a + landing, h
-        a += landing
-
-
-HILL_PROFILE = tuple(_hill_profile())
+HILL_HEAD = pl.HILL_HEAD_SD.copy()
+DOWN = pl.HILL_DOWN_SD.copy()
+SIDE = pl.HILL_SIDE_SD.copy()
+TREAD = pl.HILL_TREAD
+RISER = pl.HILL_RISER
+HILL_PROFILE = pl.compute_hill_profile()
 HILLSIDE = np.array(
     [[*(HILL_HEAD + DOWN * (a + c) / 2), h] for a, c, h in HILL_PROFILE]
 )
