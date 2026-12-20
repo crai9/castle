@@ -15,7 +15,9 @@ def _scroll(b):
 
     def band(name, path, radius):
         rings = []
-        for p, t in zip(path, np.gradient(path, axis=0)):
+        for p, t, r in zip(
+            path, np.gradient(path, axis=0), np.broadcast_to(radius, len(path))
+        ):
             normal = np.cross(t, [0, 1, 0])
             normal /= np.linalg.norm(normal)
             side = np.cross(t, normal)
@@ -31,7 +33,7 @@ def _scroll(b):
                 (0.76, -1),
                 (1, -0.63),
             ):
-                x, d, z = p + radius * (normal * a + side * c)
+                x, d, z = p + r * (normal * a + side * c)
                 ring.append((*xy(x, d), z))
             rings.append(ring)
         b.loft_chain("Retaining_Scroll" + name, rings, MAT_TRIM, GROUP)
@@ -50,7 +52,7 @@ def _scroll(b):
         "Twist",
         np.array(
             [
-                (45 + 1.31 * cos(t), 211.18 + 0.88 * sin(t), 90.38 + 2.07 * t / pi)
+                (45 + 1.31 * cos(t), 211.18 + 0.88 * sin(t), 90.81 + 1.61 * t / pi)
                 for t in np.linspace(-0.57 * pi, 0.95 * pi, 32)
             ]
         ),
@@ -69,7 +71,7 @@ def _scroll(b):
                     for t in np.linspace(0, 1, 8)
                 ]
             ),
-            0.17,
+            np.linspace(0.21, 0.055, 8),
         )
 
 
@@ -81,6 +83,9 @@ def build(b):
     # shows an arched recess, without evidence of a route through the wall.
     wall("ScrollSeat", 43.45, 46.6, 210.37, 213.37, 57, 89.22)
     wall("ScrollPlinth", 43.31, 46.76, 210.23, 213.5, 89.08, 89.63, MAT_TRIM)
+    # A broad saddle catches the heel and the lower arc of the bowl.
+    wall("ScrollBed", 43.74, 46.26, 210.07, 212.41, 89.59, 89.79, MAT_TRIM)
+    wall("ScrollSaddle", 44.17, 45.83, 210.10, 212.10, 89.76, 89.97, MAT_TRIM)
     wall("ScrollNiche", 44.19, 45.89, 210.26, 210.5, 80.3, 87.34, MAT_DARK)
     sd_pointed_arch_spandrel(
         b,

@@ -2,15 +2,15 @@
 
 [Priority details and acceptance tests](rear_priorities.md) · [Study notes](rear_study.md)
 
-**24 of 63 reviewed and resolved.** Checked items are closed for this study. Unchecked items are open. Keep any accepted differences in the priority notes. Publication requires separate approval.
+**36 of 63 reviewed and resolved.** Checked items are closed for this study. Unchecked items are open. Keep any accepted differences in the priority notes. Publication requires separate approval.
 
 **Left approach complete for this study.** [W6–W8](rear_priorities.md#left-approach-study) were approved on 19 December 2026. Open `build/w678/index.html` for the comparisons. The skyline discrepancy remains open for reconciliation before publication.
 
 ## Greybox sync
 
-Start the next study from the approved combined scene `build/m59/final/approach.blend` (SHA-256 prefix `fa6a6d4a4dc54419`). Keep `build/m14/final/approach.blend` (SHA-256 prefix `6808c1136c3baf6a`) as the rollback copy.
+Start the next study from the approved combined scene `build/h512/final/approach.blend` (SHA-256 prefix `d4b6a93030d7690a`). Keep `build/h14/final/approach.blend` (SHA-256 prefix `ecc5e27861baf7df`) for rollback.
 
-The last promoted layout is `build/castle_greybox.blend` (SHA-256 `0a918695540b0741`, 143 meshes), with `specs/masterplan.json` (SHA-256 `ae02135eb36ccbfa`), [shared parameters](../src/greybox/promoted_layout.py) and Metal-rendered `renders/phase1/` views. The previous promotion covered U1–U4, L1–L3, W5 and W2–W3. W6–W8 and M1–M9 still need layout review. Layout tasks are separate from the 63 study priorities.
+The last promoted layout is `build/castle_greybox.blend` (SHA-256 `0a918695540b0741`, 143 meshes), with `specs/masterplan.json` (SHA-256 `ae02135eb36ccbfa`), [shared parameters](../src/greybox/promoted_layout.py) and Metal-rendered `renders/phase1/` views. The previous promotion covered U1–U4, L1–L3, W5 and W2–W3. W6–W8, M1–M9, H1–H3 and H5–H11 still need layout review. Layout tasks are separate from the 63 study priorities.
 
 | Accepted features | Layout status | What to carry forward |
 | --- | --- | --- |
@@ -32,6 +32,18 @@ The last promoted layout is `build/castle_greybox.blend` (SHA-256 `0a918695540b0
 | M7 | Pending promotion | Preserve the tapered shaft, crown envelope, finial position and neighbouring stair and porch roofs. Keep ribs, screen and slit trim in the study. |
 | M8 | Pending promotion | Preserve the narrower hip, inset return, stepped bay, connecting roof and chamfered porch clear of both raked walls. Keep gutter and pier dressings in the study. |
 | M9 | Pending promotion | Preserve Z 64 m, 3 m clear width, two closed door positions and 100 mm thresholds. Keep glass, ironwork and drainage trim in the study. |
+| H1 | Pending promotion | Preserve the hip profile, three dormer masses, turret and crown envelope. Keep cage ironwork and finials in the study. |
+| H2 | Pending promotion | Preserve the main pointed opening and three recessed side lights. Keep tracery, glazing and light accents in the study. |
+| H3 | Pending promotion | Carry the revised shoulder, projecting slab and supporting console masses into the layout. Keep rail and corbel ornament in the study. |
+| H4 | Detail only | Retain the shaft axis and taper. Keep shallow slit recesses, masonry relief and drain in the study. |
+| H5 | Pending promotion | Carry the flared roof profile and stepped parapet into the layout. Preserve both tips. Keep hip rolls and belt mouldings in the study. |
+| H6 | Pending promotion | Preserve the forehouse roof, gable return, stack mass and three recessed openings. |
+| H7 | Pending promotion | Shift the gallery bays 0.20 m along the façade at 2.70 m pitch. Preserve the ridge and sill heights. Keep glazing divisions in the study. |
+| H8 | Pending promotion | Keep the arcade recesses blind and preserve the supporting plinth. Leave the loop ornament in the study. |
+| H9 | Pending promotion | Carry the keep hip, stepped parapets and chimney masses into the layout. Check circulation along the rear deck at the 1.56 m pinch point. |
+| H10 | Pending promotion | Preserve the room bay openings and 225 mm recesses. Keep transoms, glazing and lighting in the study. |
+| H11 | Pending promotion | Preserve the covered bay, supports, blind side arches and far roof contact. Keep needle seams and collars in the study. |
+| H12 | Detail only | Keep the garden front, wall contacts and approach fixed. Retain the rear recess dressings and capital in the study. |
 
 Update this table after each accepted batch. Record the verified layout revision when promoted. Reconcile pending items [before Unreal integration](../AGENTS.md#keep-the-greybox-current).
 
@@ -75,18 +87,22 @@ Update this table after each accepted batch. Record the verified layout revision
 
 ## P1 · [High range](rear_priorities.md#high-range)
 
-- [ ] H1 — High Lantern roof
-- [ ] H2 — Main opening, glazing and light
-- [ ] H3 — Balcony and shoulder
-- [ ] H4 — Tower body
-- [ ] H5 — Cone and far peak
-- [ ] H6 — Forehouse
-- [ ] H7 — Upper gallery rows
-- [ ] H8 — Lower arcade
-- [ ] H9 — Keep skyline
-- [ ] H10 — Keep elevations
-- [ ] H11 — Needle and outshot
-- [ ] H12 — Garden join
+**H1–H4 approved on 20 December 2026.** Open `build/h14/index.html` for the winter comparisons, elevated roof and stair views. See the [High Lantern study](rear_priorities.md#high-lantern-study) for measurements and inferred details.
+
+**H5–H12 approved on 20 December 2026.** Open `build/h512/index.html` for matched comparisons, the garden return, the view from below the keep and the [approved study measurements](rear_priorities.md#high-range-study).
+
+- [x] H1 — High Lantern roof
+- [x] H2 — Main opening, glazing and light
+- [x] H3 — Balcony and shoulder
+- [x] H4 — Tower body
+- [x] H5 — Cone and far peak
+- [x] H6 — Forehouse
+- [x] H7 — Upper gallery rows
+- [x] H8 — Lower arcade
+- [x] H9 — Keep skyline
+- [x] H10 — Keep elevations
+- [x] H11 — Needle and outshot
+- [x] H12 — Garden join
 
 ## P1 · [Terraces](rear_priorities.md#terraces)
 

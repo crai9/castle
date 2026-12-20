@@ -17,6 +17,11 @@ from .common import (
 GROUP = "HighRange"
 
 
+# First shared NE pier in the pivoted winter assembly. Keep the older
+# standalone gallery datum independent of this measured elevation.
+WINTER_FIRST_PIER = -24.50
+
+
 def _crenellations(b, prefix, u0, u1, n0, n1, z_base, z_top, pitch=1.35, width=0.82):
     """Add evenly spaced battlements along gallery U."""
     count = max(1, int(round((u1 - u0) / pitch)))
@@ -75,10 +80,9 @@ def build(b, *, lantern_end=None):
     b.gbox("HighRange_EaveCornice", u0, u1, n_back - 0.30, n_front + 0.34, z_eave - 0.28, z_eave + 0.05, MAT_TRIM, GROUP)
 
     # 3. Upper two rows of openings at measured 2.70 m bay pitch (anchored to winter piers)
-    # Five visible winter piers at x=4154, 4216, 4278, 4340, 4402 map to U=-13.54..-24.26.
-    # Anchor piers at U = -24.30 + k * 2.70 for k = 0..13 (-24.30 through +10.80).
-    pitch = DATUMS["bay_pitch"]  # 2.70 m
-    piers = [-24.30 + k * pitch for k in range(14)]
+    pitch = DATUMS["bay_pitch"]
+    first = -24.30 if lantern_end is None else WINTER_FIRST_PIER
+    piers = [first + k * pitch for k in range(14)]
     piers = [u for u in piers if u < u1 - 0.45]
     bounds = [u0] + piers + [u1]
 
@@ -95,12 +99,13 @@ def build(b, *, lantern_end=None):
         for idx, (a, c) in enumerate(zip(bounds, bounds[1:])):
             span = c - a
             # Narrow end returns stay solid masonry
-            if span < 1.60:
+            if span < (1.45 if lantern_end is not None else 1.60):
                 b.gbox(f"HighRange_{side}_EndLow_{idx}", a, c, n_in, n_out, z_low, z_mid_b, MAT_WALL, GROUP)
                 b.gbox(f"HighRange_{side}_EndUp_{idx}", a, c, n_in, n_out, z_mid, z_eave, MAT_WALL, GROUP)
                 continue
 
-            pier_hw = 0.26
+            winter = side == "NE" and lantern_end is not None
+            pier_hw = 0.36 if winter and span > 2 else 0.26
             open_w = span - 2.0 * pier_hw
             # Piers on each bay side
             b.gbox(f"HighRange_{side}_LowPierL_{idx}", a, a + pier_hw, n_in, n_out, z_low, z_mid_b, MAT_WALL, GROUP)
@@ -111,8 +116,11 @@ def build(b, *, lantern_end=None):
             # Central mullion pier inside each 2.70 m bay (bifora rhythm seen in winter)
             um = (a + c) / 2.0
             m_n0, m_n1 = (n_in + 0.12, n_out - 0.28) if side == "NE" else (n_in + 0.14, n_out - 0.12)
-            b.gbox(f"HighRange_{side}_LowMul_{idx}", um - 0.11, um + 0.11, m_n0, m_n1, z_low + 0.20, z_low_h - 0.10, MAT_TRIM, GROUP)
-            b.gbox(f"HighRange_{side}_UpMul_{idx}", um - 0.11, um + 0.11, m_n0, m_n1, z_mid + 0.18, z_up_h - 0.10, MAT_TRIM, GROUP)
+            half = 0.055 if winter else 0.11
+            if winter:
+                m_n0, m_n1 = n_in + 0.06, n_out - 0.33
+            b.gbox(f"HighRange_{side}_LowMul_{idx}", um - half, um + half, m_n0, m_n1, z_low + 0.20, z_low_h + 0.03 if winter else z_low_h - 0.10, MAT_TRIM, GROUP)
+            b.gbox(f"HighRange_{side}_UpMul_{idx}", um - half, um + half, m_n0, m_n1, z_mid + 0.18, z_up_h + 0.03 if winter else z_up_h - 0.10, MAT_TRIM, GROUP)
 
             # Pointed arch spandrels above openings
             b.pointed_arch_spandrel(
@@ -121,7 +129,7 @@ def build(b, *, lantern_end=None):
                 c - pier_hw,
                 n_in,
                 n_out,
-                z_low + 1.85,
+                z_low + (2.27 if winter else 1.85),
                 z_low_h,
                 z_mid_b,
                 open_w,
@@ -135,7 +143,7 @@ def build(b, *, lantern_end=None):
                 c - pier_hw,
                 n_in,
                 n_out,
-                z_mid + 1.15,
+                z_mid + (1.54 if winter else 1.15),
                 z_up_h,
                 z_eave,
                 open_w,
@@ -143,6 +151,10 @@ def build(b, *, lantern_end=None):
                 mat=MAT_WALL,
                 group=GROUP,
             )
+            # Carry the winter sills right back to the glass and mullion feet.
+            if winter:
+                for row, z in enumerate((z_low, z_mid)):
+                    b.gbox(f"HighRange_NE_Cill{row}_{idx}", a, c, n_in, n_out + 0.20, z - 0.03, z + 0.21, MAT_TRIM, GROUP)
             # Dark recessed opening backing
             b.gbox(
                 f"HighRange_{side}_LowRec_{idx}",
@@ -168,7 +180,7 @@ def build(b, *, lantern_end=None):
             )
 
     # 4. Lower grand arcade & buttressed substructure (5.40 m rhythm = 2x upper pitch)
-    # Primary buttress piers align with every second upper pier: -24.3, -18.9, -13.5, -8.1, -2.7, 2.7, 8.1
+    # Primary buttresses align with every second upper pier.
     major_piers = piers[::2]  # 7 primary piers at 5.40 m intervals
     major_bounds = [u0] + major_piers + [u1]
 
@@ -314,8 +326,8 @@ def build(b, *, lantern_end=None):
             n_front + 0.05,
             z_par - 0.30,
             z_par,
-            pitch=1.35,
-            width=0.78,
+            pitch=2.70 if lantern_end is not None else 1.35,
+            width=0.28 if lantern_end is not None else 0.78,
         )
         # SW parapet & crenellations
         b.gbox(f"HighRange_SW_Par_{seg_name}", sa, sc, n_back - 0.05, n_back + 0.60, z_eave + 0.05, z_par - 0.30, MAT_WALL, GROUP)

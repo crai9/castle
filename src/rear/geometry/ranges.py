@@ -2,6 +2,7 @@
 
 from ..upper import gallery
 from ..upper.common import (
+    DATUMS,
     point,
     GALLERY_ANGLE,
     MAT_DARK,
@@ -34,9 +35,10 @@ def _winter_bays(b):
     def box(label, u, w, n0, n1, z, h, mat=MAT_TRIM):
         b.gbox("HighRange_NE_" + label, u - w / 2, u + w / 2, n0, n1, z, h, mat, GROUP)
 
+    pitch = DATUMS["bay_pitch"]
     for i in range(6):
-        a = -24.30 + i * 2.7
-        u = a + 1.35
+        a = gallery.WINTER_FIRST_PIER + i * pitch
+        u = a + pitch / 2
         key = f"Bay{i}"
         # Thin clustered legs and actual pointed arch soffits.
         for j, sign in enumerate((-1, 1)):
@@ -47,7 +49,7 @@ def _winter_bays(b):
         b.pointed_arch_spandrel(
             "HighRange_NE_" + key + "Arch",
             a,
-            a + 2.7,
+            a + pitch,
             26.95,
             28.02,
             95.04,
@@ -56,25 +58,48 @@ def _winter_bays(b):
             1.7,
             group=GROUP,
         )
-        box(key + "Reveal", u, 1.78, 26.91, 27.09, 67.22, 96.42, MAT_DARK)
-        for j, (sill, head) in enumerate(((98.09, 100.75), (102.32, 104.15))):
-            for k, sign in enumerate((-1, 1)):
-                box(
-                    key + f"Bar{j}_{k}",
-                    u + sign * 0.52,
-                    0.088,
-                    27.46,
-                    27.89,
-                    sill,
-                    head - 0.29,
-                )
-            box(key + f"Transom{j}", u, 2.15, 27.46, 27.89, head - 0.86, head - 0.76)
-        for k in range(3):
-            x = a + 0.45 + k * 0.9
-            box(key + f"Tooth{k}", x, 0.29, 27.83, 28.45, 104.06, 104.57)
-            box(key + f"Ridge{k}", x, 0.19, 27.52, 28.08, 105.19, 105.52, MAT_WALL)
+        # A closed stone back with one narrow blind light in the upper
+        # register. The full-height black plane previously hid the inner bay.
+        box(key + "Reveal", u, 0.62, 26.91, 27.01, 91.64, 94.77, MAT_DARK)
+        box(key + "Bench", u, 1.78, 26.91, 28.14, 91.29, 91.58)
+        for j, sign in enumerate((-1, 1)):
+            box(
+                key + f"Return{j}",
+                u + sign * 0.59,
+                0.54,
+                26.91,
+                27.24,
+                91.55,
+                94.34,
+                MAT_WALL,
+            )
+            box(key + f"Base{j}", u + sign * 1.04, 0.55, 27.76, 28.26, 91.52, 91.83)
+        b.pointed_arch_spandrel(
+            "HighRange_NE_" + key + "InnerArch",
+            u - 0.86,
+            u + 0.86,
+            26.91,
+            27.24,
+            94.33,
+            94.76,
+            96.46,
+            0.64,
+            group=GROUP,
+        )
+        # Four slim lights below, paired lights above. Keep the middle
+        # mullion in gallery.build and bond the outer bars into the head.
+        for k, sign in enumerate((-1, 1)):
+            box(key + f"Bar0_{k}", u + sign * 0.49, 0.06, 27.12, 27.63, 98.09, 100.75)
+        for j, z in enumerate((99.87, 103.32)):
+            box(key + f"Transom{j}", u, 2.04, 27.11, 27.65, z, z + 0.065)
+        for k in range(4):
+            x = a + 0.45 + k * 0.60
+            box(key + f"Panel{k}", x, 0.5, 28.12, 28.22, 101.35, 101.78)
+        box(key + "Crest", u, 0.24, 27.69, 28.04, 104.95, 105.17)
+        box(key + "CrestCap", u, 0.15, 27.72, 28.01, 105.16, 105.26)
+    box("CorniceLip", -16.525, 18.95, 27.91, 28.44, 104.62, 104.76)
     for i in range(7):
-        u = -24.3 + i * 2.7
+        u = gallery.WINTER_FIRST_PIER + i * pitch
         for j, (z, w, depth) in enumerate(
             ((70, 1.18, 1.37), (86.38, 1.06, 1.15), (90.94, 0.8, 0.84))
         ):
@@ -134,7 +159,42 @@ def _garden(b):
         pier = 0.32
         box(name + "L", a, a + pier, wall - 0.67, wall, sill, spring)
         box(name + "R", c - pier, c, wall - 0.67, wall, sill, spring)
-        box(name + "Recess", a, c, wall - 0.75, wall - 0.55, sill, head, MAT_DARK)
+        # Broad lower arches are blind masonry. Upper glazing sits
+        # behind the narrow central shaft and a continuous sill.
+        glazed = name.startswith("Light")
+        box(
+            name + "Recess",
+            a,
+            c,
+            wall - 0.75,
+            wall - 0.55,
+            sill,
+            head,
+            MAT_DARK if glazed else MAT_WALL,
+        )
+        if glazed:
+            x = (a + c) / 2
+            box(
+                name + "Mullion",
+                x - 0.065,
+                x + 0.065,
+                wall - 0.58,
+                wall - 0.22,
+                sill,
+                head + 0.04,
+                MAT_TRIM,
+            )
+            box(
+                name + "Bar",
+                a + 0.28,
+                c - 0.28,
+                wall - 0.56,
+                wall - 0.28,
+                spring - 0.5,
+                spring - 0.39,
+                MAT_TRIM,
+            )
+        box(name + "Foot", a, c, wall - 0.75, wall + 0.08, sill, sill + 0.21, MAT_TRIM)
         b.pointed_arch_spandrel(
             prefix + name,
             a,
@@ -161,6 +221,10 @@ def _garden(b):
     gallery._crenellations(b, prefix + "Head", a, c, 9.96, 10.52, 105.18, 105.64)
     # Keep the short end fully bonded to the shaft below its stepped head.
     box("West", a, 4.45, 9.58, 10.45, 65, 104.36)
+    # Turn the rear pier up to the eave below the peak. The stepped
+    # capital stays inside the existing return and clear of the walk.
+    box("WestQuoin", 4.15, 4.75, 9.63, 10.65, 93.45, 104.33)
+    box("WestHead", 4.05, 4.85, 9.65, 10.74, 104.01, 104.38, MAT_TRIM)
     for i, (x, y) in enumerate(((4.45, 11.97), (11.97, 19.62))):
         bay(f"Arch{i}", x, y, 10.43, 65.2, 75.2, 80.4, 81.1)
         for j in range(3):

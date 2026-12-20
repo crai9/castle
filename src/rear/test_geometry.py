@@ -64,7 +64,14 @@ class WinterRevision(unittest.TestCase):
                 {
                     "HighRange_NE_Bay0Reveal": "VOID",
                     "HighRange_NE_UpRec_0": "GLASS",
+                    "HighBlock_Triple0Glass1": "Rear_WarmGlass",
+                    "HighBlock_Triple1Glass2": "GLASS",
+                    "HighBlock_Triple1FanGlass2": "Rear_WarmGlass",
+                    "HighNeedle_Light0": "GLASS",
                     "HighLantern_Finial0": "METAL",
+                    "HighLantern_GreatGlass": "GLASS",
+                    "HighLantern_GreatWarm0": "Rear_WarmGlass",
+                    "HighLantern_BalconyLamp0": "STUDY_LanternGlass",
                     "Retaining_Lamp2": "STUDY_LanternGlass",
                 },
             ),
@@ -141,10 +148,38 @@ class WinterRevision(unittest.TestCase):
             cap[cap[:, 1].argmin()], spec["crop_px"]["lantern top"], atol=2
         )
         self.assertAlmostEqual(pixels("HighLantern_Cupola")[:, 1].max(), 105, delta=2)
+        gable = pixels("HighLantern_GableCap")
+        np.testing.assert_allclose(
+            gable[gable[:, 1].argmin()],
+            spec["crop_px"]["dormer gable"],
+            atol=2,
+        )
         self.assertAlmostEqual(pixels("HighLantern_Balcony")[:, 1].mean(), 285, delta=3)
         self.assertAlmostEqual(
             pixels("HighLantern_ForeEave")[:, 1].mean(), 610, delta=3
         )
+
+    def test_lantern_reveals_and_console_clearance(self):
+        b = ShellBuilder()
+        towers.build(b)
+
+        def verts(key):
+            return b.parts["HighLantern_" + key][0]
+
+        # The front faces east and the visible return faces north.
+        front = verts("Leaf0_0")[:, 0].max()
+        flank = verts("Leaf1_0")[:, 1].max()
+        for pane in ("GreatGlass", "GreatWarm0", "GreatWarm1"):
+            self.assertGreater(front - verts(pane)[:, 0].max(), 0.30)
+        for j in range(3):
+            self.assertGreater(flank - verts(f"Chamber1_{j}Glass")[:, 1].max(), 0.30)
+        head = verts("Loop0_1Order0")[:, 2].max()
+        for j in range(7):
+            console = verts(f"Console{j}")[:, 2]
+            cap = verts(f"Abacus{j}")[:, 2]
+            self.assertGreater(console.min(), head)
+            self.assertGreater(console.max(), cap.min())
+            self.assertGreater(cap.max(), verts("Balcony")[:, 2].min())
 
     def test_terrace_stair(self):
         import json
@@ -265,6 +300,44 @@ class WinterRevision(unittest.TestCase):
         self.assertAlmostEqual(along.min(), -26)
         self.assertLess(along.max(), -6)
         self.assertFalse(any(k.startswith("HighLeftRidge") for k in b.parts))
+
+    def test_winter_gallery_piers(self):
+        from .upper.common import ORIGIN, U_VEC
+
+        b = ShellBuilder()
+        ranges.build(b)
+        axes = []
+        for i in range(5, 0, -1):
+            # Shared edge of adjoining jambs, centred on the lower window row.
+            v = b.parts[f"HighRange_NE_LowPierL_{i}"][0]
+            u = (v[:, :2] - ORIGIN) @ U_VEC
+            axes.append(v[np.isclose(u, u.min())].mean(0))
+        axes = np.array(axes)
+        np.testing.assert_allclose(np.diff(axes[:, :2] @ U_VEC), -2.70)
+        np.testing.assert_allclose(
+            A.project(axes)[:, 0], [4156, 4216, 4278, 4342, 4405], atol=4
+        )
+
+    def test_keep_reveals_and_needle(self):
+        from .upper.common import N_VEC, ORIGIN
+
+        b = ShellBuilder()
+        block.build(b)
+        cap = b.parts["HighNeedleCap"][0]
+        np.testing.assert_allclose(
+            A.project(cap[cap[:, 2].argmax()]), [4989, 94], atol=1
+        )
+
+        def face(key):
+            v = b.parts["HighBlock_Triple" + key][0]
+            return ((v[:, :2] - ORIGIN) @ N_VEC).max()
+
+        for row in ("0", "1"):
+            for pane in ("Glass", "FanGlass"):
+                for i in range(3):
+                    self.assertAlmostEqual(
+                        face(row + "Apron") - face(f"{row}{pane}{i}"), 0.225
+                    )
 
     def test_middle_roof_and_glazing(self):
         from .approach.common import P4_DATUMS, xy

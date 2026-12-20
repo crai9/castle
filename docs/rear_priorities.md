@@ -1,10 +1,34 @@
 # Rear campus · Reference audit and repair plan
 
-19 December 2026 · [Live checklist](rear_checklist.md) · [Rear study](rear_study.md) · [Viewer](../renders/rear/index.html) · [Winter original](../reference/rear-winter.png) · [Lawn](../reference/below.png) · [Aerial](../reference/above.png)
+20 December 2026 · [Live checklist](rear_checklist.md) · [Rear study](rear_study.md) · [Viewer](../renders/rear/index.html) · [Winter original](../reference/rear-winter.png) · [Lawn](../reference/below.png) · [Aerial](../reference/above.png)
+
+## High range study
+
+**H5–H12 approved on 20 December 2026.** Open `build/h512/index.html` for the native winter comparisons, the locked B solid, the reverse roof, sections and two obliques. The latest approved combined scene is `build/h512/final/approach.blend` (SHA-256 prefix `d4b6a93030d7690a`). Retain the approved H1–H4 scene below for rollback. The comparison renders reuse its 240 trees. The approved scene contains 243 trees.
+
+- **H5–H6.** The tips remain at (3541,370) and (3831,189). The flared skirt spans approximately x 3453–3624. The stepped screen stands in front of the far peak. The forehouse eave spans rows 1024–1039 around the enhanced target at row 1031. The three panes are 345 mm behind the wall face. The hidden gable and stack depth are inferred.
+- **H7–H8.** The gallery bays moved 0.20 m along the façade at the same 2.70 m pitch. At row 836 the five shared jamb centres project to x 4152.9, 4216.3, 4279.6, 4342.9 and 4406.2. The ridge and courses remain near rows 670, 776 and 874. The five arch heads sit at row 908, about 2–9 px left of the enhanced targets. The nested inner arches are blind. The tapered loop has two supporting beds. Glazing divisions and support depths are inferred.
+- **H9–H10.** The dome finial reaches (4490,529). The keep hip leaves 1.60 m to the rear parapet, narrowing to 1.56 m at its caps. The stepped decks still need a circulation design. The triple lights sit 225 mm back. Rays through the central panes hit warm glass below and reflective glass above. Pot counts, room divisions and mast fittings are inferred.
+- **H11–H12.** The needle remains at (4989.3,93.8). Eight seams and three narrow collars follow the slate. The covered bay sits on two braces, with stepped buttresses beside it. The far hip meets the turret cap. The eastern arches and garden recesses have masonry backs. The garden front stays fixed. Locked B clips the eastern end, so use the low oblique for the outshot.
+
+Reopened checks in `build/h512/checks.log` found all five wall contacts, clear approaches on 11 rear strips including the third arch, 825 passing lawn samples and all 1850 bridge sky pixels. Four aerial crown masks match. No new sky loss against H1–H4. The five existing belfry pixels remain open against the refreshed campus.
+
+## High Lantern study
+
+**H1–H4 approved on 20 December 2026.** Open `build/h14/index.html` for the matched winter comparisons, structure overlays, locked B, sections and stair view. The approved predecessor is `build/h14/final/approach.blend` (SHA-256 prefix `ecc5e27861baf7df`). The earlier M5–M9 scene is `build/m59/final/approach.blend`. The scene includes the [approved Great Hall](visual_study.md#great-hall-approved-study--19-december-2026) outside this crop. The previous camera input and lantern source are frozen under `build/h14/start/`.
+
+- **H1.** The slate tip stays at winter (3992, 23). The fine iron finial reaches row 10. The central gable reaches enhanced (155.4, 128.8). In the cage at winter x 3972–4007, y 109–140, the structural sky count rose from 518 to 699 pixels despite the new cross rail. The back of each dormer and the turret neck are inferred.
+- **H2.** Rays through the seven lights at Z 117.48 m found five reflective panes 455 mm inside the wall and two warm accents 385 and 345 mm inside. The visible return now has three recessed lights. The tracery pattern and recess depths are inferred. The warm panes have sharper edges than the winter glow.
+- **H3.** The slab spans winter x 3843–4005 and averages enhanced row 284.9. Seven consoles meet the shaft below the steeper shoulder and support the returned rail. All clear the slit below. The side corbels are shorter but still more regular than the painting.
+- **H4.** The shaft retains its taper and axis. Removing the bulky corner strips pulls each visible edge in by four pixels at winter rows 640 and 760. The front loops and taller side light sit 270 mm inside the wall. The upper front light centres near winter (3981, 602), about 10 px low to clear the bracket. The side light is about 24 px left of its painted centre. The drain, block relief and hidden faces are inferred.
+
+Reopened checks in `build/h14/checks.log` covered 55 contacts, 11 rear routes and 825 lawn samples. The four aerial crown checks and 1,850 bridge sky pixels are unchanged. The five-pixel lawn discrepancy at `Rear_BelfryCrown` remains against the refreshed campus. The published layout checkpoint still expects `556250bc6229` while the promoted layout starts with `0a918695540b`.
+
+For [greybox sync](rear_checklist.md#greybox-sync), review the roof profile, chamber openings, balcony projection and shoulder section for layout promotion. Keep the cage ironwork, tracery, lighting, dressed stones and drain in the detailed study.
 
 ## Middle fronts and alley
 
-**M5–M9 reviewed and resolved for this study on 19 December 2026.** Open `build/m59/index.html` for the native winter comparisons, both locked views, three sections, roof views and both directions through the alley. The latest approved combined scene is `build/m59/final/approach.blend` (SHA-256 prefix `fa6a6d4a4dc54419`, 1,803 objects). Keep the [approved M1–M4 scene](#middle-range-study) for rollback. The owner accepted the differences below for this study. Greybox promotion, Gate 2 and publication remain pending.
+**M5–M9 reviewed and resolved for this study on 19 December 2026.** Open `build/m59/index.html` for the native winter comparisons, both locked views, three sections, roof views and both directions through the alley. The approved M5–M9 scene is `build/m59/final/approach.blend` (SHA-256 prefix `fa6a6d4a4dc54419`, 1,803 objects). Keep the [approved M1–M4 scene](#middle-range-study) for rollback. The owner accepted the differences below for this study. Greybox promotion, Gate 2 and publication remain pending.
 
 - **M5.** The new projecting caps cover (2130,1310) and (2800,1120). The low hip ends at D 219.62 m at sill height, leaving 1.97 m to the glass. The return beside the second gable sits on a corbel. Its roof clears the stair porch. The two small tips are more pronounced than in winter.
 - **M6.** The upper dormer peaks reach rows 901 and 896. The lower three reach 1358, 1352 and 1355. The oblique pair now have full cheeks, sills and flashing. All seven pitches meet the host roofs. The valley depths, pot interiors and warm panes are inferred. The lit areas are larger than the painted highlights.

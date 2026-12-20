@@ -15,6 +15,7 @@ from ..upper.common import (
     MAT_TRIM,
     MAT_WALL,
     ShellBuilder,
+    rect_ring,
     point,
 )
 
@@ -42,7 +43,7 @@ def light(b, key, u, n, sill, head, width, count=1):
     )
     for i in range(count + 1):
         x = a + i * pitch
-        w = 0.065 if 0 < i < count else 0.095
+        w = 0.049 if 0 < i < count else 0.095
         box(
             b,
             key + f"Post{i}",
@@ -57,6 +58,19 @@ def light(b, key, u, n, sill, head, width, count=1):
     for i in range(count):
         x = a + i * pitch
         spring = head - min(0.74, pitch * 0.7)
+        split = key.startswith("Triple")
+        if split:
+            box(
+                b,
+                key + f"FanGlass{i}",
+                x + 0.045,
+                x + pitch - 0.045,
+                n - 0.08,
+                n + 0.055,
+                sill + 1.14,
+                head - 0.04,
+                MAT_DARK,
+            )
         box(
             b,
             key + f"Glass{i}",
@@ -65,7 +79,7 @@ def light(b, key, u, n, sill, head, width, count=1):
             n - 0.08,
             n + 0.055,
             sill,
-            head - 0.04,
+            sill + 1.14 if split else head - 0.04,
             MAT_DARK,
         )
         b.pointed_arch_spandrel(
@@ -81,7 +95,7 @@ def light(b, key, u, n, sill, head, width, count=1):
             mat=MAT_TRIM,
             group=GROUP,
         )
-    if key.startswith(("Triple", "East")):
+    if key.startswith(("Triple", "East", "End", "Slot", "Drum")):
         # Project the label past the outer jambs, with short returned stops.
         box(
             b,
@@ -112,7 +126,7 @@ def light(b, key, u, n, sill, head, width, count=1):
         )
 
 
-def parapet(b, key, a, c, n, h):
+def parapet(b, key, a, c, n, h, rise=1.42):
     """The coping throws a continuous shadow over a row of close corbels."""
     box(
         b,
@@ -146,7 +160,7 @@ def parapet(b, key, a, c, n, h):
             GROUP,
         )
     block._battlements(
-        b, "HighBlock_" + key + "Par", a, c, n - 0.36, n + 0.29, h, h + 1.42, 1.53, 0.84
+        b, "HighBlock_" + key + "Par", a, c, n - 0.36, n + 0.29, h, h + rise, 1.53, 0.84
     )
 
 
@@ -162,6 +176,25 @@ def ring(b, key, centre, profile, sides=16, mat=MAT_WALL):
     )
 
 
+def _keep_face(b, key, a, c, n, h, columns):
+    """Return the outer leaf into each opening, leaving 225 mm to glass."""
+    back = n - 0.28
+    box(b, key + "Core", a, c, 18, back, 54, h)
+    edge = a
+    for name, u, width, count, offset, top in columns:
+        left, right = u - width / 2, u + width / 2
+        box(b, name + "Pier", edge, left, back, n, 54, h)
+        edge = right
+        base = 54
+        for j, z in enumerate((99.57, 103.65)):
+            sill, head = z + offset, z + top
+            box(b, f"{name}{j}Apron", left, right, back, n, base, sill)
+            light(b, f"{name}{j}", u, back, sill, head, width, count)
+            base = head + 0.12
+        box(b, name + "Crown", left, right, back, n, base, h)
+    box(b, key + "Quoin", edge, c, back, n, 54, h)
+
+
 def _keep(b):
     # Enhanced crop. Paired triple lancets at (526,410) and (526,474). The shallow towers
     # and central projecting pavilion conceal most of the intermediate wall.
@@ -170,6 +203,14 @@ def _keep(b):
     for name, (v, f) in old.parts.items():
         if "_SW_" in name or "_BandSW" in name:
             b.solid(name, v, f, old.materials[name], GROUP)
+    windows = {
+        0: (
+            ("West", -32.41, 0.47, 1, 0.23, 2.55),
+            ("Triple", -30.32, 1.83, 3, 0, 2.70),
+        ),
+        3: (("East", -44.72, 1.04, 2, 0.1, 2.49),),
+        5: (("End", -50.55, 0.73, 1, 0.35, 2.28),),
+    }
     for i, (a, c, n, h) in enumerate(
         (
             (-34.2, -26, 30.2, 108.25),
@@ -181,7 +222,10 @@ def _keep(b):
         )
     ):
         key = f"Bay{i}_"
-        box(b, key + "Core", a, c, 18, n, 54, h)
+        if i in windows:
+            _keep_face(b, key, a, c, n, h, windows[i])
+        else:
+            box(b, key + "Core", a, c, 18, n, 54, h)
         box(
             b,
             key + "Deck",
@@ -195,15 +239,29 @@ def _keep(b):
         )
         box(b, key + "String", a, c, n - 0.03, n + 0.12, 102.38, 102.56, MAT_TRIM)
         block._battlements(
-            b, "HighBlock_" + key + "Back", a, c, 17.94, 18.6, h, h + 1.25
+            b,
+            "HighBlock_" + key + "Back",
+            a,
+            c,
+            17.94,
+            18.6,
+            h,
+            h + (1.24, 1.72, 1.72, 1.12, 1.12, 1.56)[i],
         )
-        parapet(b, key, a, c, n, h)
+        parapet(b, key, a, c, n, h, (1.73, 1.22, 1.42, 1.18, 1.22, 1.52)[i])
+    # Keep the roof between the walkways, with 1.56 m clear of the rear caps.
+    b.hip_roof(
+        "HighBlock_InnerRoof",
+        *point(-36.8, 22.95),
+        16.8,
+        5.5,
+        107.74,
+        110.52,
+        angle=GALLERY_ANGLE,
+        group=GROUP,
+    )
     for i, z in enumerate([99.57, 103.65]):
-        light(b, f"Triple{i}", -30.63, 30.2, z, z + 2.70, 1.76, 3)
-        light(b, f"West{i}", -32.41, 30.2, z + 0.23, z + 2.55, 0.47)
         light(b, f"Slot{i}", -37.28, 28.4, z + 0.2, z + 2.47, 0.53)
-        light(b, f"East{i}", -44.62, 28.6, z + 0.1, z + 2.49, 0.92)
-        light(b, f"End{i}", -50.55, 29.8, z, z + 2.5, 0.78)
     # Narrow domed bartizan behind the join with the gallery.
     u, n = -27.54, 30.42
     centre = point(u, n)
@@ -248,7 +306,32 @@ def _keep(b):
         ],
         mat=MAT_SLATE,
     )
-    ring(b, "HighBlock_DomeTip", centre, [(112.15, 0.12), (112.54, 0.072)], 8, MAT_DARK)
+    ring(
+        b,
+        "HighBlock_DomeTip",
+        centre,
+        [
+            (112.15, 0.12),
+            (112.34, 0.08),
+            (112.41, 0.15),
+            (112.52, 0.12),
+            (112.59, 0.025),
+        ],
+        12,
+        MAT_DARK,
+    )
+    ring(
+        b,
+        "HighBlock_DomeSkirt",
+        centre,
+        [
+            (111.14, 1.4),
+            (111.25, 1.35),
+            (111.31, 1.21),
+        ],
+        24,
+        MAT_SLATE,
+    )
     light(b, "Watch", -27.54, 31.66, 109.36, 110.51, 0.55)
 
     # Shallow drum below the flag. Top merlons align with the two banks
@@ -299,7 +382,37 @@ def _keep(b):
             z + (1.01 if i == 2 else 1.57),
             0.51,
         )
-    ring(b, "HighBlock_Mast", centre, [(110.51, 0.081), (115.36, 0.049)], 8, MAT_DARK)
+    ring(
+        b,
+        "HighBlock_Mast",
+        centre,
+        [
+            (110.51, 0.19),
+            (111.42, 0.14),
+            (111.53, 0.08),
+            (114.48, 0.055),
+            (114.51, 0.11),
+            (114.65, 0.11),
+            (114.68, 0.052),
+            (115.04, 0.05),
+            (115.12, 0.14),
+            (115.26, 0.035),
+        ],
+        12,
+        MAT_DARK,
+    )
+    ring(
+        b,
+        "HighBlock_MastFoot",
+        centre,
+        [
+            (110.71, 0.48),
+            (110.96, 0.44),
+            (111.16, 0.18),
+        ],
+        8,
+        MAT_TRIM,
+    )
     # The merlons along the side returns remain low at the tower notch.
     for j, (u, n) in enumerate(((-26.0, 29.98), (-51.6, 29.62))):
         box(b, f"Return{j}", u - 0.29, u + 0.29, 18, n, 107.4, 108.71)
@@ -318,7 +431,7 @@ def _keep(b):
     # Clustered chimney pots along the back of the roof. The original
     # black marks are only a few pixels high, so flue counts are inferred.
     for i, (u, w, h) in enumerate(
-        [(-31.65, 1.92, 111.64), (-41.9, 4.16, 112.08), (-45.98, 2.13, 111.26)]
+        [(-30.82, 1.92, 111.64), (-40.61, 4.16, 112.08), (-45.98, 2.13, 111.26)]
     ):
         k = f"Chimney{i}"
         box(b, k, u - w / 2, u + w / 2, 21.5, 23.4, 107, h)
@@ -345,16 +458,24 @@ def _keep(b):
             belt + 0.18,
             MAT_TRIM,
         )
-        count = round(w / 0.72)
-        for j in range(count):
-            x = u + w * ((j + 0.5) / count - 0.5)
-            lip = h + (0.46, 0.32, 0.39)[i]
+        banks = ((-0.44, 0.26), (-1.54, -0.91, 0.10, 1.07, 1.66), (-0.32, 0.39))
+        for j, offset in enumerate(banks[i]):
+            x = u + offset
+            lip = h + (0.46, 0.32, 0.55, 0.41)[(i + j) % 4]
+            # Fold the inner rim back down to a recessed soot-dark throat.
             ring(
                 b,
                 "HighBlock_" + k + f"Pot{j}",
                 point(x, 22.8),
-                [(h, 0.19), (lip - 0.13, 0.16), (lip - 0.09, 0.22), (lip, 0.22)],
-                8,
+                [
+                    (h, 0.21),
+                    (lip - 0.13, 0.17),
+                    (lip - 0.09, 0.22),
+                    (lip, 0.22),
+                    (lip, 0.14),
+                    (h + 0.09, 0.13),
+                ],
+                12,
                 MAT_DARK,
             )
 
@@ -473,10 +594,24 @@ def _needle(b):
         b,
         "HighNeedle_Balcony",
         centre,
-        [(116.88, 2.08), (117.5, 2.45), (117.64, 2.53), (118.04, 2.53), (118.62, 2.41)],
+        [
+            (116.88, 2.08),
+            (117.28, 2.34),
+            (117.64, 2.46),
+            (118.04, 2.46),
+            (118.62, 2.39),
+        ],
         20,
     )
     ring(b, "HighNeedle_Coping", centre, [(117.51, 2.6), (117.71, 2.6)], 20, MAT_TRIM)
+    ring(
+        b,
+        "HighNeedle_Lip",
+        centre,
+        [(118.47, 2.4), (118.55, 2.49), (118.65, 2.49)],
+        20,
+        MAT_TRIM,
+    )
     for i in range(16):
         angle = math.tau * i / 16
 
@@ -550,12 +685,37 @@ def _needle(b):
         mat=MAT_SLATE,
         group=GROUP,
     )
+    # Eight raised slate seams track alternate hips up to the last half metre.
+    for i in range(8):
+        t = math.pi * i / 4
+        seams = []
+        for z, r, width in (
+            (118.6, 1.78, 0.075),
+            (119.6, 1.63, 0.065),
+            (122.56, 1.24, 0.055),
+            (130.05, 0.078, 0.022),
+        ):
+            pos = point(u + r * math.cos(t), n + r * math.sin(t))
+            seams.append(
+                [(*p, z) for p in rect_ring(*pos, width, width, GALLERY_ANGLE + 45 * i)]
+            )
+        b.loft_chain(f"HighNeedle_Seam{i}", seams, MAT_SLATE, GROUP)
+    for i, (z, r) in enumerate(((120.32, 1.56), (121.57, 1.4), (122.55, 1.27))):
+        ring(
+            b,
+            f"HighNeedle_Fillet{i}",
+            centre,
+            [(z - 0.09, r - 0.05), (z, r + 0.035), (z + 0.065, r + 0.035)],
+            16,
+            MAT_TRIM,
+        )
     for i in range(5):
         t = math.tau * i / 5 + 0.30
         yaw = GALLERY_ANGLE + math.degrees(t)
         for suffix, r, w, d, z, h, mat in (
-            ("Wall", 1.31, 0.49, 0.61, 121.8, 122.95, MAT_TRIM),
-            ("Light", 1.55, 0.08, 0.37, 122.05, 122.88, MAT_DARK),
+            ("Wall", 1.26, 0.39, 0.54, 121.77, 122.95, MAT_WALL),
+            ("Sill", 1.38, 0.45, 0.62, 121.87, 122.01, MAT_TRIM),
+            ("Light", 1.46, 0.06, 0.30, 122.0, 122.91, MAT_DARK),
         ):
             b.box(
                 f"HighNeedle_{suffix}{i}",
@@ -566,6 +726,20 @@ def _needle(b):
                 h,
                 yaw,
                 mat,
+                GROUP,
+            )
+        for side in (-1, 1):
+            x = 1.49 * math.cos(t) - side * 0.204 * math.sin(t)
+            y = 1.49 * math.sin(t) + side * 0.204 * math.cos(t)
+            b.box(
+                f"HighNeedle_Jamb{i}_{side}",
+                *point(u + x, n + y),
+                0.19,
+                0.11,
+                121.99,
+                122.95,
+                yaw,
+                MAT_TRIM,
                 GROUP,
             )
         b.gable(
@@ -587,7 +761,13 @@ def _outshot(b):
     block._build_lower_right_outshot(old)
     for name, (v, f) in old.parts.items():
         if name.startswith("HighBlock_Outshot_") and not name.endswith("_Roof"):
-            b.solid(name, v, f, old.materials[name], GROUP)
+            # Keep these tall bays blind. The core forms their recessed back.
+            mat = (
+                MAT_WALL
+                if name.startswith("HighBlock_Outshot_Dark")
+                else old.materials[name]
+            )
+            b.solid(name, v, f, mat, GROUP)
     block._battlements(
         b,
         "HighBlock_Outshot_Bridge",
@@ -603,6 +783,31 @@ def _outshot(b):
     for i in range(4):
         u = -59.2 + i * (7.6 / 3)
         box(b, f"Outshot_Pier{i}", u - 0.24, u + 0.24, 29.7, 30.23, 58, 91.2)
+        box(
+            b,
+            f"Outshot_Impost{i}",
+            u - 0.31,
+            u + 0.31,
+            29.56,
+            30.31,
+            87.99,
+            88.25,
+            MAT_TRIM,
+        )
+    for i in range(3):
+        u = -59.2 + (i + 0.5) * (7.6 / 3)
+        box(
+            b,
+            f"Outshot_Sill{i}",
+            u - 0.88,
+            u + 0.88,
+            28.86,
+            29.86,
+            79.07,
+            79.34,
+            MAT_TRIM,
+        )
+        light(b, f"Outshot_Rear{i}", u, 29.0, 81.3, 87.6, 0.52)
     # Low belvedere and lateral stack at crop x954, y531. Keep its footprint
     # and splay the cornice over the ledge.
     key = "HighBlock_CragTurret_"
@@ -631,10 +836,10 @@ def _outshot(b):
     b.hip_roof(
         key + "Roof",
         *centre,
-        5.94,
-        7.26,
-        91.4,
-        94.57,
+        6.36,
+        7.79,
+        91.34,
+        94.26,
         2.24,
         2.96,
         GALLERY_ANGLE,
@@ -696,16 +901,16 @@ def _outshot(b):
             88.14,
             MAT_TRIM,
         )
-    box(b, "CragTurret_Chimney", -61.04, -59.92, 26.22, 27.46, 91.19, 95.9)
+    box(b, "CragTurret_Chimney", -61.04, -59.92, 26.22, 27.46, 91.19, 94.95)
     ring(
         b,
         key + "Pot",
         point(-60.48, 26.84),
-        [(96.04, 0.45), (96.42, 0.38), (96.51, 0.43), (96.65, 0.43)],
+        [(95.09, 0.36), (95.47, 0.30), (95.56, 0.35), (95.70, 0.35)],
         8,
         MAT_TRIM,
     )
-    box(b, "CragTurret_ChimneyCap", -61.18, -59.78, 26.08, 27.6, 95.82, 96.13, MAT_TRIM)
+    box(b, "CragTurret_ChimneyCap", -61.18, -59.78, 26.08, 27.6, 94.87, 95.18, MAT_TRIM)
 
 
 def build(b):

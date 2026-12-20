@@ -6,12 +6,14 @@ from src.rear.upper.common import MAT_DARK, MAT_PAVING, MAT_SLATE, MAT_TRIM, MAT
 def role(name, original):
     """Resolve a ShellBuilder part name, including inset faces behind the arches."""
     if name in {
-        "HighLantern_GreatGlass",
+        "HighLantern_GreatWarm0",
+        "HighLantern_GreatWarm1",
+        "HighLantern_Loop0_1Glass",
         "HighBlock_Triple0Glass1",
-        "HighBlock_Triple1Glass2",
+        "HighBlock_Triple1FanGlass2",
     }:
         return "Rear_WarmGlass"
-    if name.startswith("Retaining_Lamp"):
+    if name.startswith(("Retaining_Lamp", "HighLantern_BalconyLamp")):
         return "STUDY_LanternGlass"
     if name.startswith(
         ("HighLantern_Finial", "HighLantern_Iron", "Retaining_PathPost")

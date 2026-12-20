@@ -261,8 +261,33 @@ def build(b):
     )
     for i, x in enumerate((77.63, 78.96, 80.29)):
         arc(f"OutshotLight{i}", x, 208.9, 90.03, 91.50, 91.96, 0.66)
+        box(
+            f"OutshotHood{i}", x - 0.51, x + 0.51, 208.48, 208.95, 92.1, 92.21, MAT_TRIM
+        )
+        box(
+            f"OutshotTransom{i}",
+            x - 0.34,
+            x + 0.34,
+            208.72,
+            208.94,
+            91.44,
+            91.52,
+            MAT_TRIM,
+        )
     for i, x in enumerate((76.96, 78.30, 79.62, 80.98)):
-        buttress(f"OutshotPier{i}", x, 208.9, 89.88, 49, 0.24, (9.1, 4.3, 0))
+        buttress(f"OutshotPier{i}", x, 208.9, 89.88, 49, 0.21, (8.4, 3.8, 0))
+        # Individual drip edges leave daylight between adjacent weatherings.
+        for j, (z, depth) in enumerate(((81.48, 1.96), (86.08, 1.42), (89.88, 0.88))):
+            box(
+                f"OutshotDrip{i}_{j}",
+                x - 0.32,
+                x + 0.32,
+                208.73 - depth,
+                208.99,
+                z - 0.61,
+                z - 0.48,
+                MAT_TRIM,
+            )
 
     # Thin projecting parapet above the second tier. In the crop a corbelled
     # lookout at (665,496) stands directly above the two narrow lights.
@@ -320,11 +345,41 @@ def build(b):
 
     box("WatchSlit", 66.58, 67.02, 205.47, 205.75, 96.8, 97.91, MAT_DARK)
     box("WatchLintel", 66.46, 67.14, 205.32, 205.8, 97.87, 98.05, MAT_TRIM)
-    # Projecting box under a lean-to (crop 755..800, 576..646).
-    box("Oriel", 73.12, 74.84, 204.78, 207.66, 88.92, 91.9)
-    box("OrielSill", 72.98, 74.99, 204.66, 207.66, 88.77, 89.03, MAT_TRIM)
+    # Covered lookout. A short, recessed front and two side lights
+    # over a continuous corbel table, as visible near E (780, 610).
+    box("Oriel", 73.12, 74.84, 205.02, 207.66, 89.28, 91.9)
+    box("OrielSill", 72.98, 74.99, 204.58, 207.66, 89.17, 89.42, MAT_TRIM)
+    box("OrielBed", 73.04, 74.93, 204.72, 207.56, 88.98, 89.19)
+    box("OrielEave", 72.96, 75.0, 204.57, 207.58, 91.56, 91.83, MAT_TRIM)
+    box("OrielApron", 73.12, 74.84, 204.76, 205.08, 89.38, 89.96)
+    arc("OrielLight", 73.98, 205.02, 89.96, 90.89, 91.34, 0.58)
     for i, x in enumerate((73.24, 74.67)):
-        profile = [(207.67, 87.03), (207.67, 88.96), (204.92, 88.96), (204.92, 88.52)]
+        box(f"OrielCorner{i}", x - 0.15, x + 0.15, 204.74, 205.12, 89.38, 91.64)
+        side = 73.12 if not i else 74.84
+        for j, d in enumerate((205.68, 206.68)):
+            box(
+                f"OrielSideGlass{i}_{j}",
+                side - 0.04,
+                side + 0.04,
+                d - 0.25,
+                d + 0.25,
+                90,
+                91.39,
+                MAT_DARK,
+            )
+            for k in (-1, 1):
+                y = d + k * 0.32
+                box(
+                    f"OrielPost{i}_{j}_{k}",
+                    side - 0.11,
+                    side + 0.11,
+                    y - 0.07,
+                    y + 0.07,
+                    89.92,
+                    91.58,
+                    MAT_TRIM,
+                )
+        profile = [(207.67, 87.03), (207.67, 89.09), (204.92, 89.09), (204.92, 88.64)]
         b.loft(
             f"Retaining_OrielBrace{i}",
             *[[(*xy(u, d), z) for d, z in profile] for u in (x - 0.17, x + 0.17)],
@@ -339,7 +394,7 @@ def build(b):
             MAT_SLATE,
         ),
     ):
-        extra = 0.13 if key == "Roof" else 0
+        extra = 0.23 if key == "Roof" else 0
         b.loft(
             "Retaining_Oriel" + key,
             *[
@@ -349,7 +404,6 @@ def build(b):
             mat,
             "Terrain",
         )
-    box("OrielSlot", 73.83, 74.13, 204.71, 204.91, 89.92, 91.02, MAT_DARK)
 
     # Lower row of three ribs and a deep ledge, crop (680..725,645..732).
     box("LowerBalcony", 62.25, 71.74, 205.51, 209.7, 48, 91.58, MAT_RETAINING)
