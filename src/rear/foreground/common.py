@@ -273,13 +273,13 @@ def crenellated_drum(
                 group,
             )
 
-        # Recessed paving deck floor
-        deck_r = min(r_inner + 0.08, clean_stages[-1][1] + 0.05)
+        # Recessed paving deck floor (radius strictly inside corbel bearing inner radius, non-coplanar top)
+        deck_r = min(r_inner + 0.02, clean_stages[-1][1] + 0.02)
         b.profile_tower(
             f"{name}_Deck",
             cx,
             cy,
-            [(z_deck - 0.12, deck_r, deck_r), (z_deck + 0.08, deck_r, deck_r)],
+            [(z_deck - 0.12, deck_r, deck_r), (z_deck + 0.06, deck_r, deck_r)],
             sides=sides,
             yaw_deg=VIEW_ANGLE,
             mat=MAT_PAVING,
@@ -455,7 +455,7 @@ def crenellated_drum(
                 MAT_TRIM,
                 group,
             )
-            r_in2, r_out2 = r_shaft - 0.04, r_crown + 0.03
+            r_in2, r_out2 = r_shaft - 0.02, r_crown + 0.03
             bx2, by2 = local_xy(cx, cy, (r_in2 + r_out2) * 0.5, 0.0, ang)
             b.box(
                 f"{name}_CorbelHi_{j}",
@@ -464,7 +464,7 @@ def crenellated_drum(
                 r_out2 - r_in2,
                 w_base * 1.06,
                 z_corbel_bot + 0.44 * h_c,
-                z_parapet_bot - lip_h + 0.05,
+                z_parapet_bot - lip_h + 0.02,
                 ang,
                 MAT_TRIM,
                 group,

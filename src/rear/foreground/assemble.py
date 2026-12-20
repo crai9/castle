@@ -98,20 +98,16 @@ def _cut_valley(scene):
     The inherited valley has 12 m cells. Include a full cell beyond the
     abutments so a diagonal triangle cannot rise through either wing wall.
     """
-    from src.rear.mass import A, FRAME
-    from src.rear.geometry.terrain import ease
+    from src.greybox.promoted_layout import eval_valley_gully_z
 
     valley = scene.objects["TER_DistantValley"]
+    if valley.get("rear_valley_layout"):
+        return
     local = valley.matrix_world.inverted()
     for vertex in valley.data.vertices:
         p = valley.matrix_world @ vertex.co
-        if p.z <= 28:
-            continue
-        s, d = (np.asarray(p.xy) - A.origin[:2]) @ FRAME.T
-        distance = max(54 - s, s - 123, 110 - d, d - 188, 0)
-        if distance < 19:
-            p.z = 28 + (p.z - 28) * ease(distance / 19)
-            vertex.co = local @ p
+        p.z = float(eval_valley_gully_z(p.x, p.y, p.z))
+        vertex.co = local @ p
     valley.data.update()
 
 
@@ -122,10 +118,19 @@ def build_shells(scene, out):
     except ImportError:
         from src.greybox import promoted_layout as pl
 
-    # Retire greybox-promoted rear layout proxies before building detailed P3/P4/P5 shells
-    # so the rear scene never duplicates promoted geometry.
+    # Remove promoted proxies and all roof-course batches generated on them by
+    # the campus study (including .001+ suffixed 6 m slate buckets). Older
+    # camera inputs use the explicit legacy names.
+    proxies = set(pl.PROMOTED_REAR_PROXIES)
+    proxies.update(obj.name for obj in scene.objects if obj.get("rear_layout_proxy"))
+    slates = {"STUDY_Slate_" + name for name in proxies}
+    slate_prefixes = tuple(f"STUDY_Slate_{name}." for name in proxies)
     for obj in list(scene.objects):
-        if obj.name in pl.PROMOTED_REAR_PROXIES or obj.name.startswith("STUDY_Slate_STR_EastWingReturn"):
+        if (
+            obj.name in proxies
+            or obj.name in slates
+            or obj.name.startswith(slate_prefixes)
+        ):
             bpy.data.objects.remove(obj, do_unlink=True)
 
     p3_asm._apply_altB_cuts(scene)

@@ -106,78 +106,68 @@ def _inclined_outcrop(b, name, sc, dc, rx, ry, z_bed, z_top, dip_s, dip_d, yaw_o
 
 
 def _interrupted_path(b):
-    """T3 small interrupted stepped path near winter (5000, 2100), independent of L3.
+    """T3 contour-hugging, partly buried weathered flagstone tread bands near W(5000, 2100).
 
-    Two short partly-embedded flagstone/step flights separated by a rocky gap,
-    >14 m west and >5 m above the L3 lower crossing, ending deliberately in natural slope.
+    Two short organic stone step fragments separated by a rocky gap (>9 m west and
+    >5 m above the L3 lower crossing), feathered into the natural contour at both ends
+    with no tall boxy skirts or rigid curbs.
     """
 
-    def flight_seg(tag, p0, p1, z0, n_steps, lead_in, lead_out, half_w=1.08):
+    def tread_band(tag, p0, p1, z0, z1, n_stones, seed):
+        rng = np.random.default_rng(seed)
         p0 = np.asarray(p0, float)
         p1 = np.asarray(p1, float)
         vec = p1 - p0
         length = float(np.linalg.norm(vec))
         axis = vec / length
         perp = np.array([-axis[1], axis[0]])
-        rise = 0.18
-        tread = (length - lead_in - lead_out) / max(n_steps, 1)
-
-        def band(name, t_a, t_b, z_hi, mat=MAT_PAVING, hw=half_w, z_lo=42.0):
-            pts = [
-                p0 + t * axis + side * hw * perp
-                for t, side in ((t_a, -1), (t_b, -1), (t_b, 1), (t_a, 1))
+        step_len = length / n_stones
+        for k in range(n_stones):
+            frac = (k + 0.5) / n_stones
+            # Taper width and proud exposure smoothly at both ends so stones
+            # emerge organically from the slope and feather back into turf/rock.
+            end_taper = min(1.0, min(frac, 1.0 - frac) / 0.28)
+            half_w = 0.54 + 0.38 * end_taper + rng.uniform(-0.06, 0.06)
+            lat_shift = rng.uniform(-0.09, 0.09)
+            t_a = k * step_len + 0.025
+            t_b = (k + 1) * step_len - 0.015
+            # Stepped top surface climbing gently along contour; end stones settle
+            # flush with terrain bench while middle treads stand 6-12 cm proud.
+            z_top = z0 + (z1 - z0) * frac + (0.045 * end_taper - 0.025)
+            embed = 0.65 + 0.25 * end_taper
+            # Slight irregular trapezoidal flag plan (organic weathered masonry)
+            w_l0 = half_w * rng.uniform(0.92, 1.05)
+            w_r0 = half_w * rng.uniform(0.92, 1.05)
+            w_l1 = half_w * rng.uniform(0.92, 1.05)
+            w_r1 = half_w * rng.uniform(0.92, 1.05)
+            top_pts = [
+                p0 + t_a * axis + (lat_shift - w_l0) * perp,
+                p0 + t_b * axis + (lat_shift - w_l1) * perp,
+                p0 + t_b * axis + (lat_shift + w_r1) * perp,
+                p0 + t_a * axis + (lat_shift + w_r0) * perp,
             ]
+            # Slight downward batter on outer edges so stone seats smoothly into soil
+            bot_pts = [
+                p0 + (t_a - 0.06) * axis + (lat_shift - w_l0 - 0.14) * perp,
+                p0 + (t_b + 0.06) * axis + (lat_shift - w_l1 - 0.14) * perp,
+                p0 + (t_b + 0.06) * axis + (lat_shift + w_r1 + 0.14) * perp,
+                p0 + (t_a - 0.06) * axis + (lat_shift + w_r0 + 0.14) * perp,
+            ]
+            # Subtle downhill pitch on outer edge (3 cm) so snow/rain sheds naturally
+            top_zs = [z_top - 0.03, z_top - 0.03, z_top + 0.01, z_top + 0.01]
             b.loft(
-                name,
-                [(*xy(*p), z_lo) for p in pts],
-                [(*xy(*p), z_hi) for p in pts],
-                mat,
+                f"MidSlopeRetaining_Path{tag}Flag{k}",
+                [(*xy(*p), z_top - embed) for p in bot_pts],
+                [(*xy(*p), zt) for p, zt in zip(top_pts, top_zs)],
+                MAT_PAVING if k % 3 != 1 else MAT_TRIM,
                 GROUP,
             )
 
-        # Lower worn landing + discrete steps + upper landing
-        band(f"MidSlopeRetaining_Path{tag}In", 0.0, lead_in, z0)
-        pos = lead_in
-        z = z0
-        for k in range(n_steps):
-            z += rise
-            band(f"MidSlopeRetaining_Path{tag}Step{k}", pos, pos + tread + 0.02, z)
-            band(
-                f"MidSlopeRetaining_Path{tag}Nose{k}",
-                pos - 0.02,
-                pos + 0.09,
-                z + 0.002,
-                MAT_TRIM,
-                hw=half_w,
-                z_lo=z - 0.06,
-            )
-            pos += tread
-        band(f"MidSlopeRetaining_Path{tag}Out", pos, length, z)
-        # Subtle low stone edge kerb along downhill outer edge (-half_w)
-        z_end = z
-        curb_pts = [
-            p0 + t * axis + side * perp
-            for t, side in (
-                (0.20, -half_w - 0.16),
-                (length - 0.20, -half_w - 0.16),
-                (length - 0.20, -half_w + 0.04),
-                (0.20, -half_w + 0.04),
-            )
-        ]
-        curb_zs = [z0 + 0.10, z_end + 0.10, z_end + 0.10, z0 + 0.10]
-        b.loft(
-            f"MidSlopeRetaining_Path{tag}Curb",
-            [(*xy(*p), z0 - 1.2) for p in curb_pts],
-            [(*xy(*p), zh) for p, zh in zip(curb_pts, curb_zs)],
-            MAT_TRIM,
-            GROUP,
-        )
-
-    # Fragment A: W=(4910, 2125) -> (5030, 2090) passing directly through (5000, 2100)
-    flight_seg("A", (61.20, 170.45), (65.90, 171.85), 53.95, 6, 1.15, 0.95)
-    # Natural rocky interruption across S=65.9..68.4, D=171.85..172.65
-    # Fragment B: W=(5090, 2070) -> (5220, 2025) ascending gently toward lower retaining toe
-    flight_seg("B", (68.40, 172.65), (73.50, 174.45), 55.45, 6, 1.00, 1.25)
+    # Fragment A: W=(4920, 2126) -> (5022, 2094) passing directly through (5000, 2100)
+    tread_band("A", (61.80, 170.80), (65.80, 172.00), 53.85, 54.75, 7, seed=5001)
+    # Natural rocky/turf interruption across S=65.8..68.2, D=172.0..172.8
+    # Fragment B: W=(5082, 2072) -> (5183, 2037) ascending gently toward lower retaining toe
+    tread_band("B", (68.20, 172.80), (72.40, 174.40), 55.35, 56.25, 7, seed=5002)
 
 
 def _build_lower_descent_and_shelves(b):

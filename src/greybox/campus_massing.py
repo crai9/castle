@@ -955,66 +955,9 @@ def _create_portal_socket_empty(sock: dict, collection: bpy.types.Collection) ->
 # Z01: Great Hall, Machicolated Keep, Formal Gardens & Courtyard Gate (13)
 # ---------------------------------------------------------------------------
 
-def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
-    from greybox.terrain_and_ascent import _add_arched_wall_y, _add_arched_wall_x
-    objs: list[bpy.types.Object] = []
-
-    # 0. Playable Campus Terrace & Plateau Slabs (T4 Z=60.6m & T5 Z=64.0m)
-    tb = SolidMeshBuilder("STR_CampusPlateauSlabs")
-    # T4 Lower Courtyard Terrace (Z=60.6m): diagonal eastern boundary (-12.5,-14) -> (-6.5,3.5)
-    # strictly WEST of the incoming WP09(4,-24,48.5) -> WP10(-6.5,3.5,60.6) ascent ramp,
-    # while supporting 100% of WP10 -> WP11(-20.8,-5.0) -> WP12(-33.5,-2.0) and Formal Gardens!
-    t4_poly = [
-        (-85.0, 40.0),
-        (-69.0, 30.0),
-        (-53.0, 4.0),
-        (-45.0, -14.0),
-        (-12.5, -14.0),
-        (-6.5, 3.5),
-        (-6.5, 7.5),
-        (-12.0, 7.5),
-        (-12.0, 56.0),
-        (-85.0, 56.0),
-    ]
-    tb.add_prism(t4_poly, 54.0, 60.6, mat="MAT_Greybox_Paving")
-    # Small gateway floor pad directly under WP10 & north arrival court of STR_WisteriaGateway (Y >= 3.5)
-    tb.add_box(-10.5, -3.5, 3.5, 7.6, 54.0, 60.6, mat="MAT_Greybox_Paving")
-
-    # T5 Upper Campus Plateau (Z=64.0m): starts cleanly at Y=4.96 (top of STR_CourtyardStairs)
-    # under Great Hall & Keep. Cut back at Y=35.0 west of X=-50.0 so the Formal Gardens lower
-    # landing (Z=63.6m), planted foot bed, and retaining stair foot sit completely exposed!
-    tb.add_box(-64.0, -50.0, 6.5, 35.0, 58.0, 64.0, mat="MAT_Greybox_Paving")
-    tb.add_box(-50.0, -10.5, 6.5, 66.0, 58.0, 64.0, mat="MAT_Greybox_Paving")
-    tb.add_box(-28.52,-23.0,2.0,6.5,58.0,64.0,mat="MAT_Greybox_Paving")
-    from greybox import promoted_layout as pl
-    tb.add_box(-10.5, -2.0, 7.6, 66.0, 58.0, 64.0, mat="MAT_Greybox_Paving")
-    tb.add_box(-2.0, pl.EAST_PLATEAU_MAX_X, 7.0, 66.0, 58.0, 64.0, mat="MAT_Greybox_Paving")
-
-    # Retaining wall & pierced Gothic balustrade with small pinnacle posts along south T5 walkway
-    # Stops cleanly at X=-34.35 (meeting STR_CourtyardStairs north edge; >=0.94m clear of WP13->WP14!)
-    bal_x0, bal_x1 = -63.8, -34.35
-    bal_y0, bal_y1 = 5.90, 6.35
-    tb.add_box(bal_x0, bal_x1, bal_y0, bal_y1, 60.6, 64.0, mat="MAT_Greybox_Stone_Warm")
-    tb.add_box(bal_x0, bal_x1, bal_y0 - 0.04, bal_y1 + 0.04, 64.0, 64.34, mat="MAT_Greybox_Stone_Trim")
-    tb.add_box(bal_x0, bal_x1, bal_y0 - 0.06, bal_y1 + 0.06, 65.08, 65.28, mat="MAT_Greybox_Stone_Trim")
-    bal_posts = [-63.5, -59.8, -56.0, -51.8, -47.0, -42.2, -37.4, -34.55]
-    for px_b in bal_posts:
-        # Square pedestal post + stepped cap + small pyramidal pinnacle finial
-        tb.add_box(px_b - 0.24, px_b + 0.24, bal_y0 - 0.05, bal_y1 + 0.05, 64.0, 65.36, mat="MAT_Greybox_Stone_Trim")
-        tb.add_box(px_b - 0.28, px_b + 0.28, bal_y0 - 0.08, bal_y1 + 0.08, 65.30, 65.42, mat="MAT_Greybox_Stone_Trim")
-        tb.add_box(px_b - 0.14, px_b + 0.14, 5.98, 6.26, 65.42, 65.72, mat="MAT_Greybox_Stone_Warm")
-        tb.add_cylinder(px_b, 6.12, 65.72, 66.22, 0.17, 0.02, segments=4, phase_rad=math.pi / 4, mat="MAT_Greybox_Stone_Trim")
-    for xa, xb in zip(bal_posts, bal_posts[1:]):
-        span_a, span_b = xa + 0.34, xb - 0.34
-        n_bal = max(2, int(round((span_b - span_a) / 0.44)))
-        pitch_b = (span_b - span_a) / n_bal
-        for bi in range(n_bal):
-            bx = span_a + (bi + 0.5) * pitch_b
-            tb.add_box(bx - 0.07, bx + 0.07, 6.00, 6.25, 64.34, 65.08, mat="MAT_Greybox_Stone_Warm")
-
-    # Retaining wall along west edge of T5 (X=-64.0) separating Upper West Plaza (64m) from Formal Gardens (60.6m)
-    tb.add_box(-64.5, -63.8, 4.96, 56.0, 60.6, 65.15, mat="MAT_Greybox_Stone_Trim")
-    objs.append(tb.finish(col))
+def _great_hall_builder(spec: dict) -> SolidMeshBuilder:
+    """Assemble the measured Hall solids shared by the two exterior builds."""
+    from greybox.terrain_and_ascent import _add_arched_wall_y
 
     # 1. STR_GreatHall: [-40, 20], 34x18m (X in [-57, -23], Y in [11, 29]), Z=64..79..87.5..99m
     hall = _get_structure_spec(spec, "STR_GreatHall")
@@ -1150,8 +1093,14 @@ def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
     gh.add_box(front - 0.08, front + 0.62, by0, by1, zb, 64.42, mat=trim)  # ground plinth
     gh.add_box(front, front + 0.62, by0, 17.15, 64.42, 69.70, mat=stone)
     gh.add_box(front, front + 0.62, 22.40, by1, 64.42, 69.70, mat=stone)
-    gh.arch_screen("west", front, 0.34, (17.15, 22.40), 64.42, 68.58, 69.42, 69.70, 5, 0.76, dark, pointed=True)
-    gh.add_box(front + 0.40, front + 0.62, 17.15, 22.40, 64.42, 69.70, mat=stone)
+    gh.arch_screen("west", front, 0.34, (17.15, 22.40), 64.42, 68.58, 69.42, 69.70, 5, 0.76, None, pointed=True)
+    # Single closed backing/lining box (-58.96..-58.68) with dark west face: avoids internal coplanar faces at -58.90
+    gh.add_box(front + 0.34, front + 0.62, 17.15, 22.40, 64.42, 69.70, mat=stone)
+    gh.bm.faces.ensure_lookup_table()
+    dark_idx = gh.mat_index(dark)
+    for f in gh.bm.faces[-6:]:
+        if f.normal.x < -0.9:
+            f.material_index = dark_idx
     # Narrow vertical buttress strips between the 5 pointed blind arches
     bay_arch_pitch = (22.40 - 17.15) / 5.0
     for ai in range(6):
@@ -1606,7 +1555,78 @@ def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
         gh.add_cylinder(fx, fy, lo, hi, r0, r1, segments=8, phase_rad=oct_phase, mat=trim)
     gh.add_cylinder(fx, fy, 90.45, detail["central_fleche_tip_z"], 1.87, 0.0, segments=8,
                     phase_rad=oct_phase, mat=slate)
-    objs.append(gh.finish(col))
+    return gh
+
+
+def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
+    from greybox.terrain_and_ascent import _add_arched_wall_y, _add_arched_wall_x
+    objs: list[bpy.types.Object] = []
+
+    # 0. Playable Campus Terrace & Plateau Slabs (T4 Z=60.6m & T5 Z=64.0m)
+    tb = SolidMeshBuilder("STR_CampusPlateauSlabs")
+    # T4 Lower Courtyard Terrace (Z=60.6m): diagonal eastern boundary (-12.5,-14) -> (-6.5,3.5)
+    # strictly WEST of the incoming WP09(4,-24,48.5) -> WP10(-6.5,3.5,60.6) ascent ramp,
+    # while supporting 100% of WP10 -> WP11(-20.8,-5.0) -> WP12(-33.5,-2.0) and Formal Gardens!
+    t4_poly = [
+        (-85.0, 40.0),
+        (-69.0, 30.0),
+        (-53.0, 4.0),
+        (-45.0, -14.0),
+        (-12.5, -14.0),
+        (-6.5, 3.5),
+        (-6.5, 7.5),
+        (-12.0, 7.5),
+        (-12.0, 56.0),
+        (-85.0, 56.0),
+    ]
+    tb.add_prism(t4_poly, 54.0, 60.6, mat="MAT_Greybox_Paving")
+    # Small gateway floor pad directly under WP10 & north arrival court of STR_WisteriaGateway (Y >= 3.5)
+    tb.add_box(-10.5, -3.5, 3.5, 7.6, 54.0, 60.6, mat="MAT_Greybox_Paving")
+
+    # T5 Upper Campus Plateau (Z=64.0m): starts cleanly at Y=4.96 (top of STR_CourtyardStairs)
+    # under Great Hall & Keep. Cut back at Y=35.0 west of X=-50.0 so the Formal Gardens lower
+    # landing (Z=63.6m), planted foot bed, and retaining stair foot sit completely exposed!
+    tb.add_box(-64.0, -50.0, 6.5, 35.0, 58.0, 64.0, mat="MAT_Greybox_Paving")
+    tb.add_box(-50.0, -10.5, 6.5, 66.0, 58.0, 64.0, mat="MAT_Greybox_Paving")
+    tb.add_box(-28.52,-23.0,2.0,6.5,58.0,64.0,mat="MAT_Greybox_Paving")
+    from greybox import promoted_layout as pl
+    tb.add_box(-10.5, -2.0, 7.6, 66.0, 58.0, 64.0, mat="MAT_Greybox_Paving")
+    tb.add_box(-2.0, pl.EAST_PLATEAU_MAX_X, 7.0, 66.0, 58.0, 64.0, mat="MAT_Greybox_Paving")
+
+    # Retaining wall & pierced Gothic balustrade with small pinnacle posts along south T5 walkway
+    # Stops cleanly at X=-34.35 (meeting STR_CourtyardStairs north edge; >=0.94m clear of WP13->WP14!)
+    bal_x0, bal_x1 = -63.8, -34.35
+    bal_y0, bal_y1 = 5.90, 6.35
+    tb.add_box(bal_x0, bal_x1, bal_y0, bal_y1, 60.6, 64.0, mat="MAT_Greybox_Stone_Warm")
+    tb.add_box(bal_x0, bal_x1, bal_y0 - 0.04, bal_y1 + 0.04, 64.0, 64.34, mat="MAT_Greybox_Stone_Trim")
+    tb.add_box(bal_x0, bal_x1, bal_y0 - 0.06, bal_y1 + 0.06, 65.08, 65.28, mat="MAT_Greybox_Stone_Trim")
+    bal_posts = [-63.5, -59.8, -56.0, -51.8, -47.0, -42.2, -37.4, -34.55]
+    for px_b in bal_posts:
+        # Square pedestal post + stepped cap + small pyramidal pinnacle finial
+        tb.add_box(px_b - 0.24, px_b + 0.24, bal_y0 - 0.05, bal_y1 + 0.05, 64.0, 65.36, mat="MAT_Greybox_Stone_Trim")
+        tb.add_box(px_b - 0.28, px_b + 0.28, bal_y0 - 0.08, bal_y1 + 0.08, 65.30, 65.42, mat="MAT_Greybox_Stone_Trim")
+        tb.add_box(px_b - 0.14, px_b + 0.14, 5.98, 6.26, 65.42, 65.72, mat="MAT_Greybox_Stone_Warm")
+        tb.add_cylinder(px_b, 6.12, 65.72, 66.22, 0.17, 0.02, segments=4, phase_rad=math.pi / 4, mat="MAT_Greybox_Stone_Trim")
+    for xa, xb in zip(bal_posts, bal_posts[1:]):
+        span_a, span_b = xa + 0.34, xb - 0.34
+        n_bal = max(2, int(round((span_b - span_a) / 0.44)))
+        pitch_b = (span_b - span_a) / n_bal
+        for bi in range(n_bal):
+            bx = span_a + (bi + 0.5) * pitch_b
+            tb.add_box(bx - 0.07, bx + 0.07, 6.00, 6.25, 64.34, 65.08, mat="MAT_Greybox_Stone_Warm")
+
+    # Retaining wall along west edge of T5 (X=-64.0) separating Upper West Plaza (64m) from Formal Gardens (60.6m)
+    tb.add_box(-64.5, -63.8, 4.96, 56.0, 60.6, 65.15, mat="MAT_Greybox_Stone_Trim")
+    objs.append(tb.finish(col))
+
+    # 1. STR_GreatHall, centred on the accepted west portal axis.
+    from greybox.hall_layout import promote
+
+    gh = _great_hall_builder(spec)
+    promote(gh)
+    hall = gh.finish(col)
+    hall["layout_hall_promoted"] = True
+    objs.append(hall)
 
     # 2. STR_IvyCourtyardWing: [-21, 8.5], 8x11m (X in [-25, -17], Y in [3, 14]), Z=64..78.5..80.5m
     icw = SolidMeshBuilder("STR_IvyCourtyardWing")
@@ -2511,6 +2531,11 @@ def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
     wg.add_crenellations_rect(-10.2,-2.8,-2.4,5.4,wze,merlon_h=1.1,parapet_t=.6,pitch=1.8)
     objs.append(wg.finish(col))
 
+    # Shared front arcade shell, rebuilt with dressings by the range study.
+    from study.range import build_garden_front
+
+    objs.append(build_garden_front(col))
+
     return objs
 
 
@@ -2883,99 +2908,15 @@ def _build_z03(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
     ewr.loft(_sd_rect(ss0_r, ss1_r, d0_s, d1_s, 64.0),
              _sd_rect(ss0_r, ss1_r, d0_s, d1_s, pl.EAST_RETURN_SOUTH_EAVE_Z), "MAT_Greybox_Stone_Warm")
     _hip_roof(ss0_r, ss1_r, d0_s, d1_s, pl.EAST_RETURN_SOUTH_EAVE_Z, pl.EAST_RETURN_SOUTH_PEAK_Z)
-    objs.append(ewr.finish(col))
+    ewr_obj = ewr.finish(col)
+    ewr_obj["rear_layout_proxy"] = True
+    objs.append(ewr_obj)
 
-    # 12. STR_RearCastleStair (promoted L1): independent 42-rise curved stair + 3.2m landing at Z=56.44
-    rcs = SolidMeshBuilder("STR_RearCastleStair")
-    edges_st, sides_st, heights_st = pl.compute_castle_stair_flight()
-    hw_st = 0.5 * pl.CASTLE_STAIR_WIDTH
-    for i, h_st in enumerate(heights_st):
-        a_st, c_st = edges_st[i], edges_st[i + 1]
-        l_st, r_st = sides_st[i], sides_st[i + 1]
-        pts_sd = [
-            a_st - hw_st * l_st,
-            a_st + hw_st * l_st,
-            c_st + hw_st * r_st,
-            c_st - hw_st * r_st,
-        ]
-        rcs.loft([(*pl.rear_xy(*p), 49.0) for p in pts_sd], [(*pl.rear_xy(*p), float(h_st)) for p in pts_sd], "MAT_Greybox_Paving")
-    objs.append(rcs.finish(col))
+    # Shared approved rear structural geometry. The detailed rear assembly
+    # retires these proxies before generating its original named shells.
+    from greybox import rear_layout
 
-    # 13. STR_RearLowerBridge (promoted L2-L3): 14m open segmental arch vault, rock-founded piers/wings,
-    # level Z=48.90 bridge deck & 31.26m graded meadow approach (46.50->48.90, <=8.2% grade).
-    rlb = SolidMeshBuilder("STR_RearLowerBridge")
-    l_rad = (pl.LOWER_HALF_SPAN**2 + pl.LOWER_RISE_Z**2) / (2.0 * pl.LOWER_RISE_Z)
-    l_cz = pl.LOWER_SPRING_Z + pl.LOWER_RISE_Z - l_rad
-    l_theta = math.asin(pl.LOWER_HALF_SPAN / l_rad)
-    l_edge, l_back = pl.LOWER_DEPTH - 2.20, pl.LOWER_DEPTH + 2.20
-    l_top = pl.LOWER_DECK_Z - 0.16
-
-    def _l_arc(a_rad: float, off: float = 0.0) -> tuple[float, float]:
-        return (pl.LOWER_CENTRE + (l_rad + off) * math.sin(a_rad), l_cz + (l_rad + off) * math.cos(a_rad))
-
-    def _l_prism(prof, mat, d_front=l_edge, d_rear=l_back):
-        rlb.loft([(*pl.rear_xy(s, d_front), z) for s, z in prof],
-                 [(*pl.rear_xy(s, d_rear), z) for s, z in prof], mat)
-
-    ang_arch = np.linspace(-l_theta, l_theta, 33)
-    for a0, a1 in zip(ang_arch[:-1], ang_arch[1:]):
-        p0, p1 = _l_arc(float(a0), 0.0), _l_arc(float(a1), 0.0)
-        _l_prism([p0, p1, (p1[0], l_top), (p0[0], l_top)], "MAT_Greybox_Stone_Warm")
-    for sign in (-1.0, 1.0):
-        s_a, z_a = _l_arc(sign * l_theta, 0.0)
-        s_out = s_a + sign * 3.5
-        _l_prism([(s_a, 39.75), (s_a, l_top), (s_out, l_top), (s_out, 43.3)], "MAT_Greybox_Stone_Warm")
-        for side in (-1.0, 1.0):
-            root_w = np.array([s_a + 1.55 * sign, pl.LOWER_DEPTH + side * 2.20])
-            tip_w = root_w + np.array([sign * 1.87, side * 2.54])
-            pts_w = (root_w, tip_w, tip_w + np.array([sign * 0.67, 0.0]), root_w + np.array([sign * 0.67, 0.0]))
-            rlb.loft(
-                [(*pl.rear_xy(*p), z) for p, z in zip(pts_w, (43.55, 44.8, 44.8, 43.55))],
-                [(*pl.rear_xy(*p), z) for p, z in zip(pts_w, (47.95, 45.9, 45.9, 47.95))],
-                "MAT_Greybox_Stone_Warm",
-            )
-
-    def _add_lower_strip(pa_sd, pb_sd, left_a, left_b, ha, hc, foot_pair, rail_pair):
-        def _course(u, v, z_pair):
-            return [
-                (*pl.rear_xy(*((1.0 - t) * (pa_sd + w * left_a) + t * (pb_sd + w * left_b))), (1.0 - t) * z_pair[0] + t * z_pair[1])
-                for t, w in ((0.0, u), (1.0, u), (1.0, v), (0.0, v))
-            ]
-
-        if foot_pair is not None:
-            rlb.loft(_course(-2.20, 2.20, foot_pair), _course(-2.20, 2.20, (ha - 0.16, hc - 0.16)), "MAT_Greybox_Stone_Warm")
-        rlb.loft(_course(-1.74, 1.74, (ha - 0.16, hc - 0.16)), _course(-1.74, 1.74, (ha, hc)), "MAT_Greybox_Paving")
-        for sign in (-1.0, 1.0):
-            u0, u1 = sorted((sign * 1.74, sign * 2.20))
-            rlb.loft(_course(u0, u1, (ha - 0.16, hc - 0.16)), _course(u0, u1, (ha + rail_pair[0], hc + rail_pair[1])), "MAT_Greybox_Stone_Warm")
-
-    ramp_st = (0.0, 3.4, pl.LOWER_RUN)
-    ramp_rl = (0.19, 0.75, 0.75)
-    for idx_r, (t0_r, t1_r) in enumerate(zip(ramp_st[:-1], ramp_st[1:])):
-        p0_r = pl.lower_ramp_sdz(t0_r)
-        p1_r = pl.lower_ramp_sdz(t1_r)
-        _add_lower_strip(
-            np.array(p0_r[:2]), np.array(p1_r[:2]),
-            pl.LOWER_LEFT, pl.LOWER_MITRE if t1_r == pl.LOWER_RUN else pl.LOWER_LEFT,
-            p0_r[2], p1_r[2], (p0_r[2] - 1.55, p1_r[2] - 1.55), (ramp_rl[idx_r], ramp_rl[idx_r + 1]),
-        )
-    deck_st = (84.0, 86.0, 107.0, 110.0)
-    deck_rl = (0.75, 0.75, 0.75, 0.21)
-    for idx_d, (s0_d, s1_d) in enumerate(zip(deck_st[:-1], deck_st[1:])):
-        _add_lower_strip(
-            np.array([s0_d, pl.LOWER_DEPTH]), np.array([s1_d, pl.LOWER_DEPTH]),
-            pl.LOWER_MITRE if idx_d == 0 else np.array([0.0, 1.0]), np.array([0.0, 1.0]),
-            pl.LOWER_DECK_Z, pl.LOWER_DECK_Z,
-            None if idx_d == 1 else (46.65, 46.65), (deck_rl[idx_d], deck_rl[idx_d + 1]),
-        )
-    objs.append(rlb.finish(col))
-
-    # 14. STR_RearHillsideSteps (promoted L1/L3): 3 short flights (8, 9, 8 steps) + 4 real landings
-    rhs = SolidMeshBuilder("STR_RearHillsideSteps")
-    for a_h, c_h, z_h in pl.compute_hill_profile():
-        ring_sd = [pl.HILL_HEAD_SD + t * pl.HILL_DOWN_SD + w * pl.HILL_SIDE_SD for t, w in ((a_h, -1.70), (c_h, -1.70), (c_h, 1.70), (a_h, 1.70))]
-        rhs.loft([(*pl.rear_xy(*p), z_h - 1.55) for p in ring_sd], [(*pl.rear_xy(*p), z_h) for p in ring_sd], "MAT_Greybox_Paving")
-    objs.append(rhs.finish(col))
+    objs.extend(rear_layout.build(col))
 
     return objs
 

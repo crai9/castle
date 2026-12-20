@@ -422,59 +422,65 @@ def _hillside_steps(b):
                     GROUP,
                 )
 
-    # T5 Upper Landing Platform (Z=82.00): widens uphill (+perp) into LowerPlinth
-    # with guard returns on its exposed west/downhill edges and a deliberate closed
-    # stone postern doorway (reserved continuation into the keep substructure).
+    # T5 Upper Landing Platform (Z=82.00): split strictly around RockToeStep0
+    # (u in [start, 0], v in [-1.65, 1.65]) so zero coplanar faces overlap at Z=82.00.
     z_top = float(SPANS[0][2])
     b.loft(
-        "Retaining_EastHeadDeck",
-        ring(start - 1.35, 0.0, -2.23, 4.75, BASE),
-        ring(start - 1.35, 0.0, -2.23, 4.75, z_top),
+        "Retaining_EastHeadDeckW",
+        ring(start - 1.35, start - 0.002, -2.23, 4.75, BASE),
+        ring(start - 1.35, start - 0.002, -2.23, 4.75, z_top),
         MAT_PAVING,
         GROUP,
     )
-    # West end guard parapet & return along u = start - 1.35 .. start - 0.75
+    b.loft(
+        "Retaining_EastHeadDeckN",
+        ring(start - 0.002, 0.0, 1.652, 4.75, BASE),
+        ring(start - 0.002, 0.0, 1.652, 4.75, z_top),
+        MAT_PAVING,
+        GROUP,
+    )
+    # Non-overlapping guard parapets & caps with crisp 5 mm corner joints (no coplanar Z-fighting)
     b.loft(
         "Retaining_EastHeadGuardW",
         ring(start - 1.35, start - 0.75, -2.23, 4.75, z_top - 0.10),
-        ring(start - 1.35, start - 0.75, -2.23, 4.75, z_top + 0.92),
+        ring(start - 1.35, start - 0.75, -2.23, 4.75, z_top + 0.90),
         MAT_RETAINING,
         GROUP,
     )
     b.loft(
         "Retaining_EastHeadGuardWCap",
-        ring(start - 1.42, start - 0.68, -2.30, 4.82, z_top + 0.88),
+        ring(start - 1.42, start - 0.68, -2.30, 4.82, z_top + 0.90),
         ring(start - 1.42, start - 0.68, -2.30, 4.82, z_top + 1.06),
         MAT_TRIM,
         GROUP,
     )
-    # Downhill edge guard extending from cheek (-1) back to west guard
+    # Downhill edge guard trimmed strictly between GuardW (start - 0.75) and Cheek-1_0 (start)
     b.loft(
         "Retaining_EastHeadGuardS",
-        ring(start - 1.35, start, -2.23, -1.63, z_top - 0.10),
-        ring(start - 1.35, start, -2.23, -1.63, z_top + 0.92),
+        ring(start - 0.748, start - 0.002, -2.23, -1.63, z_top - 0.10),
+        ring(start - 0.748, start - 0.002, -2.23, -1.63, z_top + 0.90),
         MAT_RETAINING,
         GROUP,
     )
     b.loft(
         "Retaining_EastHeadGuardSCap",
-        ring(start - 1.42, start + 0.04, -2.30, -1.56, z_top + 0.88),
-        ring(start - 1.42, start + 0.04, -2.30, -1.56, z_top + 1.06),
+        ring(start - 0.675, start - 0.005, -2.30, -1.56, z_top + 0.90),
+        ring(start - 0.675, start - 0.005, -2.30, -1.56, z_top + 1.06),
         MAT_TRIM,
         GROUP,
     )
-    # East wing guard closing the uphill side at u = -0.60..0.0 above v = 1.63..4.75
+    # East wing guard closing the uphill side strictly outside Cheek1_1 (v >= 1.65, u <= -0.005)
     b.loft(
         "Retaining_EastHeadGuardE",
-        ring(-0.62, 0.0, 1.63, 4.75, z_top - 0.10),
-        ring(-0.62, 0.0, 1.63, 4.75, z_top + 0.92),
+        ring(-0.62, -0.002, 1.652, 4.75, z_top - 0.10),
+        ring(-0.62, -0.002, 1.652, 4.75, z_top + 0.90),
         MAT_RETAINING,
         GROUP,
     )
     b.loft(
         "Retaining_EastHeadGuardECap",
-        ring(-0.68, 0.06, 1.56, 4.82, z_top + 0.88),
-        ring(-0.68, 0.06, 1.56, 4.82, z_top + 1.06),
+        ring(-0.68, -0.005, 1.655, 4.82, z_top + 0.90),
+        ring(-0.68, -0.005, 1.655, 4.82, z_top + 1.06),
         MAT_TRIM,
         GROUP,
     )
@@ -499,34 +505,47 @@ def _hillside_steps(b):
     )
     sd_box(b, "Retaining_EastPosternHood", 67.25, 69.95, 201.60, 202.35, z_top + 3.06, z_top + 3.28, MAT_TRIM, GROUP)
 
-    # T5 Lower Bastion Platform (Z=75.88): extends forward from foot landing into a
-    # deliberate walled terrace outlook behind BACK[6..8], with NO link to L3.
+    # T5 Lower Bastion Platform (Z=75.88): strictly disjoint from RockToeStep36
+    # (u >= stop + 0.002) and non-overlapping corner caps (zero Z-fighting).
     z_bot = float(SPANS[-1][2])
     u_end = stop + 3.10
     b.loft(
         "Retaining_EastFootDeck",
-        ring(stop, u_end, -2.23, 2.23, BASE),
-        ring(stop, u_end, -2.23, 2.23, z_bot),
+        ring(stop + 0.002, u_end, -2.23, 2.23, BASE),
+        ring(stop + 0.002, u_end, -2.23, 2.23, z_bot),
         MAT_PAVING,
         GROUP,
     )
-    # Perimeter guard parapets enclosing the east outlook (front end + both flanks)
-    for tag, u0, u1, v0, v1 in (
-        ("End", u_end - 0.62, u_end, -2.23, 2.23),
-        ("SideL", stop, u_end, -2.23, -1.63),
-        ("SideR", stop, u_end, 1.63, 2.23),
+    # End parapet owns both outer corners; SideL/SideR stop cleanly against End's inner face
+    b.loft(
+        "Retaining_EastFootGuardEnd",
+        ring(u_end - 0.62, u_end, -2.23, 2.23, z_bot - 0.10),
+        ring(u_end - 0.62, u_end, -2.23, 2.23, z_bot + 0.90),
+        MAT_RETAINING,
+        GROUP,
+    )
+    b.loft(
+        "Retaining_EastFootGuardEndCap",
+        ring(u_end - 0.68, u_end + 0.06, -2.30, 2.30, z_bot + 0.90),
+        ring(u_end - 0.68, u_end + 0.06, -2.30, 2.30, z_bot + 1.06),
+        MAT_TRIM,
+        GROUP,
+    )
+    for tag, v0, v1 in (
+        ("SideL", -2.23, -1.63),
+        ("SideR", 1.63, 2.23),
     ):
         b.loft(
             f"Retaining_EastFootGuard{tag}",
-            ring(u0, u1, v0, v1, z_bot - 0.10),
-            ring(u0, u1, v0, v1, z_bot + 0.92),
+            ring(stop + 0.002, u_end - 0.622, v0, v1, z_bot - 0.10),
+            ring(stop + 0.002, u_end - 0.622, v0, v1, z_bot + 0.90),
             MAT_RETAINING,
             GROUP,
         )
         b.loft(
             f"Retaining_EastFootGuard{tag}Cap",
-            ring(u0 - 0.06, u1 + 0.06, v0 - 0.06, v1 + 0.06, z_bot + 0.88),
-            ring(u0 - 0.06, u1 + 0.06, v0 - 0.06, v1 + 0.06, z_bot + 1.06),
+            ring(stop + 0.005, u_end - 0.685, v0 - 0.06, v1 + 0.06, z_bot + 0.90),
+            ring(stop + 0.005, u_end - 0.685, v0 - 0.06, v1 + 0.06, z_bot + 1.06),
             MAT_TRIM,
             GROUP,
         )

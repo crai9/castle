@@ -949,13 +949,14 @@ def crags(col, route):
 
     # Far western wooded shoulder at the left edge of below.png, behind the
     # entire campus. Retain the closed valley slab and its lower boundary.
-    valley = bpy.data.objects["TER_DistantValley"].data
-    for vert in valley.vertices:
-        x, y, z = vert.co
-        if x < -165 and z > -25:
-            mound = math.exp(-(((x + 305.0) / 75.0) ** 2) - ((y - 205.0) / 140.0) ** 2)
-            vert.co.z += mound * (44.2 + 1.38 * math.sin(x * 0.19 + y * 0.12))
-    valley.update()
+    from greybox.promoted_layout import eval_valley_mound_z
+
+    valley = bpy.data.objects["TER_DistantValley"]
+    if not valley.get("rear_valley_layout"):
+        for vert in valley.data.vertices:
+            x, y, z = vert.co
+            vert.co.z = float(eval_valley_mound_z(x, y, z))
+        valley.data.update()
 
 
 def figures(col):

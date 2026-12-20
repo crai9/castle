@@ -6,7 +6,8 @@ rosettes, cusps and crocket profiles interpret forms from above.png where the
 painting cannot resolve their precise sections. The arched passage and open
 oak leaves below the crop are inferred from the existing west portal socket.
 The study pairs the right-hand fabric about the portal axis, including the
-obscured north aisle. Only the private study mesh receives these changes.
+obscured north aisle. The greybox and detailed study share the same structural
+symmetry operations.
 """
 
 from math import atan2, cos, sin, pi, tau, sqrt, radians
@@ -15,96 +16,19 @@ import bmesh
 import bpy
 
 
+from greybox.hall_layout import (
+    BAY_BAND, BAY_PITCH, BELFRY_Y, FLECHE_PHASE, FLECHE_X,
+    NAVE_AXIS, NAVE_RIDGE, NAVE_RUN, PIERS, PORTAL_RADIUS, PORTAL_Y, RISE,
+    SPRING, _centre_nave, _island, _join_bay_lining, _mirror_shell,
+    _open_bay, _refit_westwork, gallery_stations, gallery_spandrel,
+    portal_jamb, portal_spandrel, shoulder_rings, HIP_JOIN_BOX,
+    FLYER_PIER_BOX, GALLERY_RADIUS, GALLERY_SPRING, GALLERY_CROWN,
+    GALLERY_BOUNDS, GALLERY_BASE, GALLERY_TOP, flyer_bearing_rings, flyer_foot_rings,
+)
+
+
 TRIM, STONE, DARK, BRONZE, GLASS, OAK, LANTERN = range(7)
 MATERIALS = ("Stone_Trim", "Stone_Warm", "Stone_Dark", "Metal_Bronze", "Glass_Window")
-PIERS = (-56.0, -51.8, -47.0, -42.2, -37.4, -31.6, -27.3, -23.0)
-BAY_BAND = 67.52
-PORTAL_Y, PORTAL_RADIUS, SPRING, RISE = 20.0, 1.61, 66.31, 0.86
-
-
-def _join_bay_lining(bm):
-    """Join the blind arcade lining to the solid behind it in the study copy.
-
-    Their coincident internal faces return opposite normals at the same
-    distance in the west jamb ray test. The BVH can choose either face when
-    other geometry is added. Restrict the join to this exact shared rectangle.
-    """
-    corners = {(-58.90, y, z) for y in (17.15, 22.40) for z in (64.42, 69.70)}
-    pair = []
-    for f in bm.faces:
-        if len(f.verts) != 4 or abs(f.normal.x) < 0.99999:
-            continue
-        vertices = {tuple(round(c, 5) for c in v.co): v for v in f.verts}
-        if vertices.keys() == corners:
-            pair.append((f, vertices))
-    if len(pair) != 2:
-        return
-    (front, a), (back, b) = pair
-    if front.normal.dot(back.normal) > -0.99999:
-        return
-    if any(a[k] == b[k] or tuple(a[k].co) != tuple(b[k].co) for k in corners):
-        return
-    faces, verts = len(bm.faces), len(bm.verts)
-    bmesh.ops.delete(bm, geom=[front, back], context="FACES_ONLY")
-    bmesh.ops.weld_verts(bm, targetmap={a[k]: b[k] for k in corners})
-    if (
-        len(bm.faces) != faces - 2
-        or len(bm.verts) != verts - 4
-        or any(not edge.is_contiguous or not edge.is_manifold for edge in bm.edges)
-    ):
-        raise ValueError("The west bay lining did not form a closed shell")
-
-
-def _island(vertex):
-    """Get one complete solid and its bounds in the frozen world frame."""
-    group, stack = {vertex}, [vertex]
-    while stack:
-        current = stack.pop()
-        for edge in current.link_edges:
-            other = edge.other_vert(current)
-            if other not in group:
-                group.add(other)
-                stack.append(other)
-    bounds = tuple(round(fn(axis), 4) for axis in zip(*(q.co for q in group)) for fn in (min, max))
-    return group, bounds
-
-
-def _open_bay(bm):
-    """Retain the five painted blind heads and free the ground-level passage.
-
-    Match only closed islands by their full bounds. The lowest changed course
-    on the existing opening heads is below the last row of the aerial plate.
-    Keep the original wall, 3.6 m socket and 64 m floor entirely untouched.
-    """
-    plinth = (-59.38, -58.68, 16.85, 22.55, 64.0, 64.42)
-    lining = (-58.96, -58.68, 17.15, 22.4, 64.42, 69.7)
-    expected = {plinth, lining}
-    for i in range(5):
-        y = round(17.15 + 1.05 * i, 4)
-        expected.add((-59.30, -58.96, y, round(y + 1.05, 4), 64.42, 69.7))
-        if i:
-            expected.add((-59.4, -59.26, round(y - 0.08, 4), round(y + 0.08, 4), 64.0, 69.72))
-
-    seen = set()
-    for v in bm.verts:
-        x, y, z = v.co
-        if v in seen or not (-59.41 <= x <= -58.67 and 16.84 <= y <= 22.56 and z < 64.43):
-            continue
-        group, bounds = _island(v)
-        seen.update(group)
-        if bounds not in expected:
-            continue
-        expected.remove(bounds)
-        for q in group:
-            if bounds == plinth:
-                # Reuse the continuous plinth as the support below the arches.
-                q.co.z = BAY_BAND - (0.16 if q.co.z < 64.2 else 0)
-            elif q.co.z < 64.43:
-                q.co.z = BAY_BAND
-    if expected:
-        raise ValueError(
-            f"The measured west arcade changed. Recheck its opening before fitting {expected}"
-        )
 
 
 def _chamfer_exposed_edges(bm, slots):
@@ -148,113 +72,6 @@ def _chamfer_exposed_edges(bm, slots):
     edges = [e for e in bm.edges if exposed(e)]
     if edges:
         bmesh.ops.bevel(bm, geom=edges, offset=0.032, segments=1, clamp_overlap=True, affect="EDGES")
-
-
-def _refit_westwork(bm):
-    """Remove only the nine temporary front sections, leaving their returns.
-
-    The two rows of transoms read as fine bars on the painted west bay.
-    Thin them symmetrically and stop the mullions at their pierced eyes.
-    """
-    seen, panels, transoms, mullions = set(), [], 0, 0
-    for v in bm.verts:
-        x, y, z = v.co
-        if v in seen or not (-59.2 < x < -55.8 and 14.3 < y < 26.5):
-            continue
-        if not (73.5 < z < 73.7 or 76.1 < z < 76.3 or 78.94 < z < 78.99 or 83.5 < z < 83.55):
-            continue
-        group, bounds = _island(v)
-        seen.update(group)
-        x0, x1, y0, y1, z0, z1 = bounds
-        if (x0, x1, z0, z1) == (-56.4, -55.85, 83.52, 86.35) and len(group) == 46:
-            panels.extend(group)
-        if (z0, z1) in ((73.53, 73.67), (76.13, 76.27)) and (
-            (x0, x1) == (-59.16, -58.98) or (y0, y1) == (16.99, 17.15)
-        ):
-            for q in group:
-                q.co.z += 0.024 if q.co.z < (z0 + z1) / 2 else -0.024
-            transoms += 1
-        if z0 == 70.98 and (
-            (x0, x1, z1) == (-59.16, -58.98, 78.98) or (y0, y1, z1) == (16.99, 17.15, 78.96)
-        ):
-            for q in group:
-                if q.co.z > 78:
-                    q.co.z -= 0.397
-            mullions += 1
-    if len(panels) != 9 * 46 or transoms != 8 or mullions != 4:
-        raise ValueError("Recheck the westwork sections against the saved Hall")
-    bmesh.ops.delete(bm, geom=panels, context="VERTS")
-
-
-# The aerial study fitted each exposed edge independently. In a frontal view
-# the belfries should instead sit over the end bays of the eleven-light arcade.
-BELFRY_Y = 15.40
-BAY_PITCH = (PORTAL_Y - 17.15) / 2.5
-
-
-def _mirror_shell(bm):
-    """Pair whole closed solids, keeping the portal and roof free of centre seams.
-
-    Use the saved south fabric as the master. The north wall stays blind
-    behind the reflected cloister surround, preserving the three sockets.
-    """
-    seen, remove, south = set(), [], set()
-    for v in bm.verts:
-        if v in seen:
-            continue
-        group, bounds = _island(v)
-        seen.update(group)
-        x0, x1, y0, y1, z0, z1 = bounds
-        if (z0 >= 83.8 and -46 < x0 and x1 < -41) or z1 == NAVE_RIDGE:
-            continue  # lantern and roof deck are centred separately
-        if (x0, x1, y0, y1) == (-55.4, -25, 27.4, 29):
-            for q in group:
-                q.co.z = min(q.co.z, 76.47)
-            continue
-        if (y0, y1) == (11, 12.6) and z1 == 76.47:
-            continue  # existing south door and its lintel
-        # Re-space the five blind heads and intervening strips, with the
-        # middle head centred exactly above the open entrance.
-        if z0 == BAY_BAND and x0 <= -58.96 and 17.15 <= y0 and y1 <= 22.4:
-            for q in group:
-                q.co.y = 17.15 + (q.co.y - 17.15) * BAY_PITCH / 1.05
-            continue
-        if y0 >= PORTAL_Y:
-            remove.extend(group)
-            continue
-        if y1 > PORTAL_Y:
-            if y0 >= 19.33:  # centre lancet, transoms and mullion
-                for q in group:
-                    q.co.y += PORTAL_Y - 19.99
-            else:
-                # Continuous courses and hip roof. Each hip station has
-                # its own reflected end, the two slopes share one deck.
-                for q in group:
-                    if q.co.y > PORTAL_Y:
-                        start = 18.40 if z1 == 82.55 and q.co.z > 82 else y0
-                        if y0 == 16.34:
-                            start = BELFRY_Y
-                        q.co.y = 2 * PORTAL_Y - start
-                    elif y0 == 16.34:
-                        q.co.y = BELFRY_Y
-            continue
-        if y1 == 19.33 and z0 == 70.98:
-            for q in group:
-                if q.co.y > 19:
-                    q.co.y = 19.34
-        if x0 >= -55.80 and x1 <= -53.20 and y0 >= 15.04 and z0 >= 79.4:
-            for q in group:
-                q.co.y += BELFRY_Y - 16.34
-        south.update(group)
-    bmesh.ops.delete(bm, geom=remove, context="VERTS")
-    # Duplicate complete islands only. Welding coincident vertices between
-    # adjacent voussoirs would destroy their individual closed boundaries.
-    faces = [f for f in bm.faces if f.verts[0] in south]
-    copies = bmesh.ops.duplicate(bm, geom=faces)["geom"]
-    for q in copies:
-        if isinstance(q, bmesh.types.BMVert):
-            q.co.y = 2 * PORTAL_Y - q.co.y
-    bmesh.ops.reverse_faces(bm, faces=[f for f in copies if isinstance(f, bmesh.types.BMFace)])
 
 
 ROSES = ((15.85, 77.85, 0.78, 10), (15.82, 75.20, 0.68, 7))
@@ -306,25 +123,42 @@ def _prepare_shell():
     hall = bpy.data.objects.get("STR_GreatHall")
     if hall is None or hall.type != "MESH" or not hall.matrix_world.is_identity:
         raise ValueError("The Hall requires the saved world-space Phase 1 shell")
+    source = hall.data
+    promoted = hall.get("layout_hall_promoted", False)
+    if promoted:
+        from greybox.campus_massing import _great_hall_builder
+        from study.build import SPEC
+
+        raw = _great_hall_builder(SPEC)
+        source = bpy.data.meshes.new("Hall raw shell")
+        raw.bm.to_mesh(source)
+        raw.bm.free()
+        source.update()
+        for name in raw.materials:
+            source.materials.append(bpy.data.materials[name])
     bm = bmesh.new()
     try:
-        bm.from_mesh(hall.data)
+        bm.from_mesh(source)
         _join_bay_lining(bm)
         _open_bay(bm)
         _refit_westwork(bm)
         _open_roses(bm)
         _mirror_shell(bm)
         _centre_nave(bm)
-        _chamfer_exposed_edges(bm, hall.data.materials)
+        _chamfer_exposed_edges(bm, source.materials)
         if any(not e.is_contiguous or not e.is_manifold for e in bm.edges):
             raise ValueError("Open or inconsistently wound edge in the finished Hall shell")
-        shell = hall.data.copy()
+        shell = source.copy()
         shell.name = "STUDY_Hall_Shell"
         bm.to_mesh(shell)
         shell.update()
         hall.data = shell
+        if promoted:
+            del hall["layout_hall_promoted"]
     finally:
         bm.free()
+        if promoted:
+            bpy.data.meshes.remove(source)
 
 
 class _Work:
@@ -825,28 +659,14 @@ def _gallery(west):
     At X=-56.4 m the picks give a 1.03 m pitch and 85.6 m average crown.
     Fit eleven heads on a centred 1 m pitch between the mirrored returns.
     """
-    radius, spring, crown = 0.411, 85.09, 85.61
+    radius, spring, crown = GALLERY_RADIUS, GALLERY_SPRING, GALLERY_CROWN
     pitch = 1.0
     first = PORTAL_Y - 5 * pitch
-    west.block(14.35, 25.65, 83.52, 86.35, -0.55, -0.165, STONE)
-    for i in range(11):
-        u = first + i * pitch
-        left = 14.35 if i == 0 else u - pitch / 2
-        right = 25.65 if i == 10 else u + pitch / 2
-        west.block(left, u - radius, 83.52, 86.35, -0.165, 0, STONE)
-        west.block(u + radius, right, 83.52, 86.35, -0.165, 0, STONE)
-        rings = []
-        for j in range(-9, 10):
-            t = sin(j * pi / 18)
-            h = sqrt(max(0, 1 - abs(t) * (0.4 + abs(t)) / 1.4))
-            z = spring + h * (crown - spring)
-            rings.append(
-                [
-                    west.xyz(u + t * radius, height, d)
-                    for height, d in ((z, -0.165), (z, 0), (86.35, 0), (86.35, -0.165))
-                ]
-            )
-        west.work.sweep(rings, STONE)
+    west.block(*GALLERY_BOUNDS, GALLERY_BASE, GALLERY_TOP, -0.55, -0.165, STONE)
+    for u, left, right in gallery_stations():
+        west.block(left, u - radius, GALLERY_BASE, GALLERY_TOP, -0.165, 0, STONE)
+        west.block(u + radius, right, GALLERY_BASE, GALLERY_TOP, -0.165, 0, STONE)
+        west.work.sweep(gallery_spandrel(u), STONE)
         west.arch(
             u,
             radius,
@@ -874,14 +694,8 @@ def _gallery(west):
 def _shoulders(w):
     """Raking stone copes tie the gallery to the two open corner turrets."""
     wall = _Elevation.west(w, -57.0)
-    a, b, low, high, foot = 11.68, 14.45, 78.81, 80.52, 78.54
-    w.sweep(
-        [
-            [wall.xyz(u, z, d) for z, d in ((foot, -1.61), (foot, 0), (h, 0), (h, -1.61))]
-            for u, h in ((a, low), (b, high))
-        ],
-        STONE,
-    )
+    a, b, low, high = 11.68, 14.45, 78.81, 80.52
+    w.sweep(shoulder_rings(), STONE)
     for i in range(5):
         w.sweep(
             [
@@ -1208,7 +1022,7 @@ def _portal(collection):
     face = _Elevation.west(w, -59.30)
     u, r = PORTAL_Y, PORTAL_RADIUS
     for side in (-1, 1):
-        a, b = (17.15, u - r) if side == -1 else (u + r, 22.85)
+        a, b = portal_jamb(side)
         face.block(a, b, 64.0, BAY_BAND - 0.16, -0.62, 0, STONE)
         face.block(a - 0.045, b + 0.045, 64.0, 64.38, -0.62, 0.105)
         center = u + side * (r + 0.204)
@@ -1235,22 +1049,7 @@ def _portal(collection):
         _door_leaf(w, side)
     # Match the arch soffit to the moulding profile and maintain the .62 m
     # bearing between the open double leaves and exterior face.
-    rings = []
-    for i in range(-16, 17):
-        t = sin(i * pi / 32)
-        top = SPRING + RISE * sqrt(max(0, 1 - abs(t) * (0.60 + abs(t)) / 1.60))
-        rings.append(
-            [
-                face.xyz(u + r * t, z, d)
-                for z, d in (
-                    (top, -0.62),
-                    (top, 0.0),
-                    (BAY_BAND - 0.16, 0.0),
-                    (BAY_BAND - 0.16, -0.62),
-                )
-            ]
-        )
-    w.sweep(rings, STONE)
+    w.sweep(portal_spandrel(), STONE)
     face.hood(u, r, 64.36, SPRING, SPRING + RISE, 0.235, eccentricity=0.30)
     face.arch(
         u,
@@ -1348,36 +1147,6 @@ def _belfries(collection):
     return w.finish(collection, "Belfries")
 
 
-NAVE_AXIS = PORTAL_Y
-NAVE_RIDGE = 86.95
-NAVE_RUN = NAVE_AXIS - 13.15
-# On the centred ridge, the painted cap at x ≈ 2230 in above.png
-# projects at X = -39.4 m. The original off-axis foot was 4 m west.
-FLECHE_X = -39.4
-FLECHE_PHASE = pi / 8
-
-
-def _centre_nave(bm):
-    """Refit the saved asymmetric deck and rotate the whole lantern as one unit."""
-    ridge = []
-    lantern = []
-    for v in bm.verts:
-        x, y, z = v.co
-        if abs(y - 17.35) < 0.0001 and abs(z - NAVE_RIDGE) < 0.0001:
-            ridge.append(v)
-        if -46 < x < -41 and z > 83.79:
-            lantern.append(v)
-    if sorted(round(v.co.x, 3) for v in ridge) != [-54.1, -23.0] or not lantern:
-        raise ValueError("Recheck the saved nave roof and lantern before centring")
-    for v in ridge:
-        v.co.y = NAVE_AXIS
-    delta = FLECHE_PHASE - radians(34)
-    for v in lantern:
-        x, y = v.co.x - (-43.4), v.co.y - 17.38
-        v.co.x = FLECHE_X + x * cos(delta) - y * sin(delta)
-        v.co.y = NAVE_AXIS + x * sin(delta) + y * cos(delta)
-
-
 def _lantern(collection):
     w = _Work()
     x, y, phase = FLECHE_X, NAVE_AXIS, FLECHE_PHASE
@@ -1420,7 +1189,7 @@ def _roof(collection):
     w = _Work()
     # Close the 0.5 m gap between the hip's east cut and the westwork.
     # A turned-up apron follows both inclines back into the mortar chase.
-    w.box(-57.02, -56.48, 17.19, 22.81, 80.29, 81.19, STONE)
+    w.box(*HIP_JOIN_BOX, STONE)
     back = _Elevation.west(w, -56.50)
     w.sweep(
         [
@@ -1732,36 +1501,9 @@ def _flyers(collection):
             )
             # Close the gap between the pitched arm and its nave bearing.
             # Reduce each weathering in three stages towards the roof.
-            w.sweep(
-                [
-                    [
-                        (x + dx, y, z + dz)
-                        for dx, dz in (
-                            (-0.317, -0.70),
-                            (0.317, -0.70),
-                            (0.317, -0.02),
-                            (0.246, 0.067),
-                            (-0.246, 0.067),
-                            (-0.317, -0.02),
-                        )
-                    ]
-                    for y, z in ((11.39, 81.61), (11.63, 81.68), (12.71, 81.30))
-                ]
-            )
+            w.sweep(flyer_bearing_rings(x))
             wall = _Elevation.south(w, 11.35)
-            wall.course(
-                x - 0.25,
-                x + 0.25,
-                [
-                    (78.20, -1.4),
-                    (78.43, -1.21),
-                    (79.02, -0.5),
-                    (79.28, 0.031),
-                    (79.53, 0.031),
-                    (79.53, -1.4),
-                ],
-                STONE,
-            )
+            w.sweep(flyer_foot_rings(x), STONE)
             wall.moulding(x - 0.36, x + 0.36, 79.44, 0.105, 0.52)
         # Engaged rolls at the edges of each upper shaft and slender
         # octagonal collars beneath the four miniature side pinnacles.
@@ -1777,7 +1519,7 @@ def _flyers(collection):
     # A single capped square pier rises behind the ivy-clad flyer at
     # (2690,1030). Its hidden back is tied into the middle wall pilaster.
     x, y = -42.2, 9.84
-    w.box(x - 0.514, x + 0.514, y - 0.522, y + 0.798, 64.0, 81.33, STONE)
+    w.box(*FLYER_PIER_BOX, STONE)
     for h, width in ((71.17, 0.57), (76.63, 0.60), (81.12, 0.627), (81.42, 0.71)):
         w.box(x - width, x + width, y - width, y + width, h - 0.128, h + 0.041)
     w.turn(x, y, [(81.43, 0.91), (81.82, 0.62), (81.86, 0.62)], 4, pi / 4)

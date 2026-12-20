@@ -13,8 +13,6 @@ RANGES = "Rear mountain ranges"
 # Left frustum boundary of CAM_REF_BELOW in world XY (origin=(3.88,-202.43),
 # outward normal strictly left of u=0), ensuring valley sculpting leaves both
 # below.png and above.png 100% untouched while removing the right Rear A wedge.
-_BELOW_ORIGIN_XY = np.array([3.8805, -202.4307])
-_BELOW_LEFT_NORMAL = np.array([-0.81579, -0.57834])
 
 # Native winter pixels (6356x3256) by depth layer:
 #   0: nearer distant-valley wooded foothills (~1040 m)
@@ -34,9 +32,9 @@ PROFILES = (
         (4200, 800),
         (4850, 845),
         (5350, 955),
-        (5780, 1035),
-        (6120, 985),
-        (6356, 950),
+        (5750, 1020),
+        (6080, 1068),
+        (6356, 1110),
     ],
     [
         (0, 540),
@@ -58,11 +56,11 @@ PROFILES = (
         (4680, 462),
         (4920, 530),
         (5140, 610),
-        (5380, 700),
-        (5620, 760),
-        (5860, 770),
-        (6100, 725),
-        (6356, 688),
+        (5380, 705),
+        (5650, 775),
+        (5950, 825),
+        (6180, 862),
+        (6356, 892),
     ],
     [
         (0, -88),
@@ -90,9 +88,9 @@ PROFILES = (
         (5680, 194),
         (5840, 248),
         (5990, 294),
-        (6110, 307),
-        (6240, 319),
-        (6356, 310),
+        (6110, 309),
+        (6240, 320),
+        (6356, 328),
     ],
 )
 
@@ -103,29 +101,16 @@ def _ease(x):
 
 
 def valley_wedge_z(x, y, z):
-    """Lower TER_DistantValley's climbing right wedge behind the outshot into a
-    receding wooded valley, staying strictly outside below.png and above.png."""
-    dist_outside_below = (
-        (x - _BELOW_ORIGIN_XY[0]) * _BELOW_LEFT_NORMAL[0]
-        + (y - _BELOW_ORIGIN_XY[1]) * _BELOW_LEFT_NORMAL[1]
-    )
-    mask = _ease((-205.0 - x) / 38.0) * _ease((dist_outside_below - 6.0) / 26.0)
-    undul = 3.8 * np.sin(0.022 * x + 0.031 * y) + 2.4 * np.cos(
-        0.041 * x - 0.027 * y + 0.8
-    )
-    valley_cap = (
-        26.0
-        + 10.0 * _ease((y - 95.0) / 80.0)
-        + 5.0 * _ease((-370.0 - x) / 110.0)
-        + undul
-    )
-    return np.where(z > valley_cap, z - mask * (z - valley_cap), z)
+    """Shared R3 profile for legacy camera-equipped scenes."""
+    from src.greybox.promoted_layout import eval_valley_wedge_z
+
+    return eval_valley_wedge_z(x, y, z)
 
 
 def sculpt_valley_wedge(scene):
     """Apply the receding right-valley sculpt to TER_DistantValley in place."""
     valley = scene.objects.get("TER_DistantValley")
-    if valley is None:
+    if valley is None or valley.get("rear_valley_layout"):
         return
     mw = valley.matrix_world
     local = mw.inverted()

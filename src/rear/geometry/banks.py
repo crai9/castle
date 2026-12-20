@@ -49,8 +49,8 @@ CORNER = [
 # T3: Separate low-shelf retaining traces matching E fore_shelf and lower_return,
 # with short inward returns and varying visible heights above sloping rock benches.
 FORE_WEST = [
-    (33.40, 188.20, 64.70),
-    (33.64, 186.00, 64.73),  # fore_shelf[0] E=(232, 1034)
+    (33.75, 187.80, 63.45),  # stepped down gently into the rock bank beside the stair
+    (33.90, 185.95, 64.73),  # fore_shelf[0] E=(232, 1034)
     (37.22, 184.50, 65.26),  # fore_shelf[1] E=(292, 1030)
     (40.19, 181.50, 64.30),  # fore_shelf[2] E=(348, 1053)
     (40.90, 183.60, 64.30),
@@ -62,12 +62,14 @@ FORE_MID = [
     (56.63, 179.50, 66.00),  # fore_shelf[5] E=(619, 1032), cleanly forward of FRONT (D=182)
     (57.10, 181.20, 65.95),
 ]
+# Shifted forward to D=180.5..175.5 so a 5.5 m sloping Bench 2 shows clearly between
+# FORE_WEST and LOW_WEST across winter x=4100 while preserving exact lower_return[0..2].
 LOW_WEST = [
-    (34.80, 184.50, 60.20),
-    (35.31, 182.50, 60.16),  # lower_return[0] E=(266, 1114)
-    (39.01, 179.50, 60.52),  # lower_return[1] E=(334, 1118)
-    (41.19, 176.00, 59.60),  # lower_return[2] E=(381, 1144)
-    (41.80, 178.00, 59.60),
+    (34.55, 182.25, 60.55),
+    (34.93, 180.50, 60.57),  # lower_return[0] E=(266, 1114)
+    (38.68, 178.00, 60.82),  # lower_return[1] E=(334, 1118)
+    (41.07, 175.50, 59.71),  # lower_return[2] E=(381, 1144)
+    (41.68, 177.45, 59.70),
 ]
 LOW_MID = [
     (42.65, 176.60, 59.60),
@@ -368,12 +370,12 @@ def _bend_platform(b):
         MAT_PAVING,
         "Terrain",
     )
-    # Clean inner paving curb & drain border outlining the front walk
+    # Clean inner paving curb & drain border outlining the front walk (trimmed cleanly at corners)
     curb_segs = [
         ((44.60, 195.60), (46.85, 195.60)),
         ((50.25, 195.60), (54.40, 195.60)),
-        ((54.40, 195.60), (55.20, 199.80)),
-        ((44.60, 195.60), (44.40, 204.20)),
+        ((54.46, 195.88), (55.20, 199.80)),
+        ((44.58, 195.88), (44.40, 204.20)),
     ]
     for i, ((s0, d0), (s1, d1)) in enumerate(curb_segs):
         a, c = xy(s0, d0), xy(s1, d1)
@@ -404,8 +406,10 @@ def _bend_platform(b):
         "Terrain",
     )
     # 11 dressed stone steps (0.18 m rise x 0.34 m tread, 3.2 m wide) linking walk to upper landing
+    # Step 10 stops flush at D=197.298 (strictly ahead of BendUpper D=197.30, zero coplanar overlap).
     for i in range(11):
         d_front = 193.56 + i * 0.34
+        d_back = 197.298 if i == 10 else d_front + 0.36
         z_step = 77.45 + (i + 1) * 0.18
         sd_box(
             b,
@@ -413,7 +417,7 @@ def _bend_platform(b):
             46.95,
             50.15,
             d_front,
-            d_front + 0.36,
+            d_back,
             76.80,
             z_step,
             MAT_PAVING,
@@ -447,17 +451,18 @@ def _bend_platform(b):
         0.60,
         base=76.80,
     )
-    # 3. Natural stepped rock pockets framing the inner west & east corners of the bend
+    # 3. Low natural rock pockets strictly INSIDE BendYard (S in [43.2, 57.2],
+    # D in [195.5, 203.8]) and strictly BELOW parapet coping (west <= 78.35, east <= 79.35).
     rock_pockets = [
-        ("BendRock0", 43.2, 201.5, 2.3, 3.8, 76.8, 79.4, 80.4, -14.0, MAT_CRAG),
-        ("BendRock1", 43.7, 204.6, 1.9, 2.4, 76.8, 80.1, 81.2, 18.0, MAT_ROCK),
-        ("BendRock2", 56.8, 198.2, 2.2, 3.4, 76.8, 79.5, 80.8, 22.0, MAT_CRAG),
-        ("BendRock3", 57.2, 202.1, 2.1, 2.6, 76.8, 80.4, 81.6, -12.0, MAT_ROCK),
+        ("BendRock0", 44.15, 198.40, 0.82, 1.45, 76.90, 77.75, 78.18, -10.0, MAT_CRAG),
+        ("BendRock1", 44.25, 201.60, 0.78, 1.35, 76.90, 77.95, 78.30, 14.0, MAT_ROCK),
+        ("BendRock2", 55.65, 197.80, 0.88, 1.45, 76.90, 78.40, 79.10, 18.0, MAT_CRAG),
+        ("BendRock3", 55.75, 201.40, 0.86, 1.35, 76.90, 78.65, 79.28, -12.0, MAT_ROCK),
     ]
     for rname, sc, dc, rx, ry, z0, z1, z2, yaw, mat in rock_pockets:
         cx, cy = xy(sc, dc)
         ang = np.deg2rad([0, 48, 102, 155, 208, 262, 315])
-        rm = [1.06, 0.86, 1.12, 0.90, 1.05, 0.84, 0.98]
+        rm = [1.04, 0.88, 1.08, 0.90, 1.02, 0.86, 0.96]
         rad = np.deg2rad(yaw)
         ca, sa = np.cos(rad), np.sin(rad)
 
@@ -474,9 +479,9 @@ def _bend_platform(b):
         b.loft_chain(
             f"Retaining_{rname}",
             [
-                rring(1.22, z0, [0.0] * 7),
-                rring(0.92, z1, [0.4, -0.5, 0.6, -0.3, 0.5, -0.4, 0.2]),
-                rring(0.45, z2, [0.3, -0.3, 0.4, -0.2, 0.2, -0.3, 0.1]),
+                rring(1.08, z0, [0.0] * 7),
+                rring(0.88, z1, [0.15, -0.20, 0.22, -0.14, 0.18, -0.16, 0.10]),
+                rring(0.46, z2, [0.10, -0.12, 0.14, -0.08, 0.10, -0.10, 0.06]),
             ],
             mat,
             "Terrain",
@@ -496,7 +501,7 @@ def build(b):
     # E corner_ribs heads (389,875),(465,870),(520,868) & feet (371,1027),(458,1028),(538,997))
     # plus flanking west corner rib.
     for idx, (s, d, h, depth, yaw, drop) in (
-        (4, (42.85, 195.40, 74.80, 2.20, -45.0, 8.20)),
+        (4, (42.75, 195.40, 74.80, 2.55, -34.0, 9.20)),
         (5, (44.17, 189.10, 74.73, 3.60, -24.8, 9.45)),
         (6, (48.23, 185.70, 75.46, 3.20, -15.5, 9.73)),
         (7, (51.36, 184.30, 75.75, 3.10, +8.0, 7.81)),

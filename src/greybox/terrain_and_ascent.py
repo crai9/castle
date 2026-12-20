@@ -934,23 +934,19 @@ def _build_closed_grid_slab(
 
 
 def _build_rear_crossing_bank(collection: bpy.types.Collection, mats: dict) -> bpy.types.Object:
-    """Promoted L1-L3 rear crossing terrain banks, dry valley gully cut and stair grades."""
-    from greybox import promoted_layout as pl
+    """Use the measured accepted rear hill, including the road and stair cut."""
+    from src.rear.geometry.terrain import rock_hill
+    from src.rear.upper.common import ShellBuilder
+    from src.rear.upper.assemble import _create_merged_object
 
-    s_vals = np.linspace(-4.0, 132.0, 69)
-    d_vals = np.linspace(116.0, 222.0, 54)
-    S, D = np.meshgrid(s_vals, d_vals)
-    Z = pl.eval_rear_crossing_bank_z(S, D)
-    plane = pl.REAR_ORIGIN_XY + np.stack((S, D), axis=-1) @ pl.REAR_FRAME
-    return _build_closed_grid_slab(
-        "TER_RearCrossingBank",
-        plane[:, :, 0],
-        plane[:, :, 1],
-        Z,
-        z_bottom=-10.0,
-        collection=collection,
-        mat=mats["terrain_rock"],
+    builder = ShellBuilder()
+    rock_hill(builder)
+    vertices, faces = builder.parts["RockHill"]
+    obj = _create_merged_object(
+        "TER_RearCrossingBank", [(vertices, faces, mats["terrain_rock"].name)], collection
     )
+    obj["rear_layout_proxy"] = True
+    return obj
 
 
 def _build_distant_valley(collection: bpy.types.Collection, mats: dict) -> bpy.types.Object:
@@ -984,16 +980,13 @@ def _build_distant_valley(collection: bpy.types.Collection, mats: dict) -> bpy.t
     near_south_cam = _smoothstep(65.0, 30.0, np.hypot(X - 4.0, Y + 193.0))
     Z = np.minimum(Z, -6.0 * near_south_cam + Z * (1.0 - near_south_cam))
 
-    # Keep coarse background relief below the promoted L2 rear meadow & dry valley gully
-    pts = np.stack((X, Y), axis=-1) - pl.REAR_ORIGIN_XY
-    S = pts[:, :, 0] * pl.REAR_FRAME[0, 0] + pts[:, :, 1] * pl.REAR_FRAME[0, 1]
-    D = pts[:, :, 0] * pl.REAR_FRAME[1, 0] + pts[:, :, 1] * pl.REAR_FRAME[1, 1]
-    gully_dist = np.maximum.reduce([54.0 - S, S - 123.0, 110.0 - D, D - 188.0, np.zeros_like(S)])
-    Z = np.where((Z > 28.0) & (gully_dist < 19.0), 28.0 + (Z - 28.0) * pl.ease(gully_dist / 19.0), Z)
-
-    return _build_closed_heightfield_slab(
+    # Evaluate the approved valley relief exactly once in the layout.
+    Z = pl.eval_valley_layout_z(X, Y, Z)
+    obj = _build_closed_heightfield_slab(
         "TER_DistantValley", xs, ys, Z, z_bottom=-26.0, collection=collection, mat=mats["terrain_valley"]
     )
+    obj["rear_valley_layout"] = True
+    return obj
 
 
 # ---------------------------------------------------------------------------
@@ -2015,17 +2008,11 @@ def _build_crag_outcrops_and_trees(
         else:
             bm_ct.free()
 
-    # 4. Northern hillside woodland backdrop behind Z01/Z03 (outside CAM_REF_BELOW, preserves Z01 context)
+    # 4. Northern hillside woodland backdrop outside the promoted rear ranges & alleys
     north_backdrop: list[tuple[float, float, float, float]] = [
         (-98.0, 26.0, 6.8, 16.5),
         (-98.0, 46.0, 7.0, 17.0),
         (-86.0, 68.0, 6.8, 16.5),
-        (-66.0, 74.0, 6.8, 16.5),
-        (-38.0, 72.0, 6.5, 16.0),
-        (-16.0, 68.0, 6.5, 16.0),
-        (8.0, 64.0, 6.5, 16.0),
-        (34.0, 62.0, 6.8, 16.5),
-        (64.0, 58.0, 7.0, 17.0),
         (144.0, 24.0, 7.2, 18.0),
     ]
     bm_nb_tr = bmesh.new()

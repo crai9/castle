@@ -20,17 +20,28 @@ def group(paths):
 
 
 def model(layers):
-    modules = {"build", "surfaces", "roofing", "masonry", *layers}
+    modules = {"build", "surfaces", "roofing", "masonry", "hall", "range", *layers}
     if {"ascent", "court"}.intersection(modules):
         modules.add("hall")  # Shared lantern glass.
     if "ground" in modules:
         modules.add("foliage")
+    # Layout generators now also consume structural rear-builder parts.
+    rear_sources = [
+        path.relative_to(ROOT).as_posix()
+        for path in (ROOT / "src/rear").rglob("*.py")
+        if not path.name.startswith("test_")
+    ]
     return group(
         [
             "src/greybox/build_greybox.py",
             "src/greybox/campus_massing.py",
             "src/greybox/promoted_layout.py",
             "src/greybox/terrain_and_ascent.py",
+            "src/greybox/hall_layout.py",
+            "src/greybox/rear_layout.py",
+            "src/greybox/rear_high_layout.py",
+            "src/greybox/rear_approach_layout.py",
+            *rear_sources,
             *(f"src/study/{name}.py" for name in modules),
         ]
     )

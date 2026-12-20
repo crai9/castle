@@ -2,48 +2,45 @@
 
 [Priority details and acceptance tests](rear_priorities.md) · [Study notes](rear_study.md)
 
-**36 of 63 reviewed and resolved.** Checked items are closed for this study. Unchecked items are open. Keep any accepted differences in the priority notes. Publication requires separate approval.
+**58 of 63 visually reviewed and resolved.** Checked items are closed for the detailed study. Layout and publication have separate status. See [current state](current_state.md) for the latest audit.
 
-**Left approach complete for this study.** [W6–W8](rear_priorities.md#left-approach-study) were approved on 19 December 2026. Open `build/w678/index.html` for the comparisons. The skyline discrepancy remains open for reconciliation before publication.
+**Terraces, foreground enclosure and landscape complete for this study.** [T1–T6, F1–F8 and R1–R8](rear_priorities.md#terraces-enclosure-and-landscape-study) were approved on 20 December 2026 (`build/tfr/index.html`). S1–S5 finishes remain open.
 
 ## Greybox sync
 
-Start the next study from the approved combined scene `build/h512/final/approach.blend` (SHA-256 prefix `d4b6a93030d7690a`). Keep `build/h14/final/approach.blend` (SHA-256 prefix `ecc5e27861baf7df`) for rollback.
+The [current state](current_state.md#which-files-to-open) identifies the accepted scene, rollback and current generator input. **All 48 structural rear items (of 58 approved) plus Great Hall symmetry (`hall_layout.py`) and `STR_GardenArcade` (`study/range.py`) are promoted in `build/castle_greybox.blend` (`e5db0751e709e186`, 166 meshes).** Ten rear items remain detail/planting only; S1–S5 finishes remain open.
 
-The last promoted layout is `build/castle_greybox.blend` (SHA-256 `0a918695540b0741`, 143 meshes), with `specs/masterplan.json` (SHA-256 `ae02135eb36ccbfa`), [shared parameters](../src/greybox/promoted_layout.py) and Metal-rendered `renders/phase1/` views. The previous promotion covered U1–U4, L1–L3, W5 and W2–W3. W6–W8, M1–M9, H1–H3 and H5–H11 still need layout review. Layout tasks are separate from the 63 study priorities.
+**20 December promotion & parity verification (`e5db0751e709e186`):**
+
+- L1/T1, L3, T5 and M9 circulation parity resolved: `STR_RearCastleStair`, `STR_RearLowerBridge`, `STR_RearHillsideSteps`, `STR_RearTerraces`, `STR_RearEnclosure` and `TER_RearCrossingBank` consume the shared deterministic rear builders (`rear_layout.py`, `terrain.rock_hill`), and obsolete `FOL_Backdrop_North` lobes overlapping the rear ranges and M9 alley were pruned. All 10 promoted greybox rear routes pass (`castle_stair`, `skybridge`, `lower_bridge`, `lower`, `hillside`, `east_stairs`, `enclosure_walk`, `bend_stairs`, `middle_alley` all `0` off-level >25 mm / `0` misses / `0` obstacles; `approach_road` matches accepted `phase2` identically).
+- R3 valley parity resolved: `TER_DistantValley` evaluates the compounded gully, western mound and single R3 wedge once via `eval_valley_layout_z` (`rear_valley_layout = True`), skipped by `study/ascent.py`, `assemble._cut_valley` and `mountains.sculpt_valley_wedge` (`0` vertices differing >1 mm vs `build/tfr/phase2/approach.blend`, `mean_abs_dz=0.000000`).
+- W6–W8, M1–M9, H1–H3, H5–H11, Great Hall symmetry and `STR_GardenArcade` promoted via shared generators (`rear_approach_layout.py`, `rear_high_layout.py`, `hall_layout.py`, `study/range.py`). `assemble.build_shells()` retires all `rear_layout_proxy` objects and all `.001+` suffixed `STUDY_Slate_` buckets (`0` duplicate proxies, `0` leaked slates, `0` `old_only`/`new_only` vs `phase2`, `0` `below.png` sky loss above row 190, `0/0/0/0` aerial crown changes).
+- `make test` (`56/56`), `make base-check` (`166/166` `layout_sync`, Gates 1–4 PASS, `check_bay_cap.py` PASS), `make draft` (`9/9`) and refreshed `build/study/rear/rear.blend` (`26f5a30649751eca`, `9/9`) all passed.
 
 | Accepted features | Layout status | What to carry forward |
 | --- | --- | --- |
+| Great Hall (`hall1`) | Promoted (`e5db0751e709e186`) | Shared symmetry, portal opening, 11-bay gallery, paired belfries (`Y = 15.40 / 24.60`), paired aisles, flyer bearings/piers, centred nave (`Z = 86.95`) and lantern (`−39.4, 20`) in `hall_layout.py`. Recessed 240 mm roses (`hall2`), tracery and mouldings stay in the study. |
 | U1–U4 | Promoted (`0a918695540b0741`) | Tower footprints and roof profiles, level upper bridge (`Z = 110.04`), open arch, landings, 5-bay stepped curtain, flanking turrets and stair reserve (`STR_RoundGrandTower`, `STR_SkybridgeArch`, `STR_TallGrandTower`). Lawn daylight preserved (`1,850/1,850`). |
-| L1–L3 | Promoted (`0a918695540b0741`) | Independent castle landing (`STR_RearCastleStair`), rocky banks & valley cut (`TER_RearCrossingBank`, `TER_DistantValley`), 14 m open lower span & graded approach (`STR_RearLowerBridge`) and 3-flight hillside steps (`STR_RearHillsideSteps`). Hairpin kept out. |
+| L1–L3 | Promoted (`e5db0751e709e186`) | Shared-source castle stair (`STR_RearCastleStair`), accepted rear hill (`TER_RearCrossingBank`, `TER_DistantValley`), 14 m open lower span & graded approach (`STR_RearLowerBridge`) and 3-flight hillside steps (`STR_RearHillsideSteps`). Hairpin kept out; circulation parity verified (`0` off-level). |
 | W1 | Detail only | Retain the belfry dressings in the study and repeat the protected skyline check when the tower mass changes. |
 | W4 | Detail only | Keep the hollow bell, clapper and supports in the detailed study. Preserve the open chamber. |
 | W5 | Promoted (`0a918695540b0741`) | Narrower octagonal crown roof profile, low parapet and four corner piers carried into `STR_ClockBellTower` (`z >= 118.60`). Individual slates and metalwork stay in the study. |
 | W2–W3 | Promoted (`0a918695540b0741`) | True 1:1 east wing (`STR_EastConicalTower`, `STR_EastGothicWing`, `STR_EastSpireTower`), fitted battered plinths, two-stage stepped connecting gallery, tucked hipped return (`STR_EastWingReturn`), trimmed plateau slab (`X <= 85.0`), sculpted approach shoulder, receding eastern hillside & south bedrock promontory (`TER_MainCliffCampus`) and relocated upper-east `FOL_Cluster_C05` lobes. Individual slates, dressings and planting stay in the study. |
-| W6 | Pending promotion | Carry the lantern shaft, four stage heights, gallery and cap profile into the layout. Keep tracery, glazing, rail detail and lit bays in the study. |
-| W7 | Pending promotion | Preserve the twin cone tips, stepped gable, main openings and 1.34 m shoulder projection with its roof. Keep slit dressings, mullions and coping joints in the study. |
-| W8 | Pending promotion | Preserve the graded centreline, 4 m minimum width, widened Z 71 m landing, low end wall, inner return, edge protection and terrain contacts. Keep lamps, individual stones and planting in the study. |
-| M1 | Pending promotion | Preserve the west return, main roof span, paired dormer openings, eastern skew and lower tie. Keep flashing and coping joints in the study. |
-| M2 | Pending promotion | Carry the attic, battlement, ridge lantern and flue masses at the accepted heights to preserve the lawn skyline. Keep lantern posts and pots in the study. |
-| M3 | Pending promotion | Preserve the seven-bay roof profile, stepped ends and narrower hipped return set back 1.80 m. Keep corbels and leadwork in the study. |
-| M4 | Pending promotion | Preserve the 3.40 m pier pitch, seven pointed openings, sill heights and reveal depth. Keep tracery, glazing and mouldings in the study. |
-| M5 | Pending promotion | Preserve the stepped profiles, low rear hip, clearance to the seven windows and corbelled return. Keep coping joints and flashing in the study. |
-| M6 | Pending promotion | Carry the two dormer pairs, lower triple and flue masses into the roof layout. Keep pots, leadwork and window dressings in the study. |
-| M7 | Pending promotion | Preserve the tapered shaft, crown envelope, finial position and neighbouring stair and porch roofs. Keep ribs, screen and slit trim in the study. |
-| M8 | Pending promotion | Preserve the narrower hip, inset return, stepped bay, connecting roof and chamfered porch clear of both raked walls. Keep gutter and pier dressings in the study. |
-| M9 | Pending promotion | Preserve Z 64 m, 3 m clear width, two closed door positions and 100 mm thresholds. Keep glass, ironwork and drainage trim in the study. |
-| H1 | Pending promotion | Preserve the hip profile, three dormer masses, turret and crown envelope. Keep cage ironwork and finials in the study. |
-| H2 | Pending promotion | Preserve the main pointed opening and three recessed side lights. Keep tracery, glazing and light accents in the study. |
-| H3 | Pending promotion | Carry the revised shoulder, projecting slab and supporting console masses into the layout. Keep rail and corbel ornament in the study. |
+| W6 | Promoted (`e5db0751e709e186`) | Lantern shaft, four stage heights, gallery and cap profile (`STR_RearApproachLantern` via `rear_approach_layout.py`). Tracery, glazing, rail detail and lit bays stay in the study. |
+| W7 | Promoted (`e5db0751e709e186`) | Twin cone tips, stepped gable, main openings and 1.34 m shoulder projection with roof (`STR_RearApproachCones`, `STR_RearApproachGable`). Slit dressings, mullions and coping joints stay in the study. |
+| W8 | Promoted (`e5db0751e709e186`) | Graded centreline, 4 m minimum width, widened Z 71 m landing, low end wall, inner return, unjointed guard masses and rock bench (`STR_RearApproachRoad`, `TER_RearApproachBench`). Lamps, individual stones and planting stay in the study. |
+| M1–M9 | Promoted (`e5db0751e709e186`) | West return, attic/battlement/flue masses, 7-bay roof & 3.40 m piers, stepped fronts, dormer/flue masses, tapered spire, east return/porch, and clear Z 64 m / 3 m alley with closed doors & thresholds (`STR_RearMiddle*` via `rear_approach_layout.py`). Flashing, pots, tracery, glass and ironwork stay in the study. |
+| H1–H3 | Promoted (`e5db0751e709e186`) | High Lantern hip, dormer masses, cage posts, main & side openings, shoulder, projecting slab, consoles and rail envelope (`STR_RearHighLantern` via `rear_high_layout.py`). Finials, tracery, lighting and dressings stay in the study. |
 | H4 | Detail only | Retain the shaft axis and taper. Keep shallow slit recesses, masonry relief and drain in the study. |
-| H5 | Pending promotion | Carry the flared roof profile and stepped parapet into the layout. Preserve both tips. Keep hip rolls and belt mouldings in the study. |
-| H6 | Pending promotion | Preserve the forehouse roof, gable return, stack mass and three recessed openings. |
-| H7 | Pending promotion | Shift the gallery bays 0.20 m along the façade at 2.70 m pitch. Preserve the ridge and sill heights. Keep glazing divisions in the study. |
-| H8 | Pending promotion | Keep the arcade recesses blind and preserve the supporting plinth. Leave the loop ornament in the study. |
-| H9 | Pending promotion | Carry the keep hip, stepped parapets and chimney masses into the layout. Check circulation along the rear deck at the 1.56 m pinch point. |
-| H10 | Pending promotion | Preserve the room bay openings and 225 mm recesses. Keep transoms, glazing and lighting in the study. |
-| H11 | Pending promotion | Preserve the covered bay, supports, blind side arches and far roof contact. Keep needle seams and collars in the study. |
+| H5–H11 | Promoted (`e5db0751e709e186`) | Flared cone, far peak, forehouse, 0.20 m shifted gallery bays, blind lower arcade, keep hip/parapets/chimneys, 225 mm room bay recesses, needle, outshot, upper retaining and `STR_GardenArcade` front (`STR_RearHigh*` via `rear_high_layout.py`, `study/range.py`). Keep deck `1.56 m` pinch circulation still needs design. |
 | H12 | Detail only | Keep the garden front, wall contacts and approach fixed. Retain the rear recess dressings and capital in the study. |
+| T1–T5 | Promoted (`e5db0751e709e186`) | Shared-source flush open apron (`STR_RearCastleStair`), wall bends, staggered Tier 2/3 shelves, western rakes, stepped `BendYard` decks (11 risers) and 2-flight east descent stair (`STR_RearTerraces` via `rear_layout.py`). Verified `0` off-level / `0` obstacles. |
+| T6 | Detail only | Inclined rock outcrops, flush nosings, tapered gravel verges and Gothic iron lamp frames stay in the detailed study. |
+| F1–F8 | Promoted (`e5db0751e709e186`) | Shared-source drum, satellite turret, 24° chimney house, curtain wall & inner apron, guard bay, depth-ordered cluster turrets, bastion core/blind gate and right return (`STR_RearEnclosure` via `rear_layout.py`). Finials, shields, pots, tracery and outcrops stay in the study. |
+| R1–R2 | Promoted terrain (`e5db0751e709e186`) | Measured accepted rear hill with road, stair, tiered bench and sightline cuts (`TER_RearCrossingBank` via `terrain.rock_hill`). Crushed ravine slabs, talus and blended cliff outcrops stay in the detailed study. |
+| R3 | Promoted (`e5db0751e709e186`) | Single-evaluation valley relief (`eval_valley_layout_z` on `TER_DistantValley`, `rear_valley_layout = True`), verified `0` vertices differing >1 mm vs `phase2`. Distant 3-layer `Rear mountain ranges` and mountain woodland stay in the detailed study. |
+| R4–R6 | Detail / planting only | Valley woodland (`STUDY_Ground_ValleyCanopy` hidden), approach woodland (`Z <= 79.6 m`), and bastion/keep/L3 specimen planting stay in the detailed study. |
+| R7–R8 | Detail / planting only | Meadow undulations, boulders, deadfall, rough grass/tussocks and four contour-fitted partly buried meadow-path step runs stay in the detailed study (independent of L3). |
 
 Update this table after each accepted batch. Record the verified layout revision when promoted. Reconcile pending items [before Unreal integration](../AGENTS.md#keep-the-greybox-current).
 
@@ -106,34 +103,40 @@ Update this table after each accepted batch. Record the verified layout revision
 
 ## P1 · [Terraces](rear_priorities.md#terraces)
 
-- [ ] T1 — Upper stair alignment
-- [ ] T2 — Wall bends
-- [ ] T3 — Missing low shelves
-- [ ] T4 — Western rakes
-- [ ] T5 — Upper platform
-- [ ] T6 — Rock and edge finish
+**Terraces approved for this study (`build/tfr/index.html`, 20 December 2026).** T1–T5 layout masses and stairs promoted and verified in `e5db0751e709e186`.
+
+- [x] T1 — Upper stair alignment
+- [x] T2 — Wall bends
+- [x] T3 — Missing low shelves
+- [x] T4 — Western rakes
+- [x] T5 — Upper platform
+- [x] T6 — Rock and edge finish
 
 ## P1 · [Foreground enclosure](rear_priorities.md#foreground-enclosure)
 
-- [ ] F1 — Main drum
-- [ ] F2 — Drum crown and satellite
-- [ ] F3 — Chimney house
-- [ ] F4 — Curtain and rake
-- [ ] F5 — Projecting guard bay
-- [ ] F6 — Turret positions
-- [ ] F7 — Bastion face
-- [ ] F8 — Rock contact and rear
+**Foreground enclosure approved for this study (`build/tfr/index.html`, 20 December 2026).** F1–F8 layout masses promoted and verified in `e5db0751e709e186`.
+
+- [x] F1 — Main drum
+- [x] F2 — Drum crown and satellite
+- [x] F3 — Chimney house
+- [x] F4 — Curtain and rake
+- [x] F5 — Projecting guard bay
+- [x] F6 — Turret positions
+- [x] F7 — Bastion face
+- [x] F8 — Rock contact and rear
 
 ## P2 · [Landscape](rear_priorities.md#landscape)
 
-- [ ] R1 — Ravine
-- [ ] R2 — Rock contacts
-- [ ] R3 — Mountain profiles
-- [ ] R4 — Valley woodland
-- [ ] R5 — Approach woodland
-- [ ] R6 — Bastion and keep planting
-- [ ] R7 — Meadow
-- [ ] R8 — Meadow path
+**Landscape approved for this study (`build/tfr/index.html`, 20 December 2026).** R1–R3 valley/terrain contacts promoted and verified in `e5db0751e709e186`; R4–R8 remain detail/planting only.
+
+- [x] R1 — Ravine
+- [x] R2 — Rock contacts
+- [x] R3 — Mountain profiles
+- [x] R4 — Valley woodland
+- [x] R5 — Approach woodland
+- [x] R6 — Bastion and keep planting
+- [x] R7 — Meadow
+- [x] R8 — Meadow path
 
 ## Across all areas · [Finishes](rear_priorities.md#finishes)
 

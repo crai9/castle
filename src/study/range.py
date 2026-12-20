@@ -8,6 +8,10 @@ Only the elevation is known. Gallery depth and the returns are inferred.
 
 import math
 
+import bpy
+
+from rear import high
+
 from greybox.terrain_and_ascent import _add_arched_wall_y, _arch_profile_pts
 from study.masonry import Block, Face, TRIM, WALL, DARK, SLATE, LEAD, radial, corbels
 
@@ -16,6 +20,11 @@ from study.masonry import Block, Face, TRIM, WALL, DARK, SLATE, LEAD, radial, co
 PIERS = (-2.65, 4.45, 11.97, 19.62, 27.28, 34.94, 42.60)
 END = 44.0
 REAR = 5.25
+GARDEN_PROXY = "STR_GardenArcade"
+FOUNDATION_Z = 56.0
+# The original campus uses a deep buried support. Rear assembly raises these
+# same foundation vertices by 65 m when it cuts the valley clearance.
+STUDY_FOUNDATION_Z = FOUNDATION_Z - 65.0
 
 
 def _order(face, u, width, spring, rise, depth):
@@ -58,11 +67,11 @@ def _order(face, u, width, spring, rise, depth):
     face.box(u, 0.43, crown + 0.47, crown + 0.59, -0.05, 0.35)
 
 
-def _arcades(b, front):
+def _arcades(b, front, *, detail=True, foundation=STUDY_FOUNDATION_Z):
     start = PIERS[0]
     # The roof of each gallery carries the level above. A recess behind
     # the doorway returns the daylight onto a second pair of arched lights.
-    b.add_box(start, END, 0, REAR + 1.1, -9.0, 64.0)
+    b.add_box(start, END, 0, REAR + 1.1, foundation, 64.0)
     b.add_box(start, END, REAR, REAR + 1.1, 64.0, 79.2, DARK)
     b.add_box(PIERS[-1], END, 0.0, REAR, 64.0, 79.2)
     back = Face(b, 0, REAR)
@@ -73,20 +82,26 @@ def _arcades(b, front):
             (71.9, 74.97, 77.96, 79.2, c - a - 1.27),
         ):
             _add_arched_wall_y(b.bm, a, c, 0.0, 1.46, floor, top, u, width, spring, head, 12)
-            _order(front, u, width, spring, head - spring, 1.52)
+            if detail:
+                _order(front, u, width, spring, head - spring, 1.52)
             b.add_box(a, c, 1.46, REAR, top - 0.58, top)
-            back.light(u, 2.13, floor + 0.84, head - 1.21, rise=1.34, lights=3, trim=0.158)
-            for sign in (-1, 1):
-                x = u + sign * (width / 2 + 0.19)
-                front.box(x, 0.32, floor, spring, -0.07, 0.121, WALL)
-                front.box(x, 0.42, floor, floor + 0.41, -1.59, 0.169)
-                front.box(x, 0.54, spring - 0.21, spring - 0.02, -1.58, 0.235)
-                front.box(x, 0.60, spring - 0.08, spring + 0.04, -1.63, 0.298)
-                # The rear jambs carry a second rib against the gallery ceiling.
-                back.box(x, 0.51, floor, top, -0.055, 0.38, WALL)
-                back.box(x, 0.64, spring - 0.2, spring, -0.055, 0.48)
-            back.hood(u, width, spring, head - spring, 0.29, -0.06, 0.378, segs=10)
+            if detail:
+                back.light(u, 2.13, floor + 0.84, head - 1.21, rise=1.34, lights=3, trim=0.158)
+                for sign in (-1, 1):
+                    x = u + sign * (width / 2 + 0.19)
+                    front.box(x, 0.32, floor, spring, -0.07, 0.121, WALL)
+                    front.box(x, 0.42, floor, floor + 0.41, -1.59, 0.169)
+                    front.box(x, 0.54, spring - 0.21, spring - 0.02, -1.58, 0.235)
+                    front.box(x, 0.60, spring - 0.08, spring + 0.04, -1.63, 0.298)
+                    # The rear jambs carry a second rib against the gallery ceiling.
+                    back.box(x, 0.51, floor, top, -0.055, 0.38, WALL)
+                    back.box(x, 0.64, spring - 0.2, spring, -0.055, 0.48)
+                back.hood(u, width, spring, head - spring, 0.29, -0.06, 0.378, segs=10)
 
+        if not detail:
+            # Keep the continuous guard envelope across the upper gallery.
+            b.add_box(a, c, -0.155, 0.42, 71.87, 72.92)
+            continue
         # Balustrade turns at the piers. Stepped plinths and cut stone heads
         # match the repeating groups in the enhanced garden detail.
         for k in range(3):
@@ -111,7 +126,7 @@ def _arcades(b, front):
             front.light(a, 0.19, 72.44, 73.79, depth=0.31, trim=0.095)
 
 
-def _upper_range(b, front):
+def _upper_range(b, front, *, detail=True):
     left = PIERS[0]
     mid, length = (left + END) / 2, END - left
     b.add_box(left, END, 0.30, REAR + 1.1, 79.20, 89.68)
@@ -145,25 +160,26 @@ def _upper_range(b, front):
         for sill, top, cap in ((79.32, 82.72, 83.37), (83.37, 87.12, 89.45)):
             spring = top - rise
             _add_arched_wall_y(b.bm, a, c, 0.0, 0.30, sill, cap, x, width, spring, top, 9)
-            front.light(x, width, sill, top, rise=rise, blind=True, trim=0.112)
-            if j % 2:
-                recessed.light(x, width, sill, top, rise=rise, lights=6, trim=0.12)
-                for k in range(-3, 4):
-                    angle = math.pi * k / 8
-                    u, h = rise * math.sin(angle), rise * math.cos(angle)
-                    front.panel(
-                        [
-                            (x - 0.038, spring),
-                            (x + 0.038, spring),
-                            (x + u + 0.038, spring + h),
-                            (x + u - 0.038, spring + h),
-                        ],
-                        -0.219,
-                        -0.116,
-                    )
-                for k in range(1, 5):
-                    z = sill + (spring - sill) * k / 5
-                    front.box(x, width, z - 0.017, z + 0.017, -0.259, -0.19, LEAD)
+            if detail:
+                front.light(x, width, sill, top, rise=rise, blind=True, trim=0.112)
+                if j % 2:
+                    recessed.light(x, width, sill, top, rise=rise, lights=6, trim=0.12)
+                    for k in range(-3, 4):
+                        angle = math.pi * k / 8
+                        u, h = rise * math.sin(angle), rise * math.cos(angle)
+                        front.panel(
+                            [
+                                (x - 0.038, spring),
+                                (x + 0.038, spring),
+                                (x + u + 0.038, spring + h),
+                                (x + u - 0.038, spring + h),
+                            ],
+                            -0.219,
+                            -0.116,
+                        )
+                    for k in range(1, 5):
+                        z = sill + (spring - sill) * k / 5
+                        front.box(x, width, z - 0.017, z + 0.017, -0.259, -0.19, LEAD)
     for z, d, h in (
         (71.64, 0.29, 0.22),
         (79.14, 0.24, 0.18),
@@ -173,12 +189,14 @@ def _upper_range(b, front):
         (89.18, 0.52, 0.12),
         (91.02, 0.56, 0.17),
     ):
-        front.box(mid, length, z, z + h, -1.1, d)
+        if detail or z == 91.02:
+            front.box(mid, length, z, z + h, -1.1, d)
     pitch = length / 90
-    for j in range(90):
-        x = left + j * pitch
-        front.box(x, 0.145, 88.34, 89.12, -0.12, 0.39)
-        front.hood(x + pitch / 2, pitch - 0.145, 88.79, 0.196, 0.128, -0.10, 0.39, segs=5)
+    if detail:
+        for j in range(90):
+            x = left + j * pitch
+            front.box(x, 0.145, 88.34, 89.12, -0.12, 0.39)
+            front.hood(x + pitch / 2, pitch - 0.145, 88.79, 0.196, 0.128, -0.10, 0.39, segs=5)
     b.add_box(left, END, -0.42, 1.25, 89.28, 91.04)
     for i in range(27):
         x = left + (i + 0.5) * length / 27
@@ -203,18 +221,14 @@ def _upper_range(b, front):
     )
 
 
-def build(collection):
-    b = Block("STUDY_Range_GardenArcade")
-    b.mat_index(WALL)
-    front = Face(b)
-    _arcades(b, front)
-    _upper_range(b, front)
+def _drums(b, *, detail=True, foundation=STUDY_FOUNDATION_Z):
     for x, r in [(-4.89, 2.69), (43.04, 2.11)]:
-        b.add_cylinder(x, 0.45, -9.0, 93.0, r, segments=32)
-        for z in (65.0, 72.0, 79.12, 83.26, 89.0):
-            b.add_cylinder(x, 0.45, z, z + 0.22, r + 0.17, segments=32, mat=TRIM)
-            b.add_cylinder(x, 0.45, z - 0.14, z, r, r + 0.137, segments=32, mat=DARK)
-        corbels(b, x, 0.45, r, 89.9, int(5 * r), 0.61)
+        b.add_cylinder(x, 0.45, foundation, 93.0, r, segments=32)
+        if detail:
+            for z in (65.0, 72.0, 79.12, 83.26, 89.0):
+                b.add_cylinder(x, 0.45, z, z + 0.22, r + 0.17, segments=32, mat=TRIM)
+                b.add_cylinder(x, 0.45, z - 0.14, z, r, r + 0.137, segments=32, mat=DARK)
+            corbels(b, x, 0.45, r, 89.9, int(5 * r), 0.61)
         # Keep the roof deck at the existing drum height. The louvres
         # and the raised outer lip are inferred from the upper course.
         b.add_cylinder(x, 0.45, 92.82, 93.03, r + 0.145, segments=40, mat=TRIM)
@@ -222,11 +236,35 @@ def build(collection):
         for face in radial(b, x, 0.45, r, 10):
             face.box(0, 0.67, 93.01, 93.551, -0.408, 0.071, WALL)
             face.box(0, 0.757, 93.52, 93.643, -0.47, 0.132)
-        for face in radial(b, x, 0.45, r, 8):
-            face.light(0, 0.486, 90.601, 91.97, trim=0.084)
-            for k in range(5):
-                z = 90.72 + k * 0.184
-                face.box(0, 0.49, z, z + 0.071, 0.017, 0.074, LEAD)
-            for z in (74.0, 80.0, 84.7):
-                face.light(0.0, 0.55, z, z + 1.8, lights=2, trim=0.085)
-    b.place(collection, -17.25, 106.73, math.radians(-56.188))
+        if detail:
+            for face in radial(b, x, 0.45, r, 8):
+                face.light(0, 0.486, 90.601, 91.97, trim=0.084)
+                for k in range(5):
+                    z = 90.72 + k * 0.184
+                    face.box(0, 0.49, z, z + 0.071, 0.017, 0.074, LEAD)
+                for z in (74.0, 80.0, 84.7):
+                    face.light(0.0, 0.55, z, z + 1.8, lights=2, trim=0.085)
+
+
+def _build(collection, name, *, detail, foundation):
+    b = Block(name)
+    b.mat_index(WALL)
+    front = Face(b)
+    _arcades(b, front, detail=detail, foundation=foundation)
+    _upper_range(b, front, detail=detail)
+    _drums(b, detail=detail, foundation=foundation)
+    return b.place(collection, *high.ORIGIN, math.radians(high.ANGLE))
+
+
+def build_garden_front(collection):
+    """Build the promoted front shell with open arches and floor/guard heights."""
+    return _build(collection, GARDEN_PROXY, detail=False, foundation=FOUNDATION_Z)
+
+
+def build(collection):
+    proxy = bpy.data.objects.get(GARDEN_PROXY)
+    if proxy is not None:
+        bpy.data.objects.remove(proxy, do_unlink=True)
+    return _build(
+        collection, "STUDY_Range_GardenArcade", detail=True, foundation=STUDY_FOUNDATION_Z
+    )

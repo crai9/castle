@@ -2,6 +2,8 @@
 
 [Open the local viewer](../renders/study/index.html) · [Aerial](../renders/study/above.jpg) · [From the lawn](../renders/study/below.jpg) · [Checked measurements](../renders/study/metrics.json)
 
+For the latest accepted scene and layout status see [current state](current_state.md). This page preserves the December 12 campus review and subsequent Hall approval.
+
 Open `renders/study/index.html` locally in the checkout. The divider starts between **First study** and **Second study**. Drag it or use arrow keys. Home and End reveal each full image. Switch the left side to **Reference** or **Greybox** and use **Structure** to put depth-tested cyan edges over the painting on the right. Select a crop for a closer look.
 
 The gallery has twelve perspectives. Open a view and use the arrows to move between them. The **B** key switches versions for the eight shared views. The last four show the approach from the [retaining arcade](../renders/study/wp3.jpg) to the [upper bend](../renders/study/wp5.jpg), [gatehouse](../renders/study/wp6.jpg) and [passage](../renders/study/wp7.jpg). These four have no first-study counterpart in the gallery.
@@ -20,7 +22,7 @@ Run [the build](../README.md#rebuild-the-study) to generate `build/study/campus/
 - The second glazed return, paired rosettes, matching north aisle and buttresses are inferred. The front downpipes and clips are gone. The existing north wall remains closed under the mirrored arch. The court turret, planting and outside walk retain their own positions.
 - A centred 2000 × 2000 structural depth comparison found no differences greater than 1 cm across 1,085,900 visible Hall pixels, excluding the outside walk and individual slates. The earlier fit differed across 62% of its visible pixels. The reopened scene passed 825 walk samples, all nine sockets and the three west approach tracks. All 7,755 floor samples remain at 64 m. Clear width is 3.12 m at 1.8 m, with 2.682 m minimum headroom over the central 2.7 m.
 - The lawn silhouette changes at the Hall. Above row 190 it covers 643 previously clear pixels and reveals 672 versus M5–M9. The bridge retains 1,850 clear pixels. Against the updated campus, the rear additions still cover five sky pixels at `Rear_BelfryCrown`. All four aerial crown checks are unchanged.
-- **Pending greybox promotion.** Share the west bay and tower stations, paired aisle masses and projections, nave section and lantern position with the layout generator. Retain the three existing Hall sockets. Tracery, mouldings, flashing and pipe removal are detail only. The tracked greybox and published studies have not been refreshed.
+- **Promoted to greybox (`e5db0751e709e186`).** The west bay, portal opening, 11-bay gallery, paired belfry stations, paired aisles, flyer bearings/piers, centred nave section and lantern position are shared via `src/greybox/hall_layout.py`, preserving all three Hall sockets. Recessed roses (`hall2`), tracery, mouldings, flashing and pipe removal remain detail only in `src/study/hall.py`. Published studies await separate publication approval.
 
 ## What changed
 
@@ -112,6 +114,10 @@ The [enhanced lantern crop](../reference/enhanced_crops/enhanced-winter-lantern-
 
 Both use local pixel grids. The `below.png` routing selects the existing skyline preview. For the current rear buildings, open the [rear viewer](../renders/rear/index.html), check [frozen cameras and feature ownership](rear_study.md) and read the [ranked improvements](rear_priorities.md). Run `make rear` for the landscaped study and `make rear-preview REAR_VIEWS="stair road"` for selected inspections.
 
+### Lake view
+
+[Lake](../reference/lake.png) (7420 × 3392) is an independent low-elevation night view registered on 20 December 2026. The local pixel grids route the visible Hall, ranges, courts, towers, crag, vegetation and shoreline to all seven study layers. Use it as secondary evidence for massing, overlaps, cliff-to-water continuity and artificial lighting. The `below.png` parent selects the existing low-angle previews. Lake has no calibrated camera or crop transform, and the identities and depths of the low shoreline structures remain uncertain. The existing controlling plates retain their geometric authority.
+
 ### Measure a point on a known plane
 
 [PlateCamera](../src/verify/plate_camera.py) uses the two locked camera poses and lenses. From the project root, these examples find the first meadow root on a known terrain section and project a garden point into the aerial view.
@@ -141,7 +147,7 @@ Run `make preview SOURCE="reference/enhanced_crops/garden-above-crop.png"` for a
 
 The combined build orders Hall, court, range, skyline, ascent, foliage and ground. The integrator then lays [the roof courses](../src/study/roofing.py) and assigns [shared surfaces](../src/study/surfaces.py). Check screen-space alignment in both plates, then check joins at human height. `make draft` builds and reopens all layers without rendering. It writes only to `build/study/draft/` and the reference briefs.
 
-**Next comparisons** should cover the spire shadow on the Hall, the rear arcade in raking light, the outer gatehouse return, the stair against the right-hand cliff and the leaf scale beside the walk. A side view of the ascent would help distinguish masonry terraces from traversable flights.
+**Open comparisons from the December 12 review** include the spire shadow on the Hall, the rear arcade in raking light, the outer gatehouse return, the stair against the right-hand cliff and the leaf scale beside the walk. A side view of the ascent would help distinguish masonry terraces from traversable flights.
 
 ## Inspection commands
 

@@ -460,17 +460,22 @@ def audit_gate1_mesh_hygiene(spec: dict[str, Any]) -> dict[str, Any]:
                 total_islands += 1
                 stack = [f]
                 visited.add(i)
-                island_vol = 0.0
+                island_faces = []
                 while stack:
                     cur = stack.pop()
-                    v0, v1, v2 = (v.co for v in cur.verts)
-                    island_vol += float(v0.dot(v1.cross(v2))) / 6.0
+                    island_faces.append(cur)
                     for edge in cur.edges:
                         for nf in edge.link_faces:
                             ni = face_indices[nf]
                             if ni not in visited:
                                 visited.add(ni)
                                 stack.append(nf)
+                # Shift by a local anchor to avoid float cancellation on small distant islands.
+                ref = island_faces[0].verts[0].co
+                island_vol = 0.0
+                for cur in island_faces:
+                    v0, v1, v2 = (v.co - ref for v in cur.verts)
+                    island_vol += float(v0.dot(v1.cross(v2))) / 6.0
                 total_signed_vol += island_vol
                 if island_vol < -1e-4:
                     inverted_islands += 1

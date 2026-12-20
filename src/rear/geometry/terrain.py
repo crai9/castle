@@ -187,10 +187,10 @@ def field(s, d):
     t2_toe = [62.3, 62.5, 61.7, 62.0, 61.8, 62.4, 62.2, 61.8, 61.4, 61.6, 61.8, 61.6]
     t2_b1_top = [65.0, 65.4, 65.3, 65.5, 66.8, 67.4, 67.2, 67.0, 66.8, 67.2, 67.4, 67.0]
 
-    t3_s = [35.3, 39.0, 41.2, 43.2, 51.4, 58.9, 59.5, 64.0, 70.1, 75.3, 82.5, 88.0]
-    t3_d = [182.5, 179.5, 176.0, 174.5, 176.0, 177.2, 177.0, 176.0, 177.5, 179.5, 182.0, 184.0]
-    t3_back = [60.0, 60.2, 59.3, 59.3, 60.2, 61.5, 61.2, 59.8, 58.8, 59.2, 59.1, 58.8]
-    t3_toe = [58.0, 58.1, 57.4, 57.3, 57.8, 59.1, 58.8, 57.4, 56.5, 56.8, 56.8, 56.4]
+    t3_s = [33.6, 37.2, 40.5, 43.2, 51.4, 58.9, 59.5, 64.0, 70.1, 75.3, 82.5, 88.0]
+    t3_d = [180.5, 178.0, 175.5, 174.5, 176.0, 177.2, 177.0, 176.0, 177.5, 179.5, 182.0, 184.0]
+    t3_back = [60.5, 60.6, 59.5, 59.3, 60.2, 61.5, 61.2, 59.8, 58.8, 59.2, 59.1, 58.8]
+    t3_toe = [57.9, 58.1, 57.5, 57.3, 57.8, 59.1, 58.8, 57.4, 56.5, 56.8, 56.8, 56.4]
 
     d_t2 = np.interp(s, t2_s, t2_d)
     d_t3 = np.interp(s, t3_s, t3_d)
@@ -200,9 +200,9 @@ def field(s, d):
     z_t3_toe = np.interp(s, t3_s, t3_toe)
 
     # Piecewise sloping profile across D: Bench 3 -> Bench 2 -> Bench 1
-    # Bench 3 slopes from Tier 3 toe across small path (61.2,170.5,53.8)->(73.5,174.5,56.2)
+    # Bench 3 slopes from Tier 3 toe across small path (61.8,170.8)->(72.4,174.4)
     b3_apron = np.interp(
-        s, [35.0, 48.0, 61.2, 64.8, 70.0, 73.5, 82.0], [54.2, 53.6, 54.0, 54.8, 55.8, 56.4, 54.0]
+        s, [35.0, 48.0, 61.8, 65.8, 68.2, 72.4, 82.0], [54.2, 53.6, 53.75, 54.65, 55.25, 56.15, 54.0]
     )
     t_b3 = np.clip((d - (d_t3 - 6.0)) / 6.0, 0.0, 1.0)
     z_b3 = (1.0 - t_b3) * b3_apron + t_b3 * z_t3_toe
@@ -212,18 +212,49 @@ def field(s, d):
     z_b1 = (1.0 - t_b1) * (z_t2_toe + 1.8) + t_b1 * z_b1_top
 
     bench_z = np.where(d < d_t3, z_b3, np.where(d < d_t2, z_b2, z_b1))
-    bench_z += 0.32 * variation(3.5) + 0.14 * variation(1.7)
+    bench_z += 0.28 * variation(3.5) + 0.12 * variation(1.7)
     bench_mask = (
-        ease((s - 32.5) / 3.0)
+        ease((s - 32.0) / 2.2)
         * ease((89.5 - s) / 4.5)
         * ease((d - (d_t3 - 7.5)) / 3.0)
         * ease((d_t2 + 6.5 - d) / 2.8)
     )
     z = z + bench_mask * (bench_z - z)
-    # Feather the T3 interrupted path apron ends (61.2,170.5) & (73.5,174.5) seamlessly
-    for px, py, pz in ((61.2, 170.5, 53.75), (67.5, 172.5, 55.05), (73.5, 174.5, 56.15)):
-        pm = ridge(px, py, 3.6, 2.4)
-        z = z + 0.85 * pm * (pz - z)
+
+    # Defect #4b: Shape a gentle, contour-hugging local bench along T3's two
+    # partly-buried interrupted flagstone bands PathA & PathB near W(5000,2100)
+    # (strictly local to S=60..74, >7 m west of L3 and independent of L3).
+    path_nodes = (
+        (61.8, 170.8, 53.75),
+        (65.8, 172.0, 54.65),
+        (68.2, 172.8, 55.25),
+        (72.4, 174.4, 56.15),
+    )
+    min_pd = np.full_like(s, np.inf)
+    path_z = np.zeros_like(z)
+    for (s0, d0, z0), (s1, d1, z1) in zip(path_nodes, path_nodes[1:]):
+        ds_p, dd_p = s1 - s0, d1 - d0
+        t_p = np.clip(((s - s0) * ds_p + (d - d0) * dd_p) / (ds_p * ds_p + dd_p * dd_p), 0.0, 1.0)
+        dist_p = np.hypot(s - (s0 + t_p * ds_p), d - (d0 + t_p * dd_p))
+        closer = dist_p < min_pd
+        min_pd[closer] = dist_p[closer]
+        path_z[closer] = z0 + t_p[closer] * (z1 - z0)
+    # Keep a gentle downhill roll (0.28 m/m beyond 1.2 m) so bands sit 5-12 cm proud
+    # with feathered ends tucked smoothly into natural sloping ground.
+    path_fade = 1.0 - ease((min_pd - 1.35) / 3.4)
+    z = z + path_fade * (path_z + 0.10 * variation(2.6) - z)
+
+    # Defect #6: Lower and soften the sharp bare green cone clipping Rib4
+    # (S=36..44, D=188..200) down to a terraced Z=63.5..65.5 m rock shoulder
+    # meeting Rib4's extended plinth (65.6 m) and FORE_WEST behind.
+    rib4_cone = (
+        ease((s - 35.5) / 2.2)
+        * ease((44.8 - s) / 2.6)
+        * ease((d - 186.5) / 3.0)
+        * ease((201.5 - d) / 3.2)
+    )
+    rib4_cap = 63.4 + 2.0 * ease((d - 188.0) / 9.0) + 0.35 * variation(3.0)
+    z -= rib4_cone * np.maximum(0.0, z - rib4_cap)
 
     # Support upper rock shoulders behind the high bend & eastern curtain (D >= 191)
     # without creating vertical spikes or invading Tier 2/3 benches.
@@ -550,12 +581,15 @@ def _terrace_outcrops(b, z_grid):
     t2_s = [33.6, 40.2, 43.5, 49.8, 57.6, 64.0, 69.5, 75.5, 82.5, 88.0]
     t2_d = [186.0, 181.5, 179.5, 180.5, 182.5, 181.5, 183.0, 185.0, 187.5, 189.5]
     t2_crest = [64.7, 64.3, 64.4, 64.2, 65.5, 64.5, 64.0, 64.3, 64.4, 64.2]
-    t3_s = [35.3, 41.2, 43.2, 51.4, 58.9, 64.0, 70.1, 75.3, 82.5, 88.0]
-    t3_d = [182.5, 176.0, 174.5, 176.0, 179.0, 176.0, 177.5, 179.5, 182.0, 184.0]
-    t3_crest = [60.2, 59.6, 59.6, 60.6, 62.1, 60.1, 59.0, 59.5, 59.4, 59.0]
+    t3_s = [33.6, 37.2, 40.5, 43.2, 51.4, 58.9, 64.0, 70.1, 75.3, 82.5, 88.0]
+    t3_d = [180.5, 178.0, 175.5, 174.5, 176.0, 177.2, 176.0, 177.5, 179.5, 182.0, 184.0]
+    t3_crest = [60.6, 60.8, 59.7, 59.6, 60.6, 62.1, 60.1, 59.0, 59.5, 59.4, 59.0]
 
     # (S, D, strike_half_w, inward_run, dip, count, max_lift)
     sites = [
+        # Defect #6: Terraced bedrock shoulder grounding Rib4 (S=38..43, D=189..197)
+        (39.4, 191.2, 3.6, 3.0, 0.28, 5, 0.90),
+        (41.5, 195.0, 3.4, 3.0, 0.24, 5, 0.95),
         # Bench 1 — rocky shoulders stepping down from upper buttresses & east curtain toe
         (43.5, 186.5, 4.6, 3.2, 0.24, 5, 0.85),
         (49.0, 184.5, 5.0, 3.4, 0.20, 5, 0.90),
@@ -572,7 +606,7 @@ def _terrace_outcrops(b, z_grid):
         (91.5, 194.0, 5.0, 3.6, -0.28, 5, 1.10),
         (95.0, 204.0, 5.4, 4.0, -0.32, 5, 1.30),
         # Bench 2 — low fractured rock strips visible between Tier 2 (fore_shelf) & Tier 3
-        (38.5, 181.5, 3.6, 2.5, 0.22, 4, 0.55),
+        (37.6, 182.2, 3.4, 2.4, 0.20, 4, 0.55),
         (44.5, 177.2, 4.4, 2.6, 0.18, 5, 0.60),
         (51.5, 178.2, 4.8, 2.7, -0.16, 5, 0.60),
         (57.5, 180.4, 4.4, 2.6, -0.20, 4, 0.60),
@@ -956,11 +990,8 @@ def _east_promontory(b):
             )
 
 
-def build(b):
-    terrain._court_and_landing(b, "refined", landing_start=210.45)
-    steps.build(b)
-    banks.build(b)
-    curtain.build(b)
+def rock_hill(b):
+    """The accepted continuous terrain grid, shared with the collision layout."""
     s, d = np.meshgrid(
         np.arange(-150, 149, dtype=float), np.arange(82, 291, dtype=float)
     )
@@ -970,6 +1001,15 @@ def build(b):
     z = field(s, d)
     plane = A.origin[:2] + np.stack((s, d), axis=-1) @ FRAME
     b.grid_solid("RockHill", np.dstack((plane, z)), base_z=-9)
+    return s, d, z
+
+
+def build(b):
+    terrain._court_and_landing(b, "refined", landing_start=210.45)
+    steps.build(b)
+    banks.build(b)
+    curtain.build(b)
+    s, d, z = rock_hill(b)
     ledges(b, s, d, z)
     _outcrops(b, s, d, z)
     _dry_banks(b, s, d, z)

@@ -1,31 +1,45 @@
-# Castle · Current working state
+# Castle · Current state
 
-20 December 2026. Update this handover after each owner-approved batch.
+20 December 2026, audited against the working tree. **Phase 1, Gate 2 awaits owner approval of exterior placement and proportions.** Layout parity, final review and UE5 production remain open.
 
-## Accepted scenes
+## Progress
 
-- Combined rear and campus reference assembly: `build/h512/final/approach.blend` (SHA-256 prefix `d4b6a93030d7690a`).
-- Rear rollback: `build/h14/final/approach.blend` (`ecc5e27861baf7df`).
-- Rear H5–H12 review: `build/h512/index.html`. See [measurements and accepted differences](rear_priorities.md#high-range-study).
-- Great Hall: `build/hall2/GreatHall.blend` and `build/study/hall_roses/castle_study.blend`. [West front and recessed windows](visual_study.md#great-hall-approved-study--19-december-2026) approved. Glass is 240 mm behind the wall face.
-- Camera-equipped rear generator input: `build/study/rear/rear.blend`. Confirm it matches the accepted campus before rebuilding.
-- Tracked layout: `build/castle_greybox.blend` (`0a918695540b0741`). Phase 1 Gate 2 awaits explicit approval. The published checkpoint still expects the previous layout (`556250bc6229`), so `make check` reports that known mismatch.
+| Work | Status |
+| --- | --- |
+| Phase 0 foundations | Masterplan, metre scale, camera locks, UE kit specification and Blender generators exist. |
+| Original campus | Seven-layer exterior built and measured. Great Hall symmetry and recessed roses approved on 19 December. Remaining visual issues are in the [campus review](visual_study.md#results-and-limits). |
+| Rear exterior study | **58/63 visually approved** (92%). U, L, W, M, H, T, F and R groups closed. Five [finishes](rear_priorities.md#finishes) open. |
+| Layout promotion | **All 48 structural rear items (of 58 approved) + Great Hall symmetry + `STR_GardenArcade` promoted** in `e5db0751e709e186` (10 rear items are detail/planting only). L1/T1, L3, T5, M9 alley and R3 parity issues resolved and verified. See the [layout register](rear_checklist.md#greybox-sync). |
+| Publication and reproduction | Both public viewers and checkpoints predate the accepted work. Current `make check` is blocked. |
+| UE5 production | Pending Gate 2 layout approval. The [kit contract](../specs/kit_catalog.json) is provisional. Modular assets, interiors, LODs, collision, UVs, material bakes and export/import verification remain to do. |
 
-## Next work and outstanding issues
+## Which files to open
 
-- Rear checklist: 36 of 63 approved. U1–U4, L1–L3, W1–W8, M1–M9 and H1–H12 are resolved for this study.
-- Next candidate: T1–T6 terraces. See [targets and acceptance tests](rear_priorities.md#terraces). F1–F8 foreground, R1–R8 landscape and S1–S5 finishes remain open.
-- Existing skyline discrepancy: five belfry pixels against the refreshed campus mask (plus the prior 38-pixel EastLanterns difference). Reconcile before publication. Preserve the existing zero-loss test.
-- Keep deck pinch point is 1.56 m at parapet caps. Stepped rear-deck circulation still needs design.
-- Greybox promotion pending for W6–W8, M1–M9, H1–H3, H5–H11. Great Hall west bay and tower stations, paired aisles, nave and lantern also await layout promotion. See [layout table](rear_checklist.md#greybox-sync).
-- Latest reopened checks: 11 rear strips, 825 lawn-route samples, 1,850 bridge daylight pixels and four aerial crown masks. See `build/h512/checks.log`.
+Paths under `build/` are machine-local except the tracked greybox. Hashes are SHA-256 prefixes.
 
-## Start a pass
+| Purpose | File or viewer |
+| --- | --- |
+| Latest owner-accepted combined scene | `build/tfr/phase2/approach.blend` (`bf9e0decb7263877`). Review `build/tfr/index.html` |
+| Latest promoted working layout | `build/castle_greybox.blend` (`e5db0751e709e186`, 166 meshes). `specs/masterplan.json` (`d16b99d439a60956`) |
+| Rear generator input after promotion | `build/study/rear/rear.blend` (`26f5a30649751eca`) |
+| Accepted Hall study | `build/hall2/GreatHall.blend`, `build/study/hall_roses/castle_study.blend`. [Hall review](visual_study.md#great-hall-approved-study--19-december-2026) |
+| Rollback scenes | `build/h512/final/approach.blend` (`d4b6a93030d7690a`), `build/tfr/phase1b/approach.blend` (`932a9a161d54ac12`), `build/h14/final/approach.blend` (`ecc5e27861baf7df`) |
+| Historical public evidence | [Campus viewer](../renders/study/index.html) and [rear viewer](../renders/rear/index.html). Standard `build/study/campus/castle_study.blend` and `build/study/rear_landscape/landscape.blend` also predate the latest approvals. |
 
-- Read the relevant [checklist](rear_checklist.md), [priority section](rear_priorities.md), [original study review](visual_study.md) and [ownership table](rear_study.md).
-- Use [the refinement command](refinement.md). Freeze the accepted assembly before changing source. Inspect the original reference and mark native-pixel targets. Keep the locked cameras, planting when practical, and a reverse/depth view.
-- Rear A: `reference/rear-winter.png`, 6356 × 3256. Rear B checks depth. Original campus: `reference/above.png` and `reference/below.png`.
-- One render process at a time. 2400 px / 12 samples for reviews, native borders / 16–32 samples for detail. 1280 px / 4 samples is composition only.
-- Stop for visual feedback after matched comparisons and local geometry checks. Full publication, reproduction and layout promotion require separate owner approval.
+The T/F/R refinements and full structural layout promotion (`e5db0751e709e186`) are uncommitted over `c4eee74` (HEAD records 36/63 and layout `0a918695540b0741`). Preserve the local accepted scene and evidence.
 
-Keep this file concise. Record detailed measurements, inferred forms and structural promotion status in the linked study notes.
+## Verified and outstanding
+
+- **Layout promotion & parity verified (`e5db0751e709e186`).** `make test` `56/56` passed (including closed/outward solid checks on all 25 rear layout proxy groups). `make base-check` passed (`166/166` `layout_sync`, Gates 1–4 PASS, `520,650` tris, `825` lawn-route samples, `9/9` sockets, `7` interior volumes, `check_bay_cap.py` PASS) with Metal-rendered `renders/phase1/` QA plates. `make draft` (`9/9`) and refreshed `build/study/rear/rear.blend` (`26f5a30649751eca`, reopened cameras + `9/9`) passed. All 10 promoted greybox rear routes verified (`castle_stair`, `skybridge`, `lower_bridge`, `lower`, `hillside`, `east_stairs`, `enclosure_walk`, `bend_stairs`, `middle_alley` all `0` off-level >25 mm / `0` misses / `0` obstacles; `approach_road` matches accepted `phase2` identically). Fresh `assemble.build_shells()` from `rear.blend` matched `build/tfr/phase2/approach.blend` with `1,305` common objects, `0` `old_only`, `0` `new_only`, `0` remaining proxies or proxy slates, `0` `TER_DistantValley` vertices differing >1 mm (`mean_abs_dz=0.000000`), `0` `below.png` sky loss above row 190, and `0/0/0/0` aerial crown changes.
+- Retained detailed-scene checks (`build/tfr/phase2/verify_report.json`): 825 lawn-route samples, nine clear sockets, 11 rear swept strips, 44 foundations, 3,009 planting walk samples and 550 meadow-path samples without failures.
+- Open design/circulation items: Keep deck circulation remains unresolved (`1.56 m` parapet cap pinch). Decide whether other inferred decks and meadow steps become playable routes.
+- Fresh campus mask comparison found five belfry sky-loss pixels, 1,850/1,850 clear bridge pixels and four unchanged aerial crown masks. Earlier 38-pixel EastLanterns loss was absent. T/F/R zero-new-loss compares its frozen predecessor. Preserve both tests.
+- Accepted visual residuals are recorded with the [T/F/R review](rear_priorities.md#terraces-enclosure-and-landscape-study), including close woodland, grass, terrain skirt/mound and existing black render panels. Other campus issues include intersecting masonry, solid window backs, depth uncertainty and the roughly 50 px upper lawn stair offset in the December baseline.
+- Reference intake passes (seven PNGs, 41 routes). The [lake view](visual_study.md#lake-view) is registered as independent secondary evidence with local coordinates. Checkpoint blockers remain: the original checkpoint expects layout `556250bc6229` (plus old masterplan, model and verification hashes), and the rear checkpoint expects inputs `a756a6419e94` while current inputs are `812e22e1e3e6`. Archive fingerprints and links passed. Full publication/reproduction awaits approval.
+
+## Next batches
+
+1. In the exterior study, finish S1 stone scale, S2 openings, S3 slate, S4 paving/coping and S5 weathering/light. Address the remaining 5-px belfry skyline discrepancy and resolve keep-deck circulation/depth decisions needed for Gate 2.
+2. Seek explicit Gate 2 sign-off and the separate publication approval. Refresh both studies, rerun final verification and reproduce against the new checkpoint. After Gate 2 approval, begin Z01 modular production, followed by Z02, Z03 and interiors.
+
+For work instructions use [AGENTS.md](../AGENTS.md) and the [refinement pipeline](refinement.md). The checklist owns feature and promotion status. The priority and visual-study notes retain measurements and past reviews.

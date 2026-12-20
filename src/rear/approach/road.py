@@ -211,7 +211,7 @@ def _lamp(b, i, p, z):
         )
 
 
-def _edges(b, normals):
+def _edges(b, normals, layout=False):
     """Retain the drops in short runs, leaving room for broken rock and turf."""
     pts = ROAD_CENTRELINE
     rng = np.random.default_rng(881)
@@ -229,9 +229,10 @@ def _edges(b, normals):
             outward = (1 - f) * bank[j] + f * bank[j + 1]
             return point + outward * setback, (1 - f) * pts[j, 2] + f * pts[j + 1, 2]
 
-        for k, (t, sign, _) in enumerate(_LAMPS):
-            if side == sign:
-                _lamp(b, k, *station(t, 0.46))
+        if not layout:
+            for k, (t, sign, _) in enumerate(_LAMPS):
+                if side == sign:
+                    _lamp(b, k, *station(t, 0.46))
 
         for start, stop, height in runs:
             # A restrained batter and sloped ends run out into the bank.
@@ -265,6 +266,14 @@ def _edges(b, normals):
                 MAT_RETAINING,
                 GROUP,
             )
+            if layout:
+                b.loft_chain(
+                    f"ApproachRoad_GuardCap{tag}",
+                    [section(j, True) for j in range(start, stop + 1)],
+                    MAT_TRIM,
+                    GROUP,
+                )
+                continue
             for j in range(start, stop):
                 length = np.linalg.norm(edge[j + 1] - edge[j])
                 n = max(1, round(length / 1.16))
@@ -278,6 +287,8 @@ def _edges(b, normals):
                         GROUP,
                     )
 
+        if layout:
+            continue
         # Tilted beds outside the carriageway. Let the continuous bench
         # show through between outcrops instead of lining both sides.
         for j in range(5, 42):
@@ -307,7 +318,7 @@ def _edges(b, normals):
                 )
 
 
-def _landing(b, rows):
+def _landing(b, rows, layout=False):
     """Splay the level paving into the two plinths, stopping at a low parapet."""
     # Preserve the entire surveyed Z71 strip. Beyond the inner cone the
     # original narrow deck left an exposed vertical edge on three sides.
@@ -358,13 +369,13 @@ def _landing(b, rows):
         MAT_RETAINING,
         GROUP,
     )
-    for i in range(6):
+    for i in range(1 if layout else 6):
         s = -86.14 + i * 1.14
         sd_box(
             b,
             f"ApproachRoad_StopCap{i}",
             s,
-            s + 1.13,
+            -79.31 if layout else s + 1.13,
             232.85,
             233.63,
             71.78,
@@ -399,7 +410,7 @@ def _landing(b, rows):
         )
 
 
-def build(b):
+def build(b, layout=False):
     """Build the Pass 4 approach road, masonry embankments, parapets and rock bench."""
     pts = ROAD_CENTRELINE
     widths = ROAD_WIDTHS
@@ -431,7 +442,7 @@ def build(b):
             ]
         )
 
-    _landing(b, deck_rows)
+    _landing(b, deck_rows, layout=layout)
     b.grid_solid(
         "ApproachRoad_Deck", deck_rows, base_z=53.0, mat=MAT_PAVING, group=GROUP
     )
@@ -439,7 +450,7 @@ def build(b):
         "ApproachRoad_RockBench", bench_rows, base_z=15.0, mat=MAT_ROCK, group=GROUP
     )
 
-    _edges(b, normals)
+    _edges(b, normals, layout=layout)
 
     # Sculpted rocky arrival shoulder supporting the upper road bend, WestCone, InnerCone
     # and EastWingReturn without exposing a rectangular cube left of WestCone.
@@ -490,6 +501,8 @@ def build(b):
     ]
     b.loft_chain("ApproachRoad_ArrivalSeat", seat_rings, mat=MAT_ROCK, group=GROUP)
 
+    if layout:
+        return
     # Sculpted rock crag outcrops hugging the bend below LeftLantern and receding road shoulder
     for cname, sc, dc, rx, ry, zb, zm, zp, yaw_off in [
         (

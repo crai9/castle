@@ -61,6 +61,35 @@ class LayoutTests(unittest.TestCase):
                     self.assertFalse(case["probes"][name]["misses"])
                     self.assertFalse(case["probes"][name]["centre_obstacles"])
 
+    def test_promoted_rear_layout_parts(self):
+        from src.greybox import rear_layout
+
+        groups = rear_layout.layout_parts()
+        self.assertGreaterEqual(len(groups), 25)
+        for group_name, builder in groups.items():
+            self.assertTrue(builder.parts, f"Empty proxy group: {group_name}")
+            for part_name, (v, faces) in builder.parts.items():
+                with self.subTest(group=group_name, part=part_name):
+                    edges = Counter(
+                        (i, j) for f in faces for i, j in zip(f, f[1:] + f[:1])
+                    )
+                    self.assertTrue(
+                        all(n == 1 and edges[j, i] == 1 for (i, j), n in edges.items()),
+                        f"Non-manifold solid {group_name}/{part_name}",
+                    )
+                    tri = (v - v[0])[
+                        [
+                            (a, b, c)
+                            for a, *rest in faces
+                            for b, c in zip(rest, rest[1:])
+                        ]
+                    ]
+                    self.assertGreater(
+                        np.linalg.det(tri).sum(),
+                        0.0,
+                        f"Inverted solid {group_name}/{part_name}",
+                    )
+
 
 if __name__ == "__main__":
     unittest.main()

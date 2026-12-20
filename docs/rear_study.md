@@ -2,11 +2,11 @@
 
 [Open the rear viewer](../renders/rear/index.html) · [Inspect the measured plan](../renders/rear/revision/plan.png) · [Choose the next improvement](rear_priorities.md)
 
-The current study adds the northern ranges, approaches, terraces, materials and woodland to a copy of the seven-layer campus. **Phase 1, Gate 2 remains open.** The new rear variant prioritises the winter silhouette in A. B exposes a depth conflict at the central shaft. Use the latest accepted assembly for the reviewed design. The greybox records the last promoted layout. Check [pending structural changes](rear_checklist.md#greybox-sync) before rebuilding and keep rear changes reversible.
+The rear study adds the northern ranges, approaches, terraces, materials and woodland to the seven-layer campus. [Current state](current_state.md) identifies the latest accepted assembly, the working layout and the publication status. The published viewer and the geometry described in the dated study below are earlier evidence. Phase 1 Gate 2 remains open.
 
 ## Rebuild and inspect
 
-After [setup](../README.md#rebuild-the-study), run `make rear` to build the landscaped scene from tracked inputs. Open `build/study/rear_landscape/landscape.blend`. Keep one Metal queue active. Use `make rear-preview REAR_VIEWS="stair road"` for selected views. Run `make rear-render` for both sets of colour plates. Check the saved scene and inspect the results before publishing with `make rear-review`.
+For a new modelling pass, start with the [current accepted scene and camera input](current_state.md#which-files-to-open). After approval for the publication run, use [setup](../README.md#rebuild-the-study) and `make rear` to rebuild `build/study/rear_landscape/landscape.blend`. Keep one Metal queue active. Use `make rear-preview REAR_VIEWS="stair road"` for selected views. Run `make rear-render` for both sets of colour plates. Check the saved scene and inspect the results before publishing with `make rear-review`.
 
 1. Compare [Rear A](../renders/rear/landscape/A.jpg) to [winter](../reference/rear-winter.png) for silhouettes and overlaps. Repeat in [Rear B](../renders/rear/landscape/B.jpg) to expose depth assumptions. The landscaped images are half the native winter dimensions with the same framing.
 2. Compare the Hall and lawn at native resolution with the [campus study](../renders/study/index.html). Check the aerial garden crowns, lawn bridge opening and the whole lawn-to-Hall walk.
@@ -42,9 +42,9 @@ Assign one writer per row. Coordinate shared edges before changing geometry. One
 
 ## Why the shells sit here
 
-### Rear silhouette study · 18 December
+### Archive · Rear silhouette study · 18 December
 
-The [wing variant](../src/rear/approach/wing.py) scales the wing, towers, slate batches and applied detail about the lawn camera to 81.2% of their previous distance. A trial at 90% left the terminal spire nearly 160 px above the approach cones. The new plinth, stepped return, woodland and hidden depth are inferred. The original cone tips were already visible against taller architecture. In the revised structural mask, row 901 is sky at x 1150 and 1240 and row 915 hits the two cone caps.
+The 18 December trial scaled the wing, towers, slate batches and applied detail about the lawn camera to 81.2% of their previous distance. The subsequent [W2–W3 review](rear_priorities.md#east-wing--hillside--w2-and-w3-reviewed-and-resolved-for-this-study) superseded that transform with a true 1:1 wing. A trial at 90% left the terminal spire nearly 160 px above the approach cones. The new plinth, stepped return, woodland and hidden depth are inferred. The original cone tips were already visible against taller architecture. In the revised structural mask, row 901 is sky at x 1150 and 1240 and row 915 hits the two cone caps.
 
 The [central tower](../src/rear/geometry/skyline.py) now stands at (40.93, 35.60) m. A level bridge at Z 110.04 links its landing to the round drum at (7.20, 26.00). The steep cone and visible arch increase the winter silhouette error. See the [crossings review](rear_priorities.md) for the alternative layouts, signed residuals and daylight checks.
 

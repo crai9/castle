@@ -3,7 +3,8 @@
 Zero bpy dependency at import time so host unit tests, greybox generators,
 original campus study layers, and rear study builders all consume one source
 of truth for footprints, centre lines, heights, clear widths, openings,
-landings, and terrain contacts across batches U1-U4, L1-L3, W5, and W2-W3.
+landings, and terrain contacts (paired with `hall_layout.py`, `rear_layout.py`,
+`rear_approach_layout.py`, and `rear_high_layout.py`).
 """
 
 from __future__ import annotations
@@ -294,6 +295,62 @@ CASTLE_STAIR_LANDING_M = 3.2
 CASTLE_STAIR_UPPER_BEZIER = ((36.32, 208.9), (33.4, 206.65), (30.8, 204.4), (30.25, 200.8))
 CASTLE_STAIR_LOWER_BEZIER = ((29.81, 197.92), (29.26, 194.32), (29.94, 191.36), (30.6, 188.5))
 
+# ---------------------------------------------------------------------------
+# Batch R3: Distant valley wedge sculpting (strictly outside below/above)
+# ---------------------------------------------------------------------------
+
+VALLEY_BELOW_ORIGIN_XY = (3.8805, -202.4307)
+VALLEY_BELOW_LEFT_NORMAL = (-0.81579, -0.57834)
+
+
+def eval_valley_wedge_z(x: np.ndarray, y: np.ndarray, z: np.ndarray) -> np.ndarray:
+    """Lower TER_DistantValley's climbing right wedge outside below.png & above.png."""
+    dist_outside_below = (
+        (x - VALLEY_BELOW_ORIGIN_XY[0]) * VALLEY_BELOW_LEFT_NORMAL[0]
+        + (y - VALLEY_BELOW_ORIGIN_XY[1]) * VALLEY_BELOW_LEFT_NORMAL[1]
+    )
+    mask = ease((-195.0 - x) / 32.0) * ease((dist_outside_below - 1.0) / 10.0)
+    undul = 3.2 * np.sin(0.022 * x + 0.031 * y) + 2.0 * np.cos(0.041 * x - 0.027 * y + 0.8)
+    valley_cap = (
+        26.0
+        + 10.0 * ease((y - 95.0) / 80.0)
+        + 5.0 * ease((-370.0 - x) / 110.0)
+        + undul
+    )
+    return np.where(z > valley_cap, z - mask * (z - valley_cap), z)
+
+
+def valley_gully_weight(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+    pts = np.stack((x, y), axis=-1) - REAR_ORIGIN_XY
+    s = pts[..., 0] * REAR_FRAME[0, 0] + pts[..., 1] * REAR_FRAME[0, 1]
+    d = pts[..., 0] * REAR_FRAME[1, 0] + pts[..., 1] * REAR_FRAME[1, 1]
+    distance = np.maximum.reduce([54.0 - s, s - 123.0, 110.0 - d, d - 188.0, np.zeros_like(s)])
+    return ease(distance / 19.0)
+
+
+def eval_valley_gully_z(x, y, z):
+    """One historic gully cut, for rebuilding from older camera inputs."""
+    return np.where(z > 28.0, 28.0 + (z - 28.0) * valley_gully_weight(x, y), z)
+
+
+def eval_valley_mound_z(x, y, z):
+    """Western wooded shoulder added in the original campus study."""
+    mound = np.exp(-(((x + 305.0) / 75.0) ** 2) - ((y - 205.0) / 140.0) ** 2)
+    return z + np.where((x < -165.0) & (z > -25.0), mound * (44.2 + 1.38 * np.sin(x * 0.19 + y * 0.12)), 0.0)
+
+
+def eval_valley_layout_z(x, y, z):
+    """Accepted relief: the compounded gully profile, shoulder and one R3 wedge.
+
+    The accepted predecessor already included a gully cut before rear assembly.
+    Express its final grade in one shared construction (the western mound does
+    not intersect the gully). The rear pass must not sculpt this again.
+    """
+    weight = valley_gully_weight(x, y)
+    z = np.where(z > 28.0, 28.0 + (z - 28.0) * weight**2, z)
+    z = eval_valley_mound_z(x, y, z)
+    return eval_valley_wedge_z(x, y, z)
+
 
 def compute_hill_profile() -> tuple[tuple[float, float, float], ...]:
     """Return (start_m, end_m, elevation_z) for each tread and landing on the L1 hillside stair."""
@@ -347,80 +404,6 @@ def lower_ramp_sdz(t: float) -> tuple[float, float, float]:
     return float(p[0]), float(p[1]), float(min(LOWER_DECK_Z, LOWER_BOTTOM_Z + LOWER_GRADE * t))
 
 
-def eval_rear_crossing_bank_z(s: np.ndarray, d: np.ndarray) -> np.ndarray:
-    """Simplified greybox ground field for the L1-L3 rear crossing banks, gully, and stair cut."""
-    # Base rear hillside descending north-eastward from castle plateau (D~212 -> 125)
-    z = np.interp(d, [115.0, 145.0, 172.5, 196.0, 214.0, 225.0], [38.0, 46.5, 51.5, 58.0, 63.8, 64.0])
-    z = z + 0.045 * (s - 60.0) * ease((d - 140.0) / 40.0) * ease((212.0 - d) / 14.0)
-    rough = 0.65 * np.sin(0.14 * s + 0.11 * d) + 0.35 * np.cos(0.27 * s - 0.21 * d)
-    z = z + rough
-
-    # Grade independent castle stair bank (L1)
-    edges, _, heights = compute_castle_stair_flight()
-    nearest = np.full_like(s, np.inf)
-    grade = np.zeros_like(s)
-    for a, c, h in zip(edges, edges[1:], heights):
-        dx, dy = c - a
-        t = np.clip(((s - a[0]) * dx + (d - a[1]) * dy) / (dx * dx + dy * dy), 0.0, 1.0)
-        dist = np.hypot(s - a[0] - dx * t, d - a[1] - dy * t)
-        use = dist < nearest
-        nearest[use] = dist[use]
-        grade[use] = h
-    bank = np.clip((nearest - 2.55) / 7.8, 0.0, 1.0)
-    blend = bank * bank * (3.0 - 2.0 * bank)
-    z = blend * z + (1.0 - blend) * (grade - 0.28 + bank * 0.68)
-
-    # Oblique dry valley gully cut under the 14 m open lower span (L2),
-    # matching P3_RockHill's 38.8..40.6 m open gully floor across s in [89.5, 103.5].
-    centre = LOWER_CENTRE + 0.5 * (d - LOWER_DEPTH) + 1.4 * np.sin((d - 171.0) / 6.0)
-    away = np.abs(s - centre)
-    floor = np.interp(d, [107.0, 130.0, 147.0, 163.0, 174.0, 180.0, 186.0], [34.0, 36.0, 37.0, 38.0, 39.2, 42.0, 52.0])
-    toe = ease((away - 6.6) / 7.2)
-    bed = floor + toe * 10.5
-    throat = ease((d - 103.0) / 20.0) * ease((188.0 - d) / 11.0)
-    z = z + throat * ease((22.0 - away) / 7.0) * np.minimum(0.0, bed - z)
-
-    # Grade approach ramp, bridge landings, and hillside steps (L3)
-    def bench(a, c, ha, hc, settle, width, feather):
-        nonlocal z
-        vx, vy = c[0] - a[0], c[1] - a[1]
-        t = np.clip(((s - a[0]) * vx + (d - a[1]) * vy) / (vx * vx + vy * vy), 0.0, 1.0)
-        dist = np.hypot(s - a[0] - vx * t, d - a[1] - vy * t)
-        fade = ease((dist - width) / feather)
-        lip = (1.0 - t) * ha + t * hc - settle
-        z = z + (1.0 - fade) * (lip - z)
-
-    bench(LOWER_FOOT_SD, LOWER_BEND_SD, LOWER_BOTTOM_Z, LOWER_DECK_Z, 0.47, 2.35, 4.2)
-    bench(LOWER_FOOT_SD - 1.5 * LOWER_UP, LOWER_FOOT_SD, LOWER_BOTTOM_Z, LOWER_BOTTOM_Z, 0.045, 2.3, 4.25)
-    for a_s, c_s in ((83.8, 85.3), (107.8, 111.8)):
-        bench((a_s, LOWER_DEPTH), (c_s, LOWER_DEPTH), LOWER_DECK_Z, LOWER_DECK_Z, 0.1 if a_s > 100 else 0.53, 2.35, 3.0)
-    # Guarantee the clear 14 m arch barrel stays unobstructed down to Z<=41.5 m
-    in_arch = ease((7.6 - np.abs(s - LOWER_CENTRE)) / 1.4) * ease((5.5 - np.abs(d - LOWER_DEPTH)) / 2.0)
-    z = z - in_arch * np.maximum(0.0, z - 40.5)
-
-    hill_profile = compute_hill_profile()
-    u, v = HILL_DOWN_SD
-    station = (s - HILL_HEAD_SD[0]) * u + (d - HILL_HEAD_SD[1]) * v
-    abscissa, grade_h = [], []
-    for a, c, h in hill_profile:
-        abscissa.extend((a, c))
-        grade_h.extend((h, h))
-    c_end = hill_profile[-1][1]
-    t = np.clip(station, 0.0, c_end)
-    dist = np.hypot(s - HILL_HEAD_SD[0] - u * t, d - HILL_HEAD_SD[1] - v * t)
-    fade = ease((dist - 2.25) / 6.5)
-    height = np.interp(station, abscissa, grade_h)
-    cut = 0.23 * ease(station / 2.0) * ease((c_end - station) / 2.0) + 0.055
-    z = z + (1.0 - fade) * (height - cut - z)
-
-    # Open grassy shoulder at top of hillside steps
-    shoulder = ease((d - 190.8) / 1.8) * ease((207.0 - d) / 10.0)
-    shoulder = shoulder * ease((s - 104.0) / 4.5) * ease((132.0 - s) / 10.0)
-    bench_top = grade_h[0] - 0.055 + 0.12 * np.maximum(0.0, d - 193.0)
-    z = z + shoulder * np.minimum(0.0, bench_top - z)
-    return np.maximum(-8.0, z)
-
-
 # Greybox-promoted rear layout shells retired by detailed rear build_shells() so
 # rear assembly never duplicates P3_/P4_/P5_ geometry when built from the synced greybox.
 PROMOTED_REAR_PROXIES = (
@@ -428,5 +411,7 @@ PROMOTED_REAR_PROXIES = (
     "STR_RearCastleStair",
     "STR_RearLowerBridge",
     "STR_RearHillsideSteps",
+    "STR_RearTerraces",
+    "STR_RearEnclosure",
     "TER_RearCrossingBank",
 )

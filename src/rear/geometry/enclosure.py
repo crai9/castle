@@ -344,7 +344,7 @@ def _house(b):
         _box(p, f"LowRoof_Sill{i}", x - 0.66, x + 0.66, 9.22, 9.60, 64.34, 64.58, MAT_TRIM)
         _box(p, f"LowRoof_Head{i}", x - 0.62, x + 0.62, 9.26, 9.60, 66.62, 66.84, MAT_TRIM)
         for sign in (-1, 1):
-            _box(p, f"LowRoof_Jamb{i}_{sign}", x + sign * 0.55 - 0.09, x + sign * 0.55 + 0.09, 9.28, 9.58, 64.52, 66.65, MAT_TRIM)
+            _box(p, f"LowRoof_Jamb{i}_{sign}", x + sign * 0.55 - 0.09, x + sign * 0.55 + 0.09, 9.28, 9.58, 64.50, 66.68, MAT_TRIM)
 
     # Restrained recessed rear windows on LowRoof_Body (F8 exposed rear resolution)
     for i, x in enumerate((-8.5, -2.5, 3.5, 9.5, 15.5, 21.0)):
@@ -352,7 +352,7 @@ def _house(b):
         _box(p, f"LowRoof_SillRear{i}", x - 0.68, x + 0.68, 19.90, 20.26, 64.26, 64.50, MAT_TRIM)
         _box(p, f"LowRoof_HeadRear{i}", x - 0.64, x + 0.64, 19.90, 20.22, 66.72, 66.96, MAT_TRIM)
         for sign in (-1, 1):
-            _box(p, f"LowRoof_JambRear{i}_{sign}", x + sign * 0.56 - 0.09, x + sign * 0.56 + 0.09, 19.90, 20.18, 64.45, 66.75, MAT_TRIM)
+            _box(p, f"LowRoof_JambRear{i}_{sign}", x + sign * 0.56 - 0.09, x + sign * 0.56 + 0.09, 19.90, 20.18, 64.44, 66.78, MAT_TRIM)
 
     _place(b, p, GABLE[:2])
 
@@ -363,15 +363,17 @@ def _bastion(b):
     w, d = 9.20, 9.60
 
     # 1. Core masonry mass & battered rock-seated foundation plinth
-    _box(p, "ShortReturn_Core", 0.0, w, 0.46, d, 38.0, 66.48)
-    _box(p, "ShortReturn_PlinthRear", -0.25, w + 0.25, d - 0.15, d + 0.42, 38.0, 52.60, MAT_RETAINING)
-    _box(p, "ShortReturn_PlinthSideR", w - 0.15, w + 0.36, 0.30, d + 0.30, 38.0, 52.60, MAT_RETAINING)
+    # Core stops cleanly at z=66.22 (0.28 m below finished Deck top z=66.50 -> zero coplanar Z-fighting!)
+    _box(p, "ShortReturn_Core", 0.0, w, 0.46, d, 38.0, 66.22)
+    _box(p, "ShortReturn_PlinthRear", -0.25, w + 0.36, d - 0.15, d + 0.42, 38.0, 52.60, MAT_RETAINING)
+    _box(p, "ShortReturn_PlinthSideR", w - 0.15, w + 0.36, 0.30, d - 0.16, 38.0, 52.58, MAT_RETAINING)
     _box(p, "ShortReturn_RearApron", -0.45, w + 0.45, d + 0.32, d + 1.65, 38.0, 50.10, MAT_PAVING)
     _box(p, "ShortReturn_RearCurb", -0.50, w + 0.50, d + 1.58, d + 1.84, 49.80, 50.22, MAT_TRIM)
 
     # Recessed fighting deck inside the four-turret parapet + low rear stair-head curb
-    _box(p, "ShortReturn_Deck", -0.20, w + 0.20, -0.20, d + 0.20, 66.20, 66.48, MAT_PAVING)
-    _box(p, "ShortReturn_DeckCurb", 2.20, 6.80, d - 2.35, d - 0.65, 66.44, 66.84, MAT_TRIM)
+    # Inset strictly inside parapet walls (0.08..w-0.08, 0.08..d-0.08) and proud of Core (66.22) & Lip (66.44).
+    _box(p, "ShortReturn_Deck", 0.08, w - 0.08, 0.08, d - 0.08, 66.18, 66.50, MAT_PAVING)
+    _box(p, "ShortReturn_DeckCurb", 2.20, 6.80, d - 2.35, d - 0.65, 66.48, 66.86, MAT_TRIM)
 
     # 2. F7: Shaded blind gate recess near winter (3300,2170) — centre u=5.00 -> s=3.89, d=169.03
     # Readable stone threshold (z=51.80) over rock-seated plinth, chamfered jambs, lintel,
@@ -388,16 +390,16 @@ def _bastion(b):
     _box(p, "ShortReturn_Pier0", 0.0, g0, -0.20, 0.50, z_thresh - 0.22, z_lintel)
     _box(p, "ShortReturn_Pier1", g1, w, -0.20, 0.50, z_thresh - 0.22, z_lintel)
     # Heavy chamfered stone gate jambs & projecting stone lintel
-    _box(p, "ShortReturn_GateJambL", g0 - 0.28, g0 + 0.08, -0.32, 0.34, z_thresh, z_lintel, MAT_TRIM)
-    _box(p, "ShortReturn_GateJambR", g1 - 0.08, g1 + 0.28, -0.32, 0.34, z_thresh, z_lintel, MAT_TRIM)
+    _box(p, "ShortReturn_GateJambL", g0 - 0.28, g0 + 0.08, -0.32, 0.34, z_thresh, z_lintel - 0.02, MAT_TRIM)
+    _box(p, "ShortReturn_GateJambR", g1 - 0.08, g1 + 0.28, -0.32, 0.34, z_thresh, z_lintel - 0.02, MAT_TRIM)
     _box(p, "ShortReturn_GateLintel", g0 - 0.34, g1 + 0.34, -0.36, 0.46, z_lintel - 0.04, z_lintel + 0.54, MAT_TRIM)
 
     # Recessed oak timber closure (MAT_DARK -> WOOD via finish_lower.py) backed by stone Core!
     _box(p, "ShortReturn_Shadow", g0 + 0.08, g1 - 0.08, 0.24, 0.48, z_thresh + 0.04, z_lintel - 0.04, MAT_DARK)
     # Deep narrow shadow reveal frame at lintel & jamb rebate (MAT_DARK + _Slit -> VOID)
-    _box(p, "ShortReturn_Gate_SlitTop", g0 + 0.04, g1 - 0.04, 0.14, 0.28, z_lintel - 0.14, z_lintel, MAT_DARK)
-    _box(p, "ShortReturn_Gate_SlitL", g0 + 0.04, g0 + 0.14, 0.14, 0.28, z_thresh + 0.04, z_lintel - 0.08, MAT_DARK)
-    _box(p, "ShortReturn_Gate_SlitR", g1 - 0.14, g1 - 0.04, 0.14, 0.28, z_thresh + 0.04, z_lintel - 0.08, MAT_DARK)
+    _box(p, "ShortReturn_Gate_SlitTop", g0 + 0.04, g1 - 0.04, 0.14, 0.28, z_lintel - 0.14, z_lintel - 0.03, MAT_DARK)
+    _box(p, "ShortReturn_Gate_SlitL", g0 + 0.04, g0 + 0.14, 0.14, 0.28, z_thresh + 0.06, z_lintel - 0.14, MAT_DARK)
+    _box(p, "ShortReturn_Gate_SlitR", g1 - 0.14, g1 - 0.04, 0.14, 0.28, z_thresh + 0.06, z_lintel - 0.14, MAT_DARK)
 
     # 3. F7: Articulated bastion face above lintel (relieving arch, shallow panels, pilaster offsets, slit rhythm)
     _box(p, "ShortReturn_Lintel", 0.0, w, -0.18, 0.50, z_lintel, 65.90)
@@ -464,26 +466,29 @@ def _bastion(b):
         _box(p, f"ShortReturn_RearSill{i}", c_u - 0.28, c_u + 0.28, d - 0.04, d + 0.18, 60.44, 60.62, MAT_TRIM)
 
     # 4. F7: Compact stepped tapered parapet corbels & articulated crenellated crest on all 4 sides
+    # Span trimmed to [0.80, length - 0.80] (embedded solidly inside the 4 corner turrets of radius 1.32-1.76 m)
+    # so adjacent sides NEVER overlap coplanarly at the 4 corners!
     for i in range(4):
         a = ShellBuilder()
         length = d if i % 2 else w
-        # Continuous overhanging machicolation lip & breastwork wall
-        _box(a, f"ShortReturn_Lip{i}", 0.0, length, -0.70, 0.50, 65.94, 66.48, MAT_TRIM)
-        _box(a, f"ShortReturn_Wall{i}", 0.0, length, -0.60, 0.12, 66.44, 67.12, MAT_WALL)
-        _box(a, f"ShortReturn_SillCoping{i}", 0.0, length, -0.66, 0.18, 67.08, 67.20, MAT_TRIM)
+        u_lo, u_hi = 0.80, length - 0.80
+        # Continuous overhanging machicolation lip & breastwork wall (cleanly below Deck top z=66.50)
+        _box(a, f"ShortReturn_Lip{i}", u_lo, u_hi, -0.70, 0.42, 65.94, 66.44, MAT_TRIM)
+        _box(a, f"ShortReturn_Wall{i}", u_lo, u_hi, -0.60, 0.10, 66.44, 67.12, MAT_WALL)
+        _box(a, f"ShortReturn_SillCoping{i}", u_lo, u_hi, -0.66, 0.16, 67.12, 67.22, MAT_TRIM)
 
         # 9 compact 2-tier stepped tapered corbel brackets (height 1.18 m, NOT 1.89 m vertical teeth!)
         us = np.linspace(1.85, length - 1.85, 9)
         for j, u in enumerate(us):
             var = ((j * 5) % 3 - 1) * 0.02
             # Lower tapered cantilever step
-            _box(a, f"ShortReturn_CorbelLo{i}_{j}", u - 0.11 - var, u + 0.11 + var, -0.52, 0.36, 64.78 + var, 65.42, MAT_TRIM)
+            _box(a, f"ShortReturn_CorbelLo{i}_{j}", u - 0.11 - var, u + 0.11 + var, -0.52, 0.34, 64.78 + var, 65.40, MAT_TRIM)
             # Upper wider bearing head carrying the lip
-            _box(a, f"ShortReturn_CorbelHi{i}_{j}", u - 0.17 - var, u + 0.17 + var, -0.78, 0.36, 65.36, 65.96, MAT_TRIM)
+            _box(a, f"ShortReturn_CorbelHi{i}_{j}", u - 0.17 - var, u + 0.17 + var, -0.78, 0.34, 65.36, 65.94, MAT_TRIM)
             # Discrete recessed machicolation throat strictly between brackets
             if j < len(us) - 1:
                 um = 0.5 * (u + us[j + 1])
-                _box(a, f"ShortReturn_Throat_Slit{i}_{j}", um - 0.14, um + 0.14, -0.34, -0.14, 65.38, 65.94, MAT_DARK)
+                _box(a, f"ShortReturn_Throat_Slit{i}_{j}", um - 0.14, um + 0.14, -0.34, -0.14, 65.38, 65.92, MAT_DARK)
 
         # Stepped taller central watch-merlon flanked by lower side merlons with returned copings
         for j, (u, hw_m, top) in enumerate(
@@ -493,12 +498,12 @@ def _bastion(b):
                 (length - 2.25, 0.62, 67.74),
             )
         ):
-            _box(a, f"ShortReturn_Merlon{i}_{j}", u - hw_m, u + hw_m, -0.60, 0.12, 67.12, top - 0.11, MAT_WALL)
-            _box(a, f"ShortReturn_Cap{i}_{j}", u - hw_m - 0.08, u + hw_m + 0.08, -0.68, 0.20, top - 0.12, top - 0.04, MAT_TRIM)
-            _box(a, f"ShortReturn_CapTop{i}_{j}", u - hw_m - 0.03, u + hw_m + 0.03, -0.63, 0.15, top - 0.05, top + 0.04, MAT_TRIM)
-            # Returned vertical cheek stones
+            _box(a, f"ShortReturn_Merlon{i}_{j}", u - hw_m, u + hw_m, -0.60, 0.10, 67.22, top - 0.11, MAT_WALL)
+            _box(a, f"ShortReturn_Cap{i}_{j}", u - hw_m - 0.08, u + hw_m + 0.08, -0.68, 0.18, top - 0.12, top - 0.04, MAT_TRIM)
+            _box(a, f"ShortReturn_CapTop{i}_{j}", u - hw_m - 0.03, u + hw_m + 0.03, -0.63, 0.13, top - 0.05, top + 0.04, MAT_TRIM)
+            # Returned vertical cheek stones (strictly between SillCoping top & Cap bottom -> zero coplanar tie)
             for sgn, tg in ((-1, "L"), (1, "R")):
-                _box(a, f"ShortReturn_Ret{tg}{i}_{j}", u + sgn * (hw_m + 0.01) - 0.04, u + sgn * (hw_m + 0.01) + 0.04, -0.63, 0.15, 67.18, top - 0.11, MAT_TRIM)
+                _box(a, f"ShortReturn_Ret{tg}{i}_{j}", u + sgn * (hw_m + 0.01) - 0.04, u + sgn * (hw_m + 0.01) + 0.04, -0.63, 0.13, 67.22, top - 0.13, MAT_TRIM)
 
         _place(p, a, [(0.0, 0.0), (w, 0.0), (w, d), (0.0, d)][i], 90 * i)
 
@@ -620,7 +625,7 @@ def _bastion(b):
     # Stepped crenellated parapet stepping gently down left-to-right (winter v=1760 -> 1790)
     _box(wing, "RightBastion_Parapet", -1.40, 5.15, -1.70, -0.98, 64.55, 65.15, MAT_WALL)
     for k, (u0, u1, zt) in enumerate(((0.10, 1.45, 66.22), (1.95, 3.35, 66.02), (3.85, 5.05, 65.58))):
-        _box(wing, f"RightBastion_Merlon{k}", u0, u1, -1.70, -0.98, 65.12, zt - 0.12, MAT_WALL)
+        _box(wing, f"RightBastion_Merlon{k}", u0, u1, -1.70, -0.98, 65.15, zt - 0.12, MAT_WALL)
         _box(wing, f"RightBastion_Cap{k}", u0 - 0.07, u1 + 0.07, -1.78, -0.90, zt - 0.13, zt, MAT_TRIM)
     # Recessed narrow vertical slit on RightBastion face
     _box(wing, "RightBastion_Slit0", 2.15, 2.45, -1.72, -1.52, 60.40, 62.10, MAT_DARK)
@@ -752,18 +757,18 @@ def _wall(b):
         zb = bay_z[i]
         # Stepped upper wall tier + horizontal outer overhang lip (replaces continuous tilted stripe!)
         ctr = w0 + tm * vec
-        b.box(f"FrontWall_Bay{i}", float(ctr[0]), float(ctr[1]), seg_l + 0.06, thick, zb - 0.65, zb, yaw, MAT_WALL, GROUP)
+        b.box(f"FrontWall_Bay{i}", float(ctr[0]), float(ctr[1]), seg_l, thick - 0.02, zb - 0.65, zb, yaw, MAT_WALL, GROUP)
         lip_c = ctr - n_dir * (hw + 0.08)
-        b.box(f"FrontWall_Lip{i}", float(lip_c[0]), float(lip_c[1]), seg_l + 0.04, 0.36, zb - 0.30, zb + 0.04, yaw, MAT_TRIM, GROUP)
+        b.box(f"FrontWall_Lip{i}", float(lip_c[0]), float(lip_c[1]), seg_l, 0.34, zb - 0.30, zb + 0.03, yaw, MAT_TRIM, GROUP)
         # Level crenel sill coping along the bay
         sill_c = ctr - n_dir * (hw - 0.34)
-        b.box(f"FrontWall_Sill{i}", float(sill_c[0]), float(sill_c[1]), seg_l + 0.04, 0.82, zb - 0.02, zb + 0.10, yaw, MAT_TRIM, GROUP)
+        b.box(f"FrontWall_Sill{i}", float(sill_c[0]), float(sill_c[1]), seg_l, 0.80, zb - 0.01, zb + 0.10, yaw, MAT_TRIM, GROUP)
 
         # Supported inner parapet wall-walk deck behind the merlons (projects inward only 0.26 m, keeping >1.5 m gap!)
         walk_c = ctr + n_dir * (hw - 0.38)
-        b.box(f"FrontWall_WallWalk{i}", float(walk_c[0]), float(walk_c[1]), seg_l + 0.04, 1.24, zb - 0.92, zb - 0.64, yaw, MAT_PAVING, GROUP)
+        b.box(f"FrontWall_WallWalk{i}", float(walk_c[0]), float(walk_c[1]), seg_l, 1.24, zb - 0.92, zb - 0.64, yaw, MAT_PAVING, GROUP)
         curb_c = ctr + n_dir * (hw + 0.18)
-        b.box(f"FrontWall_WalkCurb{i}", float(curb_c[0]), float(curb_c[1]), seg_l + 0.04, 0.22, zb - 0.96, zb - 0.54, yaw, MAT_TRIM, GROUP)
+        b.box(f"FrontWall_WalkCurb{i}", float(curb_c[0]), float(curb_c[1]), seg_l, 0.22, zb - 0.96, zb - 0.54, yaw, MAT_TRIM, GROUP)
 
         # Level merlon with finer bevelled cap and returned coping stones (keep ends clear of Drum/Projection)
         m_start = max(ta + 0.02, 0.115 if i == 0 else ta + 0.015)
@@ -772,12 +777,12 @@ def _wall(b):
         m_w = max(1.65, (m_end - m_start) * length - 0.55)
         mc = w0 + m_mid * vec - n_dir * (hw - 0.36)
         zt = zb + 0.86
-        b.box(f"FrontWall_Merlon{i}", float(mc[0]), float(mc[1]), m_w, 0.72, zb + 0.04, zt - 0.12, yaw, MAT_WALL, GROUP)
+        b.box(f"FrontWall_Merlon{i}", float(mc[0]), float(mc[1]), m_w, 0.72, zb + 0.10, zt - 0.12, yaw, MAT_WALL, GROUP)
         b.box(f"FrontWall_Cap{i}", float(mc[0]), float(mc[1]), m_w + 0.14, 0.86, zt - 0.13, zt - 0.04, yaw, MAT_TRIM, GROUP)
         b.box(f"FrontWall_CapTop{i}", float(mc[0]), float(mc[1]), m_w + 0.04, 0.76, zt - 0.05, zt + 0.03, yaw, MAT_TRIM, GROUP)
         for sgn, tg in ((-1, "L"), (1, "R")):
             rc = mc + sgn * (m_w * 0.50 + 0.02) * u_dir
-            b.box(f"FrontWall_MerlonRet{tg}{i}", float(rc[0]), float(rc[1]), 0.09, 0.78, zb + 0.08, zt - 0.12, yaw, MAT_TRIM, GROUP)
+            b.box(f"FrontWall_MerlonRet{tg}{i}", float(rc[0]), float(rc[1]), 0.09, 0.76, zb + 0.10, zt - 0.14, yaw, MAT_TRIM, GROUP)
 
     # Irregular vertical masonry offsets / stepped buttress pilasters (all strictly clear of Outshot!)
     for idx, (t_p, pw, pd_out, z_top_p) in enumerate(((0.46, 0.96, 0.28, 63.20), (0.67, 1.08, 0.30, 63.82), (0.86, 0.88, 0.25, 64.32))):
@@ -834,7 +839,7 @@ def _wall(b):
         _box(b, f"FrontWall_TerraceLo{k}", s_lo, s_hi, d_fr, 169.00, z_found, z_top, MAT_RETAINING)
         _box(b, f"FrontWall_TerraceLoCap{k}", s_lo - 0.05, s_hi + 0.05, d_fr - 0.14, 169.04, z_top - 0.04, z_top + 0.15, MAT_TRIM)
     _box(b, "FrontWall_TerracePier1", -16.10, -15.25, 164.78, 165.55, z_found, 58.96, MAT_RETAINING)
-    _box(b, "FrontWall_TerracePierCap1", -16.18, -15.18, 164.70, 165.62, 58.88, 59.12, MAT_TRIM)
+    _box(b, "FrontWall_TerracePierCap1", -16.18, -15.18, 164.70, 165.62, 58.90, 59.16, MAT_TRIM)
 
     # 3. F4: Lower pitched roof tucked against Drum & FrontWall (matched to winter u=2420..2580, v=1965..2065)
     _shed(b, "FrontWall_Outshot", -22.45, 164.55, 5.25, 4.75, 57.15, 2.70, overhang=0.24)
@@ -873,7 +878,7 @@ def _wall(b):
 
     # Solid core & lower shaft (up to sill z=62.35; inner solid core behind deep 0.52 m window reveals)
     _box(bay, "Projection_FrontLow", ps0, ps1, pd0, pd1, 49.85, 62.35, MAT_WALL)
-    _box(bay, "Projection_Body", ps0 + 0.58, ps1, pd0 + 0.56, pd1, 62.30, peave, MAT_WALL)
+    _box(bay, "Projection_Body", ps0 + 0.58, ps1, pd0 + 0.56, pd1, 62.30, peave - 0.03, MAT_WALL)
 
     # Continuous projecting sill & weathered drip course turning cleanly around front, left, right & rear!
     _box(bay, "Projection_FrontSill", ps0 - 0.20, ps1 + 0.20, pd0 - 0.20, pd1 + 0.16, 62.18, 62.46, MAT_TRIM)
@@ -916,8 +921,8 @@ def _wall(b):
     # Real recessed arched opening on left return face (strictly forward of FrontWall, 100% visible
     # in Camera A at winter (2970,1850), Camera B, and low oblique!)
     d_op0, d_op1 = pd0 + 0.66, pd0 + 2.02
-    _box(bay, "Projection_SidePierF", ps0, ps0 + 0.60, pd0 + 0.56, d_op0, 62.40, peave, MAT_WALL)
-    _box(bay, "Projection_SidePierB", ps0, ps0 + 0.60, d_op1, pd1, 62.40, peave, MAT_WALL)
+    _box(bay, "Projection_SidePierF", ps0, ps0 + 0.58, pd0 + 0.56, d_op0, 62.40, peave - 0.01, MAT_WALL)
+    _box(bay, "Projection_SidePierB", ps0, ps0 + 0.58, d_op1, pd1, 62.40, peave - 0.01, MAT_WALL)
     _box(bay, "Projection_SideJambF", ps0 + 0.08, ps0 + 0.52, d_op0 - 0.04, d_op0 + 0.14, 62.42, 63.84, MAT_TRIM)
     _box(bay, "Projection_SideJambB", ps0 + 0.08, ps0 + 0.52, d_op1 - 0.14, d_op1 + 0.04, 62.42, 63.84, MAT_TRIM)
     sd_pointed_arch_spandrel(
@@ -965,8 +970,9 @@ def _wall(b):
         mat=MAT_SLATE,
         group=GROUP,
     )
-    # Raised slate hip rolls descending from near peak to all four eaves
+    # Raised slate hip rolls descending from near peak to all four eaves (staggered top Z -> zero coplanar apex tie)
     for hi, (hx, hy) in enumerate(((e0, ed0), (e1, ed0), (e1, ed1), (e0, ed1))):
+        z_hi = ppeak - 0.05 - 0.005 * hi
         bay.loft(
             f"ProjectionCap_Hip{hi}",
             [
@@ -976,10 +982,10 @@ def _wall(b):
                 (*xy(hx - 0.09, hy + 0.09), peave + 0.04),
             ],
             [
-                (*xy(pm - 0.08, 0.5 * (ed0 + ed1) - 0.08), ppeak - 0.04),
-                (*xy(pm + 0.08, 0.5 * (ed0 + ed1) - 0.08), ppeak - 0.04),
-                (*xy(pm + 0.08, 0.5 * (ed0 + ed1) + 0.08), ppeak - 0.04),
-                (*xy(pm - 0.08, 0.5 * (ed0 + ed1) + 0.08), ppeak - 0.04),
+                (*xy(pm - 0.08, 0.5 * (ed0 + ed1) - 0.08), z_hi),
+                (*xy(pm + 0.08, 0.5 * (ed0 + ed1) - 0.08), z_hi),
+                (*xy(pm + 0.08, 0.5 * (ed0 + ed1) + 0.08), z_hi),
+                (*xy(pm - 0.08, 0.5 * (ed0 + ed1) + 0.08), z_hi),
             ],
             MAT_TRIM,
             GROUP,

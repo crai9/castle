@@ -3993,5 +3993,5 @@
     }
   ],
   "authoritative_geometry_source": "build/castle_greybox.blend",
-  "plan_sync_note": "Use the saved campus for evaluated bounds and placement. This file supplies the camera lock, sockets, path and selected builder parameters. Promoted rear batches U1-U4, L1-L3, W5 and W2-W3 are driven by shared metre-scale parameters in src/greybox/promoted_layout.py (including STR_EastWingReturn, STR_RearCastleStair, STR_RearLowerBridge, STR_RearHillsideSteps and TER_RearCrossingBank). See specs/study/references.json for detail routes."
+  "plan_sync_note": "Use the saved campus for evaluated bounds and placement. This file supplies the camera lock, sockets, path and selected builder parameters. Promoted Great Hall symmetry and approved rear structural batches (U1-U4, L1-L3, W2-W3, W5-W8, M1-M9, H1-H3, H5-H11, T1-T5, F1-F8, R1-R3 and STR_GardenArcade) are driven by shared metre-scale generators in src/greybox/promoted_layout.py, hall_layout.py, rear_layout.py, rear_approach_layout.py, rear_high_layout.py and study/range.py. See specs/study/references.json for detail routes."
 }

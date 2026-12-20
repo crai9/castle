@@ -77,6 +77,20 @@
         "foliage": null
       }
     },
+    "lake.png": {
+      "sha256": "4a1157f4f655a44d9614c3f5d5c9eec7f080b8b966501078ca985085e8f7f341",
+      "size_px": [7420, 3392],
+      "plate": "below.png",
+      "routes": {
+        "hall": [4000, 0, 4950, 1100],
+        "court": [4000, 200, 6350, 1450],
+        "range": [4000, 250, 6350, 1450],
+        "skyline": [3200, 0, 7420, 1550],
+        "ascent": [1450, 650, 7420, 2930],
+        "ground": [1350, 650, 7420, 3392],
+        "foliage": [1450, 800, 7420, 2930]
+      }
+    },
     "rear-generated-spring.png": {
       "sha256": "2bda5d6305e51f1a751aa14abb5d47701617d7f1fa8d553bb7f050ff2fc032c3",
       "size_px": [4280, 2193],

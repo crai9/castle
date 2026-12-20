@@ -214,21 +214,22 @@ def _specimen_trees(group, ground, stone, mats, roots, walkways):
         ("DrumTall", -49.5, 194.5, 3.55, 1.62, 1.32, 0, True, 0.78, False, 76.0),
         # R6a: Dark cleft conifer below drum satellite turret (x 1880-2000, y 1820-2120)
         ("DrumCleft", -45.8, 179.5, 2.05, 2.52, 0.62, 1, False, 0.92, False, 67.0),
-        # R6b: Crisp conifer beside guard bay skirt (x ~2935, clear of lit windows!)
-        ("GuardBay", -8.0, 157.5, 1.78, 2.52, 0.56, 1, False, 0.94, False, 67.5),
+        # R6b: Crisp conifer beside guard bay skirt (x ~2940, clear of lit windows!)
+        ("GuardBay", -7.8, 161.2, 1.78, 2.52, 0.56, 1, False, 0.94, False, 67.5),
         # R6b: Upper narrow conifer tucked right of bastion rear turret (x ~3580)
         ("BastionUpper", 15.8, 190.5, 1.82, 2.50, 0.60, 1, False, 0.92, False, 70.5),
-        # R6c: Compact ledge pair left of bend below gallery (x 4140-4260, y 1340-1560)
-        ("GalleryLedgeA", 41.8, 204.2, 1.60, 1.42, 0.72, 4, False, 0.88, True, 75.5),
-        ("GalleryLedgeB", 43.8, 206.0, 1.35, 1.45, 0.68, 0, False, 0.86, True, 75.8),
-        # R6c: Varied multi-tree group on rock shelves below keep (x 4640-4920, y 1260-1520)
-        ("KeepLedgeA", 58.2, 191.2, 1.70, 1.50, 0.76, 0, False, 0.88, True, 83.2),
-        ("KeepLedgeB", 62.2, 190.8, 1.98, 1.52, 0.78, 4, False, 0.90, True, 84.2),
-        ("KeepLedgeC", 65.8, 192.2, 1.50, 2.35, 0.58, 1, False, 0.92, True, 84.2),
-        ("KeepLedgeD", 60.4, 187.8, 1.32, 1.48, 0.66, 2, False, 0.86, True, 81.5),
-        # R6c: Compact cliff foliage below outshot (x 5000-5180, clear of curtain.FLIGHT)
-        ("OutshotLedgeA", 73.6, 191.2, 1.62, 1.48, 0.72, 4, False, 0.88, True, 82.8),
-        ("OutshotLedgeB", 77.5, 191.6, 1.42, 1.50, 0.68, 0, False, 0.86, True, 81.5),
+        # R6c: Compact ledge cluster left of bend below gallery (x 4060-4240, y 1360-1700)
+        ("GalleryLedgeA", 39.5, 197.5, 1.65, 1.48, 0.72, 4, False, 0.88, True, 76.2),
+        ("GalleryLedgeB", 38.0, 199.0, 1.90, 1.48, 0.76, 0, False, 0.88, True, 75.5),
+        ("GalleryLedgeC", 39.5, 190.0, 1.40, 1.42, 0.65, 2, False, 0.86, True, 71.5),
+        # R6c: Varied multi-tree group on open mossy slope below keep (x 4680-4900)
+        ("KeepLedgeA", 59.0, 190.0, 1.80, 1.50, 0.74, 0, False, 0.88, True, 82.0),
+        ("KeepLedgeB", 63.0, 192.0, 2.20, 1.52, 0.78, 4, False, 0.90, True, 84.0),
+        ("KeepLedgeC", 65.0, 194.0, 1.72, 2.35, 0.58, 1, False, 0.92, True, 84.2),
+        ("KeepLedgeD", 61.0, 190.0, 1.65, 1.48, 0.68, 2, False, 0.86, True, 80.5),
+        # R6c: Compact cliff foliage below outshot (x 5000-5160, >5 m clear of curtain.FLIGHT)
+        ("OutshotLedgeA", 73.0, 194.0, 1.62, 1.48, 0.72, 4, False, 0.88, True, 81.8),
+        ("OutshotLedgeB", 77.0, 196.0, 1.42, 1.50, 0.68, 0, False, 0.86, True, 81.5),
         # R6d: Iconic open-branched specimen beside right approach (5860,2040 -> x5720-5990)
         ("RightSpecimen", 102.5, 184.6, 3.05, 1.36, 0.88, 4, True, 0.76, False, 68.5),
         # R6d: Upper companion open-branched tree (5945,1715)
@@ -269,7 +270,7 @@ def _specimen_trees(group, ground, stone, mats, roots, walkways):
             if not hit:
                 continue
             z, up, gap = hit
-            if up < (0.36 if is_ledge else 0.50):
+            if up < (0.28 if is_ledge else 0.50):
                 continue
             r = min(r_nom, (gap - 0.38) / (1.35 if is_ledge else 1.55))
             if r < (0.85 if is_ledge else r_nom * 0.65):
@@ -408,11 +409,11 @@ def _valley_woodland(group, scene, stone, mats):
     # Stratified into dense near/mid flanks + broad distant valley coverage.
     bands = (
         # (x0, x1, y0, y1, count, min_spacing_scale)
-        (-370.0, -35.0, -40.0, 390.0, 3200, 1.00),   # West valley (A right, wing, span, below left)
-        (-495.0, -355.0, -80.0, 415.0, 1200, 1.15),  # Far west continuation past frusta
-        (-55.0, 290.0, 185.0, 415.0, 1650, 1.05),    # North valley behind campus (wing right, span2)
-        (135.0, 420.0, -180.0, 210.0, 1100, 1.15),   # East distant skirt (wing far right, A left edge)
-        (-360.0, -140.0, -210.0, -30.0, 650, 1.15),  # South-west continuation past below/wing
+        (-370.0, -35.0, -40.0, 390.0, 5200, 0.94),   # West valley (A right, wing, span, below left)
+        (-495.0, -355.0, -80.0, 415.0, 1800, 1.08),  # Far west continuation past frusta
+        (-55.0, 290.0, 185.0, 415.0, 2400, 1.00),    # North valley behind campus (wing right, span2)
+        (135.0, 420.0, -180.0, 210.0, 1450, 1.10),   # East distant skirt (wing far right, A left edge)
+        (-360.0, -140.0, -210.0, -30.0, 900, 1.10),  # South-west continuation past below/wing
     )
     placed = []
     # Spatial hash cell (10 m) for fast O(1) Poisson spacing rejection.

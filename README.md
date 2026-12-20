@@ -2,6 +2,8 @@
 
 A walk from a sunken lawn to a Great Hall 64 metres above it. This 1:1 castle campus is built in Blender 5.3.1 from aerial, lawn and winter paintings and their detail studies. The long-term goal is an explorable environment in Unreal Engine 5.
 
+**[Current project state](docs/current_state.md)** · 20 December audit, accepted scene, outstanding layout promotions and next work. The published images below are earlier reviews.
+
 ![The Great Hall, formal garden and courtyards in low western sunlight](renders/study/above.jpg)
 
 **Second exterior study · 12 December 2026**  ·  [First study](renders/study/previous/above.jpg)  ·  [Original painting](reference/above.png)  ·  [Structural overlay](renders/study/above_edges.jpg)
@@ -30,15 +32,17 @@ Open [the comparison viewer](renders/study/index.html) **locally after cloning**
 
 ![Landscaped northern ranges, road and terraces from Rear A](renders/rear/landscape/A.jpg)
 
-Open the [rear viewer](renders/rear/index.html) locally to compare the planting, materials and geometry with the winter painting. Use Rear B to check depth, then inspect the stair and road at eye level. The [rear study](docs/rear_study.md) records the camera assumptions and unresolved joins. The new study tests the [first three priorities](docs/rear_priorities.md). It moves the east wing, refits the banded shaft and connects the two visible stair fragments with an inferred traverse.
+Open the [rear viewer](renders/rear/index.html) locally to compare the planting, materials and geometry with the winter painting. Use Rear B to check depth, then inspect the stair and road at eye level. The [rear study](docs/rear_study.md) records the camera assumptions and historical geometry. The latest accepted rear design is in the [current state](docs/current_state.md).
 
 ## What has been verified
 
-The original seven-layer campus has **1,173 meshes and 6.86 million triangles**. The reopened Blender scene passed the route checks at 825 positions across 27 waypoints and three stair systems. All nine door sockets and seven reserved interior volumes remain clear. The study includes 74,000 individual roof slates. Additional probes check the opening into the Hall, the first ramp paving and glass on both eastern lantern towers.
+The published December 12 seven-layer campus had **1,173 meshes and 6.86 million triangles**. The reopened Blender scene passed the route checks at 825 positions across 27 waypoints and three stair systems. All nine door sockets and seven reserved interior volumes remain clear. The study includes 74,000 individual roof slates. Additional probes check the opening into the Hall, the first ramp paving and glass on both eastern lantern towers.
 
 **Phase 1, Gate 2 awaits visual approval of placement and proportions.** The latest owner-accepted detailed assembly defines the visual design for reviewed features. The lightweight greybox records the last promoted layout. See [pending layout changes](docs/rear_checklist.md#greybox-sync) and [how the two builds stay in sync](AGENTS.md#keep-the-greybox-current). The interiors remain reserved. Window backs, intersecting masonry and foliage close to the walk still need work before modular production, material baking, collision and Unreal import. See [the review and measurements](docs/visual_study.md) and [machine-readable results](renders/study/metrics.json).
 
 ## Rebuild the study
+
+The [current state](docs/current_state.md#verified-and-outstanding) records the local verification and checkpoint blockers. The commands below describe the approved rebuild workflow.
 
 Use Python 3.11 or newer for the host tools. The render workflow was tested on macOS with Blender 5.3.1, Apple Metal, Make and a C compiler. Run from the repository root. With uv, the first two commands can be replaced by `uv venv --python 3.12` and `uv pip install -r requirements.txt`.
 
