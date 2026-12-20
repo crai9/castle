@@ -93,6 +93,32 @@ def _lights(b, name, centres, d, sill, head, width=1.1):
                     spring,
                     MAT_TRIM,
                 )
+        else:
+            # Narrow slits and lights (< 1 m) need real side jambs and a projecting
+            # lintel so grazing rays see stone -> reveal -> recessed backing (>=165 mm).
+            _block(
+                b,
+                key + "_Head",
+                a - 0.14,
+                c + 0.14,
+                d - 0.24,
+                d + 0.06,
+                head - 0.01,
+                head + 0.14,
+                MAT_TRIM,
+            )
+            for j, x in enumerate((a - 0.06, c + 0.06)):
+                _block(
+                    b,
+                    key + f"_Reveal{j}",
+                    x - 0.06,
+                    x + 0.06,
+                    d - 0.22,
+                    d + 0.06,
+                    sill,
+                    head,
+                    MAT_TRIM,
+                )
         if width > 1.3:
             _block(
                 b,
@@ -1370,13 +1396,25 @@ def _spire(b):
                         key + f"_Jamb{side}",
                         a - 0.05,
                         a + 0.05,
-                        front - 0.12,
+                        front - 0.16,
                         front + 0.1,
                         z,
                         z + height + 0.09,
                         MAT_TRIM,
                         group,
                     )
+                sd_box(
+                    face,
+                    key + "_Head",
+                    x - 0.30,
+                    x + 0.30,
+                    front - 0.17,
+                    front + 0.1,
+                    z + height - 0.01,
+                    z + height + 0.12,
+                    MAT_TRIM,
+                    group,
+                )
 
         # Build one continuous pier per arris. In its radial frame the
         # wings spread along both faces, meeting at the vent apex.

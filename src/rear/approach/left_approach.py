@@ -55,10 +55,19 @@ def _build_east_wing_return(b):
         group=GROUP,
     )
     # Recessed lancets on road-facing flank (S=-86.35) and outer east return (S=-93.25)
+    # Framed with trim jambs, sill and lintel (>=140 mm physical reveal, inside W3 tuck [-93.5, -86.1]).
+    def _framed_slit(name, s_lo, s_hi, d_lo, d_hi, z_lo, z_hi, side):
+        sd_box(b, name, s_lo, s_hi, d_lo, d_hi, z_lo, z_hi, MAT_DARK, GROUP)
+        fs0, fs1 = (s_lo, s_hi + 0.14) if side > 0 else (s_lo - 0.14, s_hi)
+        sd_box(b, name + "_Sill", fs0, fs1, d_lo - 0.14, d_hi + 0.14, z_lo - 0.14, z_lo + 0.01, MAT_TRIM, GROUP)
+        sd_box(b, name + "_Head", fs0, fs1, d_lo - 0.14, d_hi + 0.14, z_hi - 0.01, z_hi + 0.14, MAT_TRIM, GROUP)
+        sd_box(b, name + "_JambL", fs0, fs1, d_lo - 0.12, d_lo + 0.01, z_lo, z_hi, MAT_TRIM, GROUP)
+        sd_box(b, name + "_JambR", fs0, fs1, d_hi - 0.01, d_hi + 0.12, z_lo, z_hi, MAT_TRIM, GROUP)
+
     for k, dk in enumerate((231.0, 234.4)):
-        sd_box(b, f"EastWingReturn_Slit{k}", -86.45, -86.25, dk - 0.42, dk + 0.42, 74.8, 77.6, MAT_DARK, GROUP)
-        sd_box(b, f"EastWingReturn_UpSlit{k}", -86.45, -86.25, dk - 0.42, dk + 0.42, 79.6, 82.6, MAT_DARK, GROUP)
-        sd_box(b, f"EastWingReturn_EastSlit{k}", -93.35, -93.15, dk - 0.40, dk + 0.40, 79.8, 82.5, MAT_DARK, GROUP)
+        _framed_slit(f"EastWingReturn_Slit{k}", -86.45, -86.25, dk - 0.42, dk + 0.42, 74.8, 77.6, +1)
+        _framed_slit(f"EastWingReturn_UpSlit{k}", -86.45, -86.25, dk - 0.42, dk + 0.42, 79.6, 82.6, +1)
+        _framed_slit(f"EastWingReturn_EastSlit{k}", -93.35, -93.15, dk - 0.40, dk + 0.40, 79.8, 82.5, -1)
 
     # Stepped lower southern return arm descending onto the Z=64 courtyard to tie
     # solidly into STR_EastGothicWing's stepped connecting wing (hidden behind WestCone)
@@ -87,7 +96,7 @@ def _build_east_wing_return(b):
     sd_box(b, "EastWingReturn_SouthButt0", -93.30, -92.75, 242.6, 243.3, 64.0, 73.2, MAT_WALL, GROUP)
     sd_box(b, "EastWingReturn_SouthButtCap0", -93.36, -92.72, 242.54, 243.36, 73.15, 73.45, MAT_TRIM, GROUP)
     for k, dk in enumerate((239.4, 243.0)):
-        sd_box(b, f"EastWingReturn_SouthSlit{k}", -92.95, -92.75, dk + 0.85, dk + 1.60, 71.2, 74.6, MAT_DARK, GROUP)
+        _framed_slit(f"EastWingReturn_SouthSlit{k}", -92.95, -92.75, dk + 0.85, dk + 1.60, 71.2, 74.6, -1)
 
 
 def build(b):

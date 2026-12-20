@@ -73,6 +73,8 @@ class WinterRevision(unittest.TestCase):
                     "HighLantern_GreatWarm0": "Rear_WarmGlass",
                     "HighLantern_BalconyLamp0": "STUDY_LanternGlass",
                     "Retaining_Lamp2": "STUDY_LanternGlass",
+                    "HighNeedle_Loop0_0": "VOID",
+                    "HighBlock_CragTurret_Slit0": "VOID",
                 },
             ),
             (
@@ -87,9 +89,14 @@ class WinterRevision(unittest.TestCase):
                     "BackRoof_Yard_Oak": "WOOD",
                     "Cross_Stack_Soot0": "VOID",
                     "MiddleSpire_VentCore": "VOID",
+                    "MiddleSpire_Slit0_0": "VOID",
                     "Step_Dormer1_Glass": "Rear_WarmGlass",
+                    "Step_Dormer0_Tympanum": MAT_DARK,
                     "EndGable_Gutter": "METAL",
-                    "WestCone_Slit_0_0": "GLASS",
+                    "WestCone_Slit_0_0": "VOID",
+                    "InnerCone_Slit_0_0": "VOID",
+                    "EastWingReturn_Slit0": "VOID",
+                    "BackRoof_Slit_0": "VOID",
                 },
             ),
             (
@@ -109,10 +116,79 @@ class WinterRevision(unittest.TestCase):
             roles = {name: resolve(name, mat) for name, mat in b.materials.items()}
             for name, role in roles.items():
                 if role == MAT_DARK:
-                    self.assertTrue(name.endswith("_Foundation") or "Pot" in name, name)
+                    self.assertTrue(
+                        name.endswith(("_Foundation", "_Tympanum")) or "Pot" in name,
+                        name,
+                    )
             self.assertIn(MAT_TRIM, roles.values())
             for name, expected in targets.items():
                 self.assertEqual(roles[name], expected, name)
+
+    def test_s2_unknown_guard_and_reveals(self):
+        from . import finish_upper, finish_middle, finish_lower
+        from .upper.common import MAT_DARK
+        from .approach import left_approach
+
+        for resolve in (finish_upper.role, finish_middle.role, finish_lower.role):
+            with self.assertRaises(ValueError):
+                resolve("Mystery_Unclassified_DarkBox", MAT_DARK)
+
+        b = ShellBuilder()
+        for module in (block, landing, terraces, left_approach, middle, enclosure):
+            module.build(b)
+        parts = b.parts
+        for k in range(2):
+            for pref in ("EastWingReturn_Slit", "EastWingReturn_UpSlit", "EastWingReturn_EastSlit", "EastWingReturn_SouthSlit"):
+                for suf in ("_Sill", "_Head", "_JambL", "_JambR"):
+                    self.assertIn(f"{pref}{k}{suf}", parts)
+        for i in range(8):
+            for j in range(3):
+                for suf in ("_Sill", "_Head", "_Jamb-1", "_Jamb1"):
+                    self.assertIn(f"MiddleSpire_Slit{i}_{j}{suf}", parts)
+        for j in range(6):
+            for i in range(8):
+                for suf in ("Sill", "Head", "JambL", "JambR"):
+                    self.assertIn(f"HighNeedle_Loop{suf}{j}_{i}", parts)
+        for i in range(3):
+            for suf in ("Sill", "Head", "JambL", "JambR"):
+                self.assertIn(f"CragTurret_Slit{suf}{i}", parts) if f"CragTurret_Slit{suf}{i}" in parts else self.assertIn(f"HighBlock_CragTurret_Slit{suf}{i}", parts)
+        for i in range(4):
+            for suf in ("Sill", "Head", "JambL", "JambR"):
+                self.assertIn(f"Retaining_Stop{i}{suf}", parts)
+        for suf in ("Sill", "Lintel", "JambL", "JambR"):
+            self.assertIn(f"Retaining_Watch{suf}", parts)
+        for suf in ("Sill", "Hood", "JambL", "JambR"):
+            self.assertIn(f"Retaining_MiddleWatch{suf}", parts)
+        for suf in ("Sill", "Head", "JambL", "JambR"):
+            self.assertIn(f"RightBastion_Slit{suf}", parts)
+            self.assertIn(f"FrontWall_Outshot_Slit{suf}", parts)
+        for i in range(3):
+            for suf in ("Sill", "Head", "JambL", "JambR"):
+                self.assertIn(f"Projection_Apron{suf}{i}", parts)
+        for suf in ("Sill", "Head", "JambL", "JambR"):
+            self.assertIn(f"Projection_Rear{suf}", parts)
+        for i in range(2):
+            for suf in ("Sill", "Head", "JambL", "JambR"):
+                self.assertIn(f"ShortReturn_Up{suf}{i}", parts)
+                self.assertIn(f"ShortReturn_Rear{suf}{i}", parts)
+
+    def test_s4_nosing_contacts(self):
+        b = ShellBuilder()
+        steps.build(b)
+        banks.build(b)
+        checked = 0
+        for i in range(1, 44):
+            nk, fk = f"TerraceSteps_Nose{i}", f"TerraceSteps_Flag{i}"
+            if nk in b.parts and fk in b.parts:
+                overlap = float(b.parts[fk][0][:, 2].max() - b.parts[nk][0][:, 2].min())
+                self.assertGreaterEqual(overlap, 0.01, nk)
+                checked += 1
+        for i in range(11):
+            nk, fk = f"Retaining_BendNose{i}", f"Retaining_BendStep{i}"
+            overlap = float(b.parts[fk][0][:, 2].max() - b.parts[nk][0][:, 2].min())
+            self.assertGreaterEqual(overlap, 0.01, nk)
+            checked += 1
+        self.assertEqual(checked, 53)
 
     def test_tower_depth_and_targets(self):
         b = ShellBuilder()

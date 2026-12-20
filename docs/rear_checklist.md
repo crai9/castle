@@ -2,13 +2,15 @@
 
 [Priority details and acceptance tests](rear_priorities.md) · [Study notes](rear_study.md)
 
-**58 of 63 visually reviewed and resolved.** Checked items are closed for the detailed study. Layout and publication have separate status. See [current state](current_state.md) for the latest audit.
+**60 of 63 visually reviewed and resolved.** Checked items are closed for the detailed study. Layout and publication have separate status. See [current state](current_state.md) for the latest audit.
 
-**Terraces, foreground enclosure and landscape complete for this study.** [T1–T6, F1–F8 and R1–R8](rear_priorities.md#terraces-enclosure-and-landscape-study) were approved on 20 December 2026 (`build/tfr/index.html`). S1–S5 finishes remain open.
+**Openings and paving/coping complete for this study.** [S2 and S4](rear_priorities.md#openings-paving-and-coping-study) were approved on 20 December 2026 (`build/s2s4/index.html`). S1, S3 and S5 finishes remain open.
+
+**Terraces, foreground enclosure and landscape complete for this study.** [T1–T6, F1–F8 and R1–R8](rear_priorities.md#terraces-enclosure-and-landscape-study) were approved on 20 December 2026 (`build/tfr/index.html`).
 
 ## Greybox sync
 
-The [current state](current_state.md#which-files-to-open) identifies the accepted scene, rollback and current generator input. **All 48 structural rear items (of 58 approved) plus Great Hall symmetry (`hall_layout.py`) and `STR_GardenArcade` (`study/range.py`) are promoted in `build/castle_greybox.blend` (`e5db0751e709e186`, 166 meshes).** Ten rear items remain detail/planting only; S1–S5 finishes remain open.
+The [current state](current_state.md#which-files-to-open) identifies the accepted scene, rollback and current generator input. **All 48 structural rear items plus Great Hall symmetry (`hall_layout.py`) and `STR_GardenArcade` (`study/range.py`) are promoted in `build/castle_greybox.blend` (`e5db0751e709e186`, 166 meshes).** Twelve approved rear items (including S2/S4 detail, roles, UVs and study-only slit surrounds) remain detail/planting only; S1, S3 and S5 finishes remain open.
 
 **20 December promotion & parity verification (`e5db0751e709e186`):**
 
@@ -41,6 +43,7 @@ The [current state](current_state.md#which-files-to-open) identifies the accepte
 | R3 | Promoted (`e5db0751e709e186`) | Single-evaluation valley relief (`eval_valley_layout_z` on `TER_DistantValley`, `rear_valley_layout = True`), verified `0` vertices differing >1 mm vs `phase2`. Distant 3-layer `Rear mountain ranges` and mountain woodland stay in the detailed study. |
 | R4–R6 | Detail / planting only | Valley woodland (`STUDY_Ground_ValleyCanopy` hidden), approach woodland (`Z <= 79.6 m`), and bastion/keep/L3 specimen planting stay in the detailed study. |
 | R7–R8 | Detail / planting only | Meadow undulations, boulders, deadfall, rough grass/tussocks and four contour-fitted partly buried meadow-path step runs stay in the detailed study (independent of L3). |
+| S2, S4 | Detail only | Explicit `MAT_DARK` roles (`VOID`/`GLASS`/`WOOD`/`METAL`/`MAT_Greybox_Stone_Dark`), study-only `MAT_TRIM` slit surrounds (120–165 mm reveals) and local/radial/mitred `Study_Metres` UVs + clamped stair wear stay in `src/rear/`. Pre-existing `STR_ClockBellTower` / plateau Z-fighting lives in shared `src/greybox/` (separate pass). |
 
 Update this table after each accepted batch. Record the verified layout revision when promoted. Reconcile pending items [before Unreal integration](../AGENTS.md#keep-the-greybox-current).
 
@@ -141,7 +144,7 @@ Update this table after each accepted batch. Record the verified layout revision
 ## Across all areas · [Finishes](rear_priorities.md#finishes)
 
 - [ ] S1 — Stone scale
-- [ ] S2 — Openings
+- [x] S2 — Openings
 - [ ] S3 — Slate
-- [ ] S4 — Paving and coping
+- [x] S4 — Paving and coping
 - [ ] S5 — Weathering and light

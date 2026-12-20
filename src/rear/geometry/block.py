@@ -579,17 +579,57 @@ def _needle(b):
         )
         for i in range(8):
             angle = math.tau * (i + 0.5) / 8
+            deg = GALLERY_ANGLE + math.degrees(angle)
+            ca, sa = math.cos(angle), math.sin(angle)
+            ta_x, ta_y = -sa, ca
+            # Set loop recessed behind slim jambs/sill/lintel flush with the course band (120 mm reveal).
             b.box(
                 f"HighNeedle_Loop{j}_{i}",
-                *point(u + r * math.cos(angle), n + r * math.sin(angle)),
+                *point(u + (r - 0.04) * ca, n + (r - 0.04) * sa),
                 0.16,
                 0.24,
                 z - 1.95,
                 z - 1.21,
-                GALLERY_ANGLE + math.degrees(angle),
+                deg,
                 MAT_DARK,
                 GROUP,
             )
+            r_fr = r + 0.06
+            b.box(
+                f"HighNeedle_LoopSill{j}_{i}",
+                *point(u + r_fr * ca, n + r_fr * sa),
+                0.20,
+                0.38,
+                z - 2.04,
+                z - 1.94,
+                deg,
+                MAT_TRIM,
+                GROUP,
+            )
+            b.box(
+                f"HighNeedle_LoopHead{j}_{i}",
+                *point(u + r_fr * ca, n + r_fr * sa),
+                0.20,
+                0.38,
+                z - 1.22,
+                z - 1.12,
+                deg,
+                MAT_TRIM,
+                GROUP,
+            )
+            for sgn, tg in ((-1, "L"), (1, "R")):
+                off_t = sgn * 0.155
+                b.box(
+                    f"HighNeedle_LoopJamb{tg}{j}_{i}",
+                    *point(u + r_fr * ca + off_t * ta_x, n + r_fr * sa + off_t * ta_y),
+                    0.20,
+                    0.075,
+                    z - 1.95,
+                    z - 1.21,
+                    deg,
+                    MAT_TRIM,
+                    GROUP,
+                )
     ring(
         b,
         "HighNeedle_Balcony",
@@ -888,6 +928,11 @@ def _outshot(b):
             86.8,
             MAT_DARK,
         )
+        box(b, f"CragTurret_SlitSill{i}", u - 0.20, u + 0.20, 27.48, 27.82, 85.02, 85.16, MAT_TRIM)
+        box(b, f"CragTurret_SlitHead{i}", u - 0.20, u + 0.20, 27.48, 27.82, 86.79, 86.94, MAT_TRIM)
+        for sgn, tg in ((-1, "L"), (1, "R")):
+            ux = u + sgn * 0.145
+            box(b, f"CragTurret_SlitJamb{tg}{i}", ux - 0.055, ux + 0.055, 27.48, 27.80, 85.15, 86.80, MAT_TRIM)
     for i in range(8):
         u = -64.08 + i * 0.62
         box(

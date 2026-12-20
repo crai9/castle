@@ -456,14 +456,21 @@ def _bastion(b):
     # Restrained upper arrow-slit rhythm tucked higher beneath the corbel table
     for i, c_u in enumerate((3.88, 5.42)):
         _box(p, f"ShortReturn_Up_Slit{i}", c_u - 0.07, c_u + 0.07, -0.22, -0.06, 63.12, 63.94, MAT_DARK)
-        _box(p, f"ShortReturn_UpSill{i}", c_u - 0.15, c_u + 0.15, -0.30, -0.14, 63.02, 63.14, MAT_TRIM)
-        _box(p, f"ShortReturn_UpHead{i}", c_u - 0.15, c_u + 0.15, -0.30, -0.14, 63.92, 64.04, MAT_TRIM)
+        _box(p, f"ShortReturn_UpSill{i}", c_u - 0.17, c_u + 0.17, -0.35, -0.14, 63.00, 63.14, MAT_TRIM)
+        _box(p, f"ShortReturn_UpHead{i}", c_u - 0.17, c_u + 0.17, -0.35, -0.14, 63.92, 64.06, MAT_TRIM)
+        for sgn, tg in ((-1, "L"), (1, "R")):
+            ux = c_u + sgn * 0.115
+            _box(p, f"ShortReturn_UpJamb{tg}{i}", ux - 0.05, ux + 0.05, -0.34, -0.14, 63.12, 63.94, MAT_TRIM)
 
     # Exposed rear face openings & stringcourse (F8)
     _box(p, "ShortReturn_RearString", 0.0, w, d - 0.06, d + 0.16, 59.50, 59.78, MAT_TRIM)
     for i, c_u in enumerate((2.85, 6.35)):
         _box(p, f"ShortReturn_Rear_Slit{i}", c_u - 0.16, c_u + 0.16, d - 0.08, d + 0.06, 60.60, 62.20, MAT_DARK)
-        _box(p, f"ShortReturn_RearSill{i}", c_u - 0.28, c_u + 0.28, d - 0.04, d + 0.18, 60.44, 60.62, MAT_TRIM)
+        _box(p, f"ShortReturn_RearSill{i}", c_u - 0.29, c_u + 0.29, d - 0.04, d + 0.22, 60.44, 60.62, MAT_TRIM)
+        _box(p, f"ShortReturn_RearHead{i}", c_u - 0.29, c_u + 0.29, d - 0.04, d + 0.22, 62.18, 62.36, MAT_TRIM)
+        for sgn, tg in ((-1, "L"), (1, "R")):
+            ux = c_u + sgn * 0.215
+            _box(p, f"ShortReturn_RearJamb{tg}{i}", ux - 0.06, ux + 0.06, d - 0.04, d + 0.20, 60.60, 62.20, MAT_TRIM)
 
     # 4. F7: Compact stepped tapered parapet corbels & articulated crenellated crest on all 4 sides
     # Span trimmed to [0.80, length - 0.80] (embedded solidly inside the 4 corner turrets of radius 1.32-1.76 m)
@@ -629,7 +636,11 @@ def _bastion(b):
         _box(wing, f"RightBastion_Cap{k}", u0 - 0.07, u1 + 0.07, -1.78, -0.90, zt - 0.13, zt, MAT_TRIM)
     # Recessed narrow vertical slit on RightBastion face
     _box(wing, "RightBastion_Slit0", 2.15, 2.45, -1.72, -1.52, 60.40, 62.10, MAT_DARK)
-    _box(wing, "RightBastion_SlitSill", 2.04, 2.56, -1.84, -1.54, 60.26, 60.42, MAT_TRIM)
+    _box(wing, "RightBastion_SlitSill", 2.02, 2.58, -1.86, -1.54, 60.26, 60.42, MAT_TRIM)
+    _box(wing, "RightBastion_SlitHead", 2.02, 2.58, -1.86, -1.54, 62.08, 62.24, MAT_TRIM)
+    for sgn, tg in ((-1, "L"), (1, "R")):
+        ux = 2.30 + sgn * 0.21
+        _box(wing, f"RightBastion_SlitJamb{tg}", ux - 0.065, ux + 0.065, -1.86, -1.54, 60.40, 62.10, MAT_TRIM)
 
     # Lower stepped curtain wall connecting RightBastion solidly into RightLowDrum
     _box(wing, "RightBastion_LowerWall", 4.60, 10.60, -1.15, 1.25, 36.0, 58.65, MAT_WALL)
@@ -844,6 +855,11 @@ def _wall(b):
     # 3. F4: Lower pitched roof tucked against Drum & FrontWall (matched to winter u=2420..2580, v=1965..2065)
     _shed(b, "FrontWall_Outshot", -22.45, 164.55, 5.25, 4.75, 57.15, 2.70, overhang=0.24)
     _box(b, "FrontWall_Outshot_Slit", -22.65, -22.25, 164.48, 164.66, 55.45, 56.30, MAT_DARK)
+    _box(b, "FrontWall_Outshot_SlitSill", -22.77, -22.13, 164.33, 164.60, 55.31, 55.47, MAT_TRIM)
+    _box(b, "FrontWall_Outshot_SlitHead", -22.77, -22.13, 164.33, 164.60, 56.28, 56.44, MAT_TRIM)
+    for sgn, tg in ((-1, "L"), (1, "R")):
+        ox = -22.45 + sgn * 0.255
+        _box(b, f"FrontWall_Outshot_SlitJamb{tg}", ox - 0.06, ox + 0.06, 164.34, 164.60, 55.45, 56.30, MAT_TRIM)
 
     # 4. F5: Projecting Guard Bay (rebuilt with real deep piers, turned sill, recessed left return,
     # articulated roof hips, drip line, and integrated lower skirt; tip held near winter (3015,1755))
@@ -946,7 +962,11 @@ def _wall(b):
 
     # Articulated rear return slit (visible from enclosure_walk / plan.png)
     _box(bay, "Projection_Rear_Slit", pm - 0.14, pm + 0.14, pd1 - 0.10, pd1 + 0.06, 62.80, 64.20, MAT_DARK)
-    _box(bay, "Projection_RearSill", pm - 0.26, pm + 0.26, pd1 - 0.06, pd1 + 0.18, 62.66, 62.82, MAT_TRIM)
+    _box(bay, "Projection_RearSill", pm - 0.28, pm + 0.28, pd1 - 0.06, pd1 + 0.22, 62.66, 62.82, MAT_TRIM)
+    _box(bay, "Projection_RearHead", pm - 0.28, pm + 0.28, pd1 - 0.06, pd1 + 0.22, 64.18, 64.34, MAT_TRIM)
+    for sgn, tg in ((-1, "L"), (1, "R")):
+        rx = pm + sgn * 0.20
+        _box(bay, f"Projection_RearJamb{tg}", rx - 0.065, rx + 0.065, pd1 - 0.06, pd1 + 0.20, 62.80, 64.20, MAT_TRIM)
 
     # Projecting stepped eave cornice, corner drip corbels & articulated hipped slate roof
     _box(bay, "Projection_Cornice", ps0 - 0.24, ps1 + 0.24, pd0 - 0.24, pd1 + 0.22, peave - 0.28, peave + 0.04, MAT_TRIM)
@@ -996,8 +1016,11 @@ def _wall(b):
     # 3 narrower, deeply recessed stone loops on the lower skirt (replaces 4 cartoon black blocks)
     for i, x_s in enumerate((pm - 1.22, pm - 0.06, pm + 1.18)):
         _box(bay, f"Projection_Apron_Slit{i}", x_s - 0.11, x_s + 0.11, pd0 - 1.82, pd0 - 1.66, 56.68, 57.58, MAT_DARK)
-        _box(bay, f"Projection_ApronSill{i}", x_s - 0.20, x_s + 0.20, pd0 - 1.90, pd0 - 1.68, 56.56, 56.70, MAT_TRIM)
-        _box(bay, f"Projection_ApronHead{i}", x_s - 0.20, x_s + 0.20, pd0 - 1.90, pd0 - 1.68, 57.56, 57.70, MAT_TRIM)
+        _box(bay, f"Projection_ApronSill{i}", x_s - 0.22, x_s + 0.22, pd0 - 1.96, pd0 - 1.68, 56.56, 56.70, MAT_TRIM)
+        _box(bay, f"Projection_ApronHead{i}", x_s - 0.22, x_s + 0.22, pd0 - 1.96, pd0 - 1.68, 57.56, 57.70, MAT_TRIM)
+        for sgn, tg in ((-1, "L"), (1, "R")):
+            sx = x_s + sgn * 0.165
+            _box(bay, f"Projection_ApronJamb{tg}{i}", sx - 0.06, sx + 0.06, pd0 - 1.95, pd0 - 1.68, 56.68, 57.58, MAT_TRIM)
 
     _place(b, bay, (-5.60, 168.80), pivot=(-5.60, 169.30))
 

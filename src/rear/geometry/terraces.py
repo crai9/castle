@@ -344,7 +344,11 @@ def build(b):
     )
 
     box("WatchSlit", 66.58, 67.02, 205.47, 205.75, 96.8, 97.91, MAT_DARK)
+    box("WatchSill", 66.46, 67.14, 205.32, 205.80, 96.65, 96.81, MAT_TRIM)
     box("WatchLintel", 66.46, 67.14, 205.32, 205.8, 97.87, 98.05, MAT_TRIM)
+    for sgn, tg in ((-1, "L"), (1, "R")):
+        wx = 66.80 + sgn * 0.27
+        box(f"WatchJamb{tg}", wx - 0.06, wx + 0.06, 205.33, 205.78, 96.80, 97.88, MAT_TRIM)
     # Covered lookout. A short, recessed front and two side lights
     # over a continuous corbel table, as visible near E (780, 610).
     box("Oriel", 73.12, 74.84, 205.02, 207.66, 89.28, 91.9)
@@ -512,6 +516,10 @@ def build(b):
         )
     box("MiddleWatchHood", 58.71, 60.15, 202.42, 203.44, 81.24, 81.55, MAT_TRIM)
     box("MiddleWatchSlot", 59.23, 59.67, 202.84, 203.30, 80.04, 81.32, MAT_DARK)
+    box("MiddleWatchSill", 59.09, 59.81, 202.66, 203.30, 79.88, 80.05, MAT_TRIM)
+    for sgn, tg in ((-1, "L"), (1, "R")):
+        mx = 59.45 + sgn * 0.28
+        box(f"MiddleWatchJamb{tg}", mx - 0.065, mx + 0.065, 202.68, 203.30, 80.04, 81.25, MAT_TRIM)
 
     # The broken upper edge echoes the parallel fall on the opposite side.
     rampart(

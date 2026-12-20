@@ -176,3 +176,8 @@ def build(b):
             h - 1.75,
             MAT_DARK,
         )
+        wall(f"Stop{i}Sill", x - 0.28, x + 0.28, y - 0.21, y + 0.06, h - 2.94, h - 2.80, MAT_TRIM)
+        wall(f"Stop{i}Head", x - 0.28, x + 0.28, y - 0.21, y + 0.06, h - 1.76, h - 1.62, MAT_TRIM)
+        for sgn, tg in ((-1, "L"), (1, "R")):
+            sx = x + sgn * 0.205
+            wall(f"Stop{i}Jamb{tg}", sx - 0.06, sx + 0.06, y - 0.20, y + 0.06, h - 2.81, h - 1.75, MAT_TRIM)
