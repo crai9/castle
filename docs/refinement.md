@@ -71,7 +71,7 @@ After the solid and clearance checks, run:
 make refine RECIPE=build/terraces.json REFINE_PHASE=review
 ```
 
-This renders paired before/after images using the existing lighting and Cycles configuration. The pipeline checks matching camera projections, the registered plate camera and exact pixel crop dimensions and creates `cycles.html` with labelled reference and comparison images. Open the original images at 1:1 for details.
+This renders paired before/after images using the existing lighting and Cycles configuration on **Metal GPU** (never CPU). Verify a `METAL`/`GPU` device is active before launching; if GPU rendering is unavailable in the current environment or fails to initialize, stop and notify the owner instead of falling back to CPU. The pipeline checks matching camera projections, the registered plate camera and exact pixel crop dimensions and creates `cycles.html` with labelled reference and comparison images. Open the original images at 1:1 for details.
 
 - Full working reviews use at least 2400 px wide and 12 samples. Native plate frames can be narrower, including the lawn reference.
 - Registered detail crops use the native plate frame and 16 or more samples, defaulting to 24. Set higher samples to match a higher-quality baseline.
