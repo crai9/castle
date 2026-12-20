@@ -18,7 +18,7 @@ check: test refs
 	"$(PYTHON)" -m src.verify.rear_checkpoint check
 
 test:
-	"$(PYTHON)" -m unittest -b src.study.test_references src.study.test_review src.verify.test_plate_camera src.verify.test_rear_checkpoint src.verify.test_rear_clean src.rear.test_layout src.rear.test_upper src.rear.test_approach src.rear.test_foreground src.rear.test_geometry
+	"$(PYTHON)" -m unittest -b src.study.test_references src.study.test_review src.verify.test_plate_camera src.verify.test_rear_checkpoint src.verify.test_rear_clean src.rear.test_layout src.rear.test_upper src.rear.test_approach src.rear.test_foreground src.rear.test_geometry src.refinement.test_recipe
 
 refs:
 	"$(PYTHON)" src/study/references.py
@@ -106,3 +106,9 @@ rear-render:
 rear-review:
 	"$(PYTHON)" -m src.verify.rear_checkpoint publish
 	$(MAKE) check
+
+# Local refinement only. Freeze the baseline before editing, then build, diagnose and review.
+REFINE_PHASE ?= diagnose
+.PHONY: refine
+refine:
+	"$(PYTHON)" -m src.refinement.run "$(REFINE_PHASE)" --recipe "$(RECIPE)" $(if $(CANDIDATE),--candidate "$(CANDIDATE)")

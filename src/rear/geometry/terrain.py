@@ -84,17 +84,23 @@ def field(s, d):
     z += warp * (1.15 * variation(8) + 0.68 * variation(3) + 0.32 * variation(1.4))
     z += cliff * exposed * 0.55 * np.tanh(3 * np.sin(z * 2.3 + s * 0.6 - d * 0.22))
     # Inferred gully under road returns, climbing to meet the house.
-    # The cleft narrows towards the road bend and curves around the drum.
-    channel = -41 - 0.14 * (d - 130) - 1.35 * np.sin((d - 130) / 6)
-    z -= 7.8 * ridge(channel, 151, 5.2, 20)
-    z -= 2.1 * ridge(channel + 1.5, 145, 2.8, 11)
-    # Shoulders around the foot of the gable and along the broken east wall.
-    z += 2.25 * ridge(-23, 160, 13, 5)
-    z += 2.85 * ridge(-1, 161, 6, 9)
-    z += 3.4 * ridge(42, 199, 9, 6)
-    z += 2.1 * ridge(57, 195, 11, 6)
-    z += 1.65 * ridge(15, 145, 11, 7) - 1.4 * ridge(-3, 138, 9, 9)
-    z += 2.0 * ridge(-13, 164, 8, 3)
+    # Deeper dark throat curving between distinct road spur and drum spur,
+    # keeping a continuous rocky ravine floor visible in both A and B (R1).
+    channel = -41.0 - 0.14 * (d - 130.0) - 1.35 * np.sin((d - 130.0) / 6.0)
+    z -= 8.8 * ridge(channel, 150.0, 5.0, 21.0)
+    z -= 3.8 * ridge(channel + 0.6, 136.0, 3.8, 17.0)
+    z -= 2.4 * ridge(channel + 1.2, 122.0, 3.6, 11.0)
+    # Step down the inflated mid-crag shoulder near road crag (1000,2680 -> S=-61.7, D=134)
+    # so irregular crushed beds descend cleanly from road lip (1280,2190) across the frame edge.
+    z -= 4.8 * ridge(-62.0, 130.0, 12.0, 12.0)
+
+    # Distinct drum spur & wall-foot shoulders supporting drum foot (2150,2095),
+    # gable outcrop (2450,2120), raking wall (2900,2000), and guard-bay flank (F8/R2).
+    z += 2.35 * ridge(-33.5, 163.0, 6.5, 6.0)
+    z += 2.35 * ridge(-23.5, 160.5, 11.0, 5.0)
+    z += 2.85 * ridge(-10.5, 164.0, 7.5, 4.5)
+    z += 1.45 * ridge(-2.0, 162.5, 3.6, 4.5)
+    z += 1.65 * ridge(15.0, 145.0, 11.0, 7.0) - 1.4 * ridge(-3.0, 138.0, 9.0, 9.0)
 
     # Shoulder of the carriageway. The old ribbon alone exposed a near
     # vertical cut along the bend. Run grade out beyond both parapets.
@@ -134,23 +140,23 @@ def field(s, d):
         + 0.9 * undul
     )
     z -= vacated * np.maximum(0.0, z - recede_cap)
-    # Cross sections through the stair banks. A narrow green at the foot,
-    # the two stepped spurs under the ribs and a diagonal ridge below the
-    # eastern flight. Do not propagate the grade into the garden or road.
+    # Cross sections through the upper stair & terrace banks. Keep the high
+    # retaining foundations bedded cleanly while shaping distinct sloping rock
+    # benches between the T3 low-shelf tiers (S=33..88, D=166..192).
     stations = [11, 19, 26, 31, 36, 42, 48, 54, 61, 69, 76, 83, 91, 99, 106]
     sections = {
         162: [52, 52, 52, 52, 52, 51, 49, 48, 46, 44, 44, 44, 46, 46, 47],
-        170: [55, 56, 55, 55, 55, 55, 55, 54, 51, 49, 48, 48, 48, 49, 49],
-        176: [56, 58, 57, 56, 57, 58, 58, 57, 54, 53, 52, 49, 49, 50, 51],
-        180: [57, 60, 58, 56, 58, 60, 61, 61, 60, 57, 55, 54, 53, 53, 53],
-        184: [59, 62, 59, 56, 60, 61, 66, 68, 68, 64, 61, 59, 55, 55, 55],
-        188: [61, 64, 61, 56, 62, 65, 69, 73, 72, 66, 65, 63, 60, 58, 57],
-        192: [62, 65, 64, 57, 64, 69, 72, 74, 74, 70, 68, 64, 62, 60, 59],
-        196: [63, 67, 67, 58, 65, 72, 74, 75, 76, 75, 72, 68, 64, 62, 60],
-        200: [65, 69, 70, 60, 65, 74, 75, 75, 77, 76, 73, 70, 66, 64, 62],
-        205: [65, 72, 71, 63, 64, 75, 76, 76, 76, 76, 74, 74, 70, 67, 65],
-        210: [66, 75, 73, 65, 64, 73, 74, 76, 75, 74, 72, 72, 72, 70, 67],
-        215: [64, 67, 67, 64, 64, 65, 66, 66, 67, 67, 66, 65, 65, 66, 66],
+        170: [55, 55, 54, 54, 54, 54, 54, 54, 52, 50, 49, 49, 49, 50, 50],
+        176: [56, 57, 56, 55, 56, 57, 57, 57, 55, 54, 53, 52, 52, 52, 52],
+        180: [57, 58, 57, 56, 58, 59, 60, 60, 59, 58, 57, 56, 55, 55, 55],
+        184: [59, 60, 58, 56, 60, 62, 64, 65, 64, 62, 61, 60, 58, 58, 57],
+        188: [60, 62, 60, 56, 62, 65, 68, 70, 69, 66, 65, 64, 61, 60, 59],
+        192: [61, 63, 62, 57, 64, 69, 71, 73, 72, 69, 68, 65, 63, 61, 60],
+        196: [62, 65, 64, 58, 65, 72, 74, 75, 75, 73, 71, 68, 64, 62, 61],
+        200: [64, 66, 66, 60, 65, 74, 75, 75, 76, 75, 73, 70, 66, 64, 62],
+        205: [64, 67, 67, 63, 64, 75, 76, 76, 76, 76, 74, 74, 70, 67, 65],
+        210: [65, 68, 68, 65, 64, 73, 74, 76, 75, 74, 72, 72, 72, 70, 67],
+        215: [64, 66, 66, 64, 64, 65, 66, 66, 67, 67, 66, 65, 65, 66, 66],
     }
     blend = (
         ease((s - 10) / 8)
@@ -159,8 +165,8 @@ def field(s, d):
         * ease((215 - d) / 5)
     )
     rough = ease((s - 35) / 12)
-    u = s + (0.28 + rough) * variation(5)
-    v = d + (0.38 + rough) * variation(4)
+    u = s + (0.28 + rough * 0.55) * variation(5)
+    v = d + (0.38 + rough * 0.55) * variation(4)
     relief = np.zeros_like(z)
     for (a, lo), (b, hi) in zip(sections.items(), list(sections.items())[1:]):
         mask = (v >= a) & (v < b)
@@ -169,36 +175,118 @@ def field(s, d):
             np.interp(u[mask], stations, lo) * (1 - t)
             + np.interp(u[mask], stations, hi) * t
         )
-    relief += (0.3 + rough) * (variation(3) + 0.4 * variation(1.6))
-    relief += 1.8 * ridge(46, 184, 5, 3) + 1.24 * ridge(38, 190, 3.3, 5)
+    relief += (0.25 + 0.55 * rough) * (variation(3) + 0.35 * variation(1.6))
     z = np.maximum(z, z + blend * (relief - z))
-    # Soft aprons between the retaining faces. Outside each edge the bank
-    # tapers down to a new ledge instead of falling to the valley floor.
-    z += (
-        1.2 * ridge(53, 179, 12, 4)
-        + 3.5 * ridge(68, 177, 10, 5)
-        + 3.1 * ridge(76, 182, 11, 4)
+
+    # T3 tiered sloping rock benches (S=33..89, D=166..191): explicitly separate
+    # upper buttress/curtain toes (Bench 1), Tier 2 fore_shelf -> Tier 3 lower_return
+    # (Bench 2), and Tier 3 toes -> small interrupted path near (5000,2100) (Bench 3)
+    # so sloping ground reads clearly between tiers at x=4100, 4450, 4800, 5100.
+    t2_s = [33.6, 37.2, 40.2, 43.5, 49.8, 57.6, 59.5, 64.0, 69.5, 75.5, 82.5, 88.0]
+    t2_d = [186.0, 184.5, 181.5, 179.5, 180.2, 179.4, 179.6, 181.5, 183.0, 185.0, 187.5, 189.5]
+    t2_toe = [62.3, 62.5, 61.7, 62.0, 61.8, 62.4, 62.2, 61.8, 61.4, 61.6, 61.8, 61.6]
+    t2_b1_top = [65.0, 65.4, 65.3, 65.5, 66.8, 67.4, 67.2, 67.0, 66.8, 67.2, 67.4, 67.0]
+
+    t3_s = [35.3, 39.0, 41.2, 43.2, 51.4, 58.9, 59.5, 64.0, 70.1, 75.3, 82.5, 88.0]
+    t3_d = [182.5, 179.5, 176.0, 174.5, 176.0, 177.2, 177.0, 176.0, 177.5, 179.5, 182.0, 184.0]
+    t3_back = [60.0, 60.2, 59.3, 59.3, 60.2, 61.5, 61.2, 59.8, 58.8, 59.2, 59.1, 58.8]
+    t3_toe = [58.0, 58.1, 57.4, 57.3, 57.8, 59.1, 58.8, 57.4, 56.5, 56.8, 56.8, 56.4]
+
+    d_t2 = np.interp(s, t2_s, t2_d)
+    d_t3 = np.interp(s, t3_s, t3_d)
+    z_t2_toe = np.interp(s, t2_s, t2_toe)
+    z_b1_top = np.interp(s, t2_s, t2_b1_top)
+    z_t3_back = np.interp(s, t3_s, t3_back)
+    z_t3_toe = np.interp(s, t3_s, t3_toe)
+
+    # Piecewise sloping profile across D: Bench 3 -> Bench 2 -> Bench 1
+    # Bench 3 slopes from Tier 3 toe across small path (61.2,170.5,53.8)->(73.5,174.5,56.2)
+    b3_apron = np.interp(
+        s, [35.0, 48.0, 61.2, 64.8, 70.0, 73.5, 82.0], [54.2, 53.6, 54.0, 54.8, 55.8, 56.4, 54.0]
     )
-    z += (
-        3.2 * ridge(83, 198, 7, 4)
-        + 0.4 * ridge(75, 196, 6, 3)
-        + 4.3 * ridge(64, 193, 5, 6)
+    t_b3 = np.clip((d - (d_t3 - 6.0)) / 6.0, 0.0, 1.0)
+    z_b3 = (1.0 - t_b3) * b3_apron + t_b3 * z_t3_toe
+    t_b2 = np.clip((d - d_t3) / np.maximum(d_t2 - d_t3, 1.5), 0.0, 1.0)
+    z_b2 = (1.0 - t_b2) * z_t3_back + t_b2 * z_t2_toe
+    t_b1 = np.clip((d - d_t2) / 5.5, 0.0, 1.0)
+    z_b1 = (1.0 - t_b1) * (z_t2_toe + 1.8) + t_b1 * z_b1_top
+
+    bench_z = np.where(d < d_t3, z_b3, np.where(d < d_t2, z_b2, z_b1))
+    bench_z += 0.32 * variation(3.5) + 0.14 * variation(1.7)
+    bench_mask = (
+        ease((s - 32.5) / 3.0)
+        * ease((89.5 - s) / 4.5)
+        * ease((d - (d_t3 - 7.5)) / 3.0)
+        * ease((d_t2 + 6.5 - d) / 2.8)
     )
-    z += 1.13 * ridge(41, 181, 6, 4) + 1.7 * ridge(56, 173, 10, 3)
-    z -= 3.5 * ridge(39, 194, 4, 9) + 2 * ridge(46, 183, 7, 4)
-    z += 3.9 * ridge(23, 191, 6, 5) + 2.5 * ridge(54, 166, 11, 6)
-    z += 3.5 * ridge(75, 191, 6, 4) - 1.5 * ridge(69, 187, 4, 4)
-    z += 1.7 * ridge(90, 191, 4, 6) + 1.64 * ridge(68, 197, 8, 3)
-    z += 2.6 * ridge(22, 195, 5, 3) + 3.7 * ridge(20, 198, 6, 6)
-    # Ease the flare where the stair opens onto the lower shelf.
-    z -= 1.85 * ridge(38, 188, 5, 6) + 1.4 * ridge(45, 178, 4, 4)
-    z += 1.5 * ridge(83, 184, 4, 6) + 1.8 * ridge(58, 171, 7, 6)
-    z -= 3.45 * ridge(42, 191, 4, 6) + 1.6 * ridge(47, 181, 5, 4)
-    z += 1.8 * ridge(51, 176, 12, 3) - 1.8 * ridge(70, 183, 5, 4)
-    z += 1.72 * ridge(24, 194, 8, 3) + 1.05 * ridge(30, 182, 6, 3)
-    z -= 6.5 * ridge(40, 201, 4, 6) + 2.1 * ridge(40, 197, 4, 7)
-    z += 1.35 * ridge(45, 184, 6, 3) - 1.52 * ridge(51, 173, 9, 4)
+    z = z + bench_mask * (bench_z - z)
+    # Feather the T3 interrupted path apron ends (61.2,170.5) & (73.5,174.5) seamlessly
+    for px, py, pz in ((61.2, 170.5, 53.75), (67.5, 172.5, 55.05), (73.5, 174.5, 56.15)):
+        pm = ridge(px, py, 3.6, 2.4)
+        z = z + 0.85 * pm * (pz - z)
+
+    # Support upper rock shoulders behind the high bend & eastern curtain (D >= 191)
+    # without creating vertical spikes or invading Tier 2/3 benches.
+    z += (
+        2.6 * ridge(83.0, 198.0, 7.0, 4.0)
+        + 2.4 * ridge(64.0, 195.0, 6.0, 5.0)
+        + 2.2 * ridge(75.0, 194.0, 6.0, 4.0)
+        + 1.6 * ridge(90.0, 194.0, 5.0, 5.0)
+        + 1.4 * ridge(68.0, 198.0, 8.0, 3.0)
+    )
+    # Gently grade the stair approach & landing apron
     z = steps.grade(s, d, z)
+
+    # F8: Locally trim the green shoulder masking the bastion gate foot (3300,2170;
+    # threshold Z=51.8 at S=2.84..4.94, D=168.57) while framing left & right rock ledges.
+    gate_trim = (
+        ease((s - 1.2) / 1.4)
+        * ease((7.6 - s) / 1.8)
+        * ease((d - 155.5) / 3.2)
+        * ease((171.2 - d) / 1.6)
+    )
+    gate_floor = 49.4 + 1.55 * ease((d - 157.5) / 10.5) + 0.22 * variation(3.0)
+    z -= gate_trim * np.maximum(0.0, z - gate_floor)
+
+    # F8: Trim the shoulder burying RightBastion return (S=8.5..14.5, D=171.5..177.5)
+    # and RightLowDrum (S=17.0, D=178.0, toe Z~55.6) to Z=52.0..55.5 m.
+    rb_trim = (
+        ease((s - 7.0) / 2.5)
+        * ease((23.0 - s) / 3.5)
+        * ease((d - 164.0) / 3.5)
+        * ease((184.5 - d) / 3.5)
+    )
+    rb_cap = (
+        51.6
+        + 3.35 * ease((d - 166.5) / 12.5)
+        + 0.45 * ease((s - 8.5) / 10.0)
+        + 0.28 * variation(3.2)
+    )
+    z -= rb_trim * np.maximum(0.0, z - rb_cap)
+
+    # R7: Subtle low meadow undulations across the open diagonal clearing
+    # (S=-20..42, D=112..146), calmed along the R8 worn-path band and leaving
+    # S>30 ungraded (no link to L3), with soft rises under winter boulder groups.
+    meadow_undul_mask = (
+        ease((s + 22.0) / 7.0)
+        * ease((44.0 - s) / 7.0)
+        * ease((d - 110.0) / 6.0)
+        * ease((148.0 - d) / 7.0)
+    )
+    r8_d = 117.0 + 0.31 * np.clip(s + 17.0, 0.0, 45.0)
+    r8_calm = 1.0 - 0.65 * np.exp(-(((d - r8_d) / 3.2) ** 2)) * ease((31.0 - s) / 4.0)
+    undul_m = (
+        0.30 * np.sin(0.42 * s + 0.34 * d)
+        + 0.22 * np.cos(0.68 * s - 0.52 * d + 0.9)
+        + 0.14 * np.sin(0.28 * s - 0.71 * d + 2.1)
+    )
+    boulder_rises = (
+        0.34 * ridge(-4.2, 124.2, 3.8, 3.2)
+        + 0.38 * ridge(3.1, 131.7, 4.4, 3.6)
+        + 0.28 * ridge(18.4, 131.4, 3.4, 3.0)
+    )
+    z += meadow_undul_mask * (undul_m * r8_calm + boulder_rises)
+
     # Shallow ledges along the open apron below the bastion.
     for x, y, w, h in (
         (-29, 131, 7, 3),
@@ -206,7 +294,7 @@ def field(s, d):
         (1, 136, 5, 2.5),
         (23, 143, 5, 2.5),
     ):
-        z += 1.7 * ridge(x, y, w, h)
+        z += 1.55 * ridge(x, y, w, h)
 
     # Retain the wooded shoulder only beyond the right bank.
     bank = ease((s - 110) / 18) * ease((146 - s) / 24)
@@ -218,14 +306,18 @@ def field(s, d):
 
     for path, width in [
         (ROAD_CENTRELINE, 4.0),
-        (curtain.FLIGHT, 2.7),
+        (curtain.FLIGHT, 2.9),
     ]:
         for x, y, h in path:
             cut((s - x) ** 2 + (d - y) ** 2 < width**2, h - 0.38)
+    # Keep T5 east stair top & bottom landings clear of protruding ground.
+    cut((s > 67.5) & (s < 73.5) & (d > 195.8) & (d < 202.2), 81.62)
+    cut((s > 82.5) & (s < 91.5) & (d > 201.8) & (d < 208.2), 75.50)
+
     cut((s > 26) & (s < 40) & (d > 209.5) & (d < 216), 63.91)
-    # Expose the west ledge, then let the bank climb behind its coping.
+    # Expose the west ledge, then let the bank climb smoothly behind its coping.
     west = ease((s - 10) / 6) * ease((29 - s) / 4) * ease((d - 182) / 8)
-    apron = 62.4 + 1.7 * ease((d - 188) / 6) + 9 * ease((d - 194.6) / 4)
+    apron = 62.4 + 1.7 * ease((d - 188) / 6) + 4.8 * ease((d - 194.6) / 5.5)
     z -= west * np.maximum(z - apron, 0)
     # Ease the open forebank down to the outer edge of the stair.
     meadow = ease((s - 10) / 6) * ease((30 - s) / 3) * ease((d - 180) / 6)
@@ -233,8 +325,17 @@ def field(s, d):
     z -= meadow * np.maximum(z - (56.7 + 0.27 * (d - 187)), 0)
     # Keep the heel of the ridge under the paving inside the bend.
     cut((s > 40) & (s < 60) & (d > 184) & (d < 208), 75.22)
-    # Seat the paved walk without the slope breaking through its sides.
-    cut((s > -28) & (s < 0) & (d >= 169.25) & (d < 177), 49.96)
+    # R6d: Gently soften the right-bank specimen pocket near (102.5, 184.6) so its
+    # local slope normal stays >= 0.60 for natural tree rooting (clear of L3 bridge).
+    r6d_mask = ridge(102.5, 184.6, 4.2, 3.8)
+    z = z + 0.55 * r6d_mask * (55.2 - z)
+
+    # F8: Advance the enclosure walk cut inside FrontWall's core ((-30.8,170.5)->(-6.6,168.0))
+    # so 1 m grid triangles never jut onto FrontWall_InnerApron, while front wall & terrace
+    # toes (d <= 167.2) remain solidly bedded in rock.
+    d_fw = 170.5 - 2.5 * (s + 30.8) / 24.2
+    cut((s > -30.2) & (s < -4.8) & (d >= d_fw - 0.72) & (d < 177.5), 49.96)
+    cut((s >= -5.0) & (s < 0.5) & (d >= 169.25) & (d < 177.5), 49.96)
     return np.maximum(-8, _crossing(s, d, z, variation(4), variation(1.7)))
 
 
@@ -404,247 +505,374 @@ def _dry_banks(b, s, d, z):
             )
 
 
-def ledges(b):
-    """Fractured outcrops with an inclined bedding plane and offset cap slabs."""
-    rng = np.random.default_rng(1412)
-    # (S,D,crest,radius along strike, inward run, exposed depth, dip)
+def _sample_z(sv, dv, z_grid):
+    """Bilinearly sample RockHill Z on the unjittered S in [-150..148], D in [82..290] grid."""
+    fx = float(np.clip(sv + 150.0, 0.0, z_grid.shape[1] - 1.001))
+    fy = float(np.clip(dv - 82.0, 0.0, z_grid.shape[0] - 1.001))
+    ix, iy = int(fx), int(fy)
+    tx, ty = fx - ix, fy - iy
+    z00 = z_grid[iy, ix]
+    z10 = z_grid[iy, ix + 1]
+    z01 = z_grid[iy + 1, ix]
+    z11 = z_grid[iy + 1, ix + 1]
+    return float(
+        (1.0 - ty) * ((1.0 - tx) * z00 + tx * z10)
+        + ty * ((1.0 - tx) * z01 + tx * z11)
+    )
+
+
+def _clear_of_stairs(sv, dv, margin_upper=3.8, margin_east=3.6):
+    """Return True if (sv, dv) clears the upper lantern stair, T1 apron, and T5 east stair."""
+    if np.min(np.linalg.norm(steps.EDGES - [sv, dv], axis=1)) < margin_upper:
+        return False
+    # Extended T1 open apron (31.32,185.38) -> (30.15,180.25)
+    if 26.8 < sv < 34.4 and 177.2 < dv < 188.0:
+        return False
+    if np.min(np.linalg.norm(curtain.FLIGHT[:, :2] - [sv, dv], axis=1)) < margin_east:
+        return False
+    # T5 east stair top & bottom landings
+    if (66.5 < sv < 74.8 and 194.8 < dv < 203.2) or (
+        81.5 < sv < 92.8 and 200.8 < dv < 209.5
+    ):
+        return False
+    return True
+
+
+def _terrace_outcrops(b, z_grid):
+    """Broad, inclined overlapping rock outcrops bedded into the T3/T6 terrace benches.
+
+    Replaces the former vertical fluted rock columns across x 4350-5480, y 1570-2180
+    with shallow stratified ledges whose buried bases step inward (+D) into RockHill,
+    preserving visible sloping ground between Tier 2 (fore_shelf) and Tier 3 (lower_return).
+    """
+    rng = np.random.default_rng(1419)
+    # Tier 2 (fore_shelf) & Tier 3 (lower_return) approximate crests for height clamping
+    t2_s = [33.6, 40.2, 43.5, 49.8, 57.6, 64.0, 69.5, 75.5, 82.5, 88.0]
+    t2_d = [186.0, 181.5, 179.5, 180.5, 182.5, 181.5, 183.0, 185.0, 187.5, 189.5]
+    t2_crest = [64.7, 64.3, 64.4, 64.2, 65.5, 64.5, 64.0, 64.3, 64.4, 64.2]
+    t3_s = [35.3, 41.2, 43.2, 51.4, 58.9, 64.0, 70.1, 75.3, 82.5, 88.0]
+    t3_d = [182.5, 176.0, 174.5, 176.0, 179.0, 176.0, 177.5, 179.5, 182.0, 184.0]
+    t3_crest = [60.2, 59.6, 59.6, 60.6, 62.1, 60.1, 59.0, 59.5, 59.4, 59.0]
+
+    # (S, D, strike_half_w, inward_run, dip, count, max_lift)
     sites = [
-        (-49, 141, 50, 4, 5, 11, -0.74),
-        (-51, 134, 47, 5, 4, 9, -0.83),
-        (-53, 126, 44, 5, 4, 7, -0.62),
-        (-36, 151, 51, 5, 5, 10, 0.72),
-        (-32, 140, 47, 6, 5, 8, 0.45),
-        (-24, 142, 48, 5, 5, 7, 0.35),
-        (-17, 148, 50, 4, 6, 9, 0.21),
-        (-7, 158, 55, 6, 5, 8, -0.42),
-        (1, 163, 56, 6, 4, 8, -0.19),
-        (42, 201, 66, 6, 5, 9, 0.35),
-        (37, 200, 60.25, 2.8, 5, 6, 0.31),
-        (-86, 119, 54, 7, 5, 12, -0.45),
-        (-79, 124, 53.8, 8, 4, 14, -0.38),
-        (-73, 127, 56, 6, 4, 14, -0.31),
-        (-65, 132, 57, 6, 4, 13, -0.47),
-        (-57, 141, 59, 5, 4, 15, -0.38),
-        (-56, 155, 59.6, 5, 5, 15, -0.5),
-        (-64, 182, 61, 6, 4, 13, -0.32),
+        # Bench 1 — rocky shoulders stepping down from upper buttresses & east curtain toe
+        (43.5, 186.5, 4.6, 3.2, 0.24, 5, 0.85),
+        (49.0, 184.5, 5.0, 3.4, 0.20, 5, 0.90),
+        (55.0, 185.5, 5.2, 3.4, -0.22, 5, 0.90),
+        (62.5, 185.0, 5.5, 3.5, -0.26, 6, 0.95),
+        (69.5, 186.5, 5.4, 3.5, -0.22, 5, 0.90),
+        (77.0, 189.0, 5.5, 3.4, -0.28, 6, 0.95),
+        (85.0, 191.5, 5.2, 3.5, -0.30, 5, 0.95),
+        # Upper rock pockets between east curtain & upper retaining walls (clear of T5 stair)
+        (61.0, 194.5, 4.8, 3.8, -0.34, 6, 1.35),
+        (65.5, 193.0, 4.6, 3.6, -0.30, 5, 1.25),
+        (76.5, 193.5, 4.8, 3.4, -0.26, 5, 1.15),
+        (83.5, 195.5, 4.5, 3.4, -0.32, 5, 1.10),
+        (91.5, 194.0, 5.0, 3.6, -0.28, 5, 1.10),
+        (95.0, 204.0, 5.4, 4.0, -0.32, 5, 1.30),
+        # Bench 2 — low fractured rock strips visible between Tier 2 (fore_shelf) & Tier 3
+        (38.5, 181.5, 3.6, 2.5, 0.22, 4, 0.55),
+        (44.5, 177.2, 4.4, 2.6, 0.18, 5, 0.60),
+        (51.5, 178.2, 4.8, 2.7, -0.16, 5, 0.60),
+        (57.5, 180.4, 4.4, 2.6, -0.20, 4, 0.60),
+        (64.5, 178.8, 4.8, 2.8, -0.22, 5, 0.65),
+        (71.5, 180.5, 4.8, 2.8, -0.24, 5, 0.65),
+        (78.5, 182.8, 4.8, 2.9, -0.26, 5, 0.70),
+        (85.0, 185.0, 4.6, 3.0, -0.28, 5, 0.75),
+        # Bench 3 & terrace toe — inclined overlapping bedrock slabs below lower_return
+        # leaving the small interrupted path near (61..74, 170..175) legible & clear.
+        (37.5, 177.5, 4.2, 2.8, 0.24, 5, 0.65),
+        (44.0, 171.8, 5.2, 3.2, 0.20, 6, 0.75),
+        (50.5, 172.0, 5.4, 3.3, -0.18, 6, 0.80),
+        (56.5, 173.8, 5.0, 3.1, -0.22, 6, 0.75),
+        (62.5, 168.0, 4.8, 3.0, -0.20, 5, 0.65),
+        (70.5, 169.5, 5.0, 3.0, -0.24, 5, 0.65),
+        (78.5, 176.2, 5.4, 3.4, -0.28, 6, 0.85),
+        (85.5, 179.5, 5.2, 3.4, -0.26, 6, 0.85),
+        (49.5, 165.0, 5.0, 3.2, -0.19, 5, 0.70),
+        # West terrace transition near lower lantern stair & bastion flank
+        (18.5, 188.0, 4.6, 3.4, 0.26, 5, 0.85),
+        (24.0, 191.0, 4.2, 3.2, 0.28, 4, 0.80),
+    ]
+    for k, (sc, dc, w, r, dip, count, max_lift) in enumerate(sites):
+        for j in range(count):
+            t = (j + 0.5) / count
+            x = sc + w * rng.uniform(-0.78, 0.78)
+            y = dc + r * (0.45 - 0.9 * t) + rng.uniform(-0.6, 0.6)
+            if not _clear_of_stairs(x, y):
+                continue
+            # Keep the small interrupted path near (61..74, 170..175) unobstructed
+            if 60.0 < x < 75.0 and 169.5 < y < 175.2:
+                continue
+            h_hill = _sample_z(x, y, z_grid)
+            lift = rng.uniform(0.18, max_lift)
+            z_top = h_hill + lift
+            # Clamp strictly below adjacent Tier 2 / Tier 3 wall crests so benches stay subordinate
+            d2 = float(np.interp(x, t2_s, t2_d))
+            d3 = float(np.interp(x, t3_s, t3_d))
+            if 33.0 <= x <= 89.0:
+                if abs(y - d2) < 2.2:
+                    z_top = min(z_top, float(np.interp(x, t2_s, t2_crest)) - 1.15)
+                elif d3 - 0.5 <= y < d2 - 0.5:
+                    z_top = min(z_top, float(np.interp(x, t2_s, t2_crest)) - 1.65)
+                elif abs(y - d3) < 2.2:
+                    z_top = min(z_top, float(np.interp(x, t3_s, t3_crest)) - 1.05)
+            # Broad, inclined stratified slab dipping into the slope (NEVER a vertical pipe!)
+            a = w * rng.uniform(0.36, 0.68)
+            c = r * rng.uniform(0.42, 0.72)
+            if not _clear_of_stairs(
+                x, y, margin_upper=3.6 + 1.25 * max(a, c), margin_east=3.4 + 1.25 * max(a, c)
+            ):
+                continue
+            local_dip = dip + rng.uniform(-0.10, 0.10)
+            phase = rng.uniform(-0.32, 0.32)
+            angles = np.arange(8) * (2.0 * np.pi / 8.0) + phase
+            outline = np.column_stack((np.cos(angles) * a, np.sin(angles) * c))
+            outline *= rng.uniform(0.76, 1.18, (8, 1))
+            outline[:, 1] += rng.uniform(-0.28, 0.28) * outline[:, 0]
+            thick = rng.uniform(0.65, 1.55)
+            bury = rng.uniform(2.8, 4.4)
+            inward = rng.uniform(2.0, 3.3)
+
+            def ring(scale, d_shift, dz):
+                pts = outline * scale * rng.uniform(0.92, 1.08, (8, 1))
+                return [
+                    (
+                        *xy(x + u, y + v + d_shift),
+                        z_top + dz + local_dip * u + 0.24 * v,
+                    )
+                    for u, v in pts
+                ]
+
+            b.loft_chain(
+                f"RockCrag_Terrace{k}_{j}",
+                [
+                    ring(1.24, inward, -bury),
+                    ring(1.12, 0.45 * inward, -thick - 0.55),
+                    ring(1.00, -0.18, -0.42 * thick),
+                    ring(0.74, 0.0, 0.0),
+                ],
+                MAT_CRAG if j % 3 else MAT_ROCK,
+                "Terrain",
+            )
+
+
+def _enclosure_ledges(b, z_grid):
+    """F8 wall-foot bedrock ledges & R2 scale-blending outcrops along the enclosure front.
+
+    Cradles drum foot (2150,2095), gable outcrop (2450,2120), raking wall (2900,2000),
+    right return (3310,2150), RightBastion and RightLowDrum while keeping the bastion
+    gate sightline (3300,2170 -> S=2.5..5.5, D=158..169, threshold Z=51.8) and
+    enclosure_walk (D >= d_fw - 0.15) completely clear.
+    """
+    rng = np.random.default_rng(2918)
+    # (S, D, strike_w, depth_r, dip, count, lift, z_cap)
+    sites = [
+        # Drum spur & drum foot (2150,2095 -> S=-35.4, D=166, Z=56.2)
+        (-36.5, 165.5, 4.2, 3.4, 0.36, 6, 1.15, 57.2),
+        (-32.0, 163.0, 4.5, 3.6, 0.30, 6, 1.10, 56.8),
+        (-28.5, 158.0, 4.8, 3.6, 0.24, 5, 0.95, 55.2),
+        # Gable outcrop (2450,2120 -> S=-24.5, D=162, Z=56.3) under FrontWall_Outshot
+        (-24.5, 161.8, 5.2, 3.4, 0.18, 6, 1.10, 56.8),
+        (-19.5, 161.2, 4.8, 3.2, 0.12, 5, 0.95, 56.5),
+        # Raking wall (2900,2000 -> S=-9.5, D=165, Z=59.8) & Projection plinth flank
+        (-14.0, 162.8, 4.8, 3.0, 0.16, 6, 1.15, 58.6),
+        (-9.5, 163.8, 4.6, 2.8, 0.12, 6, 1.25, 59.8),
+        (-5.0, 162.8, 4.2, 2.8, -0.16, 5, 1.05, 56.8),
+        # Left framing shoulder beside bastion gate (strictly S <= 1.2)
+        (-1.4, 161.8, 2.5, 2.5, -0.20, 4, 0.85, 54.6),
+        # Low dark bedrock threshold step directly below bastion gate (threshold Z=51.80)
+        (3.8, 165.2, 2.2, 2.1, -0.06, 4, 0.40, 51.10),
+        # Flanking right rock ledge cradling Cluster3 & right return (3310,2150 -> S=6..10.5)
+        (8.8, 166.5, 3.0, 2.7, -0.18, 5, 0.90, 54.2),
+        # RightBastion return & RightLowDrum bedrock shelves (S=10..20, D=169..179)
+        (12.8, 171.2, 4.2, 3.0, -0.18, 5, 0.95, 55.2),
+        (17.5, 175.0, 4.4, 3.2, -0.14, 5, 0.95, 55.6),
+        # R2 scale-blending embedded lower outcrops softening transition to meadow slope
+        (-26.0, 149.0, 5.2, 3.6, 0.24, 5, 0.80, 51.5),
+        (-18.5, 149.5, 5.0, 3.4, 0.16, 5, 0.72, 51.0),
+        (-10.5, 152.5, 4.6, 3.2, -0.14, 4, 0.68, 52.2),
+        (-1.5, 151.0, 4.2, 3.0, -0.12, 4, 0.55, 50.8),
+        (11.5, 157.0, 4.4, 3.0, -0.16, 4, 0.65, 51.8),
+    ]
+    for k, (sc, dc, w, r, dip, count, max_lift, z_cap) in enumerate(sites):
+        for j in range(count):
+            x = sc + w * rng.uniform(-0.72, 0.72)
+            y = dc + r * rng.uniform(-0.62, 0.42)
+            # Strict F8 walk protection: stay outside FrontWall's core (d_fw - 0.55)
+            d_fw = 170.5 - 2.5 * (x + 30.8) / 24.2
+            if -30.5 < x < -4.5 and y > d_fw - 2.2:
+                y = d_fw - 2.4
+            h_hill = _sample_z(x, y, z_grid)
+            z_top = min(h_hill + rng.uniform(0.18, max_lift), z_cap)
+            # Strict F8 gate sightline protection
+            if 1.4 < x < 6.4 and 157.0 < y < 169.5:
+                z_top = min(z_top, 51.15)
+            a = w * rng.uniform(0.34, 0.62)
+            c = r * rng.uniform(0.36, 0.65)
+            # Clamp back radius so vertices never cross into FrontWall_InnerApron
+            if -30.5 < x < -4.5:
+                c = min(c, max(0.8, (d_fw - 0.65 - y) * 0.75))
+            local_dip = dip + rng.uniform(-0.08, 0.08)
+            angles = np.arange(8) * (2.0 * np.pi / 8.0) + rng.uniform(-0.3, 0.3)
+            outline = np.column_stack((np.cos(angles) * a, np.sin(angles) * c))
+            outline *= rng.uniform(0.78, 1.16, (8, 1))
+            outline[:, 1] += rng.uniform(-0.24, 0.24) * outline[:, 0]
+            thick = rng.uniform(0.65, 1.35)
+            bury = rng.uniform(2.8, 4.5)
+            inward = rng.uniform(1.2, 2.2)
+            if -30.5 < x < -4.5:
+                inward = min(inward, max(0.2, d_fw - 0.85 - (y + c)))
+
+            def ring(scale, d_shift, dz):
+                pts = outline * scale * rng.uniform(0.93, 1.07, (8, 1))
+                out = []
+                for u, v in pts:
+                    sx, dy = x + u, y + v + d_shift
+                    zz = z_top + dz + local_dip * u + 0.20 * v
+                    if 1.7 < sx < 5.9 and 157.0 < dy < 169.5:
+                        zz = min(zz, 51.18 + min(0.0, dz))
+                    out.append((*xy(sx, dy), zz))
+                return out
+
+            b.loft_chain(
+                f"RockCrag_Encl{k}_{j}",
+                [
+                    ring(1.22, inward, -bury),
+                    ring(1.10, 0.45 * inward, -thick - 0.50),
+                    ring(0.98, -0.15, -0.40 * thick),
+                    ring(0.72, 0.0, 0.0),
+                ],
+                MAT_CRAG if j % 3 else MAT_ROCK,
+                "Terrain",
+            )
+
+
+def ledges(b, s=None, d=None, z=None):
+    """Fractured outcrops with inclined bedding planes: preserved W8 upper-road
+    & L2 bridge-gully beds, plus grounded T3/T6 terrace & F8/R2 enclosure ledges."""
+    if z is None:
+        sg, dg = np.meshgrid(
+            np.arange(-150, 149, dtype=float), np.arange(82, 291, dtype=float)
+        )
+        z = field(sg, dg)
+
+    # Preserve upper-road-west (W8) and lower-bridge-gully (L2) outcrop clusters verbatim.
+    rng = np.random.default_rng(1412)
+    preserved_sites = [
+        # Upper road west flank (W8)
         (-103, 205, 63, 7, 5, 11, 0.38),
-        (-77, 120, 51, 10, 4, 11, -0.33),
-        (-65, 125, 53, 8, 5, 10, -0.59),
-        (-62, 128, 54, 9, 4, 9, -0.51),
-        (-58, 133, 56, 6, 5, 8, -0.57),
-        (-54, 141, 56, 6, 5, 10, -0.49),
-        (-52, 149, 54, 6, 5, 8, -0.51),
-        (-53, 155, 55, 6, 5, 11, -0.35),
-        (-55, 164, 56, 5, 5, 10, -0.57),
         (-94, 187, 63, 6, 6, 12, 0.32),
         (-107, 191, 63, 8, 6, 9, 0.47),
-        (-116, 193, 63, 7, 5, 9, 0.4),
-        (-74, 130, 53, 9, 5, 12, -0.28),
-        (-67, 133, 55, 8, 5, 13, -0.43),
-        (-59, 140, 56, 7, 5, 14, -0.55),
-        (-56, 150, 58, 5, 6, 15, -0.64),
-        (-57, 160, 57, 5, 6, 14, -0.61),
-        (-60, 170, 59, 6, 5, 12, -0.44),
-        (-69, 188, 61, 6, 5, 12, -0.28),
+        (-116, 193, 63, 7, 5, 9, 0.40),
         (-92, 194, 64, 5, 6, 12, 0.33),
-        (-37, 161, 55, 5, 5, 10, 0.38),
-        (-33, 153, 52, 5, 6, 10, 0.55),
-        (-27, 151, 53, 7, 5, 10, 0.23),
-        (-19, 155, 54, 6, 4, 9, 0.18),
-        (-12, 164, 57, 6, 3, 8, 0.20),
-        (-38, 143, 47, 5, 4, 9, 0.33),
-        (13, 162, 54, 4, 5, 7, -0.35),
-        (19, 173, 56, 4, 6, 8, -0.30),
-        (48, 212, 80, 5, 4, 15, 0.41),
-        (53, 212, 85, 6, 4, 17, 0.53),
-        (57, 212, 89, 6, 4, 17, -0.48),
-        (60, 210, 82, 5, 4, 14, -0.55),
-        (64, 205, 73, 5, 6, 13, 0.55),
-        (72, 200, 72, 6, 6, 12, 0.35),
-        (82, 205, 77, 6, 5, 12, -0.34),
-        (90, 210, 76, 7, 5, 14, -0.52),
-        (98, 211, 73, 6, 6, 12, -0.4),
-        (15, 185, 59, 6, 6, 8, 0.35),
-        (22, 191, 58, 4, 4, 9, 0.38),
-        (36, 185, 57, 3, 5, 7, 0.33),
-        (46, 183, 56, 6, 5, 7, 0.19),
-        (63, 182, 55, 7, 4, 8, -0.26),
-        (49, 174, 55, 5, 5, 8, -0.37),
-        (72, 183, 55, 7, 3, 7, 0.21),
-        (40, 184, 55, 5, 5, 8, 0.25),
-        (52, 195, 62, 6, 5, 9, 0.16),
-        (60, 187, 59, 7, 4, 9, 0.18),
-        (72, 191, 62, 7, 5, 10, 0.20),
-        (78, 201, 69, 8, 6, 11, 0.32),
-        (87, 198, 68, 8, 6, 12, -0.31),
-        (94, 202, 70, 6, 7, 12, -0.28),
-        (85, 188, 60, 7, 5, 9, -0.26),
-        (67, 180, 54, 6, 3, 8, 0.14),
+        # Lower bridge gully banks (L2)
         (95, 164, 47, 7, 4, 8, 0.29),
         (110, 165, 48, 8, 4, 9, -0.27),
         (85, 160, 46, 6, 4, 8, 0.27),
-        (42, 182, 62, 3, 3, 5, 0.3),
-        (46, 181, 62.3, 3, 2, 5, -0.22),
-        (53, 178, 61.8, 5, 2, 5, 0.23),
-        (38.8, 195, 68, 3, 4, 6, 0.5),
-        (43, 186, 66.7, 3, 3, 5, 0.28),
-        (56, 184, 67.6, 3, 4, 6, 0.25),
-        (60, 183, 67.7, 3, 3, 5, -0.3),
-        (65, 188, 70.2, 4, 3, 5, -0.35),
-        (66, 192, 74.1, 4, 5, 7, -0.48),
-        (60, 197, 80.5, 3, 4, 7, -0.4),
-        (62, 194, 78, 4, 5, 7, -0.56),
-        (70, 195, 75.8, 4, 3, 6, -0.39),
-        (76, 195, 73, 5, 3, 6, -0.4),
-        (83, 193, 68, 4, 3, 7, -0.49),
-        (88, 201, 70, 3, 4, 7, -0.55),
-        (72, 184, 65.2, 3, 4, 8, -0.29),
-        (78, 186, 65, 4, 3, 6, -0.44),
-        (85, 189, 63, 4, 4, 6, -0.39),
-        (92, 191, 64, 5, 5, 7, 0.34),
-        (65, 176, 58, 4, 4, 7, -0.22),
-        (71, 181, 60.7, 5, 3, 6, 0.31),
-        (56, 176, 59, 3, 4, 5, -0.37),
-        (48, 175, 56.7, 3, 4, 5, 0.34),
-        # Broken platforms at the feet of the curtain and return walls.
-        (44, 182, 67.5, 4, 3, 7, -0.23),
-        (50, 181, 65.2, 4, 3, 7, 0.18),
-        (55, 180, 66.6, 4, 3, 8, 0.32),
-        (59, 181, 68.2, 3, 3, 7, 0.24),
-        (66, 183, 69.4, 4, 4, 9, -0.37),
-        (68, 182, 66.8, 3, 4, 8, -0.22),
-        (74, 185, 66.9, 3, 3, 8, 0.31),
-        (80, 186, 65.4, 3, 3, 7, -0.35),
-        (56, 176, 61.3, 3, 3, 8, 0.37),
-        (59, 176, 60.4, 3, 2, 8, -0.22),
-        (63, 175, 57.5, 3, 2, 7, -0.33),
-        (49, 165, 53.7, 5, 3, 6, -0.21),
     ]
-    for k, (s, d, h, w, r, drop, dip) in enumerate(sites):
-        # Subordinate flakes share the dip of the larger beds. The outer edge
-        # steps downhill, breaking up the long vertical skirt in side view.
-        if 72 <= s <= 94 and 198 <= d <= 205:
-            # Keep the rock toe below the cropped east parapet.
-            h = min(h, 67)
-        if 34 <= s <= 45 and 181 <= d <= 198:
-            h -= 4
-        if 62 < s < 88 and 181 <= d < 190:
-            h -= 1.5
-        for j in range(24):
-            t = (j % 12) / 12
-            x = s + w * rng.uniform(-0.83, 0.83)
-            y = d - r * t + rng.uniform(-0.8, 0.8)
-            z = h + dip * (x - s) * 0.6 - drop * t * 0.68 + rng.uniform(-0.6, 0.6)
-            size = 1 if j < 12 else 0.48
-            if 35 < s < 96 and 173 <= d <= 200:
-                size *= 0.7
-            a = w * rng.uniform(0.21, 0.52) * size
-            c = r * rng.uniform(0.32, 0.74) * size
-            if j >= 12:
-                y -= 1.5
-                z -= 0.9
-            # A common inclined datum keeps the fractured rings ordered.
-            # Lean the face outward at the toe and chip the top edge back.
+    for k, (sc, dc, h, w, r, drop, dip) in enumerate(preserved_sites):
+        for j in range(18):
+            t = (j % 9) / 9.0
+            x = sc + w * rng.uniform(-0.80, 0.80)
+            y = dc - r * t + rng.uniform(-0.7, 0.7)
+            hz = h + dip * (x - sc) * 0.6 - drop * t * 0.62 + rng.uniform(-0.5, 0.5)
+            size = 1.0 if j < 9 else 0.52
+            a = w * rng.uniform(0.24, 0.54) * size
+            c = r * rng.uniform(0.34, 0.72) * size
+            if j >= 9:
+                y -= 1.3
+                hz -= 0.8
             phase = rng.uniform(-0.28, 0.28)
             angles = np.arange(10) * np.pi / 5 + phase
             outline = np.column_stack((np.cos(angles) * a, np.sin(angles) * c))
-            outline *= rng.uniform(0.73, 1.19, (10, 1))
-            strike = rng.uniform(-0.46, 0.46)
-            outline[:, 1] += strike * outline[:, 0]
-            thickness = rng.uniform(0.5, 1.45) * size
+            outline *= rng.uniform(0.75, 1.17, (10, 1))
+            outline[:, 1] += rng.uniform(-0.40, 0.40) * outline[:, 0]
+            thickness = rng.uniform(0.55, 1.40) * size
+            if (sc, dc) in ((95, 164), (110, 165), (85, 160)):
+                hz -= {(95, 164): 6.2, (110, 165): 1.7, (85, 160): 6.8}[sc, dc]
 
             def ring(scale, toe, height):
-                pts = outline * scale * rng.uniform(0.89, 1.11, (10, 1))
+                pts = outline * scale * rng.uniform(0.90, 1.10, (10, 1))
                 pts[:, 0] -= toe * dip
-                pts[:, 1] -= 0.56 * toe
-                return [(*xy(x + u, y + v), height + dip * u + 0.3 * v) for u, v in pts]
+                pts[:, 1] -= 0.52 * toe
+                return [(*xy(x + u, y + v), height + dip * u + 0.28 * v) for u, v in pts]
 
-            # The road sits on diagonally sheared beds. Carry the same
-            # dip through the tall exposed base, across the face of the cut.
-            lean = 5.1 if s < -45 and d < 170 else 1.4
-            # Re-bed the three foreground outcrop clusters in the new
-            # gully. Preserve RNG order for all neighbouring landforms.
-            if (s, d) in ((95, 164), (110, 165), (85, 160)):
-                z -= {(95, 164): 6.2, (110, 165): 1.7, (85, 160): 6.8}[s, d]
             b.loft_chain(
                 f"RockCrag_Bed{k}_{j}",
                 [
-                    ring(1.15, lean * size, min(z - 20, 38)),
-                    ring(1.13, (0.9 + lean * 0.38) * size, z - 4.5 * size),
-                    ring(1.07, 0.55 * size, z - 1.38 * thickness),
-                    ring(0.95, 0.68 * size, z - 0.77 * thickness),
-                    ring(0.78, 0.12 * size, z - 0.24 * thickness),
-                    ring(0.44, 0, z),
+                    ring(1.16, 1.4 * size, min(hz - 14.0, 36.0)),
+                    ring(1.13, 1.2 * size, hz - 4.2 * size),
+                    ring(1.06, 0.52 * size, hz - 1.35 * thickness),
+                    ring(0.94, 0.62 * size, hz - 0.74 * thickness),
+                    ring(0.76, 0.12 * size, hz - 0.22 * thickness),
+                    ring(0.45, 0.0, hz),
                 ],
                 MAT_CRAG if j % 4 else MAT_ROCK,
                 "Terrain",
             )
 
+    _enclosure_ledges(b, z)
+    _terrace_outcrops(b, z)
+
 
 def _outcrops(b, s, d, z):
-    """Shallow split ledges bedded into the local grade at the curtain foot."""
+    """Shallow split ledges bedded into the local grade on the T3 terrace benches."""
     rng = np.random.default_rng(38211)
     centres = [
-        (42, 186),
-        (48, 181),
-        (50, 180),
-        (53, 179),
-        (56, 182),
-        (59, 176),
-        (63, 180),
-        (66, 180),
-        (69, 178),
-        (72, 182),
-        (75, 181),
+        (43, 185),
+        (48, 179),
+        (53, 178),
+        (58, 181),
+        (63, 179),
+        (68, 180),
+        (73, 182),
         (79, 183),
-        (82, 186),
         (85, 186),
-        (88, 187),
-        (91, 191),
-        (66, 190),
-        (62, 191),
-        (65, 194),
-        (70, 193),
-        (74, 194),
-        (78, 195),
-        (85, 198),
-        (88, 201),
-        (16, 191),
-        (16, 193),
-        (18, 194),
-        (38, 195),
-        (37, 199),
+        (90, 190),
+        (64, 192),
+        (75, 194),
+        (85, 197),
+        (45, 172),
+        (54, 173),
+        (78, 176),
+        (86, 179),
+        (17, 190),
+        (20, 192),
     ]
     for i, (x, y) in enumerate(centres):
-        for j in range(12):
-            u, v = np.rint(rng.normal((x, y), (1.95, 1.35))).astype(int)
-            if np.min(np.linalg.norm(steps.EDGES - [u, v], axis=1)) < 5:
+        for j in range(10):
+            u, v = np.rint(rng.normal((x, y), (1.85, 1.25))).astype(int)
+            if not _clear_of_stairs(u, v, margin_upper=4.8, margin_east=4.4):
                 continue
-            if np.min(np.linalg.norm(curtain.FLIGHT[:, :2] - [u, v], axis=1)) < 5:
+            if 60 < u < 75 and 169 < v < 176:
                 continue
-            row, col = v - 82, u + 150
+            row, col = np.clip(v - 82, 0, z.shape[0] - 1), np.clip(
+                u + 150, 0, z.shape[1] - 1
+            )
             a, c, h = s[row, col], d[row, col], z[row, col]
             angles = np.arange(7) * (2 * np.pi / 7) + rng.uniform(-0.3, 0.3)
             shape = np.column_stack((np.cos(angles), np.sin(angles)))
             shape *= rng.uniform(0.74, 1.19, (7, 1)) * rng.uniform(
-                (0.45, 0.36), (1.77, 1.09)
+                (0.55, 0.42), (1.95, 1.15)
             )
-            tilt = rng.uniform(-0.37, 0.3)
+            tilt = rng.uniform(-0.32, 0.28)
 
             def rim(scale, offset, height):
                 return [
-                    (*xy(a + p, c + q + offset), height + p * tilt + 0.23 * q)
+                    (*xy(a + p, c + q + offset), height + p * tilt + 0.22 * q)
                     for p, q in shape * scale
                 ]
 
-            top = h + rng.uniform(0.07, 0.85)
+            top = h + rng.uniform(0.08, 0.62)
             b.loft_chain(
                 f"RockCrag_Apron{i}_{j}",
                 [
-                    rim(1, 0, h - 4),
-                    rim(1.04, -0.15, top - 0.54),
-                    rim(0.93, -0.23, top - 0.19),
-                    rim(0.67, 0, top),
+                    rim(1.12, 0.9, h - 3.2),
+                    rim(1.04, -0.12, top - 0.52),
+                    rim(0.92, -0.20, top - 0.18),
+                    rim(0.68, 0.0, top),
                 ],
                 MAT_CRAG,
                 "Terrain",
@@ -742,7 +970,7 @@ def build(b):
     z = field(s, d)
     plane = A.origin[:2] + np.stack((s, d), axis=-1) @ FRAME
     b.grid_solid("RockHill", np.dstack((plane, z)), base_z=-9)
-    ledges(b)
+    ledges(b, s, d, z)
     _outcrops(b, s, d, z)
     _dry_banks(b, s, d, z)
     _east_promontory(b)
@@ -752,144 +980,224 @@ def build(b):
 
 
 def _ravine(b, s, d, z):
-    """Jointed beds dipping into the cleft and debris fans below their toes."""
+    """Irregular crushed bedrock beds, small catch shelves, dark cleft throat
+    between distinct road & drum spurs, and plausible-catch angular talus (R1/R2)."""
     rng = np.random.default_rng(14201)
     fracture = np.random.default_rng(4150)
+    road_xy = ROAD_CENTRELINE[:, :2]
+    road_z = ROAD_CENTRELINE[:, 2]
 
-    def slab(name, x, y, h, width, run, thickness, dip, rake, mat):
-        # Break the corners of each joint. The sheared rings share a plane
-        # normal so even the thin loose flakes keep their edges in order.
-        shape = np.array(
-            [
-                (-1, -0.63),
-                (-0.78, -1),
-                (0.61, -1),
-                (1, -0.47),
-                (1, 0.72),
-                (0.53, 1),
-                (-0.69, 1),
-                (-1, 0.54),
-            ]
-        ) * rng.uniform(0.85, 1.08, (8, 1))
-        shape *= (width, run)
+    def road_cap(x, y, pad=0.0):
+        dist = np.linalg.norm(road_xy - [x, y], axis=1)
+        idx = int(dist.argmin())
+        if dist[idx] < 5.4 + pad:
+            return float(road_z[idx] - 0.55)
+        return None
+
+    def crushed_block(name, x, y, h, width, run, thickness, dip, rake, mat, steps_n=2):
+        """Chunky angular bedrock block with buried heel extending into RockHill
+        (+D) so Rear B shows solid 3D thickness and zero floating undersides."""
+        n_pts = 8
+        angles = np.arange(n_pts) * (2.0 * np.pi / n_pts) + fracture.uniform(-0.22, 0.22)
+        radii = fracture.uniform(0.74, 1.16, (n_pts, 1))
+        # Asymmetric faceted silhouette (breaks mechanical octagonal regularity)
+        shape = np.column_stack((np.cos(angles) * width, np.sin(angles) * run)) * radii
         shape[:, 1] += rake * shape[:, 0]
 
-        def rim(scale, depth, shift, outline=shape):
+        def rim(scale, dz, d_shift, s_shift=0.0, outline=shape):
             return [
-                (*xy(x + u, y + v), h + dip * u + 0.18 * v - depth * thickness)
-                for u, v in outline * scale + (0, shift * run)
+                (
+                    *xy(x + u + s_shift, y + v + d_shift),
+                    h + dip * u + 0.19 * v + dz,
+                )
+                for u, v in outline * scale
             ]
 
-        cap = rng.uniform(0.63, 0.88)
-        if thickness > 4:
-            # Divide the outer face into beds along the dip. Keep the
-            # buried spine continuous so overhanging lips remain attached.
-            # The strongest seams in the road cut are 15–50 winter px
-            # apart at (1000,2700), about 0.4–1.3 m at this inferred depth.
-            rings = [rim(0.69, 1 + 8 / thickness, 0.74), rim(0.78, 1, 0.23)]
-            spacing = fracture.uniform(0.35, 1.35, fracture.integers(5, 9))
-            levels = np.r_[1, 1 - spacing.cumsum() / spacing.sum()]
-            for bottom, top in zip(levels, levels[1:]):
-                span = bottom - top
-                # Stagger joints both across strike and into the face.
-                # Keep each chipped outline star-shaped about its centre.
-                edge = shape * fracture.uniform(0.81, 1.16, (8, 1))
-                edge[:, 0] += fracture.uniform(-0.19, 0.19) * width
-                shift = fracture.uniform(-0.20, 0.06) + 0.19 * bottom
-                foot = fracture.uniform(0.85, 1.11)
-                rings.extend(
-                    [
-                        rim(foot, bottom - 0.24 * span, shift, edge),
-                        rim(foot * 0.96, top + 0.15 * span, shift - 0.08, edge),
-                        rim(foot * cap, top, shift + 0.06, edge),
-                    ]
-                )
-        else:
+        bury = max(3.6, thickness * 1.45)
+        heel_d = max(1.8, run * 0.85)
+        cap = rng.uniform(0.58, 0.82)
+        if steps_n >= 3:
+            # 2-to-3 chunky irregular rock ledges (replaces 8-slice card decks)
+            mid_frac = fracture.uniform(0.42, 0.62)
+            edge_mid = shape * fracture.uniform(0.84, 1.14, (n_pts, 1))
+            edge_top = shape * fracture.uniform(0.76, 1.08, (n_pts, 1))
+            s_off = fracture.uniform(-0.16, 0.16) * width
             rings = [
-                rim(0.82, 1, 0.18),
-                rim(1, 0.69, 0),
-                rim(0.97, 0.18, -0.09),
-                rim(cap, 0, 0),
+                rim(1.22, -bury, heel_d, 0.0),
+                rim(1.12, -thickness, 0.35 * heel_d, 0.0),
+                rim(1.04, -thickness * mid_frac - 0.25, -0.10 * run, s_off * 0.5, edge_mid),
+                rim(0.92, -thickness * mid_frac, 0.12 * run, s_off * 0.5, edge_mid),
+                rim(0.95, -0.22 * thickness, -0.06 * run, s_off, edge_top),
+                rim(cap, 0.0, 0.08 * run, s_off, edge_top),
+            ]
+        elif steps_n == 2:
+            edge_top = shape * fracture.uniform(0.82, 1.12, (n_pts, 1))
+            rings = [
+                rim(1.20, -bury, heel_d),
+                rim(1.08, -thickness * 0.85, 0.22 * heel_d),
+                rim(0.98, -thickness * 0.26, -0.10 * run, 0.0, edge_top),
+                rim(cap, 0.0, 0.05 * run, 0.0, edge_top),
+            ]
+        else:
+            # Angular talus / catch boulder embedded >= 0.35 m into steepest gully walls
+            base_drop = max(thickness * 1.65, 0.55)
+            rings = [
+                rim(0.92, -base_drop, 0.24 * run),
+                rim(1.04, -thickness * 0.48, -0.06 * run),
+                rim(0.94, -thickness * 0.14, -0.04 * run),
+                rim(cap, 0.0, 0.0),
             ]
         b.loft_chain(name, rings, mat, "Terrain")
 
-    # Winter: the long fractures fall right from (740,2430) towards
-    # (1150,2900), left from (2190,2330) towards (1960,2670).
-    # Depth and the continuation behind the visible edges are inferred.
-    # S, D, crest Z, half strike length, dip, number of exposed courses.
-    for i, (x, y, h, w, dip, count) in enumerate(
-        [
-            (-74, 117, 53, 5, -0.69, 3),
-            (-66, 119, 53, 6, -0.92, 4),
-            (-60, 121, 51, 5, -0.82, 4),
-            (-58, 128, 55, 5, -0.85, 3),
-            (-53, 132, 54, 5, -0.82, 3),
-            (-50, 139, 54, 4, -0.86, 3),
-            (-54, 146, 57, 3, -0.62, 2),
-            (-36, 158, 55, 3, 0.66, 2),
-            (-34, 148, 52, 4, 0.93, 3),
-            (-32, 139, 48, 4, 0.97, 2),
-            (-29, 144, 50, 4, 0.72, 3),
-            (-24, 153, 54, 5, 0.47, 3),
-            (-22, 139, 48, 4, 0.50, 2),
-            # Shallower cross-beds beneath the road lip at (890,2380)
-            # to (1410,2260). Their broken ends overlie the steep ribs.
-            (-55, 129, 58, 4.2, 0.16, 1),
-            (-52, 136, 58.5, 4.7, 0.21, 1),
-            (-49, 141, 58.2, 3.4, 0.11, 1),
-        ]
-    ):
-        for j in range(count):
-            # Offset each seam across the strike, with shorter broken ends.
-            split = rng.uniform(-0.56, 0.56)
-            for k, (a, c) in enumerate([(-1, split), (split, 1)]):
-                u = w * (a + c) / 2
-                slab(
-                    f"RockCrag_Fault{i}_{j}_{k}",
-                    x + u,
-                    y - 2.25 * j + rng.uniform(-0.65, 0.65),
-                    h + dip * u - 2.9 * j + rng.uniform(-0.55, 0.55),
-                    w * (c - a) * 0.56,
-                    rng.uniform(2.4, 3.7),
-                    rng.uniform(4.4, 6.2),
-                    dip + rng.uniform(-0.13, 0.13),
-                    rng.uniform(-0.4, 0.4),
-                    MAT_CRAG,
-                )
+    def place_group(tag, specs, steps_n, mat_ratio=4):
+        for i, (sc, dc, w_tot, run_base, dip_base, thick_base, courses, z_off) in enumerate(specs):
+            for j in range(courses):
+                # Split each course into 2 or 3 staggered irregular blocks along strike
+                n_seg = int(rng.choice([2, 2, 3])) if w_tot >= 4.5 else 2
+                cuts = np.sort(rng.uniform(-0.72, 0.72, n_seg - 1))
+                bounds = np.r_[-1.0, cuts, 1.0]
+                for k, (a, c) in enumerate(zip(bounds, bounds[1:])):
+                    u_mid = w_tot * 0.5 * (a + c)
+                    seg_w = max(1.1, w_tot * 0.5 * (c - a) * rng.uniform(0.84, 1.12))
+                    bx = sc + u_mid + rng.uniform(-0.45, 0.45)
+                    by = dc - 2.6 * j + rng.uniform(-0.85, 0.85)
+                    # Keep the deep central dark throat open & continuous
+                    chan = -41.0 - 0.14 * (by - 130.0) - 1.35 * np.sin((by - 130.0) / 6.0)
+                    if abs(bx - chan) < 2.35 and 112.0 < by < 166.0:
+                        continue
+                    seg_run = run_base * rng.uniform(0.75, 1.25)
+                    seg_thick = thick_base * rng.uniform(0.78, 1.25)
+                    seg_dip = dip_base + rng.uniform(-0.14, 0.14)
+                    h_ground = _sample_z(bx, by, z)
+                    bh = h_ground + z_off + rng.uniform(0.20, 1.35) - 0.25 * j
+                    rc = road_cap(bx, by, pad=1.25 * (seg_w + seg_run))
+                    if rc is not None:
+                        bh = min(bh, rc - abs(seg_dip) * seg_w * 1.18 - 0.24 * seg_run)
+                    crushed_block(
+                        f"RockCrag_{tag}{i}_{j}_{k}",
+                        bx,
+                        by,
+                        bh,
+                        seg_w,
+                        seg_run,
+                        seg_thick,
+                        seg_dip,
+                        rng.uniform(-0.36, 0.36),
+                        MAT_ROCK if (j + k) % mat_ratio == 0 else MAT_CRAG,
+                        steps_n=steps_n,
+                    )
 
-    # Seat the scree at actual jittered grid vertices, keeping the throat
-    # open between the two deposits.
-    for i, (x, y) in enumerate(
+    # Group 1: Road lip & upper verge bedrock shelves tracing (1280,2190) -> (-58.4,148)
+    # and extending along the approach road outer shoulder & bend (preserving W8 contacts).
+    place_group(
+        "Lip",
         [
-            (-71, 108),
-            (-62, 107),
-            (-55, 112),
-            (-49, 121),
-            (-46, 129),
-            (-36, 129),
-            (-29, 132),
-            (-22, 131),
-            (-17, 140),
-            (-54, 115),
-            (-48, 125),
-            (-26, 132),
-            (-21, 134),
-        ]
-    ):
-        for j in range(62):
-            u, v = np.rint(rng.normal((x, y), (2.3, 2.0))).astype(int)
-            row, col = v - 82, u + 150
-            size = rng.uniform(0.18, 1.48) if j < 10 else rng.uniform(0.09, 0.43)
-            depth = size * fracture.uniform(0.47, 1.1)
-            slab(
+            (-96, 144, 6.0, 2.8, -0.22, 2.6, 2, 0.4),
+            (-86, 138, 6.2, 2.9, -0.18, 2.8, 2, 0.4),
+            (-76, 136, 5.8, 2.8, -0.14, 2.8, 2, 0.5),
+            (-67, 139, 5.4, 2.7, -0.08, 2.6, 2, 0.5),
+            (-59, 145, 5.2, 2.8, 0.12, 2.7, 2, 0.6),
+            (-54, 151, 4.8, 2.7, 0.15, 2.6, 2, 0.5),
+            (-56, 160, 4.6, 2.8, -0.24, 2.8, 2, 0.5),
+            (-61, 171, 5.0, 3.0, -0.26, 2.9, 2, 0.5),
+            (-68, 183, 5.2, 3.0, -0.22, 2.8, 2, 0.4),
+        ],
+        steps_n=2,
+        mat_ratio=3,
+    )
+
+    # Group 2: Crushed road-spur crag beds tracing (1000,2680 -> -61.7,134) and crossing
+    # both left (S=-96..-75) & bottom (D=104..115) Rear A frame edges organically.
+    place_group(
+        "Fault",
+        [
+            # Far-left crag beds crossing left & bottom frame edges
+            (-102, 134, 6.5, 3.2, -0.52, 3.4, 3, 0.8),
+            (-93, 126, 6.8, 3.4, -0.60, 3.6, 3, 0.9),
+            (-85, 118, 6.4, 3.3, -0.66, 3.5, 3, 0.9),
+            (-78, 110, 6.2, 3.2, -0.58, 3.2, 2, 0.8),
+            # Central crushed road-crag ribs around (1000,2680)
+            (-74, 127, 6.0, 3.1, -0.68, 3.6, 3, 0.9),
+            (-66, 124, 5.8, 3.0, -0.78, 3.8, 3, 1.0),
+            (-61, 132, 5.5, 3.0, -0.72, 3.6, 3, 0.9),
+            (-57, 116, 5.6, 3.1, -0.64, 3.4, 3, 0.8),
+            (-53, 125, 5.0, 2.9, -0.80, 3.6, 3, 0.9),
+            (-50, 135, 4.6, 2.8, -0.76, 3.4, 2, 0.8),
+            (-53, 144, 4.4, 2.8, -0.56, 3.2, 2, 0.7),
+            # Bottom-edge continuation below road crag (crossing v=3256 naturally)
+            (-66, 108, 6.0, 3.2, -0.55, 3.0, 2, 0.7),
+            (-56, 108, 5.5, 3.0, -0.62, 2.9, 2, 0.7),
+        ],
+        steps_n=3,
+        mat_ratio=4,
+    )
+
+    # Group 2b: Smaller horizontal / gently-opposing catch shelves breaking up the
+    # steep road-spur diagonal ribs (prevents monotonous V-plates).
+    place_group(
+        "Shelf",
+        [
+            (-86, 128, 4.4, 2.6, 0.14, 2.0, 1, 0.9),
+            (-71, 122, 4.2, 2.5, 0.18, 2.1, 1, 0.9),
+            (-62, 129, 3.8, 2.4, 0.12, 2.0, 1, 0.8),
+            (-55, 132, 3.8, 2.4, 0.16, 2.0, 1, 0.9),
+            (-51, 139, 3.4, 2.3, 0.10, 1.9, 1, 0.8),
+            (-65, 115, 4.0, 2.5, 0.08, 1.9, 1, 0.7),
+        ],
+        steps_n=2,
+        mat_ratio=2,
+    )
+
+    # Group 3 & 4: Deep dark throat walls & separate drum spur (S=-41..-22, D=130..164)
+    # Steep fractured beds facing the cleft, transitioning into broader lower-dip ledges
+    # eastward to blend the approach crag scale into the opposite slope (R2).
+    place_group(
+        "DrumSpur",
+        [
+            # West/throat flank of drum spur (facing cleft across from road spur)
+            (-47, 152, 3.6, 2.6, -0.68, 3.0, 2, 0.6),
+            (-46, 138, 3.8, 2.6, -0.74, 3.1, 2, 0.6),
+            (-36, 158, 3.8, 2.7, 0.54, 3.1, 2, 0.8),
+            (-35, 148, 4.2, 2.8, 0.66, 3.3, 3, 0.9),
+            (-34, 139, 4.0, 2.8, 0.62, 3.0, 2, 0.8),
+            (-31, 144, 4.4, 2.9, 0.48, 2.9, 2, 0.8),
+            # East shoulder of drum spur blending scale toward gable outcrop & meadow
+            (-27, 152, 4.8, 3.0, 0.30, 2.5, 2, 0.7),
+            (-24, 142, 4.6, 2.9, 0.24, 2.3, 2, 0.6),
+            (-22, 134, 4.4, 2.8, 0.18, 2.0, 1, 0.5),
+        ],
+        steps_n=3,
+        mat_ratio=3,
+    )
+
+    # Group 5: Smaller angular talus seated ONLY at four plausible catches
+    # (gully throat toe, road-crag foot catch, drum-spur cleft toe, upper gully pocket).
+    catches = [
+        # (S, D, spread_s, spread_d, count)
+        (-41.5, 122.0, 3.2, 5.5, 72),  # Gully throat toe catch (1700,2940)
+        (-44.0, 142.0, 2.4, 4.8, 48),  # Upper gully throat pocket
+        (-61.0, 113.0, 5.8, 3.8, 64),  # Road-crag foot catch shelf
+        (-30.5, 131.0, 3.6, 3.2, 56),  # Drum-spur toe catch
+    ]
+    for i, (cx, cy, sx, sy, count) in enumerate(catches):
+        for j in range(count):
+            u = cx + rng.normal(0.0, sx)
+            v = cy + rng.normal(0.0, sy)
+            if v < 94.0 or v > 164.0 or u < -95.0 or u > -20.0:
+                continue
+            h_ground = _sample_z(u, v, z)
+            size = rng.uniform(0.32, 1.15) if j < count // 5 else rng.uniform(0.14, 0.46)
+            depth = size * fracture.uniform(0.55, 1.05)
+            crushed_block(
                 f"RockCrag_Talus{i}_{j}",
-                s[row, col],
-                d[row, col],
-                z[row, col] + depth * rng.uniform(0.45, 0.88),
+                u,
+                v,
+                h_ground + depth * rng.uniform(0.35, 0.58),
                 size,
-                size * rng.uniform(0.45, 1.07),
+                size * rng.uniform(0.52, 0.96),
                 depth,
-                rng.uniform(-0.8, 0.8),
-                rng.uniform(-0.7, 0.7),
-                MAT_ROCK if j % 5 == 0 else MAT_CRAG,
+                rng.uniform(-0.55, 0.55),
+                rng.uniform(-0.50, 0.50),
+                MAT_ROCK if j % 4 == 0 else MAT_CRAG,
+                steps_n=1,
             )

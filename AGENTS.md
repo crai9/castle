@@ -4,6 +4,16 @@ Build an explorable, metre-scale Gothic campus for Unreal Engine 5. Work in dete
 
 **Current decision** — Phase 1, Gate 2 awaits the owner's visual approval of placement and proportions. Continue reversible work across the whole exterior while that review is open. The latest owner-accepted detailed assembly sets the visual design for the features reviewed. Keep its lightweight layout and detailed presentation in sync through shared dimensions and separate builds.
 
+## Keep refinement sessions economical
+
+- Start a fresh conversation for each approved modelling batch. Read [current state](docs/current_state.md) first and use it as the handover. Update its accepted scene, rollback, open issues and next checklist candidates when the owner approves a batch. The detailed study notes remain the evidence and layout record.
+- Default to one agent for local and related checklist refinements. Use parallel agents for substantial independent features when the modelling time saved justifies duplicated context and integration. Assign clear feature ownership when delegating.
+- Use medium reasoning for ordinary modelling, low for administrative work and higher effort when a difficult reference or structural decision requires it. Keep approval and Git work concise.
+- Read the relevant sections and generator functions. Batch independent measurements and diagnostics, cap routine tool output, send image paths or labelled comparison boards, and expand investigation when evidence requires it.
+- Aim for two to four investigation calls, one focused geometry pass, a batched verification command and one or two review boards for a small refinement. Iterate further when reference accuracy, contacts or circulation require it. These are economy targets.
+- Use the [refinement pipeline](docs/refinement.md) to freeze the accepted inputs before editing, assemble a candidate, check geometry and compare matched reference crops. Reuse an existing candidate or its assembly generator when appropriate. Run the render queue to completion with concise logs, inspect evidence at native resolution and retain feature-specific probes and measurements.
+- At the end of an approved batch, provide a compact handover with the accepted scene, affected modules, measurements, outstanding issues and the next checklist items. Use a fresh conversation for subsequent modelling.
+
 ## Match render quality to the decision
 
 - Before editing, preserve a matching baseline under ignored `build/`. Reuse the last reviewed scene and renders when they match the working source, framing, lighting, sampling and planting. Retain the starting scene or frozen inputs so detail crops can be rendered later.
@@ -53,9 +63,9 @@ Build an explorable, metre-scale Gothic campus for Unreal Engine 5. Work in dete
 
 ## Build in parallel
 
-- Default to a layer in `src/study/`. When a modelling pass has independent features, use parallel agents if available. Split the work using [the ownership table](docs/visual_study.md#parallel-work). Assign one writer per physical feature, even if several pictures show it. Give each writer the module, picks, neighbours, acceptance view and constraints.
+- Default to a layer in `src/study/`. For substantial independent features, consider parallel agents when justified by the refinement scope. Split the work using [the ownership table](docs/visual_study.md#parallel-work). Assign one writer per physical feature, even if several pictures show it. Give each writer the module, picks, neighbours, acceptance view and constraints.
 - One integrator owns shared geometry helpers, materials, camera and lighting code, reference registration and the combined build. Layer writers return changed files, measurements, inferred choices and seam risks. Keep shared edits out of simultaneous passes. Reuse existing profiles and material roles before adding a new system.
-- Run `make plan SOURCE="reference/path/to/image.png"` for a registered PNG. Preview affected modules with `make preview LAYERS="hall court"`. Keep the laptop default of `WORKERS=1`. Parallelise independent modelling and measurements while the integrator runs the render queue.
+- Run `make plan SOURCE="reference/path/to/image.png"` for a registered PNG. Preview affected modules with `make preview LAYERS="hall court"`. Keep the laptop default of `WORKERS=1`. Batch independent measurements and, when using multiple writers, coordinate them with the integrator’s render queue.
 - Use `make draft` for a combined geometry check without rendering. Never save a study over the greybox. Promote accepted layout changes through its generators and refresh the layout, its seven QA images and the study together.
 
 ## Checks during iteration

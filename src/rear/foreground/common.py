@@ -88,6 +88,27 @@ def local_xy(cx, cy, lx, ly, yaw_deg):
     return cx + lx * c - ly * s, cy + lx * s + ly * c
 
 
+def _annular_ring(b, prefix, cx, cy, r_in, r_out, z0, z1, sides, yaw_deg, mat, group):
+    """Build a closed hollow annular stone ring from `sides` watertight radial wedges."""
+    a = np.arange(sides) * (2.0 * math.pi / sides) + math.radians(yaw_deg)
+    ca, sa = np.cos(a), np.sin(a)
+    for k in range(sides):
+        kn = (k + 1) % sides
+        ring = [
+            (cx + r_in * ca[k], cy + r_in * sa[k]),
+            (cx + r_out * ca[k], cy + r_out * sa[k]),
+            (cx + r_out * ca[kn], cy + r_out * sa[kn]),
+            (cx + r_in * ca[kn], cy + r_in * sa[kn]),
+        ]
+        b.loft(
+            f"{prefix}_{k}",
+            [(x, y, z0) for x, y in ring],
+            [(x, y, z1) for x, y in ring],
+            mat=mat,
+            group=group,
+        )
+
+
 def crenellated_drum(
     b,
     name,
@@ -104,105 +125,434 @@ def crenellated_drum(
     n_corbels=16,
     slit_levels=(),
     group="ForegroundEnclosure",
+    *,
+    corbel_style="stepped",
+    recessed_walk=True,
+    returned_coping=True,
+    merlon_ratio=0.58,
+    merlon_angle_off=0.0,
+    crown_slit_levels=(),
+    plinth_z=50.0,
+    plinth_flare=0.36,
+    parapet_h=None,
 ):
-    """Build a fortified circular/polygonal stone drum tower with corbelled machicolations & battlements."""
+    """Build a fortified circular/polygonal stone drum tower with articulated corbels & battlements.
+
+    corbel_style:
+      - "stepped": 3-tier stepped tapered cantilevers with discrete dark recessed machicolation
+        throats, varied bearings, and continuous outer lip (F1 main drum).
+      - "solid_flare": smooth solid flared crown drum without open corbel teeth (F6 cluster turrets).
+      - "shallow_ring": compact moulded collar with shallow 2-tier corbel ring (F2/F8 side drums).
+    """
     cx, cy = xy(sc, dc)
     cx, cy = float(cx), float(cy)
-    r_plinth = r_shaft + 0.35
+    r_plinth = r_shaft + plinth_flare
+    overhang = max(0.18, r_crown - r_shaft)
+    parapet_t = min(0.76, max(0.42, r_crown * 0.145))
+    r_inner = max(0.35, r_crown - parapet_t)
+    p_h = parapet_h if parapet_h is not None else (0.58 if r_crown > 3.5 else 0.46)
+    merlon_base = z_parapet_bot + p_h
+    z_deck = (z_parapet_bot - 0.58) if (recessed_walk and r_crown > 3.5) else (
+        (z_parapet_bot - 0.25) if (recessed_walk and r_crown > 2.0) else (z_parapet_bot + 0.10)
+    )
+    if recessed_walk and r_crown <= 2.0:
+        z_deck = z_parapet_bot + 0.15
 
-    # Hold the shaft back until the lip to leave deep slots between brackets.
+    # 1. Core shaft & lower battered plinth (embedded deeply to z_found)
+    if corbel_style == "stepped":
+        h_c = max(0.6, z_parapet_bot - z_corbel_bot)
+        shaft_stages = [
+            (z_found, r_plinth + 0.24, r_plinth + 0.24),
+            (plinth_z, r_plinth + 0.08, r_plinth + 0.08),
+            (plinth_z + 4.80, r_shaft, r_shaft),
+            (z_corbel_bot + 0.12 * h_c, r_shaft, r_shaft),
+            (z_corbel_bot + 0.40 * h_c, r_shaft + 0.15 * overhang, r_shaft + 0.15 * overhang),
+            (z_parapet_bot - 0.24, r_shaft + 0.18 * overhang, r_shaft + 0.18 * overhang),
+            (z_parapet_bot - 0.02, r_crown - 0.04, r_crown - 0.04),
+        ]
+        # Stop solid core at z_parapet_bot - 0.02 or z_deck? To create a real recessed walk
+        # inside the parapet ring while closing the throat ceiling beneath the overhang,
+        # keep the central core recessed at z_deck and build the overhang ring around it.
+        if recessed_walk:
+            core_top = min(z_deck, z_parapet_bot - 0.28)
+            shaft_stages = [
+                (z_found, r_plinth + 0.24, r_plinth + 0.24),
+                (plinth_z, r_plinth + 0.08, r_plinth + 0.08),
+                (plinth_z + 4.80, r_shaft, r_shaft),
+                (min(core_top, z_corbel_bot), r_shaft, r_shaft),
+                (core_top, r_shaft + 0.12 * overhang, r_shaft + 0.12 * overhang),
+            ]
+    elif corbel_style == "solid_flare":
+        h_c = max(0.4, z_parapet_bot - z_corbel_bot)
+        core_top = z_deck if recessed_walk else merlon_base
+        shaft_stages = [
+            (z_found, r_plinth + 0.20, r_plinth + 0.20),
+            (plinth_z, r_plinth + 0.06, r_plinth + 0.06),
+            (plinth_z + 4.20, r_shaft, r_shaft),
+            (z_corbel_bot, r_shaft, r_shaft),
+            (z_corbel_bot + 0.45 * h_c, r_shaft + 0.48 * overhang, r_shaft + 0.48 * overhang),
+            (min(core_top, z_parapet_bot), r_crown, r_crown),
+        ]
+        if core_top > z_parapet_bot:
+            shaft_stages.append((core_top, r_crown, r_crown))
+    else:  # shallow_ring
+        h_c = max(0.4, z_parapet_bot - z_corbel_bot)
+        core_top = z_deck if recessed_walk else merlon_base
+        shaft_stages = [
+            (z_found, r_plinth + 0.20, r_plinth + 0.20),
+            (plinth_z, r_plinth + 0.06, r_plinth + 0.06),
+            (plinth_z + 4.40, r_shaft, r_shaft),
+            (z_corbel_bot, r_shaft, r_shaft),
+            (min(core_top, z_parapet_bot - 0.15), r_shaft + 0.30 * overhang, r_shaft + 0.30 * overhang),
+        ]
+        if core_top > z_parapet_bot - 0.15:
+            shaft_stages.append((core_top, r_crown, r_crown))
+
+    # Ensure strictly increasing z in shaft_stages
+    clean_stages = [shaft_stages[0]]
+    for z, rx, ry in shaft_stages[1:]:
+        if z > clean_stages[-1][0] + 0.02:
+            clean_stages.append((z, rx, ry))
     b.profile_tower(
         f"{name}_Shaft",
         cx,
         cy,
-        [
-            (z_found, r_plinth + 0.18, r_plinth + 0.18),
-            (50.00, r_plinth + 0.08, r_plinth + 0.08),
-            (54.50, r_shaft, r_shaft),
-            (z_corbel_bot, r_shaft, r_shaft),
-            (z_parapet_bot - 0.29, r_shaft, r_shaft),
-            (z_parapet_bot, r_crown, r_crown),
-            (z_parapet_bot + 0.55, r_crown, r_crown),
-        ],
+        clean_stages,
         sides=sides,
         yaw_deg=VIEW_ANGLE,
         mat=MAT_WALL,
         group=group,
     )
 
-    # Recessed stone deck inside the parapet ring (closes top cleanly below merlons)
-    b.profile_tower(
-        f"{name}_Deck",
-        cx,
-        cy,
-        [(z_parapet_bot + 0.45, r_crown - 0.58, r_crown - 0.58), (z_parapet_bot + 0.65, r_crown - 0.58, r_crown - 0.58)],
-        sides=sides,
-        yaw_deg=VIEW_ANGLE,
-        mat=MAT_PAVING,
-        group=group,
-    )
+    # 2. Recessed stone deck & annular parapet wall ring (genuine recessed parapet walk)
+    if recessed_walk:
+        # Close the upper shaft throat wall cleanly up to z_parapet_bot around the recessed deck
+        if corbel_style == "stepped":
+            _annular_ring(
+                b,
+                f"{name}_ThroatCore",
+                cx,
+                cy,
+                max(0.3, r_inner - 0.18),
+                r_shaft + 0.18 * overhang,
+                clean_stages[-1][0] - 0.06,
+                z_parapet_bot - 0.18,
+                sides,
+                VIEW_ANGLE,
+                MAT_WALL,
+                group,
+            )
+            # Continuous soffit slab under the parapet wall tying shaft to outer lip
+            _annular_ring(
+                b,
+                f"{name}_Soffit",
+                cx,
+                cy,
+                max(0.3, r_inner - 0.18),
+                r_crown,
+                z_parapet_bot - 0.22,
+                z_parapet_bot + 0.04,
+                sides,
+                VIEW_ANGLE,
+                MAT_WALL,
+                group,
+            )
+        elif corbel_style == "shallow_ring":
+            _annular_ring(
+                b,
+                f"{name}_Soffit",
+                cx,
+                cy,
+                max(0.3, r_inner - 0.14),
+                r_crown,
+                clean_stages[-1][0] - 0.06,
+                z_parapet_bot + 0.04,
+                sides,
+                VIEW_ANGLE,
+                MAT_WALL,
+                group,
+            )
 
-    # Dressed stone stringcourses at plinth top and machicolation lip
-    b.profile_tower(
-        f"{name}_CorbelLip",
-        cx,
-        cy,
-        [(z_parapet_bot - 0.24, r_crown + 0.12, r_crown + 0.12), (z_parapet_bot + 0.08, r_crown + 0.12, r_crown + 0.12)],
-        sides=sides,
-        yaw_deg=VIEW_ANGLE,
-        mat=MAT_TRIM,
-        group=group,
-    )
-
-    # 2. Rhythmic corbel brackets ringing the underside of the overhang
-    for j in range(n_corbels):
-        ang = VIEW_ANGLE + j * (360.0 / n_corbels)
-        rm = (r_shaft + r_crown) / 2
-        bx, by = local_xy(cx, cy, rm, 0.0, ang)
-        b.box(
-            f"{name}_Corbel_{j}",
-            bx,
-            by,
-            r_crown - r_shaft + 0.16,
-            0.28,
-            z_corbel_bot - 0.11,
-            z_parapet_bot - 0.15,
-            ang,
-            MAT_TRIM,
+        # Recessed paving deck floor
+        deck_r = min(r_inner + 0.08, clean_stages[-1][1] + 0.05)
+        b.profile_tower(
+            f"{name}_Deck",
+            cx,
+            cy,
+            [(z_deck - 0.12, deck_r, deck_r), (z_deck + 0.08, deck_r, deck_r)],
+            sides=sides,
+            yaw_deg=VIEW_ANGLE,
+            mat=MAT_PAVING,
+            group=group,
+        )
+        # Inner fighting banquette / walk step around the recessed perimeter (on larger drums)
+        if r_inner > 1.85:
+            bench_in = max(0.8, r_inner - 0.78)
+            _annular_ring(
+                b,
+                f"{name}_WalkBench",
+                cx,
+                cy,
+                bench_in,
+                r_inner + 0.06,
+                z_deck + 0.04,
+                z_deck + 0.42,
+                sides,
+                VIEW_ANGLE,
+                MAT_PAVING,
+                group,
+            )
+        # Hollow annular parapet breastwork wall rising to crenel sill
+        wall_bot = z_parapet_bot - 0.04 if corbel_style != "solid_flare" else (z_deck - 0.06)
+        _annular_ring(
+            b,
+            f"{name}_ParapetWall",
+            cx,
+            cy,
+            r_inner,
+            r_crown,
+            wall_bot,
+            merlon_base,
+            sides,
+            VIEW_ANGLE,
+            MAT_WALL,
             group,
         )
+        # Continuous returned crenel sill coping around the breastwork top
+        if returned_coping:
+            _annular_ring(
+                b,
+                f"{name}_SillCoping",
+                cx,
+                cy,
+                max(0.25, r_inner - 0.06),
+                r_crown + 0.07,
+                merlon_base - 0.03,
+                merlon_base + 0.08,
+                sides,
+                VIEW_ANGLE,
+                MAT_TRIM,
+                group,
+            )
+    else:
+        b.profile_tower(
+            f"{name}_Deck",
+            cx,
+            cy,
+            [(z_parapet_bot + 0.40, r_inner, r_inner), (z_parapet_bot + 0.58, r_inner, r_inner)],
+            sides=sides,
+            yaw_deg=VIEW_ANGLE,
+            mat=MAT_PAVING,
+            group=group,
+        )
 
-        # Narrow foot, wider bearing at the projecting course.
-        b.box(f"{name}_Bearing_{j}", bx, by, r_crown - r_shaft + 0.22,
-              0.40, z_parapet_bot - 0.43, z_parapet_bot - 0.22, ang, MAT_TRIM, group)
+    # 3. Continuous overhanging outer lip / cornice ring
+    lip_h = 0.28 if r_crown > 3.5 else 0.22
+    lip_out = 0.14 if r_crown > 3.5 else 0.10
+    if corbel_style == "solid_flare":
+        b.profile_tower(
+            f"{name}_CorbelLip",
+            cx,
+            cy,
+            [
+                (z_parapet_bot - 0.18, r_crown - 0.06, r_crown - 0.06),
+                (z_parapet_bot - 0.04, r_crown + lip_out, r_crown + lip_out),
+                (z_parapet_bot + 0.10, r_crown + lip_out, r_crown + lip_out),
+                (z_parapet_bot + 0.16, r_crown + 0.02, r_crown + 0.02),
+            ],
+            sides=sides,
+            yaw_deg=VIEW_ANGLE,
+            mat=MAT_TRIM,
+            group=group,
+        )
+    else:
+        b.profile_tower(
+            f"{name}_CorbelLip",
+            cx,
+            cy,
+            [
+                (z_parapet_bot - lip_h, r_crown - 0.06, r_crown - 0.06),
+                (z_parapet_bot - lip_h * 0.45, r_crown + lip_out, r_crown + lip_out),
+                (z_parapet_bot + 0.05, r_crown + lip_out, r_crown + lip_out),
+                (z_parapet_bot + 0.11, r_crown + 0.02, r_crown + 0.02),
+            ],
+            sides=sides,
+            yaw_deg=VIEW_ANGLE,
+            mat=MAT_TRIM,
+            group=group,
+        )
 
-    # 3. Bold crenellated merlons with overhanging dressed coping stones
-    merlon_base = z_parapet_bot + 0.48
-    merlon_w = min(1.35, 2.0 * math.pi * (r_crown - 0.25) / n_merlons * 0.54)
-    merlon_t = min(0.72, max(0.46, r_crown * 0.16))
+    # 4. Corbel undersides (style-dependent: stepped tapered cantilevers vs shallow ring vs none)
+    if corbel_style == "stepped" and n_corbels > 0:
+        h_c = max(0.6, (z_parapet_bot - lip_h + 0.04) - z_corbel_bot)
+        pitch = 2.0 * math.pi * ((r_shaft + r_crown) * 0.5) / n_corbels
+        w_base = min(0.36, pitch * 0.42)
+        for j in range(n_corbels):
+            ang = VIEW_ANGLE + j * (360.0 / n_corbels)
+            # Subtle rhythmic variation in bearing width and foot depth so it reads as hand-laid masonry
+            var = ((j * 7) % 3 - 1) * 0.022
+            z0_j = z_corbel_bot + ((j * 5) % 3 - 1) * 0.035
+
+            # Tier 1: tapered lower foot emerging from shaft
+            r_in1 = r_shaft - 0.14
+            r_out1 = r_shaft + 0.42 * overhang
+            z1a, z1b = z0_j, z_corbel_bot + 0.40 * h_c
+            w1 = max(0.18, w_base * 0.72 + var)
+            bx1, by1 = local_xy(cx, cy, (r_in1 + r_out1) * 0.5, 0.0, ang)
+            b.box(f"{name}_CorbelLo_{j}", bx1, by1, r_out1 - r_in1, w1, z1a, z1b, ang, MAT_TRIM, group)
+
+            # Tier 2: middle projecting cantilever step
+            r_in2 = r_shaft - 0.10
+            r_out2 = r_shaft + 0.74 * overhang
+            z2a, z2b = z1b - 0.06, z_corbel_bot + 0.72 * h_c
+            w2 = max(0.22, w_base * 0.88 + var)
+            bx2, by2 = local_xy(cx, cy, (r_in2 + r_out2) * 0.5, 0.0, ang)
+            b.box(f"{name}_CorbelMid_{j}", bx2, by2, r_out2 - r_in2, w2, z2a, z2b, ang, MAT_TRIM, group)
+
+            # Tier 3: upper bearing head supporting the continuous outer lip
+            r_in3 = r_shaft - 0.06
+            r_out3 = r_crown + 0.05 + (0.02 if j % 2 else 0.0)
+            z3a, z3b = z2b - 0.06, z_parapet_bot - lip_h + 0.06
+            w3 = min(pitch * 0.54, max(0.26, w_base * 1.14 + var * 1.4))
+            bx3, by3 = local_xy(cx, cy, (r_in3 + r_out3) * 0.5, 0.0, ang)
+            b.box(f"{name}_CorbelHi_{j}", bx3, by3, r_out3 - r_in3, w3, z3a, z3b, ang, MAT_TRIM, group)
+
+            # Discrete dark recessed machicolation throat tucked strictly between adjacent brackets
+            ang_gap = VIEW_ANGLE + (j + 0.5) * (360.0 / n_corbels)
+            gap_w = max(0.16, min(pitch - w3 - 0.08, pitch * 0.40))
+            r_th = r_shaft + 0.22 * overhang
+            tx, ty = local_xy(cx, cy, r_th, 0.0, ang_gap)
+            b.box(
+                f"{name}_Throat_Slit_{j}",
+                tx,
+                ty,
+                max(0.12, 0.22 * overhang),
+                gap_w,
+                z_corbel_bot + 0.58 * h_c,
+                z_parapet_bot - lip_h + 0.02,
+                ang_gap,
+                MAT_DARK,
+                group,
+            )
+    elif corbel_style == "shallow_ring" and n_corbels > 0:
+        h_c = max(0.35, (z_parapet_bot - lip_h + 0.04) - z_corbel_bot)
+        pitch = 2.0 * math.pi * ((r_shaft + r_crown) * 0.5) / n_corbels
+        w_base = min(0.30, pitch * 0.44)
+        for j in range(n_corbels):
+            ang = VIEW_ANGLE + j * (360.0 / n_corbels)
+            # Two compact stepped courses directly beneath the moulded lip
+            r_in1, r_out1 = r_shaft - 0.08, r_shaft + 0.56 * overhang
+            bx1, by1 = local_xy(cx, cy, (r_in1 + r_out1) * 0.5, 0.0, ang)
+            b.box(
+                f"{name}_CorbelLo_{j}",
+                bx1,
+                by1,
+                r_out1 - r_in1,
+                w_base * 0.80,
+                z_corbel_bot,
+                z_corbel_bot + 0.52 * h_c,
+                ang,
+                MAT_TRIM,
+                group,
+            )
+            r_in2, r_out2 = r_shaft - 0.04, r_crown + 0.03
+            bx2, by2 = local_xy(cx, cy, (r_in2 + r_out2) * 0.5, 0.0, ang)
+            b.box(
+                f"{name}_CorbelHi_{j}",
+                bx2,
+                by2,
+                r_out2 - r_in2,
+                w_base * 1.06,
+                z_corbel_bot + 0.44 * h_c,
+                z_parapet_bot - lip_h + 0.05,
+                ang,
+                MAT_TRIM,
+                group,
+            )
+
+    # 5. Crenellated merlons with finer bevelled caps and returned side coping stones
+    merlon_w = min(1.52, 2.0 * math.pi * (r_crown - parapet_t * 0.45) / n_merlons * merlon_ratio)
+    merlon_t = parapet_t
+    cap_h = 0.13 if r_crown > 3.5 else 0.11
     for j in range(n_merlons):
-        ang = VIEW_ANGLE + (j + 0.5) * (360.0 / n_merlons)
-        mx, my = local_xy(cx, cy, r_crown - merlon_t * 0.46, 0.0, ang)
-        b.box(f"{name}_Merlon_{j}", mx, my, merlon_t, merlon_w, merlon_base, z_crown - 0.16, ang, MAT_WALL, group)
+        ang = VIEW_ANGLE + merlon_angle_off + (j + 0.5) * (360.0 / n_merlons)
+        mx, my = local_xy(cx, cy, r_crown - merlon_t * 0.50, 0.0, ang)
+        b.box(
+            f"{name}_Merlon_{j}",
+            mx,
+            my,
+            merlon_t,
+            merlon_w,
+            merlon_base - 0.02,
+            z_crown - cap_h,
+            ang,
+            MAT_WALL,
+            group,
+        )
+        # Finer stepped coping cap: lower drip overhang + slightly inset bevelled top saddle
         b.box(
             f"{name}_MerlonCap_{j}",
             mx,
             my,
-            merlon_t + 0.18,
-            merlon_w + 0.18,
-            z_crown - 0.18,
+            merlon_t + 0.14,
+            merlon_w + 0.14,
+            z_crown - cap_h - 0.01,
+            z_crown - cap_h * 0.42,
+            ang,
+            MAT_TRIM,
+            group,
+        )
+        b.box(
+            f"{name}_MerlonCapTop_{j}",
+            mx,
+            my,
+            merlon_t + 0.04,
+            merlon_w + 0.04,
+            z_crown - cap_h * 0.46,
             z_crown,
             ang,
             MAT_TRIM,
             group,
         )
+        if returned_coping:
+            # Returned vertical cheek stones framing both embrasure edges of the merlon
+            for side_sign, tag in ((-1, "L"), (1, "R")):
+                rx, ry = local_xy(
+                    cx,
+                    cy,
+                    r_crown - merlon_t * 0.50,
+                    side_sign * (merlon_w * 0.50 + 0.02),
+                    ang,
+                )
+                b.box(
+                    f"{name}_MerlonRet{tag}_{j}",
+                    rx,
+                    ry,
+                    merlon_t + 0.06,
+                    0.09,
+                    merlon_base + 0.05,
+                    z_crown - cap_h + 0.01,
+                    ang,
+                    MAT_TRIM,
+                    group,
+                )
 
-    # 4. Flush dark arrow slits / embrasures on visible outer faces
+    # 6. Recessed narrow slits on shaft and optional upper crown drum
     for fi, ang_off in enumerate((-90.0, -52.0, -128.0)):
         ang = VIEW_ANGLE + ang_off
-        wx, wy = local_xy(cx, cy, r_shaft - 0.05, 0.0, ang)
+        wx, wy = local_xy(cx, cy, r_shaft - 0.06, 0.0, ang)
         for zi, (za, zb) in enumerate(slit_levels):
-            b.box(f"{name}_Slit_{fi}_{zi}", wx, wy, 0.16, 0.44, za, zb, ang, MAT_DARK, group)
+            b.box(f"{name}_Slit_{fi}_{zi}", wx, wy, 0.16, 0.30, za, zb, ang, MAT_DARK, group)
+            # Subtle stone sill & head frame for real architectural depth
+            fx, fy = local_xy(cx, cy, r_shaft - 0.01, 0.0, ang)
+            b.box(f"{name}_SlitSill_{fi}_{zi}", fx, fy, 0.22, 0.44, za - 0.09, za + 0.02, ang, MAT_TRIM, group)
+            b.box(f"{name}_SlitHead_{fi}_{zi}", fx, fy, 0.20, 0.42, zb - 0.02, zb + 0.09, ang, MAT_TRIM, group)
+
+    for fi, ang_off in enumerate((-108.0, -72.0, -142.0, -38.0)):
+        ang = VIEW_ANGLE + ang_off
+        wx, wy = local_xy(cx, cy, r_crown - 0.04, 0.0, ang)
+        for zi, (za, zb) in enumerate(crown_slit_levels):
+            b.box(f"{name}_Crown_Slit_{fi}_{zi}", wx, wy, 0.14, 0.18, za, zb, ang, MAT_DARK, group)
 
 
 def rock_crag(b, name, sc, dc, rx, ry, z_bed, z_mid, z_peak, yaw_off=0.0, mat=MAT_CRAG, group="LowerDescent"):

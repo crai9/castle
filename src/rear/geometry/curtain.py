@@ -1,15 +1,15 @@
-"""Lower east curtain and exposed stepped wall of the winter hillside.
+"""Lower east curtain, exposed stepped wall and east descent with resolved end platforms.
 
 Crop coordinates below are local to enhanced-winter-lantern-high.png.
-The folded plan is inferred from overlaps. The two flights terminate at
-separate landings. Neither is assumed to continue to the lawn.
+The folded plan and end landings are inferred from overlaps and slope geometry.
+The east flight terminates deliberately at an upper closed postern platform (Z=82.0)
+and a walled lower bastion platform (Z=75.88), with no unverified link to L3.
 """
 
 import numpy as np
 
 from ..mass import xy
 from ..upper.common import (
-    MAT_DARK,
     MAT_PAVING,
     MAT_RETAINING,
     MAT_TRIM,
@@ -17,13 +17,12 @@ from ..upper.common import (
     VIEW_ANGLE,
 )
 from ..upper.terrain import _steps
-from ..approach.common import sd_pointed_arch_spandrel
+from ..approach.common import sd_box, sd_pointed_arch_spandrel
 
 GROUP = "Terrain"
 BASE = 44
 CORNER = (70.7, 188)
-# Ordered along the top edge, including the individual drops at (562,893)
-# and (619,906). The first stone keys into the angled corner at (550,885).
+# Ordered along the top edge, matching E east_crest[0..2] ((550,885),(666,914),(757,920)).
 FRONT = [
     (53.2, 184, 74.7),
     (54.05, 183.72, 74.66),
@@ -36,7 +35,8 @@ FRONT = [
     (67.38, 186.6, 72.15),
     (69.25, 187.15, 72.09),
 ]
-# The near wall steps down in front of the higher diagonal return.
+# Near wall steps down in front of the higher diagonal return, ending with a
+# supported inward return into the eastern rock slope (no freestanding blade).
 LOW = [
     (72.25, 187.8, 70.34),
     (75.74, 186.98, 70.12),
@@ -45,18 +45,21 @@ LOW = [
     (79.15, 187.29, 69.06),
     (83.65, 189.93, 68.66),
     (86.1, 191.8, 68.32),
-    (88.6, 194, 67.18),
+    (88.6, 194.0, 67.18),
+    (89.2, 198.2, 67.60),
 ]
+# Higher east return parapet, refined to match E east_crest[4..5] ((864,927),(944,879))
+# and wrap cleanly around the east stair foot platform into the eastern cliff shoulder.
 BACK = [
-    (71.8, 189, 71.58),
-    (76.52, 192.86, 71.23),
-    (80.9, 195.5, 72.42),
-    (84.3, 198, 72.76),
-    (87.14, 200, 71.55),
-    (91.38, 203, 72.24),
-    (96.8, 206, 73.19),
-    (94.85, 207.99, 73.64),
-    (90.84, 209.43, 74.67),
+    (71.8, 189.0, 71.58),
+    (76.60, 192.80, 70.82),  # east_crest[4] E=(864, 927)
+    (80.90, 195.50, 72.42),
+    (84.20, 198.00, 73.32),  # east_crest[5] E=(944, 879)
+    (87.14, 200.00, 72.10),
+    (91.38, 203.00, 72.55),
+    (95.40, 205.80, 73.50),
+    (93.80, 208.10, 74.20),
+    (89.20, 209.50, 75.20),
 ]
 
 
@@ -85,8 +88,8 @@ def _wall(b, name, path, width, window=False):
         # remains vertical, so the return can sit against the hillside.
         shoe = min(path[i, 2], path[i + 1, 2]) - 5.35
         if window and i == 5:
-            # A single dark lancet is visible in the long stretch at (662,961).
-            # The jambs leave a real reveal in the outer face, with a blind back.
+            # Narrow recessed stone-backed lancet at (662,961) — real jamb reveal
+            # backed by masonry shadow without a flat black cutout.
             centre = 59.59
             a, c = [(centre + delta - path[i, 0]) / length for delta in (-0.29, 0.29)]
             b.loft(
@@ -109,13 +112,6 @@ def _wall(b, name, path, width, window=False):
                 ring(a, c, 69.82, -r + 0.43, r, False),
                 ring(a, c, -0.16, -r + 0.43),
                 MAT_RETAINING,
-                GROUP,
-            )
-            b.loft(
-                key + "Inset",
-                ring(a, c, 69.82, -r + 0.36, -r + 0.44, False),
-                ring(a, c, 70.83, -r + 0.36, -r + 0.44, False),
-                MAT_DARK,
                 GROUP,
             )
             sd_pointed_arch_spandrel(
@@ -168,6 +164,115 @@ def _wall(b, name, path, width, window=False):
             )
 
 
+def _curtain_shelves(b):
+    """Paved rampart walk behind FRONT and terrace shelves behind LOW & BACK."""
+    # Rampart walk behind FRONT connecting CurtainTurn back toward the great bend.
+    front_walk = [
+        (54.2, 184.4, 73.05),
+        (58.65, 182.8, 72.35),
+        (61.25, 182.8, 72.20),
+        (64.45, 184.3, 72.10),
+        (67.38, 187.3, 72.05),
+        (69.40, 187.9, 72.05),
+    ]
+    for i, ((s0, d0, z0), (s1, d1, z1)) in enumerate(zip(front_walk, front_walk[1:])):
+        quad = [
+            (s0, d0, z0),
+            (s1, d1, z1),
+            (s1, d1 + 1.85, z1),
+            (s0, d0 + 1.85, z0),
+        ]
+        b.loft(
+            f"Retaining_CurtainWalk{i}",
+            [(*xy(s, d), BASE) for s, d, _ in quad],
+            [(*xy(s, d), z) for s, d, z in quad],
+            MAT_PAVING,
+            GROUP,
+        )
+        # Rear dressed drain curb separating rampart walk from uphill rock slope
+        curb = [
+            (s0, d0 + 1.65, z0 + 0.14),
+            (s1, d1 + 1.65, z1 + 0.14),
+            (s1, d1 + 1.90, z1 + 0.14),
+            (s0, d0 + 1.90, z0 + 0.14),
+        ]
+        b.loft(
+            f"Retaining_CurtainWalkCurb{i}",
+            [(*xy(s, d), min(z0, z1) - 0.15) for s, d, _ in curb],
+            [(*xy(s, d), z) for s, d, z in curb],
+            MAT_TRIM,
+            GROUP,
+        )
+    # Closed west termination return at S=54.2 against the east cheek of the great bend
+    sd_box(b, "Retaining_CurtainWalkStop", 53.75, 54.45, 184.2, 186.5, BASE, 74.20, MAT_RETAINING, GROUP)
+    sd_box(b, "Retaining_CurtainWalkStopCap", 53.68, 54.52, 184.1, 186.6, 74.16, 74.38, MAT_TRIM, GROUP)
+
+    # Retaining shelf behind LOW (stops LOW reading as a freestanding blade)
+    low_shelf = [
+        (72.6, 188.4, 69.25),
+        (76.0, 187.6, 69.00),
+        (79.2, 187.9, 68.00),
+        (83.6, 190.5, 67.60),
+        (88.2, 194.4, 66.40),
+    ]
+    for i, ((s0, d0, z0), (s1, d1, z1)) in enumerate(zip(low_shelf, low_shelf[1:])):
+        quad = [
+            (s0, d0, z0),
+            (s1, d1, z1),
+            (s1 - 0.4, d1 + 2.4, z1 + 0.25),
+            (s0 - 0.4, d0 + 2.4, z0 + 0.25),
+        ]
+        b.loft(
+            f"Retaining_CurtainLowShelf{i}",
+            [(*xy(s, d), BASE) for s, d, _ in quad],
+            [(*xy(s, d), z) for s, d, z in quad],
+            MAT_PAVING,
+            GROUP,
+        )
+    # Corner pier buttressing the east turn of LOW into the hillside
+    sd_box(b, "Retaining_CurtainLowCorner", 88.0, 89.2, 193.2, 194.6, BASE, 67.35, MAT_RETAINING, GROUP)
+    sd_box(b, "Retaining_CurtainLowCornerCap", 87.9, 89.3, 193.1, 194.7, 67.30, 67.54, MAT_TRIM, GROUP)
+
+    # Retaining terrace bench behind BACK[0..7] tying cleanly to EastFootDeck & cliff
+    back_shelf = [
+        (72.4, 189.6, 70.55),
+        (76.8, 193.4, 69.95),
+        (81.0, 196.1, 71.25),
+        (84.2, 198.6, 72.10),
+        (87.2, 200.6, 71.25),
+        (91.2, 203.4, 71.75),
+        (94.6, 205.8, 72.65),
+    ]
+    for i, ((s0, d0, z0), (s1, d1, z1)) in enumerate(zip(back_shelf, back_shelf[1:])):
+        quad = [
+            (s0, d0, z0),
+            (s1, d1, z1),
+            (s1 - 1.2, d1 + 2.8, z1 + 0.35),
+            (s0 - 1.2, d0 + 2.8, z0 + 0.35),
+        ]
+        b.loft(
+            f"Retaining_CurtainBackBench{i}",
+            [(*xy(s, d), BASE) for s, d, _ in quad],
+            [(*xy(s, d), z) for s, d, z in quad],
+            MAT_PAVING,
+            GROUP,
+        )
+    # Pocket fill closing the outer bastion turn between EastFootGuardEnd and BACK[6..8]
+    pocket = [
+        (89.5, 204.2),
+        (94.8, 205.8),
+        (93.4, 207.8),
+        (89.0, 209.0),
+    ]
+    b.loft(
+        "Retaining_CurtainBackPocket",
+        [(*xy(s, d), BASE) for s, d in pocket],
+        [(*xy(s, d), 72.90) for s, d in pocket],
+        MAT_PAVING,
+        GROUP,
+    )
+
+
 def _round_turn(b):
     """The flared foot disappears into rock below the low parapet at (801,901)."""
     s, d = CORNER
@@ -186,6 +291,16 @@ def _round_turn(b):
         24,
         VIEW_ANGLE,
         mat=MAT_RETAINING,
+        group=GROUP,
+    )
+    # Recessed paved deck inside the round bastion kerb
+    b.profile_tower(
+        "Retaining_CurtainTurnDeck",
+        *xy(s, d),
+        [(71.95, 2.02, 2.02), (72.18, 2.02, 2.02)],
+        24,
+        VIEW_ANGLE,
+        mat=MAT_PAVING,
         group=GROUP,
     )
     for i in range(12):
@@ -231,7 +346,7 @@ def _round_turn(b):
 
 
 # The flight itself is a depth hypothesis. The profile is controlled by the
-# exposed rake from (752,741) to (905,826). End landings lie behind rock.
+# exposed rake from (752,741) to (905,826). Both ends terminate at resolved platforms.
 TOP = np.array([70.9, 199.0, 82.0])
 TOE = np.array([84.2, 204.4])
 FLIGHT, SPANS, TREAD = _steps(TOP, TOE, [17, 17], 0.18, landing=3.2, end=3.2)
@@ -252,28 +367,33 @@ def _hillside_steps(b):
     start, stop = SPANS[0][0], SPANS[-1][1]
     b.loft(
         "Retaining_RockToeSeat",
-        ring(start, stop, -2.38, 2.38, BASE),
-        ring(start, stop, -2.21, 2.21, 75.58),
+        ring(start, stop, -2.40, 2.40, BASE),
+        ring(start, stop, -2.23, 2.23, 75.58),
         MAT_RETAINING,
         GROUP,
     )
     for i, (a, c, z) in enumerate(SPANS):
         b.loft(
             f"Retaining_RockToeStep{i}",
-            ring(a, c, -1.63, 1.63, 75.52),
-            ring(a, c, -1.63, 1.63, z),
+            ring(a, c, -1.65, 1.65, 75.52),
+            ring(a, c, -1.65, 1.65, z),
             MAT_PAVING,
             GROUP,
         )
-    # Pair two tread lengths to a coping, stopping at the three landings.
+    # Pair two tread lengths to a coping, leaving the uphill (+1) side of the top
+    # landing open to the upper platform and the end of the foot landing open to the
+    # lower bastion terrace.
     for side in (-1, 1):
-        lo, hi = sorted((side * 1.61, side * 2.21))
+        lo, hi = sorted((side * 1.63, side * 2.23))
         for i, (a, c, z) in enumerate(SPANS):
+            # Keep the uphill side of the top landing open to the upper postern deck
+            if side == 1 and i == 0:
+                continue
             key = f"Retaining_RockToeCheek{side}_{i}"
             b.loft(
                 key,
                 ring(a, c, lo, hi, 75.53),
-                ring(a, c, lo, hi, z + 0.73),
+                ring(a, c, lo, hi, z + 0.78),
                 MAT_RETAINING,
                 GROUP,
             )
@@ -292,15 +412,124 @@ def _hillside_steps(b):
                 b.loft_chain(
                     key + f"_Cap{j}",
                     [
-                        ring(left, right, lo - 0.07, hi + 0.07, z + 0.51),
-                        ring(left, right, lo - 0.07, hi + 0.07, z + 0.88),
+                        ring(left, right, lo - 0.06, hi + 0.06, z + 0.56),
+                        ring(left, right, lo - 0.06, hi + 0.06, z + 0.90),
                         ring(
-                            left + 0.03, right - 0.03, lo - 0.025, hi + 0.025, z + 0.93
+                            left + 0.03, right - 0.03, lo - 0.02, hi + 0.02, z + 0.95
                         ),
                     ],
                     MAT_TRIM,
                     GROUP,
                 )
+
+    # T5 Upper Landing Platform (Z=82.00): widens uphill (+perp) into LowerPlinth
+    # with guard returns on its exposed west/downhill edges and a deliberate closed
+    # stone postern doorway (reserved continuation into the keep substructure).
+    z_top = float(SPANS[0][2])
+    b.loft(
+        "Retaining_EastHeadDeck",
+        ring(start - 1.35, 0.0, -2.23, 4.75, BASE),
+        ring(start - 1.35, 0.0, -2.23, 4.75, z_top),
+        MAT_PAVING,
+        GROUP,
+    )
+    # West end guard parapet & return along u = start - 1.35 .. start - 0.75
+    b.loft(
+        "Retaining_EastHeadGuardW",
+        ring(start - 1.35, start - 0.75, -2.23, 4.75, z_top - 0.10),
+        ring(start - 1.35, start - 0.75, -2.23, 4.75, z_top + 0.92),
+        MAT_RETAINING,
+        GROUP,
+    )
+    b.loft(
+        "Retaining_EastHeadGuardWCap",
+        ring(start - 1.42, start - 0.68, -2.30, 4.82, z_top + 0.88),
+        ring(start - 1.42, start - 0.68, -2.30, 4.82, z_top + 1.06),
+        MAT_TRIM,
+        GROUP,
+    )
+    # Downhill edge guard extending from cheek (-1) back to west guard
+    b.loft(
+        "Retaining_EastHeadGuardS",
+        ring(start - 1.35, start, -2.23, -1.63, z_top - 0.10),
+        ring(start - 1.35, start, -2.23, -1.63, z_top + 0.92),
+        MAT_RETAINING,
+        GROUP,
+    )
+    b.loft(
+        "Retaining_EastHeadGuardSCap",
+        ring(start - 1.42, start + 0.04, -2.30, -1.56, z_top + 0.88),
+        ring(start - 1.42, start + 0.04, -2.30, -1.56, z_top + 1.06),
+        MAT_TRIM,
+        GROUP,
+    )
+    # East wing guard closing the uphill side at u = -0.60..0.0 above v = 1.63..4.75
+    b.loft(
+        "Retaining_EastHeadGuardE",
+        ring(-0.62, 0.0, 1.63, 4.75, z_top - 0.10),
+        ring(-0.62, 0.0, 1.63, 4.75, z_top + 0.92),
+        MAT_RETAINING,
+        GROUP,
+    )
+    b.loft(
+        "Retaining_EastHeadGuardECap",
+        ring(-0.68, 0.06, 1.56, 4.82, z_top + 0.88),
+        ring(-0.68, 0.06, 1.56, 4.82, z_top + 1.06),
+        MAT_TRIM,
+        GROUP,
+    )
+    # Closed masonry postern gate set against LowerPlinth (D=202.6, S=67.6..69.6)
+    sd_box(b, "Retaining_EastPosternBack", 67.35, 69.85, 202.15, 202.80, z_top, z_top + 3.15, MAT_RETAINING, GROUP)
+    sd_box(b, "Retaining_EastPosternThresh", 67.65, 69.55, 201.65, 202.25, z_top - 0.04, z_top + 0.10, MAT_TRIM, GROUP)
+    for j, sx in enumerate((67.62, 69.58)):
+        sd_box(b, f"Retaining_EastPosternJamb{j}", sx - 0.24, sx + 0.24, 201.72, 202.25, z_top + 0.06, z_top + 2.18, MAT_TRIM, GROUP)
+    sd_pointed_arch_spandrel(
+        b,
+        "Retaining_EastPosternArch",
+        67.38,
+        69.82,
+        201.72,
+        202.25,
+        z_top + 2.16,
+        z_top + 2.75,
+        z_top + 3.10,
+        1.52,
+        mat=MAT_TRIM,
+        group=GROUP,
+    )
+    sd_box(b, "Retaining_EastPosternHood", 67.25, 69.95, 201.60, 202.35, z_top + 3.06, z_top + 3.28, MAT_TRIM, GROUP)
+
+    # T5 Lower Bastion Platform (Z=75.88): extends forward from foot landing into a
+    # deliberate walled terrace outlook behind BACK[6..8], with NO link to L3.
+    z_bot = float(SPANS[-1][2])
+    u_end = stop + 3.10
+    b.loft(
+        "Retaining_EastFootDeck",
+        ring(stop, u_end, -2.23, 2.23, BASE),
+        ring(stop, u_end, -2.23, 2.23, z_bot),
+        MAT_PAVING,
+        GROUP,
+    )
+    # Perimeter guard parapets enclosing the east outlook (front end + both flanks)
+    for tag, u0, u1, v0, v1 in (
+        ("End", u_end - 0.62, u_end, -2.23, 2.23),
+        ("SideL", stop, u_end, -2.23, -1.63),
+        ("SideR", stop, u_end, 1.63, 2.23),
+    ):
+        b.loft(
+            f"Retaining_EastFootGuard{tag}",
+            ring(u0, u1, v0, v1, z_bot - 0.10),
+            ring(u0, u1, v0, v1, z_bot + 0.92),
+            MAT_RETAINING,
+            GROUP,
+        )
+        b.loft(
+            f"Retaining_EastFootGuard{tag}Cap",
+            ring(u0 - 0.06, u1 + 0.06, v0 - 0.06, v1 + 0.06, z_bot + 0.88),
+            ring(u0 - 0.06, u1 + 0.06, v0 - 0.06, v1 + 0.06, z_bot + 1.06),
+            MAT_TRIM,
+            GROUP,
+        )
 
 
 def build(b):
@@ -308,4 +537,5 @@ def build(b):
     _round_turn(b)
     _wall(b, "CurtainLow", LOW, 1.18)
     _wall(b, "CurtainBack", BACK, 1.20)
+    _curtain_shelves(b)
     _hillside_steps(b)

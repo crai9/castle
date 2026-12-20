@@ -130,6 +130,9 @@ def build_shells(scene, out):
 
     p3_asm._apply_altB_cuts(scene)
     _cut_valley(scene)
+    from src.rear import mountains
+
+    mountains.sculpt_valley_wedge(scene)
     from src.rear.geometry import skyline
 
     skyline.apply(scene)
