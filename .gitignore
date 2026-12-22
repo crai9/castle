@@ -16,6 +16,14 @@ __pycache__/
 *.blend@
 blender.crash.txt
 
+# Compiled libraries, caches & stray logs
+*.so
+*.dylib
+*.dll
+.pytest_cache/
+.mypy_cache/
+*.log
+
 # The compact layout is the only versioned Blender scene. All other
 # scenes, caches, verification reports and local archives are generated.
 /build/*
@@ -28,3 +36,4 @@ assets/hdri/*.hdr
 
 # Scratch QA renders (keep curated milestone renders explicitly)
 renders/scratch/
+renders/**/tmp*

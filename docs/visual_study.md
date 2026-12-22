@@ -4,6 +4,8 @@
 
 For the latest accepted scene and layout status see [current state](current_state.md). This page preserves the December 12 campus review and subsequent Hall approval.
 
+> Paths under `build/` other than the tracked `build/castle_greybox.blend` are machine-local ignored artifacts (review viewers, intermediate scenes, and batch scripts).
+
 Open `renders/study/index.html` locally in the checkout. The divider starts between **First study** and **Second study**. Drag it or use arrow keys. Home and End reveal each full image. Switch the left side to **Reference** or **Greybox** and use **Structure** to put depth-tested cyan edges over the painting on the right. Select a crop for a closer look.
 
 The gallery has twelve perspectives. Open a view and use the arrows to move between them. The **B** key switches versions for the eight shared views. The last four show the approach from the [retaining arcade](../renders/study/wp3.jpg) to the [upper bend](../renders/study/wp5.jpg), [gatehouse](../renders/study/wp6.jpg) and [passage](../renders/study/wp7.jpg). These four have no first-study counterpart in the gallery.

@@ -2,9 +2,13 @@
 
 [Priority details and acceptance tests](rear_priorities.md) · [Study notes](rear_study.md)
 
-**62 of 63 visually reviewed and resolved.** Checked items are closed for the detailed study. Layout and publication have separate status. See [current state](current_state.md) for the latest audit.
+> Paths under `build/` other than the tracked `build/castle_greybox.blend` are machine-local ignored artifacts (review viewers, intermediate scenes, and batch scripts).
 
-**Slate complete for this study.** [S3](rear_priorities.md#slate-study) was approved on 20 December 2026 (`build/s3/index.html`). S5 weathering and light remains open.
+**63 of 63 visually reviewed and resolved.** Checked items are closed for the detailed study. Layout and publication have separate status. See [current state](current_state.md) for the latest audit.
+
+**Weathering, light and optional finishes complete for this study.** [S5](rear_priorities.md#weathering-and-light-study) was approved on 20 December 2026 (`build/s5/index.html`), the [rear bank study](rear_priorities.md#rear-bank-study) the same day, and all [photorealism finishes §§1–10](rear_priorities.md#rear-photorealism-finishes) (plus Stage 3 `gate` lip moss tint and opt-in §8 `T2` daylight alternative) on 22 December 2026 (`build/banks2/index.html`, `build/slate/index.html`, `build/timber_iron/index.html`, `build/atmos/index.html`, `build/wave2/index.html`).
+
+**Slate complete for this study.** [S3](rear_priorities.md#slate-study) was approved on 20 December 2026 (`build/s3/index.html`).
 
 **Stone scale complete for this study.** [S1](rear_priorities.md#stone-scale-study) was approved on 20 December 2026 (`build/s1/index.html`).
 
@@ -14,7 +18,14 @@
 
 ## Greybox sync
 
-The [current state](current_state.md#which-files-to-open) identifies the accepted scene, rollback and current generator input. **All 48 structural rear items plus Great Hall symmetry (`hall_layout.py`) and `STR_GardenArcade` (`study/range.py`) are promoted in `build/castle_greybox.blend` (`e5db0751e709e186`, 166 meshes).** Fourteen approved rear items (including S1/S2/S3/S4 detail, physical slates, roles, UVs and study-only slit surrounds) remain detail/planting only; S5 weathering and light remains open.
+The [current state](current_state.md#which-files-to-open) identifies the accepted scene, rollback and current generator input. **All 48 structural rear items plus Great Hall symmetry (`hall_layout.py`), `STR_GardenArcade` (`study/range.py`), shared `src/greybox/` Z-fighting repairs and W5 belfry pier sync are promoted in `build/castle_greybox.blend` (`357b7a660913caed`, 166 meshes).** Fifteen approved rear items (including S1–S5 materials, physical slates, roles, UVs and study-only slit surrounds) remain detail/planting only.
+
+**22 December Z-fighting & W5 belfry promotion (`357b7a660913caed`):**
+
+- `STR_ClockBellTower` lower shaft walls partitioned cleanly between the four `2.10 × 2.10 m` corner pilasters (`X = 62.2 / 67.8`, `Y = 13.2 / 18.8`; outer-plane overlaps `12 → 0`, `road` grid ties `14/12/14 → 0/0/0`).
+- `TER_MainCliffCampus` clamped `<= 63.82 m` under shared `pl.T5_PLATEAU_SLAB_BOXES` (`0.6 m` smoothstep; BVH overlaps vs T5 slabs `532 → 0`, `wing` grid ties `7/7/7 → 0/0/0`, `0` interior rays `>= 63.99 m`).
+- Option 1 W5 pier sync (`BELFRY_PIER_CAP_W = 2.21`, `BELFRY_PIER_CAP_Z = (120.77, 120.96)`, `BELFRY_PINNACLE_PROFILE`) drives `below.png` sky loss above row 190 **`5 → 0 px`** against refreshed `build/study/rear/study.npz`.
+- `make test` (`58/58`), `make base-check` (`166/166` `layout_sync`, Gates 1–4 PASS, `check_bay_cap.py` PASS), `make draft` (`9/9` PASS), refreshed `build/study/rear/rear.blend` (`255a4fe8f02350e3`, `9/9` PASS), and accepted combined rear scene `build/greybox_zfight/rear_candidate/approach.blend` (`97437106af3e85d5`, `0` sky loss, `0` ties) all passed.
 
 **20 December promotion & parity verification (`e5db0751e709e186`):**
 
@@ -30,7 +41,7 @@ The [current state](current_state.md#which-files-to-open) identifies the accepte
 | L1–L3 | Promoted (`e5db0751e709e186`) | Shared-source castle stair (`STR_RearCastleStair`), accepted rear hill (`TER_RearCrossingBank`, `TER_DistantValley`), 14 m open lower span & graded approach (`STR_RearLowerBridge`) and 3-flight hillside steps (`STR_RearHillsideSteps`). Hairpin kept out; circulation parity verified (`0` off-level). |
 | W1 | Detail only | Retain the belfry dressings in the study and repeat the protected skyline check when the tower mass changes. |
 | W4 | Detail only | Keep the hollow bell, clapper and supports in the detailed study. Preserve the open chamber. |
-| W5 | Promoted (`0a918695540b0741`) | Narrower octagonal crown roof profile, low parapet and four corner piers carried into `STR_ClockBellTower` (`z >= 118.60`). Individual slates and metalwork stay in the study. |
+| W5 | Promoted (`357b7a660913caed`) | Narrower octagonal crown roof profile, low parapet, four corner piers with `2.21 m` cornice caps (`Z = 120.77..120.96`), 2-stage lofted octagonal pinnacles (`120.96..122.24..124.02`, **`0` sky loss** vs refreshed campus), and partitioned lower shaft/pilasters in `STR_ClockBellTower`. Individual slates and metalwork stay in the study. |
 | W2–W3 | Promoted (`0a918695540b0741`) | True 1:1 east wing (`STR_EastConicalTower`, `STR_EastGothicWing`, `STR_EastSpireTower`), fitted battered plinths, two-stage stepped connecting gallery, tucked hipped return (`STR_EastWingReturn`), trimmed plateau slab (`X <= 85.0`), sculpted approach shoulder, receding eastern hillside & south bedrock promontory (`TER_MainCliffCampus`) and relocated upper-east `FOL_Cluster_C05` lobes. Individual slates, dressings and planting stay in the study. |
 | W6 | Promoted (`e5db0751e709e186`) | Lantern shaft, four stage heights, gallery and cap profile (`STR_RearApproachLantern` via `rear_approach_layout.py`). Tracery, glazing, rail detail and lit bays stay in the study. |
 | W7 | Promoted (`e5db0751e709e186`) | Twin cone tips, stepped gable, main openings and 1.34 m shoulder projection with roof (`STR_RearApproachCones`, `STR_RearApproachGable`). Slit dressings, mullions and coping joints stay in the study. |
@@ -38,7 +49,7 @@ The [current state](current_state.md#which-files-to-open) identifies the accepte
 | M1–M9 | Promoted (`e5db0751e709e186`) | West return, attic/battlement/flue masses, 7-bay roof & 3.40 m piers, stepped fronts, dormer/flue masses, tapered spire, east return/porch, and clear Z 64 m / 3 m alley with closed doors & thresholds (`STR_RearMiddle*` via `rear_approach_layout.py`). Flashing, pots, tracery, glass and ironwork stay in the study. |
 | H1–H3 | Promoted (`e5db0751e709e186`) | High Lantern hip, dormer masses, cage posts, main & side openings, shoulder, projecting slab, consoles and rail envelope (`STR_RearHighLantern` via `rear_high_layout.py`). Finials, tracery, lighting and dressings stay in the study. |
 | H4 | Detail only | Retain the shaft axis and taper. Keep shallow slit recesses, masonry relief and drain in the study. |
-| H5–H11 | Promoted (`e5db0751e709e186`) | Flared cone, far peak, forehouse, 0.20 m shifted gallery bays, blind lower arcade, keep hip/parapets/chimneys, 225 mm room bay recesses, needle, outshot, upper retaining and `STR_GardenArcade` front (`STR_RearHigh*` via `rear_high_layout.py`, `study/range.py`). Keep deck `1.56 m` pinch circulation still needs design. |
+| H5–H11 | Promoted (`e5db0751e709e186`) | Flared cone, far peak, forehouse, 0.20 m shifted gallery bays, blind lower arcade, keep hip/parapets/chimneys, 225 mm room bay recesses, needle, outshot, upper retaining and `STR_GardenArcade` front (`STR_RearHigh*` via `rear_high_layout.py`, `study/range.py`). Keep deck (`1.56 m` pinch) approved as **Option A** (scenic non-playable roof + sealed hatch for Gate 2 exterior). |
 | H12 | Detail only | Keep the garden front, wall contacts and approach fixed. Retain the rear recess dressings and capital in the study. |
 | T1–T5 | Promoted (`e5db0751e709e186`) | Shared-source flush open apron (`STR_RearCastleStair`), wall bends, staggered Tier 2/3 shelves, western rakes, stepped `BendYard` decks (11 risers) and 2-flight east descent stair (`STR_RearTerraces` via `rear_layout.py`). Verified `0` off-level / `0` obstacles. |
 | T6 | Detail only | Inclined rock outcrops, flush nosings, tapered gravel verges and Gothic iron lamp frames stay in the detailed study. |
@@ -49,7 +60,11 @@ The [current state](current_state.md#which-files-to-open) identifies the accepte
 | R7–R8 | Detail / planting only | Meadow undulations, boulders, deadfall, rough grass/tussocks and four contour-fitted partly buried meadow-path step runs stay in the detailed study (independent of L3). |
 | S1 | Detail only | Rear-only `Rear_Rubble` (21/6.0 m), `Rear_Quoin`/`Rear_Coping` (13/5.4 m), inherited mesh reprojections (`STUDY_Range_GardenArcade`, `STR_CampusPlateauSlabs`) and cylindrical tower UVs stay in `src/rear/finish.py`. |
 | S3 | Detail only | Physical 189 mm lapped `STUDY_RivenSlate` tiles (`145,288` tiles / `559` batches over `38` rear decks) and `38` closed `masonry.LEAD` trim objects (`STUDY_Slate_Lead_*`) stay in `src/rear/roofing.py` & `src/rear/finish.py`. |
-| S2, S4 | Detail only | Explicit `MAT_DARK` roles (`VOID`/`GLASS`/`WOOD`/`METAL`/`MAT_Greybox_Stone_Dark`), study-only `MAT_TRIM` slit surrounds (120–165 mm reveals) and local/radial/mitred `Study_Metres` UVs + clamped stair wear stay in `src/rear/`. Pre-existing `STR_ClockBellTower` / plateau Z-fighting lives in shared `src/greybox/` (separate pass). |
+| S2, S4 | Detail only | Explicit `MAT_DARK` roles (`VOID`/`GLASS`/`WOOD`/`METAL`/`MAT_Greybox_Stone_Dark`), study-only `MAT_TRIM` slit surrounds (120–165 mm reveals) and local/radial/mitred `Study_Metres` UVs + clamped stair wear stay in `src/rear/`. Shared `STR_ClockBellTower` / plateau Z-fighting fixed and promoted in `357b7a660913caed` (`0` coplanar ties). |
+| S5 | Detail only | Local rock and drip distances, polished bevels and occupied leaded panes stay in `src/rear/weathering.py` and `src/rear/finish.py`. No new geometry, lighting rig or planting. |
+| Post-S5 banks | Detail only | Approved 20 December. Rock shelves, loose stones, grass, ferns, soil blending and lime shading stay in the detailed assembly. No footprint, walking surface or collision change. Excluded from the 63 checklist items. |
+| Post-S5 finishes (§§1–6) | Detail only | Approved 22 December (`a6b339db6fc89817`, `build/banks2/index.html`, `build/slate/index.html`). Near shrubs, corner/jamb masonry relief, bank lips/grit, room window grouping, route traffic wear, `Rear_RivenSlate`, `Rear_RoofLead` and stepped flashing stay in the detailed assembly. No greybox, footprint or collision change. Excluded from the 63 checklist items. |
+| Post-S5 finishes (§§7–10) | Detail only | Approved 22 December (`7f88915158bd54e1`, opt-in §8 `T2` `6015bdb137a0dc6f`; `build/timber_iron/index.html`, `build/atmos/index.html`, `build/wave2/index.html`). `STUDY_Timber_GateDetail`, `STUDY_Iron_LampHardware`, `Rear_GateOak`/`Rear_WroughtIron`/`Rear_LampBronze`/`Rear_LanternGlass`/`Rear_LampCore`, opt-in `src/rear/atmosphere.py` (`T2`), `Rear_RunoffMap`/`Rear_Splash`, `Rear_BankLipRock`, `Rear_IdentityMap`, active-stack soot, `STUDY_Iron_IdentityFixings` and `STUDY_Foliage_WallIvy` stay in the detailed assembly. No greybox, footprint, default rig or collision change. Excluded from the 63 checklist items. |
 
 Update this table after each accepted batch. Record the verified layout revision when promoted. Reconcile pending items [before Unreal integration](../AGENTS.md#keep-the-greybox-current).
 
@@ -153,4 +168,4 @@ Update this table after each accepted batch. Record the verified layout revision
 - [x] S2 — Openings
 - [x] S3 — Slate
 - [x] S4 — Paving and coping
-- [ ] S5 — Weathering and light
+- [x] S5 — Weathering and light
