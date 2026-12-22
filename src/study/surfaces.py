@@ -25,17 +25,45 @@ FINISHES = {
 }
 
 
-def swatch(name, size=1536):
-    """Tileable courses with split blocks, joint erosion, flaking and lap relief in alpha."""
-    width, height, rows, cols, color = SWATCHES[name]
-    rng = np.random.default_rng(678 + rows)
+def swatch_core(
+    width,
+    height,
+    rows,
+    cols,
+    color,
+    drift,
+    joint_base,
+    tooth,
+    contrast,
+    mortar,
+    x_jit,
+    seed,
+    rubble,
+    carved,
+    slate=False,
+    size=1536,
+    fixed_shift=False,
+    warm_biases=(0.064, 0.008, -0.084),
+    pale_thresh=1.58,
+    pale_gain=0.58,
+    oxide_thresh=-1.42,
+    oxide_biases=(0.14, -0.06, -0.29),
+    pit_thresh=-1.24,
+    pit_gain=0.114,
+    loss_scale=None,
+    joint_denom=0.009,
+    bevel_denom=0.026,
+    stain_weights=(0.066, 0.083, 0.062, 0.109),
+    carved_stain=0.7,
+    rim_boost=0.16,
+    relief_base=None,
+    return_meta=False,
+):
+    """Shared deterministic masonry swatch kernel. Returns RGBA (and optional meta RGBA + cuts)."""
+    rng = np.random.default_rng(seed)
     t = np.arange(size, dtype="f") / size
-    slate = name == "Slate"
-    carved = name == "Freestone"
-    rubble = name == "Ashlar"
 
     def field(n):
-        # Periodic value noise in the original swatch coordinates.
         a = rng.normal(size=(n, n)).astype("f")
         u = t * n
         i = u.astype(int)
@@ -48,15 +76,15 @@ def swatch(name, size=1536):
     fine = rng.normal(size=(size, size)).astype("f")
     freq = field(40)
     chip = 0.5 * grain + 0.18 * fine + 0.32 * freq
-    # Thin beds on carved dressings. Split, scalloped arrises on the wall faces.
-    fracture = np.clip(-0.82 - field(64) - 0.56 * freq, 0.0, 1.0)
-    tooth = 0.0014 if carved else 0.0036 if rubble else 0.002
-    loss = (0.005 if carved else 0.021) * fracture * np.maximum(0, 0.52 - chip)
+    fracture_edge = -0.78 if loss_scale is not None else -0.82
+    fracture = np.clip(fracture_edge - field(64) - 0.56 * freq, 0.0, 1.0)
+    if loss_scale is None:
+        loss = (0.005 if carved else 0.021) * fracture * np.maximum(0, 0.52 - chip)
+    else:
+        loss = loss_scale * fracture * np.maximum(0, 0.55 - chip)
     row = t[:, None] * height + tooth * (chip + field(27))
-    # Non-uniform heights and staggered starts, including a wrapped last block.
     cuts = np.linspace(0, height, rows + 1)
     if not slate:
-        drift = 0.068 if rubble else 0.019
         cuts[1:-1] += rng.uniform(-drift, drift, rows - 1)
     r = np.searchsorted(cuts, row % height, side="right") - 1
     r %= rows
@@ -64,61 +92,98 @@ def swatch(name, size=1536):
     h = cuts[r + 1] - cuts[r]
     raw = t * width + tooth * (chip + field(74))
     dx, w, tone, warmth, tilt = [np.empty_like(raw) for _ in range(5)]
+    col_id = np.empty_like(raw, dtype=np.int32)
     for j in range(rows):
         idx = r == j
-        count = cols if slate else cols + rng.integers(-2, 3)
+        count = max(2, cols + (0 if (slate or (fixed_shift and carved)) else int(rng.integers(-2, 3))))
         starts = np.linspace(0, width, count + 1)
-        a = 0.027 if slate else 0.149 if rubble else 0.115
-        starts[1:-1] += rng.uniform(-a, a, count - 1)
-        x = (raw[idx] + (j % 2 * 0.15 if slate else rng.uniform(0, width))) % width
+        starts[1:-1] += rng.uniform(-x_jit, x_jit, count - 1)
+        if slate:
+            shift = j % 2 * 0.15
+        elif fixed_shift and carved:
+            shift = (j % 2) * (width / count) * 0.5
+        else:
+            shift = rng.uniform(0, width)
+        x = (raw[idx] + shift) % width
         col = np.searchsorted(starts, x, side="right") - 1
         dx[idx], w[idx] = x - starts[col], np.diff(starts)[col]
+        col_id[idx] = col
         for layer in [tone, warmth, tilt]:
             layer[idx] = rng.normal(size=count)[col]
-    # Softly clipped corners catch light along the top arris.
     ex = np.minimum(dx, w - dx)
     ey = np.minimum(dy, h - dy)
     edge = np.minimum(np.minimum(ex, ey), 0.707 * (ex + ey - 0.016))
-    joint = (0.003 if carved else 0.006) + tooth * np.maximum(-chip, 0.0) + loss
-    mask = np.clip((edge - joint) / 0.009, 0, 1)
-    bevel = np.clip((edge - joint) / 0.026, 0, 1) ** 0.62
-    stains = 0.066 * field(11) + 0.083 * freq + 0.062 * fine + 0.109 * grain
-    contrast = {"Slate": 0.22, "Flags": 0.105, "Ashlar": 0.166, "Freestone": 0.066}[
-        name
-    ]
-    value = np.clip(1.0 + contrast * tone + stains * (0.7 if carved else 1), 0.29, 1.93)
-    mortar = 0.69 if carved else 0.38 if rubble else 0.43
+    joint = joint_base + tooth * np.maximum(-chip, 0.0) + loss
+    mask = np.clip((edge - joint) / joint_denom, 0, 1)
+    bevel = np.clip((edge - joint) / bevel_denom, 0, 1) ** 0.62
+    sw0, sw1, sw2, sw3 = stain_weights
+    stains = sw0 * field(11) + sw1 * freq + sw2 * fine + sw3 * grain
+    value = np.clip(1.0 + contrast * tone + stains * (carved_stain if carved else 1.0), 0.25 if fixed_shift else 0.29, 1.93)
     value *= mortar + (0.87 - mortar) * mask + 0.13 * bevel
-    # Capillary uptake at the foot of each block, and dissolved lime on the rim.
     if not slate:
-        value *= 1 - (1 - dy / h) ** 6 * np.clip(0.11 + 0.07 * freq, 0.0, 0.29)
-        value *= 1 + 0.16 * np.clip(1.0 - abs(edge - joint - 0.026) * 58, 0, 1)
-    relief = (
-        0.13 + 0.46 * bevel + 0.028 * grain + 0.018 * fine + 0.042 * freq + 0.042 * tone
-    )
+        cap_max = 0.29
+        value *= 1 - (1 - dy / h) ** 6 * np.clip(0.11 + 0.07 * freq, 0.0, cap_max)
+        value *= 1 + rim_boost * np.clip(1.0 - abs(edge - joint - 0.026) * 58, 0, 1)
+    if relief_base is None:
+        relief = (
+            0.13 + 0.46 * bevel + 0.028 * grain + 0.018 * fine + 0.042 * freq + 0.042 * tone
+        )
+    else:
+        relief = (
+            0.13 + 0.46 * bevel + 0.030 * grain + 0.018 * fine + 0.044 * freq + 0.044 * tone
+        )
     if slate:
-        # Lower edge overhangs the next course.
         relief += mask * (0.34 * (1.0 - dy / h) + 0.038 * tilt)
         value *= 0.70 + 0.30 * np.clip(5 * (1 - dy / h), 0, 1)
     else:
         relief += 0.04 * tilt * (dx / w - 0.5)
     rgba = np.empty((size, size, 4), dtype="f")
-    # Dirty ochre inclusions in porous beds. Keep the blue out of the limestone.
-    warmth = np.clip(warmth, -1.54, 2.4)
-    for i, bias in enumerate((0.064, 0.008, -0.084)):
-        rgba[:, :, i] = color[i] * value * (1 + bias * (warmth + 0.22 * freq))
-    # Sparse fragmented mineral blooms and losses in the surface. Small
-    # flecks rather than uniform value noise on every block.
+    warmth_c = np.clip(warmth, -1.54, 2.4)
+    for i, bias in enumerate(warm_biases):
+        rgba[:, :, i] = color[i] * value * (1 + bias * (warmth_c + 0.22 * freq))
     blooms = field(23) + field(96) * 0.55 + grain * 0.36 + fine * 0.33
-    pale = np.clip((blooms - 1.58) * 2.4, 0.0, 1.0)
-    oxide = np.clip((-1.42 - blooms) * 2.2, 0.0, 1.0)
+    pale = np.clip((blooms - pale_thresh) * 2.4, 0.0, 1.0)
+    oxide = np.clip((oxide_thresh - blooms) * 2.2, 0.0, 1.0)
     for k in range(3):
-        rgba[:, :, k] *= 1 + (0.67 if slate else 0.58) * pale
-        rgba[:, :, k] *= (
-            1 + ((-0.18, -0.23, -0.24) if slate else (0.14, -0.06, -0.29))[k] * oxide
-        )
-    pits = np.maximum(0.0, -1.24 - grain - 0.4 * freq)
-    rgba[:, :, 3] = relief + 0.048 * pale - 0.083 * oxide - 0.114 * pits
+        rgba[:, :, k] *= 1 + ((0.67 if slate else pale_gain) * pale)
+        rgba[:, :, k] *= 1 + ((-0.18, -0.23, -0.24) if slate else oxide_biases)[k] * oxide
+    pits = np.maximum(0.0, pit_thresh - grain - 0.4 * freq)
+    rgba[:, :, 3] = relief + 0.048 * pale - (0.088 if fixed_shift else 0.083) * oxide - pit_gain * pits
+    if not return_meta:
+        return rgba
+    # Companion meta texture: R=stone_mask, G=per_stone_id, B=height_mask, A=quarry_group
+    id_rng = np.random.default_rng(seed + 4999)
+    stone_lut = id_rng.random((rows, max(cols + 4, 20))).astype("f")
+    quarry_lut = id_rng.random((rows, max(cols + 4, 20))).astype("f")
+    stone_id = stone_lut[r, col_id % stone_lut.shape[1]]
+    quarry_grp = quarry_lut[r, col_id % quarry_lut.shape[1]]
+    # Physical height: deep worn mortar (0.0..0.12) -> bevel -> proud block face (0.52..1.0)
+    proj_var = np.clip(0.5 + 0.24 * tone + 0.14 * tilt * (dx / w - 0.5), 0.20, 0.95)
+    height_m = np.clip(mask * (0.48 + 0.46 * bevel * proj_var) + 0.06 * grain * mask, 0.0, 1.0)
+    meta = np.empty((size, size, 4), dtype="f")
+    meta[:, :, 0] = mask
+    meta[:, :, 1] = stone_id
+    meta[:, :, 2] = height_m
+    meta[:, :, 3] = quarry_grp
+    return rgba, meta, cuts
+
+
+def swatch(name, size=1536):
+    """Tileable courses with split blocks, joint erosion, flaking and lap relief in alpha."""
+    width, height, rows, cols, color = SWATCHES[name]
+    slate = name == "Slate"
+    carved = name == "Freestone"
+    rubble = name == "Ashlar"
+    drift = 0.0 if slate else (0.068 if rubble else 0.019)
+    tooth = 0.0014 if carved else 0.0036 if rubble else 0.002
+    x_jit = 0.027 if slate else 0.149 if rubble else 0.115
+    contrast = {"Slate": 0.22, "Flags": 0.105, "Ashlar": 0.166, "Freestone": 0.066}[name]
+    mortar = 0.69 if carved else 0.38 if rubble else 0.43
+    joint_base = 0.003 if carved else 0.006
+    rgba = swatch_core(
+        width, height, rows, cols, color, drift, joint_base, tooth,
+        contrast, mortar, x_jit, 678 + rows, rubble, carved, slate=slate, size=size,
+    )
     image = bpy.data.images.new("Study_" + name, size, size, alpha=True)
     image.colorspace_settings.name = "Non-Color"
     image.alpha_mode = "CHANNEL_PACKED"

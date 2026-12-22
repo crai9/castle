@@ -527,11 +527,11 @@ def _build_wing_and_connecting_gallery(shell, detail):
 
 
 def _strip_east_lanterns(obj):
-    """Remove only the old east-wing towers (world X > 75) from STUDY_Skyline_EastLanterns."""
+    """Remove only the old east-wing towers (world X > 66) from STUDY_Skyline_EastLanterns."""
     bm = bmesh.new()
     bm.from_mesh(obj.data)
     world = obj.matrix_world
-    remove = [v for v in bm.verts if (world @ v.co).x > 75.0]
+    remove = [v for v in bm.verts if (world @ v.co).x > 66.0]
     if remove:
         bmesh.ops.delete(bm, geom=remove, context="VERTS")
     bm.to_mesh(obj.data)
@@ -641,7 +641,7 @@ def apply():
     obj_wing = b_wing.place(collections["STR_EastGothicWing"], WING_XY[0], WING_XY[1], WING_YAW)
     obj_range = b_range.place(collections[detail_name], WING_XY[0], WING_XY[1], WING_YAW)
 
-    # Update only the east half (X > 75) of STUDY_Skyline_EastLanterns, preserving BellTowerTurret
+    # Update only the east half (X > 66) of STUDY_Skyline_EastLanterns, preserving BellTowerTurret
     obj_lan = scene.objects[lantern_name]
     _strip_east_lanterns(obj_lan)
     _append_block_into(obj_lan, b_east_lan)

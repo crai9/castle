@@ -335,9 +335,13 @@ def main():
     out = ROOT / "build/study" / args.name
     out.mkdir(parents=True, exist_ok=True)
     scene = bpy.context.scene
-    configure_render_engine(scene, "CYCLES", args.samples)
-    if args.cpu:
-        scene.cycles.device = "CPU"
+    configure_render_engine(
+        scene,
+        "CYCLES",
+        args.samples,
+        require_gpu=bool(args.views) and not args.cpu,
+        allow_cpu=args.cpu,
+    )
     scene.cycles.max_bounces = 6
     scene.cycles.transparent_max_bounces = 12
     scene.cycles.diffuse_bounces = 3

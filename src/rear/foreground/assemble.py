@@ -217,7 +217,7 @@ def probes(data, variant, visit_strip=None):
         return float(hit_pt.z) if hit_pt else -100.0
 
     # 1. Foundation support probes beneath every Pass 3, Pass 4 and Pass 5 ground-bearing mass
-    from . import crossings
+    from src.rear.foreground import crossings
     foundations = {}
     crossing_feet = crossings.bearings()
     check_objs = [

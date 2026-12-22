@@ -22,7 +22,7 @@ profile = recipe.get("render_profile", "rear" if scene.objects.get("CAM_REAR_A")
 
 def assemble():
     if recipe["build"] == "rear":
-        from src.rear import finish, landscape
+        from src.rear import finish, landscape, masonry_detail
         from src.rear.foreground import assemble as rear
 
         if scene.objects.get("CAM_REAR_A") is None or any(
@@ -30,10 +30,15 @@ def assemble():
         ):
             raise ValueError("Rear rebuild requires the camera-equipped campus before rear shells")
         rear.build_shells(scene, work)
-        scene["rear_geometry"] = finish.signature(scene)
+        pre_names = {o.name for o in scene.objects}
+        pre_sig = finish.signature(scene)
         scene["pass5_variant"] = "revision"
         finish.finish(scene, work)
-        assert scene["rear_geometry"] == finish.signature(scene)
+        assert (
+            finish.signature(SimpleNamespace(objects=[o for o in scene.objects if o.name in pre_names]))
+            == pre_sig
+        )
+        scene["rear_geometry"] = finish.base_signature(scene)
         study.lights(scene, True)
         scene.camera = scene.objects["CAM_REAR_A"]
         if recipe.get("replant", False):
@@ -46,9 +51,10 @@ def assemble():
                 target.collections = [landscape.GROUP]
             planting = target.collections[0]
             scene.collection.children.link(planting)
+            if masonry_detail.CORNER_OBJ not in scene.objects:
+                masonry_detail.build_corners(scene, test_only=False, replace=True)
         bpy.context.view_layer.update()
-        original = [o for o in scene.objects if o.name not in planting.objects]
-        assert scene["rear_geometry"] == finish.signature(SimpleNamespace(objects=original))
+        assert scene["rear_geometry"] == finish.base_signature(scene)
         scene["approach_full_signature"] = finish.signature(scene)
     elif recipe["build"] == "campus":
         study.build(scene, list(study.LAYERS))
@@ -91,8 +97,17 @@ def set_view(view):
 def structure():
     from greybox.plate_visibility import evaluated_triangles
 
-    prefixes = ("FOL_", "STUDY_Foliage_", "STUDY_Ground_ValleyCanopy",
-                "STUDY_ValleyAir", "STUDY_Slate_", "STUDY_Ascent_FOL_")
+    prefixes = (
+        "FOL_",
+        "STUDY_Foliage_",
+        "STUDY_Ground_ValleyCanopy",
+        "STUDY_ValleyAir",
+        "STUDY_Slate_",
+        "STUDY_Ascent_FOL_",
+        "STUDY_Timber_",
+        "STUDY_Iron_",
+        "STUDY_Masonry_",
+    )
     rear_planting = bpy.data.collections.get("Study • Rear planting")
     objects = [o for o in scene.objects if not o.name.startswith(prefixes) and (
         rear_planting is None or o.name not in rear_planting.objects)]
@@ -117,7 +132,7 @@ def diagnose(out):
 
 
 def render(out, view):
-    study.configure_render_engine(scene, "CYCLES", view["samples"])
+    study.configure_render_engine(scene, "CYCLES", view["samples"], require_gpu=True)
     scene.cycles.seed = 173
     if profile == "campus":
         scene.cycles.transparent_max_bounces = 12

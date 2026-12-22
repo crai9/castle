@@ -7,6 +7,7 @@ import json
 from math import atan2, pi
 from pathlib import Path
 import sys
+from types import SimpleNamespace
 
 import bpy
 import numpy as np
@@ -16,15 +17,15 @@ from mathutils.bvhtree import BVHTree
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 from study import build, surfaces, masonry
-from src.rear import finish_upper, finish_middle, finish_lower
+from src.rear import finish_upper, finish_middle, finish_lower, weathering
 from src.rear.upper.common import (
     MAT_DARK,
     MAT_PAVING,
     MAT_RETAINING,
+    MAT_ROCK,
     MAT_SLATE,
     MAT_TRIM,
     MAT_WALL,
-    N_VEC,
     U_VEC,
 )
 from src.rear.foreground import assemble as assembly
@@ -40,6 +41,45 @@ SPECIAL = {
     "VOID": "Rear_Recess",
 }
 PREFIX = ("P2Ctx_", "P3_", "P4_", "P5_")
+DETAIL_OBJECT_NAMES = frozenset(
+    {
+        "STUDY_Masonry_CornerReturns",
+        "STUDY_Timber_GateDetail",
+        "STUDY_Iron_LampHardware",
+        "STUDY_Iron_IdentityFixings",
+        "STUDY_Foliage_WallIvy",
+    }
+)
+DETAIL_OBJECT_PREFIXES = ("STUDY_Slate_Flash_",)
+STRUCTURAL_OMIT_PREFIXES = (
+    "FOL_",
+    "STUDY_Foliage_",
+    "STUDY_Ground_ValleyCanopy",
+    "STUDY_ValleyAir",
+    "STUDY_Slate_",
+    "STUDY_Ascent_FOL_",
+    "STUDY_Timber_",
+    "STUDY_Iron_",
+    "STUDY_Masonry_",
+)
+
+
+def base_geometry_objects(scene):
+    """Return scene objects excluding planting and post-S3 detail additions."""
+    planting = bpy.data.collections.get("Study • Rear planting")
+    plant_names = set(planting.objects.keys()) if planting is not None else set()
+    return [
+        o
+        for o in scene.objects
+        if o.name not in plant_names
+        and o.name not in DETAIL_OBJECT_NAMES
+        and not o.name.startswith(DETAIL_OBJECT_PREFIXES)
+    ]
+
+
+def base_signature(scene):
+    """Hash base rear geometry (including S3 slates/lead, excluding planting & detail solids)."""
+    return signature(SimpleNamespace(objects=base_geometry_objects(scene)))
 
 RADIAL_PREFIXES = (
     "DrumLeftBastion",
@@ -151,81 +191,37 @@ def _s1_material(part_name, base_mat):
     return base_mat
 
 
-def _s1_swatch(name, size=1536):
-    """Generate a rear-only tileable metric masonry swatch matching S1 construction."""
-    (
-        kind, width, height, rows, cols, color, _tint,
-        drift, joint_base, tooth, contrast, mortar, x_jit, seed_off,
-    ) = S1_SPECS[name]
-    rng = np.random.default_rng(678 + rows + seed_off)
-    t = np.arange(size, dtype="f") / size
-    rubble = kind == "Ashlar"
-    carved = kind == "Freestone"
+def s1_course_cuts(mat_name):
+    """Return exact deterministic world-Z bed cut coordinates for a masonry material."""
+    if mat_name in S1_SPECS:
+        kind, _w, height, rows = S1_SPECS[mat_name][:4]
+        drift = S1_SPECS[mat_name][7]
+        seed_off = S1_SPECS[mat_name][13]
+        rng = np.random.default_rng(678 + rows + seed_off)
+    elif mat_name in surfaces.FINISHES:
+        kind = surfaces.FINISHES[mat_name][0]
+        _w, height, rows = surfaces.SWATCHES[kind][:3]
+        drift = 0.0 if kind == "Slate" else (0.068 if kind == "Ashlar" else 0.019)
+        rng = np.random.default_rng(678 + rows)
+    else:
+        raise ValueError(f"Unknown masonry material: {mat_name}")
+    # Advance RNG identically to surfaces.swatch_core (field(360), field(112), field(844), fine, field(40), field(64), field(27))
+    size = 1536
+    for n in (360, 112, 844):
+        rng.normal(size=(n, n))
+    rng.normal(size=(size, size))
+    for n in (40, 64, 27):
+        rng.normal(size=(n, n))
+    cuts = np.linspace(0.0, float(height), rows + 1)
+    if kind != "Slate":
+        cuts[1:-1] += rng.uniform(-drift, drift, rows - 1)
+    return cuts, float(height)
 
-    def field(n):
-        a = rng.normal(size=(n, n)).astype("f")
-        u = t * n
-        i = u.astype(int)
-        v = u - i
-        v = v * v * (3 - 2 * v)
-        b = (1 - v) * a[:, i] + v * a[:, (i + 1) % n]
-        return (1 - v[:, None]) * b[i] + v[:, None] * b[(i + 1) % n]
 
-    grain = field(360) * 0.68 + field(112) * 0.42 + field(844) * 0.62
-    fine = rng.normal(size=(size, size)).astype("f")
-    freq = field(40)
-    chip = 0.5 * grain + 0.18 * fine + 0.32 * freq
-    fracture = np.clip(-0.78 - field(64) - 0.56 * freq, 0.0, 1.0)
-    loss = (0.004 if carved else 0.028) * fracture * np.maximum(0, 0.55 - chip)
-    row = t[:, None] * height + tooth * (chip + field(27))
-    cuts = np.linspace(0, height, rows + 1)
-    cuts[1:-1] += rng.uniform(-drift, drift, rows - 1)
-    r = np.searchsorted(cuts, row % height, side="right") - 1
-    r %= rows
-    dy = row % height - cuts[r]
-    h = cuts[r + 1] - cuts[r]
-    raw = t * width + tooth * (chip + field(74))
-    dx, w, tone, warmth, tilt = [np.empty_like(raw) for _ in range(5)]
-    for j in range(rows):
-        idx = r == j
-        count = max(2, cols + (int(rng.integers(-2, 3)) if rubble else 0))
-        starts = np.linspace(0, width, count + 1)
-        starts[1:-1] += rng.uniform(-x_jit, x_jit, count - 1)
-        shift = (j % 2) * (width / count) * 0.5 if carved else rng.uniform(0, width)
-        x = (raw[idx] + shift) % width
-        col = np.searchsorted(starts, x, side="right") - 1
-        dx[idx], w[idx] = x - starts[col], np.diff(starts)[col]
-        for layer in (tone, warmth, tilt):
-            layer[idx] = rng.normal(size=count)[col]
-    ex = np.minimum(dx, w - dx)
-    ey = np.minimum(dy, h - dy)
-    edge = np.minimum(np.minimum(ex, ey), 0.707 * (ex + ey - 0.016))
-    joint = joint_base + tooth * np.maximum(-chip, 0.0) + loss
-    mask = np.clip((edge - joint) / (0.011 if rubble else 0.008), 0, 1)
-    bevel = np.clip((edge - joint) / (0.032 if rubble else 0.024), 0, 1) ** 0.62
-    stains = 0.070 * field(11) + 0.086 * freq + 0.062 * fine + 0.112 * grain
-    value = np.clip(1.0 + contrast * tone + stains * (0.65 if carved else 1.05), 0.25, 1.93)
-    value *= mortar + (0.87 - mortar) * mask + 0.13 * bevel
-    value *= 1 - (1 - dy / h) ** 6 * np.clip(0.11 + 0.07 * freq, 0.0, 0.29)
-    value *= 1 + 0.15 * np.clip(1.0 - abs(edge - joint - 0.026) * 58, 0, 1)
-    relief = (
-        0.13 + 0.46 * bevel + 0.030 * grain + 0.018 * fine + 0.044 * freq + 0.044 * tone
-        + 0.04 * tilt * (dx / w - 0.5)
-    )
-    rgba = np.empty((size, size, 4), dtype="f")
-    warmth = np.clip(warmth, -1.54, 2.4)
-    biases = (0.042, 0.010, -0.056) if rubble else (0.048, 0.010, -0.062)
-    for i, bias in enumerate(biases):
-        rgba[:, :, i] = color[i] * value * (1 + bias * (warmth + 0.22 * freq))
-    blooms = field(23) + field(96) * 0.55 + grain * 0.36 + fine * 0.33
-    pale = np.clip((blooms - 1.56) * 2.4, 0.0, 1.0)
-    oxide = np.clip((-1.40 - blooms) * 2.2, 0.0, 1.0)
-    for k in range(3):
-        rgba[:, :, k] *= 1 + 0.56 * pale
-        rgba[:, :, k] *= 1 + (0.10, -0.04, -0.22)[k] * oxide
-    pits = np.maximum(0.0, -1.22 - grain - 0.4 * freq)
-    rgba[:, :, 3] = relief + 0.048 * pale - 0.088 * oxide - 0.120 * pits
-    image = bpy.data.images.new(name + "_Img", size, size, alpha=True)
+def _make_packed_image(name, rgba, size):
+    if name in bpy.data.images:
+        bpy.data.images.remove(bpy.data.images[name], do_unlink=True)
+    image = bpy.data.images.new(name, size, size, alpha=True)
     image.colorspace_settings.name = "Non-Color"
     image.alpha_mode = "CHANNEL_PACKED"
     image.pixels.foreach_set(np.clip(rgba, 0.0, 1.0).ravel())
@@ -234,14 +230,107 @@ def _s1_swatch(name, size=1536):
     return image
 
 
+def meta_swatch(mat_name, size=1536):
+    """Generate companion Non-Color meta map aligned pixel-for-pixel with the S1 swatch.
+
+    R = stone mask [0,1], G = per-stone ID, B = physical height, A = quarry group.
+    """
+    if mat_name in S1_SPECS:
+        (
+            kind, width, height, rows, cols, color, _tint,
+            drift, joint_base, tooth, contrast, mortar, x_jit, seed_off,
+        ) = S1_SPECS[mat_name]
+        rubble = kind == "Ashlar"
+        carved = kind == "Freestone"
+        _, meta, _ = surfaces.swatch_core(
+            width, height, rows, cols, color, drift, joint_base, tooth,
+            contrast, mortar, x_jit, 678 + rows + seed_off, rubble, carved,
+            slate=False, size=size, fixed_shift=True,
+            warm_biases=(0.042, 0.010, -0.056) if rubble else (0.048, 0.010, -0.062),
+            pale_thresh=1.56, pale_gain=0.56,
+            oxide_thresh=-1.40, oxide_biases=(0.10, -0.04, -0.22),
+            pit_thresh=-1.22, pit_gain=0.120,
+            loss_scale=0.004 if carved else 0.028,
+            joint_denom=0.011 if rubble else 0.008,
+            bevel_denom=0.032 if rubble else 0.024,
+            stain_weights=(0.070, 0.086, 0.062, 0.112),
+            carved_stain=0.65, rim_boost=0.15, relief_base=True,
+            return_meta=True,
+        )
+    else:
+        kind = surfaces.FINISHES[mat_name][0]
+        width, height, rows, cols, color = surfaces.SWATCHES[kind]
+        rubble = kind == "Ashlar"
+        carved = kind == "Freestone"
+        drift = 0.068 if rubble else 0.019
+        tooth = 0.0014 if carved else 0.0036 if rubble else 0.002
+        x_jit = 0.149 if rubble else 0.115
+        contrast = {"Flags": 0.105, "Ashlar": 0.166, "Freestone": 0.066}[kind]
+        mortar = 0.69 if carved else 0.38 if rubble else 0.43
+        joint_base = 0.003 if carved else 0.006
+        _, meta, _ = surfaces.swatch_core(
+            width, height, rows, cols, color, drift, joint_base, tooth,
+            contrast, mortar, x_jit, 678 + rows, rubble, carved,
+            slate=False, size=size, return_meta=True,
+        )
+    return _make_packed_image(mat_name + "_Meta", meta, size)
+
+
+def ensure_meta_swatches(mat_names):
+    """Build or reuse companion *_Meta textures for requested masonry materials."""
+    # Share identical layout meta across materials backed by the same base swatch image
+    cache = {}
+    out = {}
+    for name in sorted(mat_names):
+        if name in S1_SPECS:
+            key = name
+        elif name in surfaces.FINISHES:
+            key = "BASE_" + surfaces.FINISHES[name][0]
+        else:
+            continue
+        if key not in cache:
+            img_name = key + "_Meta"
+            existing = bpy.data.images.get(img_name)
+            if existing is not None:
+                cache[key] = existing
+            else:
+                img = meta_swatch(name)
+                img.name = img_name
+                cache[key] = img
+        out[name] = cache[key]
+    return out
+
+
+def _s1_swatch(name, size=1536):
+    """Generate a rear-only tileable metric masonry swatch matching S1 construction."""
+    (
+        kind, width, height, rows, cols, color, _tint,
+        drift, joint_base, tooth, contrast, mortar, x_jit, seed_off,
+    ) = S1_SPECS[name]
+    rubble = kind == "Ashlar"
+    carved = kind == "Freestone"
+    rgba, meta, _ = surfaces.swatch_core(
+        width, height, rows, cols, color, drift, joint_base, tooth,
+        contrast, mortar, x_jit, 678 + rows + seed_off, rubble, carved,
+        slate=False, size=size, fixed_shift=True,
+        warm_biases=(0.042, 0.010, -0.056) if rubble else (0.048, 0.010, -0.062),
+        pale_thresh=1.56, pale_gain=0.56,
+        oxide_thresh=-1.40, oxide_biases=(0.10, -0.04, -0.22),
+        pit_thresh=-1.22, pit_gain=0.120,
+        loss_scale=0.004 if carved else 0.028,
+        joint_denom=0.011 if rubble else 0.008,
+        bevel_denom=0.032 if rubble else 0.024,
+        stain_weights=(0.070, 0.086, 0.062, 0.112),
+        carved_stain=0.65, rim_boost=0.15, relief_base=True,
+        return_meta=True,
+    )
+    _make_packed_image(name + "_Meta", meta, size)
+    return _make_packed_image(name + "_Img", rgba, size)
+
+
 def materials():
     # A few occupied chambers, independent of the brighter path lamps.
-    g = surfaces.Graph(bpy.data.materials.new("Rear_WarmGlass"))
-    g.link(g.bsdf, "Emission Color", (1.0, 0.46, 0.14, 1.0))
-    grain = g.noise(g.node("NewGeometry", -4).outputs["Position"], 2.5)
-    g.link(g.bsdf, "Emission Strength", g.scalar("ADD", 0.22, grain))
-    g.link(g.bsdf, "IOR", 1.51)
-    g.finish((0.064, 0.037, 0.019, 1), 0.24)
+    bpy.data.materials.new("Rear_WarmGlass")
 
     g = surfaces.Graph(bpy.data.materials.new(SPECIAL["VOID"]))
     grain = g.noise(g.node("NewGeometry", -4).outputs["Position"], 4.0)
@@ -404,10 +493,27 @@ def _cyl_ring_radius(rad_c, width, max_err=0.12, single_r=None):
     return r_base, False
 
 
-def _map_cylindrical_face(uv, face, pts_w, cx, cy, r_ref, seam, snapped, width, height):
-    """Map a curved/battered tower face continuously in cylindrical arc length & world Z."""
+def _map_cylindrical_face(
+    uv, face, pts_w, cx, cy, r_ref, seam, snapped, width, height, allow_taper=False
+):
+    """Map a curved/battered tower face continuously in cylindrical arc length & world Z.
+
+    On battered/tapered rings (allow_taper=True and r variation > 10 mm), use local per-vertex radius
+    and a front-centred angle phi in [-pi, +pi] so horizontal courses keep true
+    arc length and the closure seam stays on the hidden return away from CAM_REAR_A.
+    """
     c = sum(pts_w, Vector()) / len(pts_w)
     tc = atan2(c.y - cy, c.x - cx)
+    radii = [float(np.hypot(p.x - cx, p.y - cy)) for p in pts_w]
+    tapered = allow_taper and (max(radii) - min(radii)) > 0.01
+    if tapered:
+        phi_c = ((tc - seam) % (2.0 * pi)) - pi
+        for i, p, rp in zip(face.loop_indices, pts_w, radii):
+            ang = atan2(p.y - cy, p.x - cx)
+            dtheta = ((ang - tc) + pi) % (2.0 * pi) - pi
+            u_m = rp * (phi_c + dtheta)
+            uv[i].uv = (u_m / width, p.z / height)
+        return
     # Shift centre angle into [seam, seam + 2*pi) so every face sits on one branch.
     tc_u = seam + ((tc - seam) % (2.0 * pi))
     for i, p in zip(face.loop_indices, pts_w):
@@ -415,6 +521,103 @@ def _map_cylindrical_face(uv, face, pts_w, cx, cy, r_ref, seam, snapped, width, 
         dtheta = ((ang - tc) + pi) % (2.0 * pi) - pi
         u_m = r_ref * (tc_u + dtheta - seam)
         uv[i].uv = (u_m / width, p.z / height)
+
+
+def _fit_circle_2d(pts):
+    """Exact 2D least-squares circle fit returning (cx, cy, r_mean, residual_std)."""
+    uniq = sorted({(round(p.x, 4), round(p.y, 4)) for p in pts})
+    if len(uniq) < 4:
+        return None
+    arr = np.asarray(uniq, dtype=float)
+    xs, ys = arr[:, 0], arr[:, 1]
+    A = np.column_stack((2.0 * xs, 2.0 * ys, np.ones_like(xs)))
+    sol, _, _, _ = np.linalg.lstsq(A, xs * xs + ys * ys, rcond=None)
+    cx, cy = float(sol[0]), float(sol[1])
+    rs = np.hypot(xs - cx, ys - cy)
+    r_mean = float(rs.mean())
+    r_std = float(rs.std())
+    return cx, cy, r_mean, r_std
+
+
+def fix_tapered_ashlar(scene, targets=("P4_InnerCone", "P5_Cluster0", "P5_Cluster1", "P5_Cluster2", "P5_Cluster3", "STR_EastConicalTower")):
+    """Re-unwrap only proven visible battered/tapered Ashlar rings (>15% stretch).
+
+    Recovers exact circular tower axis per ring via 2D least-squares circle fit
+    on bottom-ring vertices (immune to asymmetric slits or attached wings).
+    Leaves STR_EastSpireTower (0 visible px) and all non-tapered faces untouched.
+    """
+    stats = {}
+    for nm in targets:
+        ob = scene.objects.get(nm)
+        if ob is None or ob.type != "MESH" or "Study_Metres" not in ob.data.uv_layers:
+            continue
+        mesh = ob.data
+        uvl = mesh.uv_layers["Study_Metres"].data
+        mats = [m.name if m else "" for m in mesh.materials]
+        mw = ob.matrix_world
+        nm_mat = mw.to_3x3().inverted_safe().transposed()
+        # Group sloped Ashlar faces by (z_min, z_max) ring
+        rings = defaultdict(list)
+        for f in mesh.polygons:
+            if f.area < 1e-4:
+                continue
+            mn = mats[f.material_index] if f.material_index < len(mats) else ""
+            spec = _s1_spec(mn)
+            if spec is None or spec[0] != "Ashlar":
+                continue
+            nw = (nm_mat @ f.normal).normalized()
+            if not (0.0001 <= abs(nw.z) < 0.7):
+                continue
+            pts_w = [mw @ mesh.vertices[i].co for i in f.vertices]
+            zs = [p.z for p in pts_w]
+            rkey = (round(min(zs), 2), round(max(zs), 2))
+            rings[rkey].append((f, pts_w, spec))
+        fixed = 0
+        max_after = 0.0
+        centers = []
+        for rkey, items in sorted(rings.items()):
+            z_lo = rkey[0]
+            bot_pts = [p for _, pts_w, _ in items for p in pts_w if abs(p.z - z_lo) < 0.08]
+            fit = _fit_circle_2d(bot_pts)
+            if fit is None or fit[3] >= 0.05:
+                continue
+            cx, cy, r_mean, r_std = fit
+            seam = atan2(cy - _REAR_A_CAM_XY[1], cx - _REAR_A_CAM_XY[0])
+            ring_fixed = 0
+            for f, pts_w, spec in items:
+                radii = [float(np.hypot(p.x - cx, p.y - cy)) for p in pts_w]
+                if (max(radii) - min(radii)) <= 0.01:
+                    continue
+                uvs_before = [uvl[i].uv for i in f.loop_indices]
+                err_b = 0.0
+                for k in range(len(pts_w)):
+                    dp = (pts_w[(k + 1) % len(pts_w)] - pts_w[k]).length
+                    if dp < 0.05:
+                        continue
+                    du = (uvs_before[(k + 1) % len(pts_w)][0] - uvs_before[k][0]) * spec[1]
+                    dv = (uvs_before[(k + 1) % len(pts_w)][1] - uvs_before[k][1]) * spec[2]
+                    err_b = max(err_b, abs(float(np.hypot(du, dv)) / dp - 1.0))
+                if err_b <= 0.15:
+                    continue
+                _map_cylindrical_face(
+                    uvl, f, pts_w, cx, cy, radii[0], seam, False, spec[1], spec[2], allow_taper=True
+                )
+                uvs_after = [uvl[i].uv for i in f.loop_indices]
+                err_a = 0.0
+                for k in range(len(pts_w)):
+                    dp = (pts_w[(k + 1) % len(pts_w)] - pts_w[k]).length
+                    if dp < 0.05:
+                        continue
+                    du = (uvs_after[(k + 1) % len(pts_w)][0] - uvs_after[k][0]) * spec[1]
+                    dv = (uvs_after[(k + 1) % len(pts_w)][1] - uvs_after[k][1]) * spec[2]
+                    err_a = max(err_a, abs(float(np.hypot(du, dv)) / dp - 1.0))
+                max_after = max(max_after, err_a)
+                fixed += 1
+                ring_fixed += 1
+            if ring_fixed:
+                centers.append({"z": list(rkey), "c": [round(cx, 3), round(cy, 3)], "r_std": round(r_std, 5), "n": ring_fixed})
+        stats[nm] = {"faces_fixed": fixed, "max_err_after": round(max_after, 4), "rings": centers}
+    return stats
 
 
 def _reproject_inherited(scene):
@@ -1065,6 +1268,31 @@ def finish(scene, out=OUT):
         and any(m and m.name == "Rear_Slate" for m in scene.objects[key].data.materials)
     ]
     s3_stats = rear_roofing.build_rear_slates(rear_roof_objs, "Rear_Slate")
+    taper_stats = fix_tapered_ashlar(scene)
+    meta_images = ensure_meta_swatches(S1_WALL_MATS + S1_TRIM_MATS)
+    exposure = weathering.apply(scene, groups, S1_WALL_MATS, S1_TRIM_MATS, S1_SPECS, meta_images=meta_images)
+    from src.rear import paving_wear
+
+    paving_wear.apply(scene, groups)
+    rear_roofing.apply_rear_slate_finish(scene, groups)
+    rear_roofing.build_rear_flashing(scene, groups)
+    from src.rear import timber_iron, runoff, identity, bank_detail
+
+    timber_iron.apply(scene, groups)
+    runoff_stats = runoff.apply(scene, groups, {"wall": S1_WALL_MATS, "trim": S1_TRIM_MATS})
+    identity.apply(scene, groups, runoff_stats=runoff_stats, enable=True)
+    # Refresh bank rock shader & bank-lip tint if bank objects already exist
+    if "P3_RockHill" in scene.objects and MAT_ROCK in bpy.data.materials:
+        bank_detail._stone_shader(bank_detail._BankGraph(bpy.data.materials[MAT_ROCK]))
+        bank_detail.ensure_bank_lip_material(scene)
+    weathering.apply_stone_materials(
+        set(S1_WALL_MATS + S1_TRIM_MATS) & {m.name for k in groups for m in scene.objects[k].data.materials},
+        S1_SPECS,
+        meta_images=meta_images,
+    )
+    for key in ("P5_ShortReturn", "P3_RetainingWalls", "P4_ApproachParapets"):
+        mesh = scene.objects[key].data
+        audit[key]["faces"] = dict(Counter(mesh.materials[p.material_index].name for p in mesh.polygons))
     (out / "parts.json").write_text(json.dumps(audit, indent=2))
     (out / "s2s4_summary.json").write_text(
         json.dumps(
@@ -1080,6 +1308,7 @@ def finish(scene, out=OUT):
                 },
                 "s2_dark_roles": dict(sorted(dark_roles.items())),
                 "s3_slates": s3_stats,
+                "s5_exposure": exposure,
                 "s4_paving_parts_mapped": dict(sorted(paving_mapped.items())),
                 "s4_radial_centres": {
                     k: [round(float(x), 3) for x in c]
@@ -1116,7 +1345,7 @@ def views():
 
 
 def render(scene, names, preview, out=OUT, scale=1.0):
-    build.configure_render_engine(scene, "CYCLES", 4 if preview else 16)
+    build.configure_render_engine(scene, "CYCLES", 4 if preview else 16, require_gpu=True)
     scene.render.use_persistent_data = True
     cam = bpy.data.objects.new(
         "Rear inspection", bpy.data.cameras.new("Rear inspection")
@@ -1678,20 +1907,36 @@ def verify(scene, out=OUT, source=SOURCE):
     s1 = verify_s1_stone_scale(scene, groups)
     s2 = verify_s2_openings(scene, groups)
     s4 = verify_s4_paving_and_coping(scene, groups)
-    assembly.p3_asm.write_json(out / "s2s4_verify.json", {"s1": s1, "s2": s2, "s4": s4})
+    from src.rear import identity, paving_wear, roofing as rear_roofing, runoff, timber_iron, windows
+
+    s3 = rear_roofing.verify_rear_slates(scene)
+    s6_flash = rear_roofing.verify_rear_flashing(scene)
+    w_win = windows.verify(scene, groups)
+    p_trf = paving_wear.verify(scene, groups)
+    ti_v = timber_iron.verify(scene, groups)
+    r_v = runoff.verify(scene, groups)
+    id_v = identity.verify(scene, groups)
+    assembly.p3_asm.write_json(
+        out / "s2s4_verify.json",
+        {
+            "s1": s1,
+            "s2": s2,
+            "s3": s3,
+            "s4": s4,
+            "s6_flash": s6_flash,
+            "windows": w_win,
+            "traffic": p_trf,
+            "timber_iron": ti_v,
+            "runoff": r_v,
+            "identity": id_v,
+        },
+    )
+    stats.update(weathering.verify(scene, groups, S1_WALL_MATS + S1_TRIM_MATS))
     print("Reopened finishes", stats, flush=True)
     print("S1 round seams:", s1["seams"], flush=True)
     print("S2 dark roles:", s2["dark_role_counts"], f"probes={len(s2['probes'])}", flush=True)
     print("S4 UVs & nosings:", s4, flush=True)
-    omit = (
-        "FOL_",
-        "STUDY_Foliage_",
-        "STUDY_Ground_ValleyCanopy",
-        "STUDY_ValleyAir",
-        "STUDY_Slate_",
-        "STUDY_Ascent_FOL_",
-    )
-    objects = [o for o in scene.objects if not o.name.startswith(omit)]
+    objects = [o for o in scene.objects if not o.name.startswith(STRUCTURAL_OMIT_PREFIXES)]
     data = assembly.evaluated_triangles(
         assembly.SimpleNamespace(objects=objects), bpy.context.evaluated_depsgraph_get()
     )
@@ -1713,10 +1958,14 @@ def main(args):
     OUT.mkdir(exist_ok=True)
     if args[0] == "build":
         assert Path(bpy.data.filepath) == SOURCE
-        digest = signature(scene)
+        pre_names = {o.name for o in scene.objects}
+        pre_digest = signature(scene)
         finish(scene)
-        assert signature(scene) == digest
-        scene["rear_geometry"] = digest
+        assert (
+            signature(SimpleNamespace(objects=[o for o in scene.objects if o.name in pre_names]))
+            == pre_digest
+        )
+        scene["rear_geometry"] = base_signature(scene)
         scene.render.filepath = "//A.png"
         build.lights(scene, True)
         bpy.context.preferences.filepaths.save_version = 0
@@ -1725,7 +1974,7 @@ def main(args):
         )
         args = args[1:]
     if args:
-        assert scene["rear_geometry"] == signature(scene)
+        assert scene["rear_geometry"] == base_signature(scene)
         if args[0] == "verify":
             verify(scene)
         else:

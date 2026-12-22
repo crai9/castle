@@ -150,7 +150,9 @@ def is_open_surface_exempt(obj: bpy.types.Object) -> bool:
     """Return True if object is expected to be an open terrain sheet or foliage card."""
     # Only independent, upward-facing leaf quads qualify. Keep wire edges,
     # duplicate faces and winding defects subject to the checks in gate 1.
-    if obj.get("foliage_cards") and obj.name.startswith("STUDY_Foliage_Leaves_"):
+    if obj.get("foliage_cards") and (
+        obj.name.startswith("STUDY_Foliage_Leaves_") or obj.name == "STUDY_Foliage_WallIvy"
+    ):
         mesh = obj.data
         return (len(mesh.vertices) == len(mesh.edges) == 4 * len(mesh.polygons)
                 and all(len(p.vertices) == 4 and p.area > 0 and p.normal.z >= -1e-5

@@ -27,7 +27,7 @@ from mathutils.bvhtree import BVHTree
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 from study.foliage import _Plant, WOODLAND
-from src.rear import finish, meadow, mountains, verges
+from src.rear import bank_detail, finish, masonry_detail, meadow, mountains, shrubs, verges
 from src.rear.approach.road import ROAD_CENTRELINE
 from src.rear.foreground import assemble
 from src.rear.foreground.descent import BRIDGE, HILLSIDE, LOWER_FLIGHT
@@ -79,16 +79,7 @@ def surfaces(scene):
     objects = [
         o
         for o in scene.objects
-        if not o.name.startswith(
-            (
-                "FOL_",
-                "STUDY_Foliage_",
-                "STUDY_Ground_ValleyCanopy",
-                "STUDY_ValleyAir",
-                "STUDY_Slate_",
-                "STUDY_Ascent_FOL_",
-            )
-        )
+        if not o.name.startswith(finish.STRUCTURAL_OMIT_PREFIXES)
     ]
     data = geometry(objects)
     soil = np.zeros(len(data["f"]), bool)
@@ -746,59 +737,14 @@ def plant(scene, out=OUT):
     stats["valley_trees"] = _valley_woodland(group, scene, stone, mats)
     print("Canopy", stats, flush=True)
 
+    stats["banks"] = bank_detail.build(scene, group, terrain, stone)
     # Seed islands of low understorey. Outliers cling to ledges where trees
     # cannot establish, avoiding a uniform green coating on steep faces.
-    rng = np.random.default_rng(12887)
-    for j in range(8):
-        shrub = _Plant(group, f"RearScree{j}", 3901 + j, mats, [], twigs=True)
-        for s, d in rng.uniform((-123 + j * 32, 107), (-91 + j * 32, 219), (800, 2)):
-            x, y = xy(s, d)
-            hit = ground(x, y)
-            if not hit:
-                continue
-            z, up, gap = hit
-            if gap < 0.47 or z < 14 or up < 0.23:
-                continue
-            patch = (
-                sin(0.28 * s + 0.18 * d)
-                + 0.67 * cos(0.46 * d - 0.08 * s)
-                + 0.53 * sin(0.79 * s + 0.24 * d)
-            )
-            if patch < -0.27 and gap > 3.0 and rng.random() < 0.88:
-                continue
-            shade = int(rng.choice([0, 1, 2, 3, 4]))
-            for a, b in rng.normal(0, 1.16, (rng.integers(2, 6), 2)):
-                hit = ground(x + a, y + b)
-                if not hit:
-                    continue
-                z, up, gap = hit
-                reach = min(0.39 * gap, rng.uniform(0.32, 0.91) * (0.58 + 0.48 * up))
-                if reach < 0.14:
-                    continue
-                n = shrub.rng.integers(13, 23)
-                origin = np.tile((x + a, y + b, z - 0.028), (n, 1))
-                direction = rng.normal(size=origin.shape)
-                direction[:, 2] = rng.uniform(0.14, 1.8, n)
-                shrub.spray(origin, reach, shade, 0.73, direction)
-                stems = shrub.leaves[-1][rng.integers(n, size=n * 2)]
-                tips = stems[:, 0] + (stems[:, 2] - stems[:, 0]) * rng.uniform(
-                    0.34, 0.95, (2 * n, 1)
-                )
-                shrub.spray(
-                    tips,
-                    reach * 0.62,
-                    shade,
-                    0.72,
-                    rng.normal(size=tips.shape) + (0, 0, 0.45),
-                )
-                if meadow.clearing(*sd(x + a, y + b)):
-                    # Discard both orders together without reseeding neighbouring banks.
-                    del shrub.leaves[-2:]
-                    del shrub.tints[-2:]
-                else:
-                    stats["scrub"] += 1
-        shrub.finish()
-    print("Scrub", stats, flush=True)
+    # Replace foreground flat-fan clumps with multi-stem branching shrubs.
+    shrub_stats = shrubs.build_scree(scene, group, ground, terrain, stone, mats, walkways)
+    rng = shrub_stats.pop("rng")
+    stats["scrub"] = shrub_stats["scrub"]
+    print("Scrub", stats, shrub_stats["replaced_by_zone"], flush=True)
 
     # The blind return overlooks the approach. Follow its plinth, drip
     # moulding and setback in the same S,D section as LeftGable.
@@ -830,6 +776,11 @@ def plant(scene, out=OUT):
     verges.build(group, ground, roots)
     mountains.build(group)
     bpy.context.view_layer.update()
+    corner_stats = masonry_detail.build_corners(scene, test_only=False, replace=True)
+    assert (
+        corner_stats["manifold_defects"] == 0 and corner_stats["signed_volume"] > 0
+    ), corner_stats
+    bpy.context.view_layer.update()
     stats["cards"] = sum(
         len(ob.data.polygons) for ob in group.objects if ob.get("foliage_cards")
     )
@@ -841,8 +792,16 @@ def plant(scene, out=OUT):
 
 def verify(scene):
     group = bpy.data.collections[GROUP]
-    original = [o for o in scene.objects if o.name not in group.objects]
-    assert finish.signature(SimpleNamespace(objects=original)) == scene["rear_geometry"]
+    original = finish.base_geometry_objects(scene)
+    assert finish.base_signature(scene) == scene["rear_geometry"]
+    assert masonry_detail.CORNER_OBJ in scene.objects
+    lips_ob = scene.objects.get(bank_detail.LIPS_NAME)
+    assert lips_ob is not None and any(
+        m and m.name == "Rear_BankLipRock" for m in lips_ob.data.materials
+    ), "Missing Rear_BankLipRock on STUDY_Foliage_RearBankLips"
+    finish.weathering.verify(
+        scene, finish.inventory(), finish.S1_WALL_MATS + finish.S1_TRIM_MATS
+    )
     assert scene.camera.name == "CAM_REAR_A"
     stats = json.loads((OUT / "planting.json").read_text())
     roots = json.loads((OUT / "roots.json").read_text())
@@ -855,15 +814,7 @@ def verify(scene):
     # Reuse the actual circulation strips. Keep the structure probes
     # independent and test the new leaf cards and wood at all three offsets.
     walks = []
-    omit = (
-        "FOL_",
-        "STUDY_Foliage_",
-        "STUDY_Ground_ValleyCanopy",
-        "STUDY_ValleyAir",
-        "STUDY_Slate_",
-        "STUDY_Ascent_FOL_",
-    )
-    data = geometry([o for o in original if not o.name.startswith(omit)])
+    data = geometry([o for o in original if not o.name.startswith(finish.STRUCTURAL_OMIT_PREFIXES)])
     report = assemble.probes(data, "revision", lambda p, w: walks.append((p, w)))
     del data
     assemble.p3_asm.write_json(OUT / "probes.json", report)
@@ -912,10 +863,21 @@ def main(args):
     OUT.mkdir(exist_ok=True)
     if args[0] == "build":
         assert Path(bpy.data.filepath) == SOURCE
-        assert finish.signature(scene) == scene["rear_geometry"]
+        assert finish.base_signature(scene) == scene["rear_geometry"]
+        daylight_alt = "--daylight-alt" in args[1:]
+        args = [a for a in args if a != "--daylight-alt"]
         plant(scene)
+        scene["approach_full_signature"] = finish.signature(scene)
         bpy.context.preferences.filepaths.save_version = 0
         bpy.ops.wm.save_as_mainfile(filepath=str(BLEND), compress=True)
+        if daylight_alt:
+            from src.rear import atmosphere
+
+            atmosphere.apply_t2_valley_air(scene)
+            scene["approach_full_signature"] = finish.signature(scene)
+            bpy.ops.wm.save_as_mainfile(
+                filepath=str(OUT / "landscape_daylight_alt.blend"), compress=True
+            )
         args = args[1:]
     if args:
         assert Path(bpy.data.filepath) == BLEND
