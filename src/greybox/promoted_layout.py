@@ -116,6 +116,15 @@ BELFRY_RADIUS = 3.24
 BELFRY_CURB_RADIUS = 3.01
 BELFRY_PARAPET_R = 4.39
 BELFRY_PIERS = tuple((x, y) for x in (61.94, 68.06) for y in (12.42, 19.58))
+BELFRY_PIER_CAP_W = 2.21
+BELFRY_PIER_CAP_Z = (120.77, 120.96)
+BELFRY_PINNACLE_PROFILE = (
+    (120.96, 0.54),
+    (121.62, 0.57),
+    (122.24, 0.49),
+    (123.82, 0.045),
+    (124.02, 0.012),
+)
 
 
 # ---------------------------------------------------------------------------
@@ -177,6 +186,16 @@ EAST_LINK_UPPER = {
 }
 
 EAST_PLATEAU_MAX_X = 85.0
+T5_PLATEAU_Z = 64.0
+T5_PLATEAU_BOTTOM_Z = 58.0
+T5_SUBSLAB_MAX_Z = 63.82  # 0.18 m below T5 slab top (matches T4 60.42 vs 60.60 m)
+T5_PLATEAU_SLAB_BOXES = (
+    (-64.0, -50.0, 6.5, 35.0),
+    (-50.0, -10.5, 6.5, 66.0),
+    (-28.52, -23.0, 2.0, 6.5),
+    (-10.5, -2.0, 7.6, 66.0),
+    (-2.0, EAST_PLATEAU_MAX_X, 7.0, 66.0),
+)
 
 EAST_RETURN_S = (-93.5, -86.1)
 EAST_RETURN_MAIN_D = (229.1, 237.9)

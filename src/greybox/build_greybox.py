@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import sys
 import time
 from pathlib import Path
@@ -304,21 +305,52 @@ def configure_scene_units_and_color(scene: bpy.types.Scene) -> None:
     scene.render.resolution_percentage = 100
 
 
-def configure_render_engine(scene: bpy.types.Scene, engine: str, samples: int) -> None:
-    """Configure BLENDER_EEVEE or CYCLES (Apple Metal GPU) for Blender 5.3.1."""
+def select_cycles_gpu(
+    scene: bpy.types.Scene,
+    *,
+    require_gpu: bool = False,
+    allow_cpu: bool = False,
+) -> str:
+    """Select an available Cycles GPU backend without silent CPU fallback when required."""
+    if allow_cpu:
+        scene.cycles.device = "CPU"
+        return "CPU"
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    requested = os.environ.get("CYCLES_DEVICE_TYPE", "").strip().upper()
+    default_order = ("METAL", "OPTIX", "CUDA", "HIP", "ONEAPI")
+    candidates = tuple(dict.fromkeys(([requested] if requested else []) + list(default_order)))
+    for backend in candidates:
+        try:
+            prefs.compute_device_type = backend
+        except (TypeError, ValueError):
+            continue
+        prefs.get_devices()
+        matches = [dev for dev in prefs.devices if dev.type == backend]
+        if matches:
+            for dev in prefs.devices:
+                dev.use = dev.type == backend
+            scene.cycles.device = "GPU"
+            return backend
+    if require_gpu:
+        raise RuntimeError(
+            f"No Cycles GPU device available (tried {candidates}). Refusing silent CPU fallback."
+        )
+    scene.cycles.device = "CPU"
+    return "CPU"
+
+
+def configure_render_engine(
+    scene: bpy.types.Scene,
+    engine: str,
+    samples: int,
+    *,
+    require_gpu: bool = False,
+    allow_cpu: bool = False,
+) -> None:
+    """Configure BLENDER_EEVEE or CYCLES GPU for Blender 5.3.1."""
     if engine == "CYCLES":
         scene.render.engine = "CYCLES"
-        prefs = bpy.context.preferences.addons["cycles"].preferences
-        prefs.compute_device_type = "METAL"
-        prefs.get_devices()
-        metal_found = False
-        for dev in prefs.devices:
-            if dev.type == "METAL":
-                dev.use = True
-                metal_found = True
-            else:
-                dev.use = False
-        scene.cycles.device = "GPU" if metal_found else "CPU"
+        select_cycles_gpu(scene, require_gpu=require_gpu, allow_cpu=allow_cpu)
         scene.cycles.samples = samples
         scene.cycles.use_adaptive_sampling = True
         scene.cycles.adaptive_threshold = 0.03
@@ -941,7 +973,12 @@ def main() -> None:
     clear_scene()
     scene = bpy.context.scene
     configure_scene_units_and_color(scene)
-    configure_render_engine(scene, engine=args.engine, samples=args.samples)
+    configure_render_engine(
+        scene,
+        engine=args.engine,
+        samples=args.samples,
+        require_gpu=(args.engine == "CYCLES" and not args.skip_renders),
+    )
 
     terrain_col = ensure_collection("Terrain_And_Ascent")
     arch_col = ensure_collection("Campus_Architecture")

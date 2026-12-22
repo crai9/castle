@@ -1586,12 +1586,9 @@ def _build_z01(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
     # T5 Upper Campus Plateau (Z=64.0m): starts cleanly at Y=4.96 (top of STR_CourtyardStairs)
     # under Great Hall & Keep. Cut back at Y=35.0 west of X=-50.0 so the Formal Gardens lower
     # landing (Z=63.6m), planted foot bed, and retaining stair foot sit completely exposed!
-    tb.add_box(-64.0, -50.0, 6.5, 35.0, 58.0, 64.0, mat="MAT_Greybox_Paving")
-    tb.add_box(-50.0, -10.5, 6.5, 66.0, 58.0, 64.0, mat="MAT_Greybox_Paving")
-    tb.add_box(-28.52,-23.0,2.0,6.5,58.0,64.0,mat="MAT_Greybox_Paving")
     from greybox import promoted_layout as pl
-    tb.add_box(-10.5, -2.0, 7.6, 66.0, 58.0, 64.0, mat="MAT_Greybox_Paving")
-    tb.add_box(-2.0, pl.EAST_PLATEAU_MAX_X, 7.0, 66.0, 58.0, 64.0, mat="MAT_Greybox_Paving")
+    for x0, x1, y0, y1 in pl.T5_PLATEAU_SLAB_BOXES:
+        tb.add_box(x0, x1, y0, y1, pl.T5_PLATEAU_BOTTOM_Z, pl.T5_PLATEAU_Z, mat="MAT_Greybox_Paving")
 
     # Retaining wall & pierced Gothic balustrade with small pinnacle posts along south T5 walkway
     # Stops cleanly at X=-34.35 (meeting STR_CourtyardStairs north edge; >=0.94m clear of WP13->WP14!)
@@ -2723,25 +2720,28 @@ def _build_z03(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
     bx, by = 65.0, 16.0
     hw = 4.9
     wt = 2.0
+    pil = 2.10
     z_belfry_bot = 107.0
     z_belfry_top = 117.0
 
-    # Hollow 2.0m-thick lower masonry shaft (Z=64..107m)
+    # Hollow 2.0m-thick lower masonry shaft (Z=64..107m), partitioned cleanly
+    # between the four 2.10x2.10m corner pilasters so no outer faces are coplanar.
     cbt.add_box(bx - hw + wt, bx + hw - wt, by - hw + wt, by + hw - wt, 63.2, 64.0, mat="MAT_Greybox_Paving")
-    cbt.add_wall_with_openings("X", by - hw, by - hw + wt, bx - hw, bx + hw, 64.0, z_belfry_bot, openings=[(63.9, 66.1, 64.0, 67.8)], mat="MAT_Greybox_Stone_Warm")
-    cbt.add_box(bx - hw, bx + hw, by + hw - wt, by + hw, 64.0, z_belfry_bot, mat="MAT_Greybox_Stone_Warm")
-    cbt.add_box(bx - hw, bx - hw + wt, by - hw + wt, by + hw - wt, 64.0, z_belfry_bot, mat="MAT_Greybox_Stone_Warm")
-    cbt.add_box(bx + hw - wt, bx + hw, by - hw + wt, by + hw - wt, 64.0, z_belfry_bot, mat="MAT_Greybox_Stone_Warm")
+    cbt.add_wall_with_openings("X", by - hw, by - hw + wt, bx - hw + pil, bx + hw - pil, 64.0, z_belfry_bot, openings=[(63.9, 66.1, 64.0, 67.8)], mat="MAT_Greybox_Stone_Warm")
+    cbt.add_box(bx - hw + pil, bx + hw - pil, by + hw - wt, by + hw, 64.0, z_belfry_bot, mat="MAT_Greybox_Stone_Warm")
+    cbt.add_box(bx - hw, bx - hw + wt, by - hw + pil, by + hw - pil, 64.0, z_belfry_bot, mat="MAT_Greybox_Stone_Warm")
+    cbt.add_box(bx + hw - wt, bx + hw, by - hw + pil, by + hw - pil, 64.0, z_belfry_bot, mat="MAT_Greybox_Stone_Warm")
     # Belfry floor slab at Z=107.0
     cbt.add_box(bx - hw + wt, bx + hw - wt, by - hw + wt, by + hw - wt, 106.2, 107.0, mat="MAT_Greybox_Paving")
 
     # 4 Corner pilasters rising full height through open belfry chamber (Z=64..118.5m)
+    pil_h = 0.5 * pil
     for sx in (-1.0, 1.0):
         for sy in (-1.0, 1.0):
-            px0 = bx + sx * (hw - 1.05) - 1.05
-            px1 = bx + sx * (hw - 1.05) + 1.05
-            py0 = by + sy * (hw - 1.05) - 1.05
-            py1 = by + sy * (hw - 1.05) + 1.05
+            px0 = bx + sx * (hw - pil_h) - pil_h
+            px1 = bx + sx * (hw - pil_h) + pil_h
+            py0 = by + sy * (hw - pil_h) - pil_h
+            py1 = by + sy * (hw - pil_h) + pil_h
             cbt.add_box(px0, px1, py0, py1, 64.0, 118.5, mat="MAT_Greybox_Stone_Trim")
     # Stringcourses below clock & belfry
     for sz in (90.0, 99.5, 106.6):
@@ -2762,9 +2762,20 @@ def _build_z03(col: bpy.types.Collection, spec: dict) -> list[bpy.types.Object]:
     cbt.add_box(bx - 4.69, bx + 4.69, by + pr - 0.32, by + pr + 0.31, pl.BELFRY_TABLE_Z, 119.61, mat="MAT_Greybox_Stone_Warm")
     cbt.add_box(bx - pr - 0.31, bx - pr + 0.32, by - pr + 0.32, by + pr - 0.32, pl.BELFRY_TABLE_Z, 119.61, mat="MAT_Greybox_Stone_Warm")
     cbt.add_box(bx + pr - 0.32, bx + pr + 0.31, by - pr + 0.32, by + pr - 0.32, pl.BELFRY_TABLE_Z, 119.61, mat="MAT_Greybox_Stone_Warm")
+    cap_hw = 0.5 * pl.BELFRY_PIER_CAP_W
     for px_c, py_c in pl.BELFRY_PIERS:
-        cbt.add_box(px_c - 0.99, px_c + 0.99, py_c - 0.99, py_c + 0.99, pl.BELFRY_TABLE_Z, 120.96, mat="MAT_Greybox_Stone_Trim")
-        cbt.add_cylinder(px_c, py_c, 120.96, 124.02, 0.54, 0.04, segments=8, mat="MAT_Greybox_Stone_Trim")
+        cbt.add_box(px_c - 0.99, px_c + 0.99, py_c - 0.99, py_c + 0.99, pl.BELFRY_TABLE_Z, pl.BELFRY_PIER_CAP_Z[0], mat="MAT_Greybox_Stone_Trim")
+        cbt.add_box(px_c - cap_hw, px_c + cap_hw, py_c - cap_hw, py_c + cap_hw, pl.BELFRY_PIER_CAP_Z[0], pl.BELFRY_PIER_CAP_Z[1], mat="MAT_Greybox_Stone_Trim")
+        cbt.loft_chain(
+            [
+                [
+                    (px_c + r * math.cos(k * math.pi / 4.0), py_c + r * math.sin(k * math.pi / 4.0), z)
+                    for k in range(8)
+                ]
+                for z, r in pl.BELFRY_PINNACLE_PROFILE
+            ],
+            "MAT_Greybox_Stone_Trim",
+        )
     cbt.add_cylinder(bx, by, pl.BELFRY_TABLE_Z, pl.BELFRY_EAVE_Z, pl.BELFRY_CURB_RADIUS, pl.BELFRY_RADIUS, segments=8, mat="MAT_Greybox_Stone_Trim")
     cbt.add_cylinder(bx, by, pl.BELFRY_EAVE_Z, pl.BELFRY_APEX_Z, pl.BELFRY_RADIUS, 0.0, segments=8, mat="MAT_Greybox_Roof_Slate")
     # Hanging Bronze Bell clearly silhouetted in the open bell arch (Z=110.2..115.2m)

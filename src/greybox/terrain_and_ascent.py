@@ -755,6 +755,15 @@ def _eval_main_terrain_z(X: np.ndarray, Y: np.ndarray, spec: dict) -> np.ndarray
     prom_z, prom_env = pl.eval_east_promontory_z(X, Y)
     Z = np.where(prom_env > 1e-4, np.maximum(Z, prom_z), Z)
 
+    # 7c. Post-noise strict T5 plateau sub-slab clamp (<= 63.82m so TER_MainCliffCampus
+    #     never coplanar-fights or pokes through the 64.0m STR_CampusPlateauSlabs top,
+    #     while the 58.0..64.0m vertical slab sides seat cleanly into surrounding rock!)
+    d_t5_slab = np.full_like(Z, 1e9)
+    for x0, x1, y0, y1 in pl.T5_PLATEAU_SLAB_BOXES:
+        d_t5_slab = np.minimum(d_t5_slab, _sdf_box(X, Y, x0, y0, x1, y1))
+    in_t5_slab = _smoothstep(0.6, 0.0, d_t5_slab)
+    Z = Z * (1.0 - in_t5_slab) + np.minimum(Z, pl.T5_SUBSLAB_MAX_Z) * in_t5_slab
+
     # 8. Strict Walkable Corridor Clamp (guarantees terrain NEVER pokes through stairs or ramps!)
     wps = _get_waypoints(spec)
     kp = _compute_ramp_key_points(wps)
