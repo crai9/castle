@@ -9,7 +9,7 @@ Create a JSON recipe under ignored `build/`. Choose a unique feature revision id
 ```json
 {
   "feature": "terraces_r1",
-  "baseline": "build/h512/final/approach.blend",
+  "baseline": "build/greybox_zfight/rear_candidate/approach.blend",
   "build": "rear",
   "source": "build/study/rear/rear.blend",
   "rear_probes": true,

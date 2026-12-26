@@ -16,11 +16,12 @@ class RearCleanupTests(unittest.TestCase):
         self.copy = next(iter(cleanup.COPIES))
         self.keep = cleanup.COPIES[self.copy]
         self.trial = next(iter(cleanup.TRIALS))
+        self.successor = cleanup.TRIALS[self.trial].keep
         for name in (
             self.copy,
             self.keep,
             self.trial,
-            cleanup.ACCEPTED,
+            self.successor,
             "castle_greybox.blend",
             "crossings/start/input.blend",
             "other/working/study.blend",
@@ -30,8 +31,8 @@ class RearCleanupTests(unittest.TestCase):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(b"fixture")
         checksum = cleanup.digest(self.build / self.trial)
-        self.enterContext(patch.object(cleanup, "ACCEPTED_SHA", checksum))
-        self.enterContext(patch.dict(cleanup.TRIALS, {self.trial: checksum}))
+        trial = cleanup.Trial(checksum, self.successor, checksum)
+        self.enterContext(patch.dict(cleanup.TRIALS, {self.trial: trial}))
         self.remove = self.enterContext(patch.object(Path, "unlink", autospec=True))
 
     def test_dry_run_and_explicit_subset(self):
@@ -62,8 +63,24 @@ class RearCleanupTests(unittest.TestCase):
 
     def test_missing_or_changed_retained_scene(self):
         (self.build / self.keep).rename(self.build / "moved.blend")
-        (self.build / cleanup.ACCEPTED).write_bytes(b"changed")
+        (self.build / self.successor).write_bytes(b"changed")
         self.assertEqual(cleanup.plan(self.build, set(), "all", {}), [])
+
+    def test_each_trial_requires_its_own_retained_scene(self):
+        other = "other/working/study.blend"
+        keep = "crossings/start/input.blend"
+        checksum = cleanup.digest(self.build / other)
+        trial = cleanup.Trial(checksum, keep, checksum)
+        with patch.dict(cleanup.TRIALS, {other: trial}):
+            token = cleanup.review(self.build, set(), "trials")
+            (self.build / keep).write_bytes(b"changed")
+            matches = cleanup.plan(self.build, set(), "trials", {})
+            self.assertEqual(
+                [(c.name, c.keep) for c in matches], [(self.trial, self.successor)]
+            )
+            with self.assertRaises(SystemExit):
+                cleanup.review(self.build, set(), "trials", token)
+            self.remove.assert_not_called()
 
     def test_changed_during_hashing(self):
         token = cleanup.review(self.build, set())

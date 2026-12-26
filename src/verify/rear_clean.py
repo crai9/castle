@@ -14,13 +14,47 @@ COPIES = {
     "meadow/base.blend": "details/after/study.blend",
 }
 
+
 # Pin unique experiments to both their exact bytes and their reviewed successor.
 # A new export at the same path must never inherit an earlier decision.
-ACCEPTED = "crossings/working/crossings.blend"
-ACCEPTED_SHA = "7f16fbe9fb86df79c08d02c3971aa921bbef8e13471ed5c2528dd0ef978d350c"
+@dataclass(frozen=True)
+class Trial:
+    sha: str
+    keep: str
+    keep_sha: str
+
+
 TRIALS = {
-    "crossings/trial/crossings.blend": "4a380d3c784b5a160dc226571d9035617f5d86f967f9dbebfa7e2f29f6657f6c",
-    "crossings/after/crossings.blend": "047faa9cbb0b881d4b8c9b4f3b7879208d72cf60dbda92581bf14cd61b596616",
+    "crossings/trial/crossings.blend": Trial(
+        "4a380d3c784b5a160dc226571d9035617f5d86f967f9dbebfa7e2f29f6657f6c",
+        "crossings/working/crossings.blend",
+        "7f16fbe9fb86df79c08d02c3971aa921bbef8e13471ed5c2528dd0ef978d350c",
+    ),
+    "crossings/after/crossings.blend": Trial(
+        "047faa9cbb0b881d4b8c9b4f3b7879208d72cf60dbda92581bf14cd61b596616",
+        "crossings/working/crossings.blend",
+        "7f16fbe9fb86df79c08d02c3971aa921bbef8e13471ed5c2528dd0ef978d350c",
+    ),
+    "w678/trial1/approach.blend": Trial(
+        "e27866c2dfc893c09414dd0cf31a89e1a86bcd9adf3d0408f980fe541dcd208a",
+        "w678/final/approach.blend",
+        "4fa21b9174d16c1a43517e2f7edbf64ca58b6d9cff7768f8e021ee258003519d",
+    ),
+    "h512/trial/approach.blend": Trial(
+        "f6237829fb32e4324010f4b6b24bcce6ade67802201ca5a8274f0c2728dc36e4",
+        "h512/final/approach.blend",
+        "d4b6a93030d7690ad8169f10c563a939e5a9a41172fb7736518b44492397a086",
+    ),
+    "masonry/trial/approach.blend": Trial(
+        "b5f2a3c7ca61d0b14930e80ae58088ae9795137062bacda53586efc4f536457d",
+        "masonry/candidate/approach.blend",
+        "48453a2b6d53650b8a2811a007350861b8553476135a157546fa23f0154d0a7b",
+    ),
+    "slate/trial_mat/approach.blend": Trial(
+        "9572fbb09cf35df93f78e09acce4956008d21283882eb64aa75d6eabd8ff3e0b",
+        "slate/candidate/approach.blend",
+        "a6b339db6fc898176198286de3faf100eeaab8631fd28bb9265b2fa0b8d45c0e",
+    ),
 }
 
 
@@ -31,6 +65,7 @@ class Candidate:
     reason: str
     size: int
     sha: str
+    keep_sha: str
 
 
 def regular_scene(build, name):
@@ -51,12 +86,13 @@ def stamp(path):
 def plan(build, tracked, group, snapshots):
     """Ignore unknown files and refuse links, tracked scenes and changed copies."""
     candidates = []
-    protected = {ACCEPTED, *COPIES.values(), *tracked}
+    protected = {*COPIES.values(), *tracked}
+    protected.update(trial.keep for trial in TRIALS.values())
     rules = []
     if group in ("all", "duplicates"):
         rules.extend((name, keep, None) for name, keep in COPIES.items())
     if group in ("all", "trials"):
-        rules.extend((name, ACCEPTED, sha) for name, sha in TRIALS.items())
+        rules.extend((name, trial.keep, trial) for name, trial in TRIALS.items())
 
     checksums = {}
 
@@ -80,12 +116,16 @@ def plan(build, tracked, group, snapshots):
             )
         else:
             reason = "superseded trial"
-            matches = checksum(keep) == ACCEPTED_SHA and checksum(name) == expected
+            matches = (
+                checksum(keep) == expected.keep_sha and checksum(name) == expected.sha
+            )
         if not matches:
             print(f"Skip build/{name} (content mismatch)")
             continue
         candidates.append(
-            Candidate(name, keep, reason, path.stat().st_size, checksum(name))
+            Candidate(
+                name, keep, reason, path.stat().st_size, checksum(name), checksum(keep)
+            )
         )
     return candidates
 

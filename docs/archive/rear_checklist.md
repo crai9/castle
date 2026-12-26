@@ -1,10 +1,12 @@
 # Rear campus checklist
 
+> Historical record. Use [current state](../current_state.md) for accepted inputs and [the agent guide](../../AGENTS.md) for current procedures.
+
 [Priority details and acceptance tests](rear_priorities.md) · [Study notes](rear_study.md)
 
 > Paths under `build/` other than the tracked `build/castle_greybox.blend` are machine-local ignored artifacts (review viewers, intermediate scenes, and batch scripts).
 
-**63 of 63 visually reviewed and resolved.** Checked items are closed for the detailed study. Layout and publication have separate status. See [current state](current_state.md) for the latest audit.
+**63 of 63 visually reviewed and resolved.** Checked items are closed for the detailed study. Layout and publication have separate status. See [current state](../current_state.md) for the latest audit.
 
 **Weathering, light and optional finishes complete for this study.** [S5](rear_priorities.md#weathering-and-light-study) was approved on 20 December 2026 (`build/s5/index.html`), the [rear bank study](rear_priorities.md#rear-bank-study) the same day, and all [photorealism finishes §§1–10](rear_priorities.md#rear-photorealism-finishes) (plus Stage 3 `gate` lip moss tint and opt-in §8 `T2` daylight alternative) on 22 December 2026 (`build/banks2/index.html`, `build/slate/index.html`, `build/timber_iron/index.html`, `build/atmos/index.html`, `build/wave2/index.html`).
 
@@ -18,7 +20,7 @@
 
 ## Greybox sync
 
-The [current state](current_state.md#which-files-to-open) identifies the accepted scene, rollback and current generator input. **All 48 structural rear items plus Great Hall symmetry (`hall_layout.py`), `STR_GardenArcade` (`study/range.py`), shared `src/greybox/` Z-fighting repairs and W5 belfry pier sync are promoted in `build/castle_greybox.blend` (`357b7a660913caed`, 166 meshes).** Fifteen approved rear items (including S1–S5 materials, physical slates, roles, UVs and study-only slit surrounds) remain detail/planting only.
+The [current state](../current_state.md#which-files-to-open) identifies the accepted scene, rollback and current generator input. **All 48 structural rear items plus Great Hall symmetry (`hall_layout.py`), `STR_GardenArcade` (`study/range.py`), shared `src/greybox/` Z-fighting repairs and W5 belfry pier sync are promoted in `build/castle_greybox.blend` (`357b7a660913caed`, 166 meshes).** Fifteen approved rear items (including S1–S5 materials, physical slates, roles, UVs and study-only slit surrounds) remain detail/planting only.
 
 **22 December Z-fighting & W5 belfry promotion (`357b7a660913caed`):**
 
@@ -66,7 +68,7 @@ The [current state](current_state.md#which-files-to-open) identifies the accepte
 | Post-S5 finishes (§§1–6) | Detail only | Approved 22 December (`a6b339db6fc89817`, `build/banks2/index.html`, `build/slate/index.html`). Near shrubs, corner/jamb masonry relief, bank lips/grit, room window grouping, route traffic wear, `Rear_RivenSlate`, `Rear_RoofLead` and stepped flashing stay in the detailed assembly. No greybox, footprint or collision change. Excluded from the 63 checklist items. |
 | Post-S5 finishes (§§7–10) | Detail only | Approved 22 December (`7f88915158bd54e1`, opt-in §8 `T2` `6015bdb137a0dc6f`; `build/timber_iron/index.html`, `build/atmos/index.html`, `build/wave2/index.html`). `STUDY_Timber_GateDetail`, `STUDY_Iron_LampHardware`, `Rear_GateOak`/`Rear_WroughtIron`/`Rear_LampBronze`/`Rear_LanternGlass`/`Rear_LampCore`, opt-in `src/rear/atmosphere.py` (`T2`), `Rear_RunoffMap`/`Rear_Splash`, `Rear_BankLipRock`, `Rear_IdentityMap`, active-stack soot, `STUDY_Iron_IdentityFixings` and `STUDY_Foliage_WallIvy` stay in the detailed assembly. No greybox, footprint, default rig or collision change. Excluded from the 63 checklist items. |
 
-Update this table after each accepted batch. Record the verified layout revision when promoted. Reconcile pending items [before Unreal integration](../AGENTS.md#keep-the-greybox-current).
+Update this table after each accepted batch. Record the verified layout revision when promoted. Reconcile pending items [before Unreal integration](../../AGENTS.md#keep-the-greybox-current).
 
 ## P0 · [Upper bridge and towers](rear_priorities.md#upper-bridge)
 
