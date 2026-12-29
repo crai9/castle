@@ -24,6 +24,16 @@ def inspection_views():
     }
 
 
+def inspection_quaternion(location, target, roll_deg):
+    """Use the same native tracking and signed local roll in both Blender exports."""
+    import math
+    from mathutils import Quaternion, Vector
+
+    direction = Vector(target) - location
+    roll = Quaternion((0, 0, 1), math.radians(roll_deg))
+    return direction.to_track_quat("-Z", "Y") @ roll
+
+
 class PlateCamera:
     """Horizontal-fit perspective for the original locks and provisional inspection views."""
 

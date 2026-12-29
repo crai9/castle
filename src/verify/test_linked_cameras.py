@@ -36,6 +36,14 @@ class CameraTests(unittest.TestCase):
         self.assertEqual(close["name"], "06  Ivy Turret Close")
         self.assertEqual(close["alpha"], .35)
 
+    def test_portable_and_linked_share_the_registered_track_and_roll(self):
+        specs = tools.inspection_views()
+        for key, view in tools.registered().items():
+            self.assertEqual(view["inspection_target"], specs[key]["target_xyz"])
+            self.assertEqual(view["inspection_roll"], specs[key]["roll_deg"])
+            with self.assertRaisesRegex(ValueError, "Conflicting target"):
+                tools.validate_view(dict(view, inspection_roll=view["inspection_roll"] + 0.01))
+
     def test_matrix_and_pose_use_independent_grids(self):
         view, old = example()
         tools.validate_view(view, old)

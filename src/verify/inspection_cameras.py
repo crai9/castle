@@ -8,14 +8,14 @@ import sys
 
 import bpy
 from bpy_extras.object_utils import world_to_camera_view
-from mathutils import Quaternion, Vector
+from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 
 from greybox.build_greybox import select_cycles_gpu
 from src.refinement.render_worker import check_device
-from src.verify.plate_camera import PlateCamera, inspection_views
+from src.verify.plate_camera import PlateCamera, inspection_quaternion, inspection_views
 
 
 def add_view(base, stem, spec, number):
@@ -43,10 +43,8 @@ def add_view(base, stem, spec, number):
     camera = bpy.data.objects.new(spec["id"], data)
     scene.collection.objects.link(camera)
     camera.location = spec["location_xyz"]
-    direction = Vector(spec["target_xyz"]) - camera.location
-    roll = Quaternion((0, 0, 1), math.radians(spec["roll_deg"]))
     camera.rotation_mode = "QUATERNION"
-    camera.rotation_quaternion = direction.to_track_quat("-Z", "Y") @ roll
+    camera.rotation_quaternion = inspection_quaternion(camera.location, spec["target_xyz"], spec["roll_deg"])
     scene.camera = camera
     scene.view_layers[0].objects.active = camera
 

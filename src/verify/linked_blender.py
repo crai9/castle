@@ -15,6 +15,7 @@ import numpy as np
 from linked_cameras import FORMAT, fingerprint, matrix_check, require, resolve, sha, verify_asset
 from greybox.build_greybox import select_cycles_gpu
 from src.refinement.render_worker import check_device
+from src.verify.plate_camera import inspection_quaternion
 
 
 def gpu():
@@ -159,7 +160,11 @@ def new_camera(view):
     cam = bpy.data.objects.new(view["id"], data)
     cam.location = view["location"]
     cam.rotation_mode = "QUATERNION"
-    cam.rotation_quaternion = Matrix(view["rotation"]).to_quaternion()
+    if "inspection_target" in view:
+        # A matrix round trip changes the low bits of the portable overlay's camera.
+        cam.rotation_quaternion = inspection_quaternion(cam.location, view["inspection_target"], view["inspection_roll"])
+    else:
+        cam.rotation_quaternion = Matrix(view["rotation"]).to_quaternion()
     data.type = "PERSP"
     data.sensor_fit = "HORIZONTAL"
     data.sensor_width = view.get("sensor", 36)

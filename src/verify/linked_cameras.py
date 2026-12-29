@@ -81,6 +81,7 @@ def registered():
         result[name] = dict(
             name=f"{i:02}  {name.replace('-', ' ').title()}", id=spec["id"], source=name + ".png",
             sha256=spec["sha256"], size=[w, h], location=cam.origin.tolist(),
+            inspection_target=spec["target_xyz"], inspection_roll=spec["roll_deg"],
             rotation=(cam.axes * np.array([[1], [-1], [-1]])).T.tolist(),
             lens=spec["lens_mm"], shift=[-dx / w, dy / w], with_background=True,
             checks=checks, alpha=.35, view="Inspection", sensor=spec["sensor_width_mm"],
@@ -109,6 +110,13 @@ def validate_view(view, old=None):
     rot = np.array(view["rotation"])
     require(rot.shape == (3, 3) and abs(np.linalg.det(rot) - 1) < 1e-6 and
             np.allclose(rot.T @ rot, np.eye(3), atol=1e-6), f"Invalid orientation {view['name']}")
+    if "inspection_target" in view or "inspection_roll" in view:
+        require("inspection_target" in view and "inspection_roll" in view, "Incomplete inspection orientation")
+        pose = PlateCamera.from_inspection(dict(
+            pose=[view["location"], view["inspection_target"], view["lens"]], size=view["size"],
+            inspection=dict(roll_deg=view["inspection_roll"], principal_offset_px=[0, 0])))
+        expected = (pose.axes * np.array([[1], [-1], [-1]])).T
+        require(np.max(np.abs(expected - rot)) <= 1e-8, f"Conflicting target or roll for {view['name']}")
     xy, xyz = zip(*view["checks"])
     local = (np.array(xyz) - view["location"]) @ rot
     require(np.all(local[:, 2] < 0) and view["lens"] > 0, "Invalid camera direction or lens")
