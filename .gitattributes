@@ -15,3 +15,6 @@
 *.fbx binary
 *.usd binary
 *.usdc binary
+
+# This byte-pinned historical source ends with an empty line. Preserve its archive hash.
+studies/lake/reconstruction/r3/code/view13.py -text whitespace=-blank-at-eof

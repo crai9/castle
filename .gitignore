@@ -37,3 +37,18 @@ assets/hdri/*.hdr
 # Scratch QA renders (keep curated milestone renders explicitly)
 renders/scratch/
 renders/**/tmp*
+
+# Local study plates and unpublished review imagery. The registered hashes and
+# camera fits travel with the code. The original files stay in each workspace.
+/reference/lake-higher.png
+/reference/night-towers-wide.png
+/reference/night-towers-close.png
+/reference/ivy-turret.png
+/reference/ivy-turret-close.png
+/reference/lake-autumn.png
+/reference/towers-low-angle.png
+/reference/34.webp
+/reference/36.webp
+/reference/37.webp
+/reference/48.webp
+/studies/lake/*/review/

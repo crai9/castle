@@ -13,20 +13,66 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def inspection_views():
+    """Independent PNGs stay in their own native frames, including any camera roll."""
+    refs = json.loads((ROOT / "specs/study/references.json").read_text())
+    return {
+        name.removesuffix(".png"): {
+            **row["inspection_camera"], "resolution_px": row["size_px"], "sha256": row["sha256"]
+        }
+        for name, row in refs["images"].items() if "inspection_camera" in row
+    }
+
+
 class PlateCamera:
-    """The two locked, level-roll, horizontal-fit perspective cameras."""
+    """Horizontal-fit perspective for the original locks and provisional inspection views."""
 
     def __init__(self, plate):
-        spec = json.loads((ROOT / "specs/masterplan.json").read_text())
-        cam = next(c for c in spec["reference_cameras"] if c["id"] == "CAM_REF_" + plate.upper())
-        self.origin = np.array(cam["location_xyz"])
-        forward = np.array(cam["target_xyz"]) - self.origin
+        if plate.lower() in ("above", "below"):
+            spec = json.loads((ROOT / "specs/masterplan.json").read_text())
+            cam = next(c for c in spec["reference_cameras"] if c["id"] == "CAM_REF_" + plate.upper())
+        else:
+            cam = inspection_views()[plate]
+        self._set_pose(cam, cam.get("principal_offset_px", (0, 0)))
+
+    @classmethod
+    def from_inspection(cls, view):
+        """An experimental 36 mm horizontal gate, with offsets in native pixels."""
+        location, target, lens = view["pose"]
+        fit = view["inspection"]
+        camera = cls.__new__(cls)
+        camera._set_pose(
+            dict(location_xyz=location, target_xyz=target, lens_mm=lens, sensor_width_mm=36,
+                 resolution_px=view["size"], roll_deg=fit["roll_deg"]),
+            fit["principal_offset_px"],
+        )
+        return camera
+
+    def _set_pose(self, cam, offset):
+        self.origin = np.array(cam["location_xyz"], dtype=float)
+        forward = np.array(cam["target_xyz"], dtype=float) - self.origin
+        if np.linalg.norm(forward[:2]) < 1e-8:
+            raise ValueError("A plate needs a nonvertical viewing direction")
         forward /= np.linalg.norm(forward)
         right = np.cross(forward, [0, 0, 1])
         right /= np.linalg.norm(right)
         self.axes = np.stack((right, -np.cross(right, forward), forward))
-        self.centre = np.array(cam["resolution_px"]) / 2
+        if cam.get("roll_deg"):
+            # Positive about the camera's local +Z. Image Y increases downwards.
+            roll = np.deg2rad(cam["roll_deg"])
+            c, s = np.cos(roll), np.sin(roll)
+            self.axes[:2] = np.array([[c, -s], [s, c]]) @ self.axes[:2]
+        self.size = np.asarray(cam["resolution_px"])
+        self.centre = self.size / 2 + offset
         self.focal_px = cam["resolution_px"][0] * cam["lens_mm"] / cam["sensor_width_mm"]
+
+    def clip_matrix(self):
+        """Use X, Y and W for projection. Depth clipping belongs to Blender."""
+        right, down, forward = self.axes
+        fx, fy = 2 * self.focal_px / self.size
+        sx, sy = 2 * self.centre / self.size - 1
+        axes = np.stack((fx * right + sx * forward, -fy * down - sy * forward, forward, forward))
+        return np.column_stack((axes, -axes @ self.origin))
 
     def project(self, xyz):
         local = (np.asarray(xyz) - self.origin) @ self.axes.T
@@ -61,7 +107,7 @@ class PlateCamera:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("plate", choices=("above", "below"))
+    parser.add_argument("plate", choices=("above", "below", *inspection_views()))
     pick = parser.add_mutually_exclusive_group(required=True)
     pick.add_argument("--world", type=float, nargs=3, metavar=("X", "Y", "Z"))
     pick.add_argument("--pixel", type=float, nargs=2, metavar=("U", "V"))

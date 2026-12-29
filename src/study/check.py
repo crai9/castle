@@ -116,8 +116,13 @@ def meadow_roots():
     }
 
 
-def exterior_joins(rc, layers):
-    """Probe visible defects outside the centreline of the playable route."""
+def exterior_joins(rc, layers, *, east_translation=(0.0, 0.0, 0.0)):
+    """Probe the ramp and east lancets, keeping promotion checks at the approved sites.
+
+    A placement study may provide the measured translation of the two east
+    lanterns. Both the obstruction ray and the local material ray must follow
+    the same window. The lower ramp stays in world space.
+    """
     hits = {}
     if "ascent" in layers:
         # A terrain quad broke through the paved edge just inside the first kerb.
@@ -139,7 +144,7 @@ def exterior_joins(rc, layers):
         )
         for tower, x, y, z in probes:
             ray = Vector((0, 1, 0))
-            origin = Vector((x, y, z))
+            origin = Vector((x, y, z)) + Vector(east_translation)
             _, _, _, _, name, _ = rc.ray_cast(origin, ray, 8)
             material = None
             if name == "STUDY_Skyline_EastLanterns":

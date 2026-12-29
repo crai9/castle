@@ -1,0 +1,299 @@
+{
+ "packet": [
+  {
+   "path": "build/lake/recon4/inputs/Q/candidate.blend",
+   "sha256": "cba477034db10491317582e4c15f4778b6460585b9063c497dba0a2f23a2a3cf"
+  },
+  {
+   "path": "build/lake/recon4/inputs/Q/layout.blend",
+   "sha256": "703b2edf6bf01015c9bcd28779b94d43dafe172dc7dbcbce4a0bb2a90af009ce"
+  },
+  {
+   "path": "build/lake/recon4/inputs/J/detail.npz",
+   "sha256": "227cc46cce468c26d8b694822bb9c8c37c3df81e0ac14a6602eb01880dd15a37"
+  },
+  {
+   "path": "build/lake/recon4/inputs/J/grey.npz",
+   "sha256": "e7107c408a2a3c33b32fc3970b9f8f13913f63764cb00c399d8be38c6f9e8594"
+  },
+  {
+   "path": "build/lake/recon4/inputs/Q/detail.npz",
+   "sha256": "0f53b2ce2eb57d4348493dbd4891b9bdbe044545d80ebfdd1139a68b0281f047"
+  },
+  {
+   "path": "build/lake/recon4/inputs/Q/grey.npz",
+   "sha256": "0d27e6c889c86d81160d75a0dc4472dbe5b712b62ddc904142637938a2893d53"
+  },
+  {
+   "path": "build/lake/recon4/measure/raw-candidate.json",
+   "sha256": "22c1129962d5ed26701b54999a8abad6716002d7f491d2f34c3bb1666001d6e8"
+  },
+  {
+   "path": "build/lake/recon4/measure/raw-candidate.npz",
+   "sha256": "d1da826e3c45f0e282cbea11e8d9a702fc65331ef8450a6ec08fce24a986a1e8"
+  },
+  {
+   "path": "build/lake/recon4/measure/raw-layout.json",
+   "sha256": "5c7225f3a79f891d9bf3748b044b24862d175d7163a9144608a54f83c08cdf02"
+  },
+  {
+   "path": "build/lake/recon4/measure/raw-layout.npz",
+   "sha256": "aff74161f067046c82eb7d346081bb54f6cb9867a86fac22336e48bc1c087351"
+  },
+  {
+   "path": "build/lake/recon4/measure/six-pairs.npz",
+   "sha256": "428949b9eb2944558377f226cae49ed23e29d9bdd77d1cd625fe0ff5f883abdf"
+  },
+  {
+   "path": "build/lake/recon3/measure/J-mountains.npz",
+   "sha256": "8fe94cc2f61c92ee8c1ebe62d4b713d2b9e64da8022e264c2160c81618d45ca1"
+  }
+ ],
+ "cameras": [
+  {
+   "path": "build/lake/recon4/inputs/ref/34.webp",
+   "sha256": "4e590ad2616784047a9dda69d5b7388249a38ae8ce47a2d8e362c5d55d6caa7b"
+  },
+  {
+   "path": "build/lake/recon4/inputs/ref/36.webp",
+   "sha256": "5b549bbcfbfb58ed94db1cb0d4e595e830583f74d683932ea28ad730e4e600d3"
+  },
+  {
+   "path": "build/lake/recon4/inputs/ref/37.webp",
+   "sha256": "b742256b014c5e5120757ef69f537b5b376f483d13c7ef6b26b628ed5afbb623"
+  },
+  {
+   "path": "build/lake/recon4/inputs/ref/above.png",
+   "sha256": "e1f7460acd58ab559b4a70d3521deced161b52dbeaf10597737e2be73737c623"
+  },
+  {
+   "path": "build/lake/recon4/inputs/ref/below.png",
+   "sha256": "b3314c6461f55922d1fe68305bfd01b7415d831923e596a55b28b73460afa4b3"
+  },
+  {
+   "path": "build/lake/recon4/inputs/ref/ivy-turret-close.png",
+   "sha256": "9d3036709a6222e963883aead089142a0f20af4fb9ed19527f039dc68d2352e3"
+  },
+  {
+   "path": "build/lake/recon4/inputs/ref/ivy-turret.png",
+   "sha256": "fc8cf5ef250b5380ccfea18d3cca6c9dba140b2e1d6da4612569275b6b5a6d40"
+  },
+  {
+   "path": "build/lake/recon4/inputs/ref/lake-autumn.png",
+   "sha256": "294f6a8346b8e47e7a9d1c7e227c3e73219026fc0cba17a977db7c961b4138a5"
+  },
+  {
+   "path": "build/lake/recon4/inputs/ref/lake-higher.png",
+   "sha256": "1da0ca0af2e69112893cea2846c07bcc7bed1e81d7a5c59f6b55455362f7c035"
+  },
+  {
+   "path": "build/lake/recon4/inputs/ref/lake.png",
+   "sha256": "4a1157f4f655a44d9614c3f5d5c9eec7f080b8b966501078ca985085e8f7f341"
+  },
+  {
+   "path": "build/lake/recon4/inputs/ref/night-towers-close.png",
+   "sha256": "e0e7416253f4f3c3ad06ab0c308835a4e93ef4f6c9b5df35b668e2250cd772ab"
+  },
+  {
+   "path": "build/lake/recon4/inputs/ref/night-towers-wide.png",
+   "sha256": "56ec4de55f01cbd99f9c82f85cdc156cd73a53a899edb9286b15f6ff0f159757"
+  },
+  {
+   "path": "build/lake/recon4/inputs/ref/rear-winter.png",
+   "sha256": "7e6e3af1bbe016eef399c03755ea68005a2af754175290b15eab87a91e429a7a"
+  },
+  {
+   "path": "build/lake/recon4/inputs/ref/towers-low-angle.png",
+   "sha256": "e40251a572ec840966acac3c5aeffa3def6b0dce316ce195f2503bf3ff80dc29"
+  }
+ ],
+ "historical": [
+  {
+   "path": "build/lake/recon3/J/candidate.blend",
+   "sha256": "f6308727f17e751086be81726e7193ef9aca33b177153bbb583e33a4531d1207"
+  },
+  {
+   "path": "build/lake/recon3/J/layout.blend",
+   "sha256": "dd29df4a8326374ad925bd6ca89fd38603aefc400c0509db50ad61522291b0ed"
+  },
+  {
+   "path": "build/lake/recon3/J/after/geometry.npz",
+   "sha256": "227cc46cce468c26d8b694822bb9c8c37c3df81e0ac14a6602eb01880dd15a37"
+  },
+  {
+   "path": "build/lake/recon3/J/layout.npz",
+   "sha256": "e7107c408a2a3c33b32fc3970b9f8f13913f63764cb00c399d8be38c6f9e8594"
+  },
+  {
+   "path": "build/lake/recon3/J/candidate-edits.json",
+   "sha256": "306c39e66a0d191765f69dca03fb31c799ea992bed0cfe1d0f60c55d4ff72340"
+  },
+  {
+   "path": "build/lake/recon3/J/layout-edits.json",
+   "sha256": "a97bc089cf98b63cc634a14fde322bcba3b9be3ffb0b952949145955250343d0"
+  },
+  {
+   "path": "build/lake/recon3/measure/J-candidate.json",
+   "sha256": "abe8cff6bf9cef3b6b14b9ed1585e436b65cc008330911d7fe07f0d13ac793a7"
+  },
+  {
+   "path": "build/lake/recon3/measure/J-candidate-raw.npz"
+  },
+  {
+   "path": "build/lake/recon3/measure/J-candidate-extra.npz"
+  },
+  {
+   "path": "build/lake/recon3/measure/J-candidate-attributes.json",
+   "sha256": "37b0038adff1be5138e3ce32dcf3da71b8b97a3a30ea07d426a604cc07ece152"
+  },
+  {
+   "path": "build/lake/recon3/measure/J-candidate-materials.json",
+   "sha256": "760f9235669df61b48b50ab8cee22e317ade2e5c8a227ae7c3c22b2527edd86d"
+  },
+  {
+   "path": "build/lake/recon3/measure/J-layout.json",
+   "sha256": "3d178f5099e24a18ff1a32c3e3657a9e5f33fe1acce3230f6b7508fc0ef0eb53"
+  },
+  {
+   "path": "build/lake/recon3/measure/J-layout-raw.npz"
+  },
+  {
+   "path": "build/lake/recon3/measure/J-layout-extra.npz"
+  },
+  {
+   "path": "build/lake/recon3/measure/J-layout-attributes.json",
+   "sha256": "26fecf52710e326fe61416bf61862c328e91ef681c83cac23fb61ca46e483062"
+  },
+  {
+   "path": "build/lake/recon3/measure/J-layout-materials.json",
+   "sha256": "8d8afae35e3b6f6c7ec45fc906849cde973852c4f4f069d6700f2b576ebca7b0"
+  },
+  {
+   "path": "build/lake/recon3/measure/J-trees.npz"
+  },
+  {
+   "path": "build/lake/recon3/measure/J-mountains.npz"
+  },
+  {
+   "path": "build/lake/recon3/measure/postern-seams.npz"
+  },
+  {
+   "path": "build/lake/recon3/measure/valley-candidate.npz"
+  },
+  {
+   "path": "build/lake/recon3/measure/valley-layout.npz"
+  },
+  {
+   "path": "build/lake/recon3/measure/i12b-forest.npz"
+  },
+  {
+   "path": "build/lake/recon3/measure/i12b-trees.npz"
+  },
+  {
+   "path": "build/lake/recon3/measure/stand13.npz"
+  },
+  {
+   "path": "build/lake/recon3/measure/complete4.npz"
+  },
+  {
+   "path": "build/lake/recon3/measure/local-trees.npz"
+  },
+  {
+   "path": "build/lake/recon3/Cloister15/packet/grove.npz",
+   "sha256": "67a9c13c5451ba4a77e5bc7152a713b6cc74163d4de193bfb7121eecb2da1562"
+  },
+  {
+   "path": "build/lake/recon3/Court12B/packet/grove.npz",
+   "sha256": "67a9c13c5451ba4a77e5bc7152a713b6cc74163d4de193bfb7121eecb2da1562"
+  },
+  {
+   "path": "build/lake/recon3/measure/q19-raw.npz"
+  },
+  {
+   "path": "build/lake/recon3/Lantern19/packet/grove.npz",
+   "sha256": "7d3e8b19552b841483571f18e3e4ded2799b290bcb0bfa2971c4c44562f47577"
+  },
+  {
+   "path": "build/lake/recon3/Lantern19/packet/candidate.json",
+   "sha256": "f3f3919e00f03fb3b1cf4b234601268d428b378a38e65652f4ffae259c14f58f"
+  },
+  {
+   "path": "build/lake/recon3/Lantern19/packet/candidate-edit.npz",
+   "sha256": "41f7fbb3ae9f42463adef9396458315e3dbe496f620a45140668a76875afa826"
+  },
+  {
+   "path": "build/lake/recon3/Lantern19/packet/candidate-add.npz",
+   "sha256": "88f03cf017f06216aa6de552451a9af56cd3aa4fa4d4355f18411ec104bb317d"
+  },
+  {
+   "path": "build/lake/recon3/Lantern19/packet/layout.json",
+   "sha256": "c7619fcaaac0f15aa25e2ef4aa9d5c2dceb968025529f4ad466cc7cb18e616fb"
+  },
+  {
+   "path": "build/lake/recon3/Lantern19/packet/layout-edit.npz",
+   "sha256": "21637b28ae8fe10d32e6acb4d70b5806fa692ff53b3ab2c87eb56548ad62a6df"
+  },
+  {
+   "path": "build/lake/recon3/Lantern19/packet/layout-add.npz",
+   "sha256": "b0f23c9e44e0323ed2c8b6c461160da91863e920a6e7170af0677ceafb5b52c5"
+  }
+ ],
+ "upstream": [
+  {
+   "path": "specs/masterplan.json",
+   "sha256": "d16b99d439a609562456445879073900ca1eeb18323db8b3adf220bdaa7a487d"
+  },
+  {
+   "path": "src/refinement/scene.py",
+   "sha256": "eb5bbae8acfec515874d855e355dd8e57dc8fd152561a3e0559d9b89772d478b"
+  },
+  {
+   "path": "src/study/check.py",
+   "sha256": "8004bedbb71ae2345389fd43b4ea91197b0bde6e9e459757a7c38fafd691dfe9"
+  },
+  {
+   "path": "src/verify/audit_phase1.py",
+   "sha256": "4e5cbd9f6259f60e132d85ad4e417284c9bbb7ddcb7098554dd89942550e6c4b"
+  },
+  {
+   "path": "src/verify/visible_faces.c",
+   "sha256": "ab45b9c473349e975355cc797173348c493dfa40c38dbd819d0ffdfe1c39f4dd"
+  },
+  {
+   "path": "src/greybox/plate_visibility.py",
+   "sha256": "da814f6b136241dd3505735c1b63a8e2d2c47b06a32f1cceceaff4e58ab65cbc"
+  },
+  {
+   "path": "src/greybox/promoted_layout.py",
+   "sha256": "a12f12cd362c193598a1e5b7417cdf1638610f90e03263659be4534ca32c8153"
+  },
+  {
+   "path": "src/rear/geometry/banks.py",
+   "sha256": "6e5b7b4a8b3b90ed7b19d0b3f58f7e0e3fc68149e96b192b14f2ddc4f738dba2"
+  },
+  {
+   "path": "src/rear/geometry/curtain.py",
+   "sha256": "40da76a4362f1c95d758581d1b50a0c78dbef49973ae726ff033c2a3b9f53a2c"
+  },
+  {
+   "path": "src/rear/upper/common.py",
+   "sha256": "f676d0f96f00cde58036c51de880492df8e64667615a21b32dd72ce432032995"
+  },
+  {
+   "path": "src/receipts.py",
+   "sha256": "6f60bbe7a79efedc4440a941617fcc3ad4b4c98cc01aa30b21642b36715a60c7"
+  },
+  {
+   "path": "src/refinement/run.py",
+   "sha256": "4762a60ddded4b592c69488f0fce1f0ce5658eb5f528f870b6a049829e8f2e4f"
+  },
+  {
+   "path": "src/storage.py",
+   "sha256": "2e1c9124081919dd44622465693fc236d3422c97386dc646f6a9f4099f0a033a"
+  },
+  {
+   "path": "studies/lake/reconstruction/upstream/run.py.txt",
+   "sha256": "8b23a43d6c4a5d582bbf0a7cde11bbc5afd5f97acb74997018ba0c970dc6c18c"
+  }
+ ]
+}

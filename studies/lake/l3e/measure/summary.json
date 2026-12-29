@@ -1,0 +1,353 @@
+{
+ "protected": {
+  "above": {
+   "D": {
+    "withRanges": 0,
+    "skyWithRanges": 0,
+    "architectural": 0,
+    "skyAlone": 0,
+    "top190": 0
+   },
+   "B": {
+    "withRanges": 0,
+    "skyWithRanges": 0,
+    "architectural": 0,
+    "skyAlone": 0,
+    "top190": 0
+   }
+  },
+  "below": {
+   "inherited": [
+    3127,
+    389,
+    559
+   ],
+   "D": {
+    "withRanges": 0,
+    "skyWithRanges": 0,
+    "architectural": 0,
+    "skyAlone": 0,
+    "top190": 0
+   },
+   "B": {
+    "withRanges": 0,
+    "skyWithRanges": 0,
+    "architectural": 0,
+    "skyAlone": 0,
+    "top190": 0
+   }
+  },
+  "winter": {
+   "D": {
+    "withRanges": 6815,
+    "skyWithRanges": 0,
+    "architectural": 6815,
+    "skyAlone": 6815,
+    "top190": 0,
+    "box": [
+     4225,
+     384,
+     4611,
+     787
+    ]
+   },
+   "B": {
+    "withRanges": 6815,
+    "skyWithRanges": 0,
+    "architectural": 6815,
+    "skyAlone": 6815,
+    "top190": 0,
+    "box": [
+     4225,
+     384,
+     4611,
+     787
+    ]
+   }
+  },
+  "reverse": {
+   "D": {
+    "withRanges": 6698,
+    "skyWithRanges": 0,
+    "architectural": 6698,
+    "skyAlone": 6698,
+    "top190": 11,
+    "box": [
+     2685,
+     67,
+     3080,
+     447
+    ]
+   },
+   "B": {
+    "withRanges": 6698,
+    "skyWithRanges": 0,
+    "architectural": 6698,
+    "skyAlone": 6698,
+    "top190": 11,
+    "box": [
+     2685,
+     67,
+     3080,
+     447
+    ]
+   }
+  }
+ },
+ "trials": {
+  "D": {
+   "arena": {
+    "walk": 12674,
+    "bad": 0,
+    "minHead": 2.229999542236328,
+    "gate": 3.9388834759931264,
+    "gateSamples": 327,
+    "depthRange": [
+     1.81719970703125,
+     17.261627197265625
+    ],
+    "samples": 1548956,
+    "unsupported": 0,
+    "wetFoundationArea": 673.24,
+    "embeddedEnvelope": 26735.513671875,
+    "bearingArea": 3872.39,
+    "bedMax": 14.261627197265625,
+    "trees": {
+     "count": 0,
+     "inherited": 25
+    },
+    "waterChecks": 4400,
+    "waterDepth": [
+     0.6065521240234375,
+     5.1653289794921875
+    ],
+    "soffit": [
+     11.186122399783887,
+     12.170007705688477
+    ]
+   },
+   "seatChanges": [],
+   "new": [
+    "West_S04_Foot",
+    "West_S04_Plinth",
+    "West_S04_Wall",
+    "West_S04_String",
+    "West_S04_Spring",
+    "West_S04_Lights",
+    "West_S04_Crown",
+    "West_S04_Cap",
+    "West_S04_Roof"
+   ],
+   "unchanged": 2498,
+   "plants": 1060,
+   "water": [
+    {
+     "full": 3577048,
+     "edge860": 2885,
+     "crest860": 2345,
+     "changedWater": 0,
+     "changedCrest": 253
+    },
+    {
+     "full": 8107924,
+     "edge860": 1669,
+     "crest860": 1427,
+     "changedWater": 0,
+     "changedCrest": 116
+    }
+   ]
+  },
+  "B": {
+   "arena": {
+    "walk": 12674,
+    "bad": 0,
+    "minHead": 2.229999542236328,
+    "gate": 3.9388834759931264,
+    "gateSamples": 327,
+    "depthRange": [
+     1.81719970703125,
+     17.261627197265625
+    ],
+    "samples": 1548956,
+    "unsupported": 0,
+    "wetFoundationArea": 673.24,
+    "embeddedEnvelope": 26735.513671875,
+    "bearingArea": 3872.39,
+    "bedMax": 14.261627197265625,
+    "trees": {
+     "count": 0,
+     "inherited": 25
+    },
+    "waterChecks": 4400,
+    "waterDepth": [
+     0.6065521240234375,
+     5.1653289794921875
+    ],
+    "soffit": [
+     11.186122399783887,
+     12.170007705688477
+    ]
+   },
+   "seatChanges": [],
+   "new": [
+    "West_S04_Foot",
+    "West_S04_Plinth",
+    "West_S04_Wall",
+    "West_S04_String",
+    "West_S04_Spring",
+    "West_S04_Lights",
+    "West_S04_Crown",
+    "West_S04_Cap",
+    "West_S04_Roof",
+    "West_S05_Foot",
+    "West_S05_Plinth",
+    "West_S05_Wall",
+    "West_S05_String",
+    "West_S05_Spring",
+    "West_S05_Lights",
+    "West_S05_Crown",
+    "West_S05_Cap",
+    "West_S05_Roof"
+   ],
+   "unchanged": 2498,
+   "plants": 1060,
+   "water": [
+    {
+     "full": 3577048,
+     "edge860": 2885,
+     "crest860": 2345,
+     "changedWater": 0,
+     "changedCrest": 325
+    },
+    {
+     "full": 8107924,
+     "edge860": 1669,
+     "crest860": 1427,
+     "changedWater": 0,
+     "changedCrest": 151
+    }
+   ]
+  }
+ },
+ "walk": 825,
+ "waypoints": 27,
+ "stairs": 3,
+ "sockets": 9,
+ "joins": 3,
+ "reserves": 7,
+ "rearFoundations": 44,
+ "rear": {
+  "stairs": {
+   "centre_obstacles": [],
+   "samples": 135,
+   "max_abs_dz": 1.8310546892053026e-06,
+   "misses": []
+  },
+  "skybridge": {
+   "centre_obstacles": [],
+   "samples": 483,
+   "max_abs_dz": 9.155273374972239e-07,
+   "misses": []
+  },
+  "lower_bridge": {
+   "centre_obstacles": [],
+   "samples": 327,
+   "max_abs_dz": 1.5258789076710855e-06,
+   "misses": []
+  },
+  "lower": {
+   "centre_obstacles": [],
+   "samples": 399,
+   "max_abs_dz": 3.7188828585499323e-06,
+   "misses": []
+  },
+  "hillside": {
+   "centre_obstacles": [],
+   "samples": 87,
+   "max_abs_dz": 1.8920898412488896e-06,
+   "misses": []
+  },
+  "east_stairs": {
+   "centre_obstacles": [],
+   "samples": 111,
+   "max_abs_dz": 3.6621094636757334e-06,
+   "misses": []
+  },
+  "courtyard": {
+   "centre_obstacles": [],
+   "samples": 213,
+   "max_abs_dz": 0.0,
+   "misses": []
+  },
+  "third_arch": {
+   "centre_obstacles": [],
+   "samples": 165,
+   "max_abs_dz": 0.05999755859375,
+   "misses": []
+  },
+  "road": {
+   "centre_obstacles": [],
+   "samples": 939,
+   "max_abs_dz": 0.026230875651037877,
+   "misses": []
+  },
+  "middle_alley": {
+   "centre_obstacles": [],
+   "samples": 75,
+   "max_abs_dz": 0.0,
+   "misses": []
+  },
+  "enclosure_walk": {
+   "centre_obstacles": [],
+   "samples": 75,
+   "max_abs_dz": 4.5776366874861196e-07,
+   "misses": []
+  }
+ },
+ "blocked": [
+  {
+   "side": "-1",
+   "block": "0",
+   "row": "11",
+   "X": "-196.59643685186512",
+   "Y": "123.58817381109695",
+   "Z": "22.01",
+   "field x": "0",
+   "field y": "0",
+   "first obstruction": "L3_TurretPosts"
+  },
+  {
+   "side": "-1",
+   "block": "13",
+   "row": "5",
+   "X": "-179.91523745134907",
+   "Y": "77.53513575744921",
+   "Z": "19.85",
+   "field x": "29",
+   "field y": "0",
+   "first obstruction": "L3_TurretPosts"
+  },
+  {
+   "side": "-1",
+   "block": "15",
+   "row": "5",
+   "X": "-175.88276615042523",
+   "Y": "72.01709072149883",
+   "Z": "19.85",
+   "field x": "-29",
+   "field y": "0",
+   "first obstruction": "L3_TurretPosts"
+  },
+  {
+   "side": "-1",
+   "block": "15",
+   "row": "5",
+   "X": "-175.88276615042523",
+   "Y": "72.01709072149883",
+   "Z": "19.85",
+   "field x": "0",
+   "field y": "-16",
+   "first obstruction": "L3_TurretPosts"
+  }
+ ]
+}

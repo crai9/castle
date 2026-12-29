@@ -160,12 +160,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply", metavar="PLAN_ID")
     parser.add_argument(
-        "--group", choices=("all", "duplicates", "trials"), default="all"
+        "--group", choices=("all", "duplicates", "trials", "camera-packs"), default="all"
     )
     args = parser.parse_args()
     # Fail closed outside a checkout. Never clean the tracked production greybox.
     files = subprocess.check_output(["git", "ls-files", "-z", "--", "build/"], cwd=ROOT)
     tracked = {p.removeprefix("build/") for p in files.decode().split("\0") if p}
+    if args.group == "camera-packs":
+        from src.verify import camera_retention
+        camera_retention.review(ROOT, tracked, args.apply)
+        return
     review(ROOT / "build", tracked, args.group, args.apply)
 
 

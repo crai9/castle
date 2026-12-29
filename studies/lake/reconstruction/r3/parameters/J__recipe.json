@@ -1,0 +1,147 @@
+{
+ "build": "candidate",
+ "feature": "lake_l3d_r2_J",
+ "baseline": "build/lake/l3d/T/candidate.blend",
+ "render_profile": "rear",
+ "rear_probes": true,
+ "views": [
+  {
+   "name": "lake26",
+   "pose": [
+    [
+     -160.67471317270414,
+     -146.88631095335595,
+     1.1500079127285976
+    ],
+    [
+     -75.15549750210995,
+     29.34628767845834,
+     41.505118252860846
+    ],
+    26.0
+   ],
+   "light": "below",
+   "samples": 12,
+   "size": [
+    2400,
+    1097
+   ],
+   "planting": "scene",
+   "crop": [
+    0,
+    0,
+    2400,
+    1097
+   ]
+  },
+  {
+   "name": "higher30",
+   "pose": [
+    [
+     -271.5065637350888,
+     -271.7234572130819,
+     29.99999724647366
+    ],
+    [
+     -170.90371935057829,
+     -98.9564483549724,
+     24.465708496518136
+    ],
+    30
+   ],
+   "light": "below",
+   "samples": 12,
+   "size": [
+    2400,
+    1091
+   ],
+   "planting": "scene",
+   "crop": [
+    0,
+    0,
+    2400,
+    1091
+   ]
+  },
+  {
+   "name": "above",
+   "camera": "CAM_REF_ABOVE",
+   "light": "above",
+   "size": [
+    4280,
+    2148
+   ],
+   "samples": 12,
+   "reference": "reference/above.png",
+   "crop": [
+    0,
+    0,
+    4280,
+    2148
+   ]
+  },
+  {
+   "name": "below",
+   "camera": "CAM_REF_BELOW",
+   "light": "below",
+   "size": [
+    1683,
+    935
+   ],
+   "samples": 12,
+   "reference": "reference/below.png",
+   "crop": [
+    0,
+    0,
+    1683,
+    935
+   ]
+  },
+  {
+   "name": "winter",
+   "camera": "CAM_REAR_A",
+   "light": "below",
+   "size": [
+    6356,
+    3256
+   ],
+   "samples": 12,
+   "reference": "reference/rear-winter.png",
+   "crop": [
+    0,
+    0,
+    6356,
+    3256
+   ]
+  },
+  {
+   "name": "reverse",
+   "camera": "CAM_REAR_B",
+   "light": "below",
+   "size": [
+    3178,
+    1628
+   ],
+   "samples": 12,
+   "crop": [
+    0,
+    0,
+    3178,
+    1628
+   ]
+  }
+ ],
+ "baseline_sha256": "c2aaac25f61e5e796137a14b465d213412134beedce299c7085595e3410cca26",
+ "source_sha256": "76aa9852f92bb60249e8c536f2597b9f869cd0a516bc595757c0866963f83872",
+ "reference_sha256": {
+  "reference/above.png": "e1f7460acd58ab559b4a70d3521deced161b52dbeaf10597737e2be73737c623",
+  "reference/below.png": "b3314c6461f55922d1fe68305bfd01b7415d831923e596a55b28b73460afa4b3",
+  "reference/enhanced_crops/enhanced-winter-lantern-high.png": "ca5600e949e1044c762d7fc9caac055347025d2de620dc8cc81f4494e8209620",
+  "reference/enhanced_crops/garden-above-crop.png": "60492e3fdd74bd55feca33d50e0e227f932930b402be10df9109e47b2ea7cd36",
+  "reference/lake-higher.png": "1da0ca0af2e69112893cea2846c07bcc7bed1e81d7a5c59f6b55455362f7c035",
+  "reference/lake.png": "4a1157f4f655a44d9614c3f5d5c9eec7f080b8b966501078ca985085e8f7f341",
+  "reference/rear-generated-spring.png": "2bda5d6305e51f1a751aa14abb5d47701617d7f1fa8d553bb7f050ff2fc032c3",
+  "reference/rear-winter.png": "7e6e3af1bbe016eef399c03755ea68005a2af754175290b15eab87a91e429a7a"
+ },
+ "replant": false
+}

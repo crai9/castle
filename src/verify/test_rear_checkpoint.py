@@ -16,11 +16,24 @@ class RearTests(unittest.TestCase):
             folder = root / "draft"
             folder.mkdir()
             (folder / "checks.json").touch()
+            (folder / "castle_study.blend").touch()
             (folder / "notes.json").touch()
+            grids = root / "references/grids"
+            grids.mkdir(parents=True)
+            scratch = grids / "0123456789abcdef.jpg"
+            scratch.touch()
             (root / "above.png").touch()
             (root / "preview_hall").symlink_to(root, target_is_directory=True)
-            clean(root)
-            self.assertFalse((folder / "checks.json").exists())
+            token = clean(root)
+            self.assertTrue(scratch.exists())
+            scratch.write_bytes(b"different")
+            with self.assertRaises(ValueError):
+                clean(root, token)
+            self.assertTrue(scratch.exists())
+            clean(root, clean(root))
+            self.assertFalse(scratch.exists())
+            self.assertTrue((folder / "checks.json").exists())
+            self.assertTrue((folder / "castle_study.blend").exists())
             self.assertTrue((folder / "notes.json").exists())
             self.assertTrue((root / "above.png").exists())
 

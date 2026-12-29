@@ -4,6 +4,8 @@ Use the relevant sections with the [agent guide](../AGENTS.md). Start each batch
 
 ## Start a modelling pass
 
+For a named building, [reserve or resume its worktree](parallel.md#start-or-resume) before intake, editing or writing diagnostics. For lake work, run `make sessions` in the primary checkout and preserve the listed claims.
+
 1. Read [current state](current_state.md) for open problems and consult [the original campus review](archive/campus_review.md) for measured evidence. Inspect the relevant original PNGs and open [the viewer](../renders/study/index.html) locally. Compare the structure overlay and a close view. Identify the largest visible mismatch and the view that will prove it improved.
 2. Check `git status`. Compare the tracked layout with the latest accepted assembly and any pending promotions. The original seven-layer scene is generated at `build/study/campus/castle_study.blend`. Read [the setup](../README.md#rebuild-the-study) before running commands in a new checkout. Read [the Blender notes](blender_env.md) before editing bpy or export code.
 3. Run `make refs` before modelling. Inspect the relevant layer briefs and labelled grids under `build/study/references/`. For new, changed or unassigned PNGs, follow [reference intake](visual_study.md#reference-intake). Handle registration and routing yourself. Keep originals intact.
@@ -23,6 +25,8 @@ Use the relevant sections with the [agent guide](../AGENTS.md). Start each batch
 - With Blender saves and builds stopped, run `make rear-clean` for a read-only report. Use `REAR_GROUP=duplicates` or `REAR_GROUP=trials` to narrow the plan. Show the owner the exact paths, retained copies and logical sizes before removal. Shared filesystem blocks can reduce the actual space recovered.
 - Wait for explicit owner approval of that list. Only then repeat the same command with `REAR_APPLY=<plan-id>` from the dry run. A changed plan needs a fresh review. Study approval alone does not authorise deletion.
 
+- For the R3 and R4 portable camera copies, use the separate [archive checks](packed_cameras.md#local-camera-retirement) and `REAR_GROUP=camera-packs`. Verify active viewers and retained dependencies first. The same exact-list approval applies. [Scratch cleanup](storage.md#which-files-to-keep) has a separate dry run and never selects Blender files.
+
 ## Measure before changing geometry
 
 - [above.png](../reference/above.png) controls Z01, the Great Hall and courtyards. [below.png](../reference/below.png) controls the Z02 lawn and ascent and the Z03 eastern skyline. Use every relevant crop under `reference/`. The paintings disagree in places. Resolve joins at zone boundaries and record uncertain depth or hidden detail as inferred.
@@ -31,9 +35,9 @@ Use the relevant sections with the [agent guide](../AGENTS.md). Start each batch
 
 ## Build in parallel
 
-- Default to a layer in `src/study/`. For substantial independent features, consider parallel agents when justified by the refinement scope. Split the work using [the ownership table](visual_study.md#parallel-work). Assign one writer per physical feature, even if several pictures show it. Give each writer the module, picks, neighbours, acceptance view and constraints.
+- Follow the [building session workflow](parallel.md). Split independent assignments using [the ownership table](visual_study.md#parallel-work). Assign one writer per physical feature, even if several pictures show it. Give each writer the module, picks, neighbours, acceptance view and constraints.
 - One integrator owns shared geometry helpers, materials, camera and lighting code, reference registration and the combined build. Layer writers return changed files, measurements, inferred choices and seam risks. Keep shared edits out of simultaneous passes. Reuse existing profiles and material roles before adding a new system.
-- Run `make plan SOURCE="reference/path/to/image.png"` for a registered PNG. Preview affected modules with `make preview LAYERS="hall court"`. Keep the laptop default of `WORKERS=1`. Batch independent measurements and, when using multiple writers, coordinate them with the integrator’s render queue.
+- Run `make plan SOURCE="reference/path/to/image.png"` for a registered PNG. Preview affected modules with `make preview LAYERS="hall court"`. Batch independent measurements and use the [shared Blender queue](parallel.md#one-blender-queue) with `WORKERS=1`.
 - Use `make draft` for a combined geometry check without rendering. Never save a study over the greybox. Promote accepted layout changes through its generators and refresh the layout, its seven QA images and the study together.
 
 ## Checks during iteration

@@ -70,6 +70,19 @@ class IntakeTests(unittest.TestCase):
         self.assertEqual(report["blocked"], [self.detail])
         self.assertEqual(json.loads((self.briefs / "court.json").read_text()), [])
 
+    def test_inspection_camera_keeps_local_grid_and_preview_route(self):
+        spec = json.loads(references.MANIFEST.read_text())
+        detail = spec["images"][self.detail]
+        del detail["native_bbox"]
+        detail["inspection_camera"] = {"id": "CAM_INSPECT_CHAPEL"}
+        references.MANIFEST.write_text(json.dumps(spec))
+        self.assertEqual(jobs.plan(self.detail, None)["hall"], {"above": (78, 52)})
+        rows = json.loads((self.briefs / "hall.json").read_text())
+        row = next(row for row in rows if row["source"] == self.detail)
+        self.assertEqual(row["inspection_camera_id"], "CAM_INSPECT_CHAPEL")
+        self.assertEqual(row["grid_coordinates"], self.detail)
+        self.assertIsNone(row["plate_xy_scale"])
+
     def test_new_broken_and_missing_are_all_reported(self):
         (self.folder / self.detail).unlink()
         (self.folder / "bad.png").write_bytes(b"PNG")
@@ -81,7 +94,36 @@ class IntakeTests(unittest.TestCase):
         self.assertEqual(report["unassigned"], ["bad.png", "updates/new.png"])
         self.assertTrue((self.briefs / report["inbox"]["updates/new.png"]["local_grid"]).is_file())
 
-    def test_parallel_timeout_retries_only_stalled_preview(self):
+    def test_local_group_is_optional_only_until_first_use(self):
+        spec = json.loads(references.MANIFEST.read_text())
+        spec["local_groups"] = {"extra": [self.detail, "other.png"]}
+        spec["images"]["other.png"] = spec["images"][self.detail]
+        references.MANIFEST.write_text(json.dumps(spec))
+        original = (self.folder / self.detail).read_bytes()
+        (self.folder / self.detail).unlink()
+        self.assertEqual(references.prepare(self.folder, self.briefs), 0)
+        self.assertEqual(self.report()["unavailable_local"], ["other.png", self.detail])
+        self.assertEqual(references.prepare(self.folder, self.briefs, complete=True), 1)
+        with self.assertRaisesRegex(ValueError, "local original"):
+            jobs.plan(self.detail, None)
+        (self.folder / self.detail).write_bytes(original)
+        self.assertEqual(references.prepare(self.folder, self.briefs), 1)
+        self.assertEqual(self.report()["missing"], ["other.png"])
+        (self.folder / "other.png").write_bytes(original)
+        self.assertEqual(references.prepare(self.folder, self.briefs), 0)
+        for name in spec["local_groups"]["extra"]:
+            (self.folder / name).unlink()
+        self.assertEqual(references.prepare(self.folder, self.briefs), 1)
+        self.assertEqual(self.report()["missing"], ["other.png", self.detail])
+
+    def test_cannot_mark_authoritative_inputs_optional(self):
+        spec = json.loads(references.MANIFEST.read_text())
+        spec["local_groups"] = {"lock": ["above.png"]}
+        references.MANIFEST.write_text(json.dumps(spec))
+        with self.assertRaisesRegex(ValueError, "Invalid local"):
+            references.prepare(self.folder, self.briefs)
+
+    def test_serial_timeout_retries_only_stalled_preview(self):
         runs = []
 
         def worker(name, views, timeout=75):
@@ -90,9 +132,16 @@ class IntakeTests(unittest.TestCase):
                 raise subprocess.TimeoutExpired("Blender", timeout)
 
         with (
+            patch.object(jobs, "blender_slot") as queue,
             patch.object(jobs, "preview", worker),
             patch("sys.argv", ["jobs", "--layers", "hall", "court"]),
         ):
             self.assertEqual(jobs.main(), 0)
+            queue.assert_called_once_with()
         self.assertCountEqual(runs, [("court", 75), ("hall", 75), ("court", 180)])
         self.assertEqual(runs[-1], ("court", 180))
+
+    def test_preview_rejects_multiple_workers(self):
+        with patch("sys.argv", ["jobs", "--layers", "hall", "--workers", "2"]):
+            with self.assertRaises(SystemExit):
+                jobs.main()

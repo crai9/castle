@@ -1,0 +1,5 @@
+# Extra packages for reconstruction measurements and camera fitting.
+-r requirements.lock
+scipy==1.18.1
+shapely==2.2.0
+opencv-python-headless==5.1.0.95

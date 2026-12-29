@@ -1,4 +1,11 @@
 {
+  "local_groups": {
+    "upper_lake": ["lake-higher.png"],
+    "inspection": [
+      "night-towers-wide.png", "ivy-turret.png", "night-towers-close.png",
+      "lake-autumn.png", "towers-low-angle.png", "ivy-turret-close.png"
+    ]
+  },
   "authority": {
     "above.png": ["Z01"],
     "below.png": ["Z02", "Z03"]
@@ -91,6 +98,20 @@
         "foliage": [1450, 800, 7420, 2930]
       }
     },
+    "lake-higher.png": {
+      "sha256": "1da0ca0af2e69112893cea2846c07bcc7bed1e81d7a5c59f6b55455362f7c035",
+      "size_px": [7196, 3272],
+      "plate": "below.png",
+      "routes": {
+        "hall": [3960, 140, 4830, 1000],
+        "court": [3280, 200, 5580, 1250],
+        "range": [3280, 210, 5530, 1150],
+        "skyline": [2900, 0, 6470, 1310],
+        "ascent": [1590, 600, 7196, 2490],
+        "ground": [0, 670, 7196, 3272],
+        "foliage": [0, 640, 7196, 2500]
+      }
+    },
     "rear-generated-spring.png": {
       "sha256": "2bda5d6305e51f1a751aa14abb5d47701617d7f1fa8d553bb7f050ff2fc032c3",
       "size_px": [4280, 2193],
@@ -103,6 +124,125 @@
         "ascent": [0, 600, 4280, 2193],
         "ground": [0, 810, 4280, 2193],
         "foliage": null
+      }
+    },
+    "night-towers-wide.png": {
+      "sha256": "56ec4de55f01cbd99f9c82f85cdc156cd73a53a899edb9286b15f6ff0f159757",
+      "size_px": [2986, 1546],
+      "plate": "below.png",
+      "inspection_camera": {
+        "id": "CAM_INSPECT_NIGHT_TOWERS_WIDE",
+        "location_xyz": [-18.7471038, 243.4987535, 95.9969542],
+        "target_xyz": [-6.5885189, 119.2143621, 101.5249618],
+        "lens_mm": 25.0,
+        "sensor_width_mm": 36,
+        "roll_deg": 0.0
+      },
+      "routes": {
+        "skyline": [0, 0, 2200, 1410],
+        "range": [700, 320, 2180, 1420],
+        "ascent": [0, 870, 2660, 1546],
+        "ground": [0, 960, 2460, 1546]
+      }
+    },
+    "ivy-turret.png": {
+      "sha256": "fc8cf5ef250b5380ccfea18d3cca6c9dba140b2e1d6da4612569275b6b5a6d40",
+      "size_px": [3414, 1548],
+      "plate": "below.png",
+      "inspection_camera": {
+        "id": "CAM_INSPECT_IVY_TURRET",
+        "location_xyz": [12.1, 149.8, 99.5],
+        "target_xyz": [5.4137091, 110.4769963, 96.5008509],
+        "lens_mm": 22.5,
+        "sensor_width_mm": 36,
+        "roll_deg": 0.0
+      },
+      "routes": {
+        "skyline": [245, 0, 1520, 890],
+        "range": [1450, 0, 3414, 1548],
+        "court": [0, 585, 2600, 1548],
+        "foliage": [1220, 0, 3414, 1548]
+      }
+    },
+    "night-towers-close.png": {
+      "sha256": "e0e7416253f4f3c3ad06ab0c308835a4e93ef4f6c9b5df35b668e2250cd772ab",
+      "size_px": [2998, 1550],
+      "plate": "below.png",
+      "inspection_camera": {
+        "id": "CAM_INSPECT_NIGHT_TOWERS_CLOSE",
+        "location_xyz": [-21.980876, 238.8705336, 99.4501523],
+        "target_xyz": [-5.4163238, 114.9966419, 101.8738981],
+        "lens_mm": 25.0,
+        "sensor_width_mm": 36,
+        "roll_deg": 0.0
+      },
+      "routes": {
+        "skyline": [0, 0, 2220, 1500],
+        "range": [650, 305, 2200, 1490],
+        "ascent": [0, 920, 2700, 1550],
+        "ground": [0, 995, 2510, 1550]
+      }
+    },
+    "lake-autumn.png": {
+      "sha256": "294f6a8346b8e47e7a9d1c7e227c3e73219026fc0cba17a977db7c961b4138a5",
+      "size_px": [1914, 1552],
+      "plate": "below.png",
+      "inspection_camera": {
+        "id": "CAM_INSPECT_LAKE_AUTUMN",
+        "location_xyz": [-125.0, -296.6747437, 0.6],
+        "target_xyz": [61.139372, -17.636755, 56.1871842],
+        "lens_mm": 39.2445385,
+        "sensor_width_mm": 36,
+        "roll_deg": 0.0
+      },
+      "routes": {
+        "hall": [130, 410, 415, 710],
+        "court": [260, 415, 550, 730],
+        "range": [30, 415, 535, 730],
+        "skyline": [475, 250, 1230, 720],
+        "ascent": [0, 515, 1260, 1110],
+        "ground": [0, 900, 1914, 1552],
+        "foliage": null
+      }
+    },
+    "towers-low-angle.png": {
+      "sha256": "e40251a572ec840966acac3c5aeffa3def6b0dce316ce195f2503bf3ff80dc29",
+      "size_px": [2010, 1550],
+      "plate": "below.png",
+      "inspection_camera": {
+        "id": "CAM_INSPECT_TOWERS_LOW_ANGLE",
+        "location_xyz": [-44.7031158, 234.02815, 51.5197028],
+        "target_xyz": [17.1701398, 163.514744, 118.0370676],
+        "lens_mm": 31.146735,
+        "sensor_width_mm": 36,
+        "roll_deg": -20.9415982
+      },
+      "routes": {
+        "skyline": [395, 165, 2010, 1550],
+        "range": [920, 740, 1720, 1490],
+        "ascent": [415, 845, 2010, 1550],
+        "ground": [1000, 1030, 2010, 1550],
+        "foliage": [820, 705, 2010, 1550]
+      }
+    },
+    "ivy-turret-close.png": {
+      "sha256": "9d3036709a6222e963883aead089142a0f20af4fb9ed19527f039dc68d2352e3",
+      "size_px": [2556, 1160],
+      "plate": "below.png",
+      "inspection_camera": {
+        "id": "CAM_INSPECT_IVY_TURRET_CLOSE",
+        "location_xyz": [24.998017, 137.31142222, 93.37877681],
+        "target_xyz": [14.75257926, 98.75671811, 90.45203859],
+        "lens_mm": 23.76092434,
+        "sensor_width_mm": 36,
+        "roll_deg": 0.12508378,
+        "principal_offset_px": [22.16853247, -34.55312954]
+      },
+      "routes": {
+        "skyline": [190, 0, 1050, 635],
+        "range": [985, 0, 2556, 1160],
+        "court": [0, 400, 1900, 1160],
+        "foliage": [755, 0, 2556, 1160]
       }
     }
   }

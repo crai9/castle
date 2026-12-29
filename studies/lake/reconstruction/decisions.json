@@ -1,0 +1,604 @@
+[
+ {
+  "id": "C01",
+  "group": "Camera",
+  "feature": "Native grids and camera locks",
+  "status": "adopted",
+  "priority": 3
+ },
+ {
+  "id": "C02",
+  "group": "Camera",
+  "feature": "Study, fixed and core lake pairs",
+  "status": "adopted",
+  "priority": 1
+ },
+ {
+  "id": "C03",
+  "group": "Camera",
+  "feature": "Earlier paired_primary lake fit",
+  "status": "rejected",
+  "priority": 1
+ },
+ {
+  "id": "C04",
+  "group": "Camera",
+  "feature": "Shore_strict as a general camera",
+  "status": "rejected",
+  "priority": 1
+ },
+ {
+  "id": "C05",
+  "group": "Camera",
+  "feature": "Pier and lamp datum",
+  "status": "conflicted",
+  "priority": 1
+ },
+ {
+  "id": "C06",
+  "group": "Camera",
+  "feature": "New withheld features and visibility",
+  "status": "partial",
+  "priority": 1
+ },
+ {
+  "id": "C07",
+  "group": "Camera",
+  "feature": "Night stations",
+  "status": "adopted",
+  "priority": 1
+ },
+ {
+  "id": "C08",
+  "group": "Camera",
+  "feature": "Up frame and profile alternative",
+  "status": "adopted",
+  "priority": 2
+ },
+ {
+  "id": "C09",
+  "group": "Camera",
+  "feature": "Ivy pose and foreground ring",
+  "status": "adopted",
+  "priority": 1
+ },
+ {
+  "id": "C10",
+  "group": "Camera",
+  "feature": "Autumn level alternative",
+  "status": "adopted",
+  "priority": 1
+ },
+ {
+  "id": "C11",
+  "group": "Camera",
+  "feature": "Field shots 34, 36 and 37",
+  "status": "adopted",
+  "priority": 2
+ },
+ {
+  "id": "C12",
+  "group": "Camera",
+  "feature": "Separate left stair axis",
+  "status": "open",
+  "priority": 2
+ },
+ {
+  "id": "C13",
+  "group": "Camera",
+  "feature": "Lake-only vertical corrections",
+  "status": "rejected",
+  "priority": 1
+ },
+ {
+  "id": "C14",
+  "group": "Camera",
+  "feature": "Anchor provenance",
+  "status": "adopted",
+  "priority": 3
+ },
+ {
+  "id": "A01",
+  "group": "Architecture",
+  "feature": "Q01–02 upper arcade",
+  "status": "adopted",
+  "priority": 2
+ },
+ {
+  "id": "A01b",
+  "group": "Architecture",
+  "feature": "Q01 lower storey and support",
+  "status": "adopted",
+  "priority": 2
+ },
+ {
+  "id": "A01c",
+  "group": "Architecture",
+  "feature": "M06 high point behind the arcade",
+  "status": "conflicted",
+  "priority": 1
+ },
+ {
+  "id": "A02",
+  "group": "Architecture",
+  "feature": "R01–02 lantern, balcony and far peak",
+  "status": "conflicted",
+  "priority": 1
+ },
+ {
+  "id": "A03",
+  "group": "Architecture",
+  "feature": "E01 head, dial, bell and crown",
+  "status": "conflicted",
+  "priority": 1
+ },
+ {
+  "id": "A04",
+  "group": "Architecture",
+  "feature": "E06–09 east pair and separate winter return",
+  "status": "partial",
+  "priority": 1
+ },
+ {
+  "id": "A04b",
+  "group": "Architecture",
+  "feature": "E09 western image margin in Winter",
+  "status": "open",
+  "priority": 2
+ },
+ {
+  "id": "A05",
+  "group": "Architecture",
+  "feature": "R05–07 Winter Needle versus D01",
+  "status": "conflicted",
+  "priority": 1
+ },
+ {
+  "id": "A06",
+  "group": "Architecture",
+  "feature": "R17–18 stair shoulder and retaining wall",
+  "status": "partial",
+  "priority": 1
+ },
+ {
+  "id": "A07",
+  "group": "Architecture",
+  "feature": "G01–03, G06 Garden Arcade versus High Gallery",
+  "status": "conflicted",
+  "priority": 1
+ },
+ {
+  "id": "A07b",
+  "group": "Architecture",
+  "feature": "G01–02 broad high openings",
+  "status": "adopted",
+  "priority": 1
+ },
+ {
+  "id": "A07c",
+  "group": "Architecture",
+  "feature": "G03, P09 and W R03",
+  "status": "conflicted",
+  "priority": 2
+ },
+ {
+  "id": "A08",
+  "group": "Architecture",
+  "feature": "D01 drum light pools and masonry",
+  "status": "adopted",
+  "priority": 2
+ },
+ {
+  "id": "A08b",
+  "group": "Architecture",
+  "feature": "D03 sparse shoulder and D04 open cupola",
+  "status": "adopted",
+  "priority": 2
+ },
+ {
+  "id": "A09",
+  "group": "Architecture",
+  "feature": "D02 dormer fronts",
+  "status": "adopted",
+  "priority": 2
+ },
+ {
+  "id": "A10",
+  "group": "Architecture",
+  "feature": "P07–08 short rotunda return",
+  "status": "adopted",
+  "priority": 2
+ },
+ {
+  "id": "A10b",
+  "group": "Architecture",
+  "feature": "P07 ridge, flue and P08 tip identity",
+  "status": "partial",
+  "priority": 1
+ },
+ {
+  "id": "A11",
+  "group": "Architecture",
+  "feature": "E03–05 watch, low gable and gap",
+  "status": "partial",
+  "priority": 1
+ },
+ {
+  "id": "A12",
+  "group": "Architecture",
+  "feature": "Q07–08 high postern versus lower slots",
+  "status": "partial",
+  "priority": 2
+ },
+ {
+  "id": "A13",
+  "group": "Architecture",
+  "feature": "R10–13 short link and end gable",
+  "status": "open",
+  "priority": 1
+ },
+ {
+  "id": "A13b",
+  "group": "Architecture",
+  "feature": "R13 wholesale high stepped court",
+  "status": "rejected",
+  "priority": 2
+ },
+ {
+  "id": "A14",
+  "group": "Architecture",
+  "feature": "M10 lit parapet as a shared tower",
+  "status": "rejected",
+  "priority": 1
+ },
+ {
+  "id": "A14b",
+  "group": "Architecture",
+  "feature": "M10 alternative lamp wall",
+  "status": "open",
+  "priority": 2
+ },
+ {
+  "id": "A15",
+  "group": "Architecture",
+  "feature": "P04 small stair hood",
+  "status": "adopted",
+  "priority": 2
+ },
+ {
+  "id": "A16",
+  "group": "Architecture",
+  "feature": "R09 middle spire, K03 gap and G10 corner",
+  "status": "conflicted",
+  "priority": 1
+ },
+ {
+  "id": "A17",
+  "group": "Architecture",
+  "feature": "M01–05 Hall roof and portal",
+  "status": "adopted",
+  "priority": 2
+ },
+ {
+  "id": "A17b",
+  "group": "Architecture",
+  "feature": "M11 extra Autumn triangle",
+  "status": "open",
+  "priority": 3
+ },
+ {
+  "id": "A18",
+  "group": "Architecture",
+  "feature": "K01–05 Tall Tower, blade cone and bridge",
+  "status": "partial",
+  "priority": 1
+ },
+ {
+  "id": "A18b",
+  "group": "Architecture",
+  "feature": "K06 copper cap versus W shoulder",
+  "status": "conflicted",
+  "priority": 2
+ },
+ {
+  "id": "A19",
+  "group": "Architecture",
+  "feature": "E02 Bell turret",
+  "status": "open",
+  "priority": 2
+ },
+ {
+  "id": "A20",
+  "group": "Architecture",
+  "feature": "P01, P03, P05 and P06",
+  "status": "adopted",
+  "priority": 2
+ },
+ {
+  "id": "A20b",
+  "group": "Architecture",
+  "feature": "P02 Observatory apertures",
+  "status": "open",
+  "priority": 2
+ },
+ {
+  "id": "A21",
+  "group": "Architecture",
+  "feature": "G04 Lamp Gallery and P06 turning bay",
+  "status": "partial",
+  "priority": 2
+ },
+ {
+  "id": "A22",
+  "group": "Architecture",
+  "feature": "G06 oriel and G07 seam",
+  "status": "adopted",
+  "priority": 1
+ },
+ {
+  "id": "A22b",
+  "group": "Architecture",
+  "feature": "G07–08 Chimney Range and pots",
+  "status": "adopted",
+  "priority": 1
+ },
+ {
+  "id": "A22c",
+  "group": "Architecture",
+  "feature": "G09–10 deeper roof ranks and square stack",
+  "status": "partial",
+  "priority": 1
+ },
+ {
+  "id": "A23",
+  "group": "Architecture",
+  "feature": "E11 far-right lit hold",
+  "status": "open",
+  "priority": 2
+ },
+ {
+  "id": "A24",
+  "group": "Architecture",
+  "feature": "E10 lower guard and descending wall",
+  "status": "conflicted",
+  "priority": 1
+ },
+ {
+  "id": "A25",
+  "group": "Architecture",
+  "feature": "D05 flanker chimney",
+  "status": "adopted",
+  "priority": 3
+ },
+ {
+  "id": "A26",
+  "group": "Architecture",
+  "feature": "F01 six goal uprights",
+  "status": "adopted",
+  "priority": 2
+ },
+ {
+  "id": "A26b",
+  "group": "Architecture",
+  "feature": "F02 water stand tiers",
+  "status": "partial",
+  "priority": 2
+ },
+ {
+  "id": "A26c",
+  "group": "Architecture",
+  "feature": "F03–04 roof boxes and slope-side stand",
+  "status": "adopted",
+  "priority": 2
+ },
+ {
+  "id": "A26d",
+  "group": "Architecture",
+  "feature": "F07 seating break and stair",
+  "status": "partial",
+  "priority": 2
+ },
+ {
+  "id": "A27",
+  "group": "Architecture",
+  "feature": "F05/Q03, F06 and Q12–13 glasshouses",
+  "status": "adopted",
+  "priority": 3
+ },
+ {
+  "id": "A28",
+  "group": "Architecture",
+  "feature": "Q09/B06 hipped lookout",
+  "status": "open",
+  "priority": 3
+ },
+ {
+  "id": "A29",
+  "group": "Architecture",
+  "feature": "Q10 boathouse from moving lights",
+  "status": "rejected",
+  "priority": 3
+ },
+ {
+  "id": "A30",
+  "group": "Architecture",
+  "feature": "D06 zigzag beneath the shoulders",
+  "status": "open",
+  "priority": 2
+ },
+ {
+  "id": "A31",
+  "group": "Architecture",
+  "feature": "P11, P13 and K07 faint tips",
+  "status": "conflicted",
+  "priority": 3
+ },
+ {
+  "id": "A32",
+  "group": "Architecture",
+  "feature": "Q05–06 dark west gate and flag",
+  "status": "partial",
+  "priority": 2
+ },
+ {
+  "id": "A33",
+  "group": "Architecture",
+  "feature": "R14–16 and R19 rear road",
+  "status": "partial",
+  "priority": 2
+ },
+ {
+  "id": "A34",
+  "group": "Architecture",
+  "feature": "B01–07, M01 and M07–09 approach",
+  "status": "adopted",
+  "priority": 1
+ },
+ {
+  "id": "T01",
+  "group": "Terrain",
+  "feature": "Five skyline ridges and eastern split",
+  "status": "adopted",
+  "priority": 2
+ },
+ {
+  "id": "T02",
+  "group": "Terrain",
+  "feature": "Sensitivity to historical and water gates",
+  "status": "partial",
+  "priority": 2
+ },
+ {
+  "id": "T03",
+  "group": "Terrain",
+  "feature": "East water rim",
+  "status": "adopted",
+  "priority": 2
+ },
+ {
+  "id": "T03b",
+  "group": "Terrain",
+  "feature": "Wet area and inlet views after repair",
+  "status": "open",
+  "priority": 2
+ },
+ {
+  "id": "T04",
+  "group": "Terrain",
+  "feature": "West fan and south point",
+  "status": "adopted",
+  "priority": 2
+ },
+ {
+  "id": "T05",
+  "group": "Terrain",
+  "feature": "Autumn rib",
+  "status": "adopted",
+  "priority": 2
+ },
+ {
+  "id": "T06",
+  "group": "Terrain",
+  "feature": "Full v4 254 m bend",
+  "status": "rejected",
+  "priority": 2
+ },
+ {
+  "id": "T07",
+  "group": "Terrain",
+  "feature": "Coupled land, water, bedding and roots",
+  "status": "adopted",
+  "priority": 2
+ },
+ {
+  "id": "T08",
+  "group": "Terrain",
+  "feature": "Fixed water, quay, upper landing and cliff lip",
+  "status": "adopted",
+  "priority": 1
+ },
+ {
+  "id": "T09",
+  "group": "Terrain",
+  "feature": "Continuous deep-water corridor",
+  "status": "adopted",
+  "priority": 2
+ },
+ {
+  "id": "T10",
+  "group": "Terrain",
+  "feature": "Night hills and the rear skyline",
+  "status": "partial",
+  "priority": 1
+ },
+ {
+  "id": "H01",
+  "group": "Q follow-up",
+  "feature": "Corrected Q input and camera rigs",
+  "status": "adopted",
+  "priority": 1
+ },
+ {
+  "id": "H02",
+  "group": "Q follow-up",
+  "feature": "Service stair regeneration",
+  "status": "adopted",
+  "priority": 1
+ },
+ {
+  "id": "H03",
+  "group": "Q follow-up",
+  "feature": "Walk and old versus shifted join probes",
+  "status": "partial",
+  "priority": 1
+ },
+ {
+  "id": "H04",
+  "group": "Q follow-up",
+  "feature": "Top 190 lawn rows",
+  "status": "partial",
+  "priority": 1
+ },
+ {
+  "id": "H05",
+  "group": "Q follow-up",
+  "feature": "Blank bases, scree and southern slope",
+  "status": "partial",
+  "priority": 1
+ },
+ {
+  "id": "H06",
+  "group": "Q follow-up",
+  "feature": "Night key, haze and emissive materials",
+  "status": "partial",
+  "priority": 1
+ },
+ {
+  "id": "H06b",
+  "group": "Q follow-up",
+  "feature": "Chamber and flanking lights",
+  "status": "partial",
+  "priority": 2
+ },
+ {
+  "id": "H07",
+  "group": "Q follow-up",
+  "feature": "Further western wall openings and flagged ledge",
+  "status": "open",
+  "priority": 2
+ },
+ {
+  "id": "H08",
+  "group": "Q follow-up",
+  "feature": "Corrected Q lake evidence",
+  "status": "adopted",
+  "priority": 2
+ },
+ {
+  "id": "H09",
+  "group": "Q follow-up",
+  "feature": "Approval and evidence boundary",
+  "status": "adopted",
+  "priority": 3
+ }
+]

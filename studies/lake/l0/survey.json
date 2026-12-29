@@ -1,0 +1,53 @@
+{
+  "feature": "lake_l0_survey",
+  "baseline": "build/greybox_zfight/rear_candidate/approach.blend",
+  "build": "campus",
+  "source": "build/castle_greybox.blend",
+  "rear_probes": true,
+  "render_profile": "rear",
+  "views": [
+    {
+      "name": "above",
+      "camera": "CAM_REF_ABOVE",
+      "light": "above",
+      "size": [
+        4280,
+        2148
+      ],
+      "samples": 12,
+      "reference": "reference/above.png"
+    },
+    {
+      "name": "below",
+      "camera": "CAM_REF_BELOW",
+      "light": "below",
+      "size": [
+        1683,
+        935
+      ],
+      "samples": 12,
+      "reference": "reference/below.png"
+    },
+    {
+      "name": "winter",
+      "camera": "CAM_REAR_A",
+      "light": "below",
+      "size": [
+        6356,
+        3256
+      ],
+      "samples": 12,
+      "reference": "reference/rear-winter.png"
+    },
+    {
+      "name": "reverse",
+      "camera": "CAM_REAR_B",
+      "light": "below",
+      "size": [
+        3178,
+        1628
+      ],
+      "samples": 12
+    }
+  ]
+}

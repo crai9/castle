@@ -5,7 +5,6 @@ python src/study/jobs.py --layers hall court
 """
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor, as_completed
 import fcntl
 import json
 import os
@@ -16,10 +15,11 @@ import sys
 
 from PIL import Image
 
-if __package__:
-    from . import references
-else:
-    import references
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from src.blender_queue import blender_slot
+from src.study import references
 
 
 ROOT = references.ROOT
@@ -42,6 +42,8 @@ def plan(source, layers):
             source = supplied.relative_to(ROOT / "reference").as_posix()
     if source is not None and source not in spec["images"]:
         raise ValueError(f"No reviewed source named {source!r} under reference/")
+    if source and not (ROOT / "reference" / source).is_file():
+        raise ValueError(f"Install the local original reference/{source} and run make refs")
     jobs = {}
     for layer in spec["layer_zones"]:
         if layers and layer not in layers:
@@ -64,6 +66,8 @@ def plan(source, layers):
 
 
 def preview(layer, views, timeout=75):
+    from src.thermal import guard_local
+    guard_local()
     folder = STUDY / f"preview_{layer}"
     folder.mkdir(parents=True, exist_ok=True)
     command = [
@@ -121,11 +125,10 @@ def main():
     parser.add_argument(
         "--plan", action="store_true", help="Refresh briefs and list jobs without Blender."
     )
-    parser.add_argument("--workers", type=int, choices=(1, 2), default=2)
+    parser.add_argument("--workers", type=int, choices=(1,), default=1)
     args = parser.parse_args()
     STUDY.mkdir(parents=True, exist_ok=True)
-    # Two Metal processes share unified memory. A second invocation would both
-    # exceed the limit and risk writing to the same per-layer files.
+    # Plans and previews in this checkout share the same reference briefs.
     with (STUDY / "previews.lock").open("a") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -136,31 +139,21 @@ def main():
             print(f"{layer:<9} {', '.join(views):<14} build/study/preview_{layer}/", flush=True)
         if args.plan:
             return 0
-        # Metal occasionally stalls during simultaneous Blender startup.
-        # Keep the other queue moving. Retry a timeout alone after it drains.
-        retry = []
-        failed = False
-        with ThreadPoolExecutor(max_workers=args.workers) as pool:
-            futures = {pool.submit(preview, layer, views): layer for layer, views in jobs.items()}
-            for task in as_completed(futures):
-                error = task.exception()
-                if isinstance(error, subprocess.TimeoutExpired):
-                    retry.append(futures[task])
-                elif error:
-                    print(f"{futures[task]} failed. {error}", file=sys.stderr)
-                    failed = True
-        for layer in retry:
-            print(f"Retrying timed-out {layer} preview in isolation", flush=True)
-            try:
+        with blender_slot():
+            retry = []
+            for layer, views in jobs.items():
+                try:
+                    preview(layer, views)
+                except subprocess.TimeoutExpired:
+                    retry.append(layer)
+            for layer in retry:
+                print(f"Retrying timed-out {layer} preview in isolation", flush=True)
                 preview(layer, jobs[layer], timeout=180)
-            except (OSError, RuntimeError, subprocess.TimeoutExpired) as error:
-                print(f"{layer} retry failed. {error}", file=sys.stderr)
-                failed = True
-        return int(failed)
+        return 0
 
 
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (KeyError, OSError, ValueError) as error:
+    except (KeyError, OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as error:
         sys.exit(str(error))

@@ -2,13 +2,17 @@
 
 ## Tested environment
 
-On 12 December 2026 the project ran in Blender **5.3.1** (build `6dba84d904e6`) on an Apple M3 Pro with an 18-core GPU. The app lives at `/Applications/Blender.app/Contents/MacOS/Blender`. Override the path with `make study BLENDER="/path/to/Blender"`. Headless Blender needs macOS services and Metal access. **Always render on Metal GPU** — in a restricted sandbox use the approved external execution path. Do not silently fall back to CPU; if Metal/GPU is unavailable or fails to initialize, stop and tell the owner there is a problem.
+On 12 December 2026 the project ran in Blender **5.3.1** (build `6dba84d904e6`) on an Apple M3 Pro with an 18-core GPU. The app lives at `/Applications/Blender.app/Contents/MacOS/Blender`. Override the path with `BLENDER="/path/to/Blender"` on Make commands. All sessions use [one Blender queue per machine](parallel.md#one-blender-queue), including custom invocations. Headless Blender needs macOS services and Metal access. **Use Metal for all Mac renders** — in a restricted sandbox use the approved external execution path. Do not silently fall back to CPU; if Metal/GPU is unavailable or fails to initialize, stop and tell the owner there is a problem.
 
 - Blender bundles Python 3.13.13 and NumPy. Use JSON, the standard library and Blender modules for scene scripts. The separate host environment supplies Pillow and NumPy for image intake and publishing. See [setup](../README.md#rebuild-the-study). Override the host with `PYTHON=/path/to/python` on Make commands.
 - [Assembly](../src/study/build.py) uses Cycles on Metal, three diffuse bounces, AgX with Medium High Contrast and a procedural world. A finite volume called `STUDY_ValleyAir` scatters light through the scene. The volume displays as wire and has no surface shader. Use the scripted views to switch the sun, cloud field, exposure and air density together. Selecting a camera in Blender alone leaves the current lighting in place.
 - [Materials](../src/study/surfaces.py) use four generated swatches and a separate foliage atlas. [The roof builder](../src/study/roofing.py) clips individual slates to eligible sloping faces and keeps the deck below. The solid viewport shows the underlying geometry. Render in Cycles to evaluate masked leaves, bevels, grime, relief and reflections. EEVEE uses `BLENDER_EEVEE`. Materials already have node trees. Omit the deprecated `Material.use_nodes` assignment.
 - [Visibility](../src/greybox/plate_visibility.py) compiles [the rasteriser](../src/verify/visible_faces.c) with `cc` into `build/` as needed. The cyan overlay shows visible boundaries, creases and depth changes. It omits dense planting, the air boundary and individual slates for legibility. The roof decks and architectural edges remain visible.
 - On this Mac, CPU Cycles can produce black patches at coplanar greybox faces and runs several times slower than Metal. Use Metal for all working and reference renders. Stop if Metal is unavailable.
+
+## Windows render worker
+
+The [automatic review workflow](render_worker.md) prefers Windows Blender 5.3.1 on the RTX 4080 with OptiX only. It stops on device mismatch or failure. Keep both images of each review pair on one backend.
 
 ## Unreal contract
 

@@ -295,6 +295,40 @@ class SceneRaycaster:
 
         return hits
 
+    def ground_support(self, origin: Vector, hits: list[dict[str, Any]]) -> dict[str, Any] | None:
+        """Resolve a vertical edge tied with the top of a tread at the same point.
+
+        A BVH can return either face first. The 5 mm advance in ray_cast_all
+        then skips the other one. Query adjacent faces only at a vertical hit
+        and require the original XY to be inside an upward triangle at that Z.
+        """
+        for hit in hits:
+            if hit["normal"].z > 0.30:
+                return hit
+            if abs(hit["normal"].z) > 1e-6:
+                continue
+            point = hit["location"]
+            best = None
+            for _, normal, idx, _ in self.bvh.find_nearest_range(point, 1e-5):
+                if normal.z <= 0.30 or (best and normal.z <= best["normal"].z):
+                    continue
+                a, b, c = (self.verts[i] for i in self.polys[idx])
+                # Signed area in XY. There is no lateral snap or gap tolerance.
+                edges = [
+                    (q.x - p.x) * (origin.y - p.y) - (q.y - p.y) * (origin.x - p.x)
+                    for p, q in ((b, c), (c, a), (a, b))
+                ]
+                area = sum(edges)
+                if min(edges) < 0 or area <= 0:
+                    continue
+                z = (edges[0] * a.z + edges[1] * b.z + edges[2] * c.z) / area
+                if abs(z - point.z) <= 1e-6:
+                    best = dict(hit, normal=normal, object=self.poly_obj_name[idx],
+                                is_stair=self.poly_is_stair[idx])
+            if best:
+                return best
+        return None
+
 
 def build_single_object_bvh(objs: list[bpy.types.Object]) -> BVHTree | None:
     verts: list[Vector] = []
@@ -832,11 +866,7 @@ def audit_gate2_walkthrough(spec: dict[str, Any], rc: SceneRaycaster) -> dict[st
             # --- 2a. Downward ground support raycast ---
             cast_origin = Vector((p.x, p.y, p.z + 1.60))
             hits = rc.ray_cast_all(cast_origin, down, max_dist=5.60)
-            ground_hit = None
-            for h in hits:
-                if h["normal"].z > 0.30:
-                    ground_hit = h
-                    break
+            ground_hit = rc.ground_support(cast_origin, hits)
 
             if ground_hit is None:
                 ground_gaps.append(

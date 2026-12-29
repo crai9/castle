@@ -1,0 +1,161 @@
+view,fit,target_x,target_y
+L,LH,5493,884
+L,LH,5551,886
+L,LH,5610,884
+L,LH,5661,888
+L,LH,5722,890
+L,LH,5775,891
+L,LH,5826,888
+L,LH,5882,895
+H,LH,5105,780
+H,LH,5141,780
+H,LH,5180,782
+H,LH,5215,785
+H,LH,5250,786
+H,LH,5285,787
+H,LH,5319,788
+H,LH,5353,790
+A,LH,406,641
+A,LH,419,641
+A,LH,432,641
+A,LH,445,641
+A,LH,458,640
+A,LH,471,640
+A,LH,483,640
+A,LH,496,639
+B,LH,,
+B,LH,,
+B,LH,,
+B,LH,,
+B,LH,,
+B,LH,,
+B,LH,,
+B,LH,,
+L,mix,5493,884
+L,mix,5551,886
+L,mix,5610,884
+L,mix,5661,888
+L,mix,5722,890
+L,mix,5775,891
+L,mix,5826,888
+L,mix,5882,895
+H,mix,5105,780
+H,mix,5141,780
+H,mix,5180,782
+H,mix,5215,785
+H,mix,5250,786
+H,mix,5285,787
+H,mix,5319,788
+H,mix,5353,790
+A,mix,406,641
+A,mix,419,641
+A,mix,432,641
+A,mix,445,641
+A,mix,458,640
+A,mix,471,640
+A,mix,483,640
+A,mix,496,639
+B,mix,,
+B,mix,,
+B,mix,,
+B,mix,,
+B,mix,,
+B,mix,,
+B,mix,,
+B,mix,,
+L,LHA,5493,884
+L,LHA,5551,886
+L,LHA,5610,884
+L,LHA,5661,888
+L,LHA,5722,890
+L,LHA,5775,891
+L,LHA,5826,888
+L,LHA,5882,895
+H,LHA,5105,780
+H,LHA,5141,780
+H,LHA,5180,782
+H,LHA,5215,785
+H,LHA,5250,786
+H,LHA,5285,787
+H,LHA,5319,788
+H,LHA,5353,790
+A,LHA,406,641
+A,LHA,419,641
+A,LHA,432,641
+A,LHA,445,641
+A,LHA,458,640
+A,LHA,471,640
+A,LHA,483,640
+A,LHA,496,639
+B,LHA,,
+B,LHA,,
+B,LHA,,
+B,LHA,,
+B,LHA,,
+B,LHA,,
+B,LHA,,
+B,LHA,,
+L,lowwater LH,5493,884
+L,lowwater LH,5551,886
+L,lowwater LH,5610,884
+L,lowwater LH,5661,888
+L,lowwater LH,5722,890
+L,lowwater LH,5775,891
+L,lowwater LH,5826,888
+L,lowwater LH,5882,895
+H,lowwater LH,5105,780
+H,lowwater LH,5141,780
+H,lowwater LH,5180,782
+H,lowwater LH,5215,785
+H,lowwater LH,5250,786
+H,lowwater LH,5285,787
+H,lowwater LH,5319,788
+H,lowwater LH,5353,790
+A,lowwater LH,406,641
+A,lowwater LH,419,641
+A,lowwater LH,432,641
+A,lowwater LH,445,641
+A,lowwater LH,458,640
+A,lowwater LH,471,640
+A,lowwater LH,483,640
+A,lowwater LH,496,639
+B,lowwater LH,,
+B,lowwater LH,,
+B,lowwater LH,,
+B,lowwater LH,,
+B,lowwater LH,,
+B,lowwater LH,,
+B,lowwater LH,,
+B,lowwater LH,,
+L,legacy LH,5493,884
+L,legacy LH,5551,886
+L,legacy LH,5610,884
+L,legacy LH,5661,888
+L,legacy LH,5722,890
+L,legacy LH,5775,891
+L,legacy LH,5826,888
+L,legacy LH,5882,895
+H,legacy LH,5105,780
+H,legacy LH,5141,780
+H,legacy LH,5180,782
+H,legacy LH,5215,785
+H,legacy LH,5250,786
+H,legacy LH,5285,787
+H,legacy LH,5319,788
+H,legacy LH,5353,790
+A,legacy LH,406,641
+A,legacy LH,419,641
+A,legacy LH,432,641
+A,legacy LH,445,641
+A,legacy LH,458,640
+A,legacy LH,471,640
+A,legacy LH,483,640
+A,legacy LH,496,639
+B,legacy LH,,
+B,legacy LH,,
+B,legacy LH,,
+B,legacy LH,,
+B,legacy LH,,
+B,legacy LH,,
+B,legacy LH,,
+B,legacy LH,,

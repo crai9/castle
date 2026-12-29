@@ -1,12 +1,14 @@
 """Blender-side deterministic assembly, geometry diagnostics and matched rendering."""
 import json
+import math
+from contextlib import contextmanager
 from pathlib import Path
 import sys
 from types import SimpleNamespace
 
 import bpy
 import numpy as np
-from mathutils import Vector
+from mathutils import Quaternion, Vector
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(ROOT / "src")]
@@ -65,8 +67,124 @@ def assemble():
     bpy.ops.wm.save_as_mainfile(filepath=str(work / "candidate.blend"), compress=True)
 
 
+def evening(dusk):
+    """Relight the existing sky and atmosphere. study.view resets them for each shot."""
+    key = scene.objects["SUN_Key"]
+    key.data.energy = 0.31 if dusk else 0.091
+    key.data.angle = math.radians(18 if dusk else 10)
+    key.data.color = (0.52, 0.73, 1.0)
+    key.rotation_euler = study._sun_rotation_from_az_el(148 if dusk else 92, 27)
+    fill = scene.objects["SUN_SoftFill"]
+    fill.data.energy = 0.048 if dusk else 0.009
+    scatter = scene.objects["STUDY_ValleyAir"].active_material.node_tree.nodes["Moisture"]
+    scatter.inputs["Density"].default_value = 0.00057 if dusk else 0.00135
+    scatter.inputs["Anisotropy"].default_value = 0.15
+    nodes = scene.world.node_tree.nodes
+    sky = next(node for node in nodes if node.type == "BACKGROUND")
+    sky.inputs["Strength"].default_value = 0.056 if dusk else 0.009
+    horizon = next(node for node in nodes if node.type == "MIX_RGB")
+    horizon.inputs[2].default_value = (0.38, 0.64, 1.0, 1.0)
+    ramp = next(node for node in nodes if node.type == "VALTORGB")
+    lo, hi = ramp.color_ramp.elements
+    lo.color, hi.color = (0.07, 0.21, 0.42, 1.0), (0.41, 0.67, 1.0, 1.0)
+
+
+def moonlight(light):
+    """Raking light from the west for the south-facing inspection cameras."""
+    mist = light in ("moonfog", "lowmist")
+    key = scene.objects["SUN_Key"]
+    key.rotation_euler = study._sun_rotation_from_az_el(286, 24)
+    key.data.energy = 0.57 if mist else 0.52
+    key.data.color = (0.52, 0.81, 1.0)
+    key.data.angle = math.radians(15)
+    fill = scene.objects["SUN_SoftFill"]
+    fill.rotation_euler = study._sun_rotation_from_az_el(18, 38)
+    fill.data.energy = 0.065 if mist else 0.095
+    fill.data.color = (0.67, 0.82, 1.0)
+    air = scene.objects["STUDY_ValleyAir"].active_material.node_tree.nodes["Moisture"]
+    air.inputs["Density"].default_value = 0.0025
+    sky = next(n for n in scene.world.node_tree.nodes if n.type == "BACKGROUND")
+    sky.inputs["Strength"].default_value = 0.009 if mist else 0.035
+    scene.view_settings.look = "None" if mist else "AgX - Medium Low Contrast"
+    if light == "lowmist":
+        # Hold the grazing key. Reduce the contribution of the blue sky to the water.
+        fill.data.energy = 0.04
+        sky.inputs["Strength"].default_value = 0.003
+
+
+@contextmanager
+def courtyard_mist(light):
+    """Keep the haze below the eaves in both physical camera positions."""
+    if light not in ("moonfog", "lowmist"):
+        yield
+        return
+    material = scene.objects["STUDY_ValleyAir"].active_material
+    tree = material.node_tree
+    density = tree.nodes["Moisture"].inputs["Density"]
+    if density.is_linked:
+        raise ValueError("Valley air already has a spatial density field")
+    temporary = []
+    rate = material.cycles.volume_step_rate
+    try:
+        for name in ("ShaderNodeNewGeometry", "ShaderNodeSeparateXYZ", "ShaderNodeMapRange"):
+            temporary.append(tree.nodes.new(name))
+        position, axes, ramp = temporary
+        ramp.interpolation_type = "SMOOTHERSTEP"
+        bottom, top = (0.024, 0.00052) if light == "lowmist" else (0.016, 0.00078)
+        for name, value in (("From Min", 62.0), ("From Max", 95.0),
+                            ("To Min", bottom), ("To Max", top)):
+            ramp.inputs[name].default_value = value
+        tree.links.new(position.outputs["Position"], axes.inputs[0])
+        tree.links.new(axes.outputs["Z"], ramp.inputs["Value"])
+        tree.links.new(ramp.outputs["Result"], density)
+        # The falloff spans 33 m. There is no fine noise to resolve.
+        material.cycles.volume_step_rate = 4.0
+        yield
+    finally:
+        material.cycles.volume_step_rate = rate
+        for node in reversed(temporary):
+            tree.nodes.remove(node)
+
+
+@contextmanager
+def valley_emission(light):
+    """Scale only the distant camera-ray haze. Restore both material graphs after each view."""
+    changes = []
+    try:
+        if light in ("moonlit", "moonfog", "lowmist"):
+            for name in ("Study • Outer valley", "Study • Outer woodland"):
+                material = bpy.data.materials.get(name)
+                if material is None or material.node_tree is None:
+                    continue
+                tree = material.node_tree
+                for node in list(tree.nodes):
+                    if node.type != "BSDF_PRINCIPLED":
+                        continue
+                    strength = node.inputs["Emission Strength"]
+                    if not strength.is_linked:
+                        continue
+                    original = strength.links[0].from_socket
+                    scale = tree.nodes.new("ShaderNodeMath")
+                    changes.append((tree, original, strength, scale))
+                    scale.operation = "MULTIPLY"
+                    scale.inputs[1].default_value = 0.004 if light == "lowmist" else 0.009
+                    tree.links.new(original, scale.inputs[0])
+                    tree.links.new(scale.outputs[0], strength)
+        yield
+    finally:
+        for tree, original, strength, scale in reversed(changes):
+            tree.nodes.remove(scale)
+            tree.links.new(original, strength)
+
+
 def set_view(view):
-    study.view(scene, view["light"], 1)
+    light = view["light"]
+    night_study = light in ("dusk", "night", "moonlit", "moonfog", "lowmist")
+    study.view(scene, "below" if night_study else light, 1)
+    if night_study:
+        evening(light == "dusk")
+        if light in ("moonlit", "moonfog", "lowmist"):
+            moonlight(light)
     if "camera" in view:
         scene.camera = scene.objects[view["camera"]]
     else:
@@ -76,9 +194,27 @@ def set_view(view):
             scene.collection.objects.link(cam)
         pos, look, lens = view["pose"]
         cam.location = pos
-        cam.rotation_euler = (Vector(look) - Vector(pos)).to_track_quat("-Z", "Y").to_euler()
+        aim = (Vector(look) - Vector(pos)).to_track_quat("-Z", "Y")
+        # This camera is reused. Reset every optical setting when switching
+        # between a fitted gate and a conventional centred inspection.
+        fit = view.get("inspection")
+        if "pose_roll_deg" in view:
+            fit = {"roll_deg": view["pose_roll_deg"], "principal_offset_px": (0, 0)}
+        if fit:
+            cam.rotation_mode = "QUATERNION"
+            cam.rotation_quaternion = aim @ Quaternion((0, 0, 1), math.radians(fit["roll_deg"]))
+            dx, dy = fit["principal_offset_px"]
+            cam.data.shift_x = -dx / view["size"][0]
+            cam.data.shift_y = dy / view["size"][0]
+            cam.data.sensor_fit = "HORIZONTAL"
+        else:
+            cam.rotation_mode = "XYZ"
+            cam.rotation_euler = aim.to_euler()
+            cam.data.shift_x = cam.data.shift_y = 0
+            cam.data.sensor_fit = "AUTO"
+        cam.data.sensor_width = 36
         cam.data.lens = lens
-        cam.data.clip_end = 3000
+        cam.data.clip_end = 32000 if fit else 3000
         scene.camera = cam
     w, h = view["size"]
     scene.render.resolution_x = w
@@ -114,6 +250,25 @@ def structure():
     return evaluated_triangles(SimpleNamespace(objects=objects), bpy.context.evaluated_depsgraph_get())
 
 
+def measured_east_translation(expected):
+    """Require both tower tips at the nominated offset before probing their glass."""
+    from greybox import promoted_layout as pl
+
+    for name, xy, peak in (
+        ("STR_EastConicalTower", pl.EAST_CONICAL_XY, pl.EAST_CONICAL_PEAK_Z),
+        ("STR_EastSpireTower", pl.EAST_SPIRE_XY, pl.EAST_SPIRE_PEAK_Z),
+    ):
+        obj = scene.objects[name].evaluated_get(bpy.context.evaluated_depsgraph_get())
+        coords = np.empty(len(obj.data.vertices) * 3, np.float32)
+        obj.data.vertices.foreach_get("co", coords)
+        transform = np.asarray(obj.matrix_world)
+        xyz = coords.reshape(-1, 3) @ transform[:3, :3].T + transform[:3, 3]
+        tip = xyz[xyz[:, 2] > xyz[:, 2].max() - 0.001].mean(axis=0)
+        np.testing.assert_allclose(tip - [*xy, peak], expected, atol=0.001, rtol=0,
+                                   err_msg=f"Unexpected east tower displacement in {name}")
+    return expected
+
+
 def diagnose(out):
     # Existing route/socket probes run against actual reopened geometry.
     rc = check.audit.SceneRaycaster(exclude_humans=True)
@@ -122,6 +277,14 @@ def diagnose(out):
         "sockets": check.audit.audit_gate3_interior_sockets(check.SPEC, rc),
         "joins": check.exterior_joins(rc, scene["study_layers"].split(",")),
     }
+    field = {"solid-before": "baseline_east_translation_m", "solid-after": "candidate_east_translation_m"}[phase]
+    if field in recipe:
+        delta = measured_east_translation(recipe[field])
+        checks["joins_at_promoted_sites"] = checks["joins"]
+        checks["east_translation_m"] = delta
+        checks["joins"] = check.exterior_joins(rc, scene["study_layers"].split(","), east_translation=delta)
+        if not {"cone", "spire"} <= checks["joins"]["probes"].keys():
+            raise ValueError("East placement checks require the skyline layer")
     del rc
     geometry = structure()
     np.savez(out / "geometry.npz", **geometry)
@@ -158,9 +321,24 @@ def render(out, view):
         for obj in hidden:
             obj.hide_render = True
         bpy.context.view_layer.update()
+    lamps = []
     try:
-        bpy.ops.render.render(write_still=True)
+        # Both sides receive identical physical sources from the frozen recipe.
+        for x, y, z, watts, radius in view.get("lamps", ()):
+            source = bpy.data.lights.new("Inspection lamp", "POINT")
+            source.energy = watts
+            source.color = (1.0, 0.475, 0.16)
+            source.shadow_soft_size = radius
+            lamp = bpy.data.objects.new(source.name, source)
+            lamps.append((lamp, source))
+            scene.collection.objects.link(lamp)
+            lamp.location = (x, y, z)
+        with valley_emission(view["light"]), courtyard_mist(view["light"]):
+            bpy.ops.render.render(write_still=True)
     finally:
+        for lamp, source in lamps:
+            bpy.data.objects.remove(lamp, do_unlink=True)
+            bpy.data.lights.remove(source)
         for obj in hidden:
             obj.hide_render = False
         bpy.context.view_layer.update()

@@ -1,0 +1,1007 @@
+{
+ "HL": {
+  "title": "High Lantern",
+  "group": "Tower identities",
+  "match": [
+   "P3_HighLantern",
+   "STR_RearHighLantern"
+  ],
+  "description": "J’s tall square shaft with a broad corbelled head, a hipped roof and an open lantern. S and T test eastern sites. U and later winter variants put the chamber on an offset support behind the Garden Arcade. The measured winter and autumn bearings disagree."
+ },
+ "WT": {
+  "title": "Watch Tower",
+  "group": "Tower identities",
+  "match": [
+   "R3_Watch_"
+  ],
+  "description": "The short square tower in front of the eastern range in Q’s autumn view. A separate addition from the winter lantern."
+ },
+ "WL": {
+  "title": "West Lantern",
+  "group": "Tower identities",
+  "match": [
+   "R3_WestLantern"
+  ],
+  "description": "The moved, compressed version of J’s High Lantern. Its head is much lower in Q."
+ },
+ "JL": {
+  "title": "Gallery landing",
+  "group": "Tower identities",
+  "match": [
+   "R3_Landing_"
+  ],
+  "description": "This landing inherits the original High Lantern object name in Q. It carries a pier beneath the curved passage from R onward."
+ },
+ "NT": {
+  "title": "North Tower",
+  "group": "Tower identities",
+  "match": [
+   "R3_S04_"
+  ],
+  "description": "The largest blue-green tower on the right at night. Also called S04 or the western drum. Its broad slate cone carries the dormers."
+ },
+ "IV": {
+  "title": "Ivy Turret",
+  "group": "Tower identities",
+  "match": [
+   "R3_Range_"
+  ],
+  "description": "Peach oriel with leaded windows in the close view. The cone at the left end of the night gallery. Separate from the octagonal court turret beside the Great Hall."
+ },
+ "CR": {
+  "title": "Chimney Range",
+  "group": "Tower identities",
+  "match": [
+   "R3_Clerestory_"
+  ],
+  "description": "The slate roof and three chimney pots across the oriel view. From R onward the chimney pots sit on a separate cross wing about 24 m behind the oriel glazing."
+ },
+ "MI": {
+  "title": "Ivy back range",
+  "group": "Tower identities",
+  "match": [
+   "R4_Middle_"
+  ],
+  "description": "The second set of roofs beyond the three chimney pots, with a stepped parapet and a single flue. Both oriel frames show these rooflines."
+ },
+ "IG": {
+  "title": "Ivy Gallery",
+  "group": "Tower identities",
+  "match": [
+   "R3_IvyGallery_"
+  ],
+  "description": "Peach, round-arched bays beside the Ivy Turret. From R onward these are the first three bays of the curved passage."
+ },
+ "HG": {
+  "title": "High Gallery",
+  "group": "Tower identities",
+  "match": [
+   "P3_HighRange",
+   "P3_HighRidge",
+   "STR_RearHighGallery",
+   "R3_Arcade_"
+  ],
+  "description": "The long high connecting bays beyond the landing. In Q they end at the Rear Keep. R connects the two towers through an open aisle."
+ },
+ "GA": {
+  "title": "Garden Arcade",
+  "group": "Tower identities",
+  "match": [
+   "STUDY_Range_GardenArcade",
+   "STR_GardenArcade"
+  ],
+  "description": "Arches at the top left of the aerial. This is still a separate range. Its spacing strongly resembles the north gallery."
+ },
+ "GR": {
+  "title": "Garden return",
+  "group": "Tower identities",
+  "match": [
+   "P3_GardenArcadeRear",
+   "STR_RearHighGardenReturn"
+  ],
+  "description": "The masonry behind the aerial arcade."
+ },
+ "RK": {
+  "title": "Rear Keep",
+  "group": "Tower identities",
+  "match": [
+   "P3_HighBlock",
+   "STR_RearHighKeep",
+   "STR_RearHighOutshot"
+  ],
+  "description": "The tall rectangular end block in Q. R retains the footing and opens the upper gallery into the North Tower."
+ },
+ "ND": {
+  "title": "Winter Needle",
+  "group": "Tower identities",
+  "match": [
+   "P3_HighNeedle",
+   "STR_RearHighNeedle"
+  ],
+  "description": "Slender pointed turret at the right edge of the winter keep in J. Its footprint competes with the North Tower."
+ },
+ "HC": {
+  "title": "High Cone",
+  "group": "Tower identities",
+  "match": [
+   "P3_HighCone",
+   "STR_RearHighCone"
+  ],
+  "description": "Small cone behind the aerial arcade."
+ },
+ "FP": {
+  "title": "Far Peak",
+  "group": "Tower identities",
+  "match": [
+   "P3_HighFarPeak",
+   "STR_RearHighFarPeak"
+  ],
+  "description": "The other gable and pointed roof at the back of the garden."
+ },
+ "TT": {
+  "title": "Tall Tower",
+  "group": "Bridge & east court",
+  "match": [
+   "STR_TallGrandTower",
+   "STUDY_Skyline_ButtressedTower",
+   "R3_HighCrown_"
+  ],
+  "description": "The tall buttressed shaft with the flat battlemented crown. Red in Q."
+ },
+ "BH": {
+  "title": "Bridge stair",
+  "group": "Bridge & east court",
+  "match": [
+   "R4_BridgeHood_"
+  ],
+  "description": "The stepped stone return under the skybridge behind the ivy oriel. It wraps the north flank of the Round Tower stair and leaves its roof tip visible."
+ },
+ "SP": {
+  "title": "Spiral turret",
+  "group": "Bridge & east court",
+  "match": [
+   "R3_NorthSpiral_"
+  ],
+  "description": "Small domed shaft against the Tall Tower in the ivy view."
+ },
+ "SB": {
+  "title": "Skybridge",
+  "group": "Bridge & east court",
+  "match": [
+   "STR_SkybridgeArch",
+   "STUDY_Skyline_Bridge",
+   "STUDY_Skyline_Curtain"
+  ],
+  "description": "The single high arch between the round and tall towers, including its lower screen."
+ },
+ "RT": {
+  "title": "Round Tower",
+  "group": "Bridge & east court",
+  "match": [
+   "STR_RoundGrandTower",
+   "STUDY_Skyline_RoundTower"
+  ],
+  "description": "The gold, cone-roofed tower beside the skybridge. Distinct from the much larger North Tower in the night views."
+ },
+ "CB": {
+  "title": "Clock Tower",
+  "group": "Bridge & east court",
+  "match": [
+   "STR_ClockBellTower",
+   "STUDY_Skyline_ClockAndLanterns",
+   "Rear_Bell",
+   "Rear_Belfry",
+   "R3_OpenBell_",
+   "R3_BelfryFoot_"
+  ],
+  "description": "Square open belfry with a clock. Right of the Watch in autumn and left of the Tall Tower in the ivy view."
+ },
+ "BT": {
+  "title": "Bell turret",
+  "group": "Bridge & east court",
+  "match": [
+   "STR_BellTowerTurret"
+  ],
+  "description": ""
+ },
+ "CW": {
+  "title": "Clock walk",
+  "group": "Bridge & east court",
+  "match": [
+   "R3_ClockCourt_"
+  ],
+  "description": ""
+ },
+ "SH": {
+  "title": "Stair House",
+  "group": "Bridge & east court",
+  "match": [
+   "R3_StairHouse_"
+  ],
+  "description": ""
+ },
+ "SR": {
+  "title": "South Range",
+  "group": "Bridge & east court",
+  "match": [
+   "R3_SouthRange_"
+  ],
+  "description": "Gabled passage and upper room between the Watch door and the clock."
+ },
+ "EA": {
+  "title": "East Gallery",
+  "group": "Bridge & east court",
+  "match": [
+   "STR_ArchedGalleryWing",
+   "STUDY_Skyline_Gallery"
+  ],
+  "description": ""
+ },
+ "EW": {
+  "title": "East Wing",
+  "group": "Bridge & east court",
+  "match": [
+   "STR_EastGothicWing",
+   "STUDY_Skyline_EastRange"
+  ],
+  "description": ""
+ },
+ "EC": {
+  "title": "East Cone",
+  "group": "Bridge & east court",
+  "match": [
+   "STR_EastConicalTower"
+  ],
+  "description": ""
+ },
+ "ES": {
+  "title": "East Spire",
+  "group": "Bridge & east court",
+  "match": [
+   "STR_EastSpireTower"
+  ],
+  "description": ""
+ },
+ "EL": {
+  "title": "East roof details",
+  "group": "Bridge & east court",
+  "match": [
+   "STUDY_Skyline_EastLanterns"
+  ],
+  "description": "Shared dressings on the eastern turrets."
+ },
+ "CC": {
+  "title": "Cliff connector",
+  "group": "Bridge & east court",
+  "match": [
+   "STR_CliffsideArchedConnector",
+   "STUDY_Skyline_WestConnector"
+  ],
+  "description": ""
+ },
+ "NF": {
+  "title": "North flanker",
+  "group": "North court",
+  "match": [
+   "R3_Flanker_",
+   "R3_Flue_"
+  ],
+  "description": "Slate-capped drum at the left shoulder of the North Tower."
+ },
+ "DS": {
+  "title": "Domed shoulder",
+  "group": "North court",
+  "match": [
+   "R3_S05_"
+  ],
+  "description": "S05, the tall round shoulder with the copper dome."
+ },
+ "LC": {
+  "title": "Open cupola",
+  "group": "North court",
+  "match": [
+   "R3_S06_",
+   "R3_CupolaLink_"
+  ],
+  "description": "S06, the lower open-sided dome and its link."
+ },
+ "CH": {
+  "title": "Chimes Tower",
+  "group": "North court",
+  "match": [
+   "R3_Chimes_",
+   "R3_Cowl_"
+  ],
+  "description": "The square foreground spire and dial at the left in both night views. Separate from the Clock Tower by the bridge."
+ },
+ "OB": {
+  "title": "Observatory",
+  "group": "North court",
+  "match": [
+   "R3_Observatory_"
+  ],
+  "description": ""
+ },
+ "CL": {
+  "title": "Chimes bridge",
+  "group": "North court",
+  "match": [
+   "R3_ChimeLink_"
+  ],
+  "description": ""
+ },
+ "MC": {
+  "title": "Middle Cone",
+  "group": "North court",
+  "match": [
+   "R3_Mid_"
+  ],
+  "description": ""
+ },
+ "RO": {
+  "title": "Rotunda",
+  "group": "North court",
+  "match": [
+   "R3_Rotunda_"
+  ],
+  "description": "The round domed hall below the night skyline."
+ },
+ "LG": {
+  "title": "Lamp Gallery",
+  "group": "North court",
+  "match": [
+   "R3_LampGallery_"
+  ],
+  "description": "The sloping line of illuminated openings in the lower night view."
+ },
+ "RG": {
+  "title": "Rotunda return",
+  "group": "North court",
+  "match": [
+   "R3_RoundLink_"
+  ],
+  "description": ""
+ },
+ "SC": {
+  "title": "Small Cone",
+  "group": "North court",
+  "match": [
+   "R3_Small_"
+  ],
+  "description": ""
+ },
+ "SG": {
+  "title": "Service gable",
+  "group": "North court",
+  "match": [
+   "R3_EastGable_",
+   "R3_Hearth_"
+  ],
+  "description": ""
+ },
+ "WG": {
+  "title": "Winter Garden",
+  "group": "North court",
+  "match": [
+   "R3_WinterGarden_"
+  ],
+  "description": ""
+ },
+ "FH": {
+  "title": "Fern House",
+  "group": "North court",
+  "match": [
+   "R3_FernHouse_"
+  ],
+  "description": ""
+ },
+ "PH": {
+  "title": "Palm House",
+  "group": "North court",
+  "match": [
+   "R3_PalmHouse_"
+  ],
+  "description": ""
+ },
+ "OR": {
+  "title": "Orangery",
+  "group": "North court",
+  "match": [
+   "R3_Orangery_"
+  ],
+  "description": ""
+ },
+ "GH": {
+  "title": "Great Hall",
+  "group": "Great Hall & garden",
+  "match": [
+   "STR_GreatHall",
+   "STUDY_Hall_"
+  ],
+  "description": "The large buttressed hall in the aerial foreground. Select the belfries and roof lantern separately."
+ },
+ "HF": {
+  "title": "Hall belfries",
+  "group": "Great Hall & garden",
+  "match": [
+   "STUDY_Hall_Belfries"
+  ],
+  "description": ""
+ },
+ "HR": {
+  "title": "Hall roof lantern",
+  "group": "Great Hall & garden",
+  "match": [
+   "STUDY_Hall_RoofLantern"
+  ],
+  "description": "The slim lantern on the Hall roof. Different from the square High Lantern in winter."
+ },
+ "MK": {
+  "title": "Main Keep",
+  "group": "Great Hall & garden",
+  "match": [
+   "STR_MachicolatedKeep",
+   "STUDY_Court_MachicolatedKeep"
+  ],
+  "description": ""
+ },
+ "IW": {
+  "title": "Ivy courtyard wing",
+  "group": "Great Hall & garden",
+  "match": [
+   "STR_IvyCourtyardWing",
+   "STUDY_Court_IvyCourtyardWing"
+  ],
+  "description": ""
+ },
+ "IO": {
+  "title": "Court octagon",
+  "group": "Great Hall & garden",
+  "match": [
+   "STR_IvyOctagonalTurret",
+   "STUDY_Court_IvyOctagonalTurret"
+  ],
+  "description": "Small ivy-clad corner next to the Great Hall. Not the peach oriel in the ivy reference."
+ },
+ "WI": {
+  "title": "Wisteria gate",
+  "group": "Great Hall & garden",
+  "match": [
+   "STR_WisteriaGateway",
+   "STUDY_Court_WisteriaGateway"
+  ],
+  "description": ""
+ },
+ "LS": {
+  "title": "Lion bastion",
+  "group": "Great Hall & garden",
+  "match": [
+   "STR_LionShieldBastion",
+   "STUDY_Court_LionShieldBastion"
+  ],
+  "description": ""
+ },
+ "CS": {
+  "title": "Court stairs",
+  "group": "Great Hall & garden",
+  "match": [
+   "STR_CourtyardStairs",
+   "STUDY_Court_CourtyardStairs"
+  ],
+  "description": ""
+ },
+ "CT": {
+  "title": "East court turret",
+  "group": "Great Hall & garden",
+  "match": [
+   "STR_EastCourtTurret",
+   "STUDY_Court_EastCourtTurret"
+  ],
+  "description": ""
+ },
+ "NW": {
+  "title": "Northwest wing",
+  "group": "Great Hall & garden",
+  "match": [
+   "STR_NWConnectingWing",
+   "STUDY_Court_NWConnectingWing"
+  ],
+  "description": ""
+ },
+ "SL": {
+  "title": "Skylit passage",
+  "group": "Great Hall & garden",
+  "match": [
+   "STR_SkylitCorridor",
+   "STUDY_Court_SkylitCorridor"
+  ],
+  "description": ""
+ },
+ "HT": {
+  "title": "Hollow turret",
+  "group": "Great Hall & garden",
+  "match": [
+   "STR_HollowRoundTurret",
+   "STUDY_Court_HollowRoundTurret"
+  ],
+  "description": ""
+ },
+ "NR": {
+  "title": "North court turret",
+  "group": "Great Hall & garden",
+  "match": [
+   "STR_NorthRoundTurret",
+   "STUDY_Court_NorthRoundTurret"
+  ],
+  "description": ""
+ },
+ "FG": {
+  "title": "Formal gardens",
+  "group": "Great Hall & garden",
+  "match": [
+   "STR_FormalGardens",
+   "STUDY_Court_FormalGardens",
+   "STUDY_Ground_GardenLights",
+   "STUDY_Court_LowerParapet"
+  ],
+  "description": ""
+ },
+ "GW": {
+  "title": "Garden ward",
+  "group": "Great Hall & garden",
+  "match": [
+   "R3_GardenWard_",
+   "R3_GardenLoggia_"
+  ],
+  "description": ""
+ },
+ "RR": {
+  "title": "Rear road",
+  "group": "Rear approach",
+  "match": [
+   "P4_ApproachRoad",
+   "P4_ApproachParapets",
+   "STR_RearApproachRoad"
+  ],
+  "description": ""
+ },
+ "BL": {
+  "title": "Approach lantern",
+  "group": "Rear approach",
+  "match": [
+   "P4_LeftLantern",
+   "STR_RearApproachLantern"
+  ],
+  "description": ""
+ },
+ "BG": {
+  "title": "Approach gables",
+  "group": "Rear approach",
+  "match": [
+   "P4_LeftGable",
+   "P4_LeftShoulder",
+   "STR_RearApproachGable"
+  ],
+  "description": ""
+ },
+ "BI": {
+  "title": "Inner cone",
+  "group": "Rear approach",
+  "match": [
+   "P4_InnerCone"
+  ],
+  "description": ""
+ },
+ "BC": {
+  "title": "Road cone",
+  "group": "Rear approach",
+  "match": [
+   "P4_WestCone",
+   "STR_RearApproachCones"
+  ],
+  "description": ""
+ },
+ "ER": {
+  "title": "East return",
+  "group": "Rear approach",
+  "match": [
+   "P4_EastWingReturn",
+   "STR_EastWingReturn"
+  ],
+  "description": ""
+ },
+ "BR": {
+  "title": "Back range",
+  "group": "Rear approach",
+  "match": [
+   "P4_BackRoof",
+   "STR_RearMiddleBackRange"
+  ],
+  "description": ""
+ },
+ "MR": {
+  "title": "Middle range",
+  "group": "Rear approach",
+  "match": [
+   "P4_Middle",
+   "STR_RearMiddleRange"
+  ],
+  "description": ""
+ },
+ "MS": {
+  "title": "Middle spire",
+  "group": "Rear approach",
+  "match": [
+   "P4_MiddleSpire",
+   "STR_RearMiddleSpire"
+  ],
+  "description": ""
+ },
+ "ST": {
+  "title": "Stepped wing",
+  "group": "Rear approach",
+  "match": [
+   "P4_Step",
+   "STR_RearMiddleStep"
+  ],
+  "description": ""
+ },
+ "XR": {
+  "title": "Cross range",
+  "group": "Rear approach",
+  "match": [
+   "P4_Cross",
+   "STR_RearMiddleCross"
+  ],
+  "description": ""
+ },
+ "RL": {
+  "title": "Rear link",
+  "group": "Rear approach",
+  "match": [
+   "P4_RightLink"
+  ],
+  "description": ""
+ },
+ "EG": {
+  "title": "End gable",
+  "group": "Rear approach",
+  "match": [
+   "P4_EndGable",
+   "STR_RearMiddleEastReturn"
+  ],
+  "description": ""
+ },
+ "RW": {
+  "title": "Rear terraces",
+  "group": "Rear approach",
+  "match": [
+   "P3_RetainingWalls",
+   "P3_NWLanding",
+   "P3_IntermediateCourtyard",
+   "P3_UpperLanding",
+   "P5_MidSlopeRetaining",
+   "STR_RearHighRetaining",
+   "STR_RearTerraces"
+  ],
+  "description": ""
+ },
+ "RS": {
+  "title": "Rear stair",
+  "group": "Rear approach",
+  "match": [
+   "P3_TerraceSteps",
+   "STR_RearCastleStair"
+  ],
+  "description": ""
+ },
+ "BS": {
+  "title": "Lower descent",
+  "group": "Rear approach",
+  "match": [
+   "P5_Lower",
+   "P5_RetainingArcade",
+   "STR_RearHillsideSteps",
+   "STR_RearLowerBridge"
+  ],
+  "description": ""
+ },
+ "BG2": {
+  "title": "Chimney gable",
+  "group": "Rear approach",
+  "match": [
+   "P5_ChimneyGable"
+  ],
+  "description": ""
+ },
+ "LH": {
+  "title": "Low hall",
+  "group": "Rear approach",
+  "match": [
+   "P5_LowRoof"
+  ],
+  "description": ""
+ },
+ "BD": {
+  "title": "Rear drum",
+  "group": "Rear approach",
+  "match": [
+   "P5_Drum"
+  ],
+  "description": ""
+ },
+ "FB": {
+  "title": "Enclosure",
+  "group": "Rear approach",
+  "match": [
+   "P5_FrontWall",
+   "P5_Right",
+   "P5_ShortReturn",
+   "P5_Cluster",
+   "STR_RearEnclosure"
+  ],
+  "description": ""
+ },
+ "PR": {
+  "title": "Projecting bay",
+  "group": "Rear approach",
+  "match": [
+   "P5_Projection"
+  ],
+  "description": ""
+ },
+ "LA": {
+  "title": "Sunken lawn",
+  "group": "Lawn & ascent",
+  "match": [
+   "STR_SunkenLawn"
+  ],
+  "description": ""
+ },
+ "GS": {
+  "title": "Grand staircase",
+  "group": "Lawn & ascent",
+  "match": [
+   "STR_GrandStaircase",
+   "STUDY_Ascent_StairDressing"
+  ],
+  "description": ""
+ },
+ "AS": {
+  "title": "Ascent",
+  "group": "Lawn & ascent",
+  "match": [
+   "STR_Ascent",
+   "STR_UpperCrag",
+   "STUDY_Ascent_Parapets",
+   "STUDY_Ascent_TerraceReturns"
+  ],
+  "description": ""
+ },
+ "VA": {
+  "title": "Vaulted passage",
+  "group": "Lawn & ascent",
+  "match": [
+   "STUDY_Ascent_VaultedPassage",
+   "STUDY_Ascent_SummitVault",
+   "STUDY_Ascent_PassageLamp"
+  ],
+  "description": ""
+ },
+ "RA": {
+  "title": "Retaining arcade",
+  "group": "Lawn & ascent",
+  "match": [
+   "STR_RetainingArcade"
+  ],
+  "description": ""
+ },
+ "GT": {
+  "title": "Hill gatehouse",
+  "group": "Lawn & ascent",
+  "match": [
+   "STR_HillsideGatehouse",
+   "STUDY_Ascent_WatchAndGate"
+  ],
+  "description": ""
+ },
+ "DR": {
+  "title": "Hill drum",
+  "group": "Lawn & ascent",
+  "match": [
+   "STR_HillsideDrumBastion"
+  ],
+  "description": ""
+ },
+ "DE": {
+  "title": "East hill drum",
+  "group": "Lawn & ascent",
+  "match": [
+   "STR_HillsideDrumBastionEast"
+  ],
+  "description": ""
+ },
+ "WP": {
+  "title": "Crag pavilion",
+  "group": "Lawn & ascent",
+  "match": [
+   "STR_CragWatchPavilion"
+  ],
+  "description": ""
+ },
+ "PO": {
+  "title": "Postern",
+  "group": "Lawn & ascent",
+  "match": [
+   "R3_Postern_"
+  ],
+  "description": ""
+ },
+ "SW": {
+  "title": "South arcade",
+  "group": "Lawn & ascent",
+  "match": [
+   "R3_ScreenCourt_"
+  ],
+  "description": "The curved screen above the lawn. Separate from both long galleries at the rear."
+ },
+ "SE": {
+  "title": "East stair drum",
+  "group": "Lawn & ascent",
+  "match": [
+   "R3_ScreenEast_"
+  ],
+  "description": ""
+ },
+ "SD": {
+  "title": "West stair drum",
+  "group": "Lawn & ascent",
+  "match": [
+   "R3_ScreenWest_"
+  ],
+  "description": ""
+ },
+ "S1": {
+  "title": "Outer turret · S01",
+  "group": "Waterfront & field",
+  "match": [
+   "West_S01_"
+  ],
+  "description": ""
+ },
+ "S2": {
+  "title": "Inner turret · S02",
+  "group": "Waterfront & field",
+  "match": [
+   "West_S02_"
+  ],
+  "description": ""
+ },
+ "S3": {
+  "title": "Connecting wall · S03",
+  "group": "Waterfront & field",
+  "match": [
+   "R3_S03_"
+  ],
+  "description": ""
+ },
+ "S7": {
+  "title": "Banded turret · S07",
+  "group": "Waterfront & field",
+  "match": [
+   "West_S07_"
+  ],
+  "description": ""
+ },
+ "WW": {
+  "title": "West curtain",
+  "group": "Waterfront & field",
+  "match": [
+   "West_S03_"
+  ],
+  "description": ""
+ },
+ "N2": {
+  "title": "Waterfront range",
+  "group": "Waterfront & field",
+  "match": [
+   "West_N02_"
+  ],
+  "description": ""
+ },
+ "S9": {
+  "title": "West pier · S09",
+  "group": "Waterfront & field",
+  "match": [
+   "West_S09_"
+  ],
+  "description": ""
+ },
+ "10": {
+  "title": "West link · S10",
+  "group": "Waterfront & field",
+  "match": [
+   "West_S10_"
+  ],
+  "description": ""
+ },
+ "11": {
+  "title": "West pavilion · S11",
+  "group": "Waterfront & field",
+  "match": [
+   "West_S11_"
+  ],
+  "description": ""
+ },
+ "SU": {
+  "title": "Glass pavilions",
+  "group": "Waterfront & field",
+  "match": [
+   "R3_Suns",
+   "R3_Porch",
+   "R3_SunTerrace",
+   "R3_GlassWalk",
+   "R3_Propagation"
+  ],
+  "description": ""
+ },
+ "OV": {
+  "title": "Oval & stands",
+  "group": "Waterfront & field",
+  "match": [
+   "R3_Field_",
+   "L3_"
+  ],
+  "description": ""
+ },
+ "QU": {
+  "title": "Quay",
+  "group": "Waterfront & field",
+  "match": [
+   "R3_Quay"
+  ],
+  "description": ""
+ },
+ "TR": {
+  "title": "Ground & crags",
+  "group": "Landscape",
+  "match": [
+   "TER_",
+   "P3_Rock",
+   "P4_ApproachRock",
+   "P5_Rock",
+   "STR_CampusPlateau",
+   "STUDY_Ascent_Fractured",
+   "STUDY_Ascent_Scree",
+   "STUDY_Ascent_WestShelf",
+   "Rear",
+   "mountain"
+  ],
+  "description": ""
+ },
+ "WA": {
+  "title": "Water",
+  "group": "Landscape",
+  "match": [
+   "L2_Water"
+  ],
+  "description": ""
+ },
+ "HU": {
+  "title": "Scale figures",
+  "group": "Landscape",
+  "match": [
+   "STUDY_Ascent_FIG_",
+   "FIG_"
+  ],
+  "description": ""
+ },
+ "PL": {
+  "title": "Planting",
+  "group": "Landscape",
+  "match": [
+   "FOL_"
+  ],
+  "description": ""
+ }
+}

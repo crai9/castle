@@ -15,16 +15,18 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def plate_matrix(name):
     camera = PlateCamera(name)
-    right, down, forward = camera.axes
-    axes = np.stack([right * camera.focal_px / camera.centre[0],
-                     -down * camera.focal_px / camera.centre[1], forward, forward])
-    return np.column_stack((axes, -axes @ camera.origin)), tuple(map(int, 2 * camera.centre))
+    return camera.clip_matrix(), tuple(map(int, camera.size))
 
 
 def check_registered_camera(view, matrix):
-    if not view.get("reference"):
+    if "pose_roll_deg" in view:
+        fit = {"roll_deg": view["pose_roll_deg"], "principal_offset_px": [0, 0]}
+        locked = PlateCamera.from_inspection(dict(view, inspection=fit)).clip_matrix()
+    elif not view.get("reference"):
         return
-    if view["camera"] == "CAM_REAR_A":
+    elif "inspection" in view:
+        locked = PlateCamera.from_inspection(view).clip_matrix()
+    elif view["camera"] == "CAM_REAR_A":
         from src.rear.mass import VIEWS
         locked = VIEWS["A"].clip()
     else:
@@ -99,6 +101,8 @@ def evidence(work, phase, recipe):
             # The first and last rows of Blender's perspective clip matrix
             # contain camera right and forward in world coordinates.
             right, forward = matrix[0, :3], matrix[3, :3]
+            # A shifted principal point adds a forward component to row zero.
+            right = right - forward * (right @ forward) / (forward @ forward)
             right = right / np.linalg.norm(right)
             forward = forward / np.linalg.norm(forward)
             cam = SimpleNamespace(clip=lambda: matrix, axes=[right, None, forward])

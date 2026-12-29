@@ -106,16 +106,43 @@ def grid(source, box, fit, output):
     image.save(output, quality=92, subsampling=0)
 
 
-def prepare(folder, out):
+def local_scope(spec, files, out, complete):
+    """Require a local group when installed, previously verified here, or explicitly requested."""
+    groups = spec.get("local_groups", {})
+    marker = out / "verified-local.json"
+    prior = set(json.loads(marker.read_text())) if marker.exists() else set()
+    if prior - groups.keys():
+        raise ValueError(f"Removed local reference group in {MANIFEST}: {sorted(prior - groups.keys())}")
+    members, active, absent = set(), set(), []
+    for name, items in groups.items():
+        if not isinstance(items, list) or not items or len(items) != len(set(items)):
+            raise ValueError(f"Empty or duplicate local references in {name}")
+        names = set(items)
+        if (not names <= spec["images"].keys() or members & names
+                or names & spec["authority"].keys()
+                or any(spec["images"][k]["plate"] in names for k in spec["images"])):
+            raise ValueError(f"Invalid local reference group {name}")
+        members.update(names)
+        if complete or name in prior or names & files.keys():
+            active.add(name)
+        else:
+            absent.extend(items)
+    return marker, sorted(active), sorted(absent)
+
+
+def prepare(folder, out, *, complete=False):
     spec = json.loads(MANIFEST.read_text())
     expected = spec["images"]
     files = scan(folder)
+    marker, active, absent = local_scope(spec, files, out, complete)
+    if absent:
+        print("Local originals unavailable in this checkout:", ", ".join(absent))
     queues = {name: [] for name in spec["layer_zones"]}
     if any(not name.isidentifier() or name == "report" for name in queues):
         raise ValueError("Use module names for the layer queues")
     issues = {
         "unassigned": sorted(files.keys() - expected.keys()),
-        "missing": sorted(expected.keys() - files.keys()),
+        "missing": sorted(expected.keys() - files.keys() - set(absent)),
         "changed": sorted(
             k
             for k in files.keys() & expected.keys()
@@ -124,7 +151,7 @@ def prepare(folder, out):
         "unreadable": sorted(k for k in files if "error" in files[k]),
         "blocked": [],
     }
-    rejected = {key for keys in issues.values() for key in keys}
+    rejected = set(absent) | {key for keys in issues.values() for key in keys}
     (out / "grids").mkdir(parents=True, exist_ok=True)
     for key, entry in sorted(expected.items()):
         if key in rejected:
@@ -161,6 +188,8 @@ def prepare(folder, out):
                         "source_box": box,
                         "grid": shared[box],
                         "grid_coordinates": plate if fit else key,
+                        **({"inspection_camera_id": entry["inspection_camera"]["id"]}
+                           if "inspection_camera" in entry else {}),
                         "plate_xy_scale": fit,
                         "native_bbox": native_bounds(box, fit) if fit else None,
                     }
@@ -176,12 +205,18 @@ def prepare(folder, out):
         with Image.open(folder / key) as image:
             grid(image, (0, 0, *image.size), None, out / preview)
         inbox[key] = {"local_grid": preview, "previous_routes": expected.get(key, {}).get("routes", {})}
-    report = {"files": files, **issues, "inbox": inbox}
+    report = {"files": files, **issues, "inbox": inbox, "local_groups": active, "unavailable_local": absent}
     for name, data in {**queues, "report": report}.items():
         (out / f"{name}.json").write_text(json.dumps(data, indent=2) + "\n")
     for status, keys in issues.items():
         for key in keys:
             print(status, key)
+    if active and not any(issues.values()):
+        import tempfile
+
+        with tempfile.NamedTemporaryFile("w", dir=out, delete=False) as staged:
+            staged.write(json.dumps(active) + "\n")
+        Path(staged.name).replace(marker)
     print(f"{len(files)} PNGs, {sum(map(len, queues.values()))} reviewed routes in {out}")
     return int(any(issues.values()))
 
@@ -190,5 +225,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reference-dir", type=Path, default=ROOT / "reference")
     parser.add_argument("--output", type=Path, default=ROOT / "build/study/references")
+    parser.add_argument("--complete", action="store_true", help="Require every local original, including inspection plates")
     args = parser.parse_args()
-    raise SystemExit(prepare(args.reference_dir, args.output))
+    raise SystemExit(prepare(args.reference_dir, args.output, complete=args.complete))
