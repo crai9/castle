@@ -3,10 +3,9 @@ from hashlib import sha256
 from pathlib import Path
 import sys
 
+import bpy
 import numpy as np
 
-# ruff: noqa: E402
-# Blender needs the project path before importing local modules.
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from src.incremental import blender as replay

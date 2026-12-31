@@ -1,54 +1,29 @@
-# macOS
-.DS_Store
-.AppleDouble
-.LSOverride
+# Local reconstruction inputs and generated outputs
+/data/
+/model/
+/build/
+/reference/
+/renders/
+*.blend
+*.blend[0-9]*
+*.blend@
+*.npz
+*.npy
+*.bundle
+*.zip
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.exr
+*.mp4
+*.mov
 
-# Python
+# Local tools and configuration
+.DS_Store
 __pycache__/
 *.py[cod]
-*.egg-info/
 .venv/
+.env
+.env.*
 .ruff_cache/
-
-# Blender backups & temporary files
-*.blend1
-*.blend2
-*.blend@
-blender.crash.txt
-
-# Compiled libraries, caches & stray logs
-*.so
-*.dylib
-*.dll
-.pytest_cache/
-.mypy_cache/
-*.log
-
-# The compact layout is the only versioned Blender scene. All other
-# scenes, caches, verification reports and local archives are generated.
-/build/*
-!/build/castle_greybox.blend
-
-# Optional: heavy external assets (HDRIs / baked high-res textures)
-# Track smaller baked trim sheets or enable Git LFS before committing large PNGs/EXRs.
-assets/hdri/*.exr
-assets/hdri/*.hdr
-
-# Scratch QA renders (keep curated milestone renders explicitly)
-renders/scratch/
-renders/**/tmp*
-
-# Local study plates and unpublished review imagery. The registered hashes and
-# camera fits travel with the code. The original files stay in each workspace.
-/reference/lake-higher.png
-/reference/night-towers-wide.png
-/reference/night-towers-close.png
-/reference/ivy-turret.png
-/reference/ivy-turret-close.png
-/reference/lake-autumn.png
-/reference/towers-low-angle.png
-/reference/34.webp
-/reference/36.webp
-/reference/37.webp
-/reference/48.webp
-/studies/lake/*/review/

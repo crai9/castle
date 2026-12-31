@@ -10,8 +10,6 @@ from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
 import numpy as np
 
-# ruff: noqa: E402
-# Blender needs the project path before importing local modules.
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from src.z2.reference import REVISION, inventory
