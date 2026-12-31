@@ -263,6 +263,10 @@ def build(scene, layers):
                 (Vector(target) - obj.location).to_track_quat("-Z", "Y").to_euler()
             )
     inspection_cameras(scene)
+    if scene.get("structure_version"):
+        from src.structure.blender import dress
+
+        dress(scene)
     roofing.build(scene)
     surfaces.build()
 

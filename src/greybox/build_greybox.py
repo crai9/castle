@@ -960,47 +960,22 @@ def parse_cli_args() -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
-def main() -> None:
-    args = parse_cli_args()
+def main(*, destination=None, args=None) -> None:
+    args = args or parse_cli_args()
+    output = destination or BLEND_OUT_PATH
     t_start = time.perf_counter()
 
     with SPEC_PATH.open("r", encoding="utf-8") as fh:
         spec = json.load(fh)
 
-    from greybox.terrain_and_ascent import build_terrain_and_ascent
-    from greybox.campus_massing import build_campus_massing
+    from src.structure.blender import assemble
 
-    clear_scene()
-    scene = bpy.context.scene
-    configure_scene_units_and_color(scene)
-    configure_render_engine(
-        scene,
-        engine=args.engine,
-        samples=args.samples,
-        require_gpu=(args.engine == "CYCLES" and not args.skip_renders),
-    )
-
-    terrain_col = ensure_collection("Terrain_And_Ascent")
-    arch_col = ensure_collection("Campus_Architecture")
-    lighting_col = ensure_collection("Lighting_Rig")
-    cam_col = ensure_collection("QA_Cameras")
-
-    print("[assembler] Building Masterplan v2 terrain & Z02 ascent...")
-    terrain_meta = build_terrain_and_ascent(spec, terrain_col)
-    print(f"[assembler] terrain_and_ascent returned keys: {sorted(terrain_meta.keys())}")
-
-    print("[assembler] Building Masterplan v2 Z01/Z03 architectural massing...")
-    arch_meta = build_campus_massing(spec, arch_col)
-    print(f"[assembler] campus_massing returned keys: {sorted(arch_meta.keys())}")
-
-    mats = create_greybox_material_library()
-    harmonize_greybox_materials(mats)
-
-    rig = setup_lighting_rig(lighting_col)
-    cameras = create_qa_cameras(spec, cam_col)
-    apply_lighting_preset(scene, "LIGHT_GOLDEN_HOUR", spec, rig)
-    scene.camera = cameras["CAM_REF_ABOVE"]
-    scene.render.resolution_x,scene.render.resolution_y = spec["reference_cameras"][0]["resolution_px"]
+    if output.resolve() == (REPO_ROOT / "build/castle_greybox.blend").resolve():
+        raise ValueError("Use make structure to stage the paired outputs before installation")
+    scene = assemble("layout")
+    configure_render_engine(scene,engine=args.engine,samples=args.samples,require_gpu=True)
+    cameras = {obj.name:obj for obj in scene.objects if obj.type=="CAMERA"}
+    rig = {"sun_obj":scene.objects["SUN_Key"],"fill_obj":scene.objects["SUN_SoftFill"]}
 
     mesh_objs = [o for o in bpy.data.objects if o.type == "MESH"]
     total_verts = sum(len(o.data.vertices) for o in mesh_objs)
@@ -1017,9 +992,9 @@ def main() -> None:
     if non_unit_scale:
         print(f"[assembler] WARNING: Non-unit scale detected on {len(non_unit_scale)} meshes: {non_unit_scale[:10]}")
 
-    BLEND_OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    bpy.ops.wm.save_as_mainfile(filepath=str(BLEND_OUT_PATH))
-    print(f"[assembler] Saved {BLEND_OUT_PATH}")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(output),compress=True,relative_remap=False)
+    print(f"[assembler] Saved {output}")
 
     render_stats: dict[str, Any] = {}
     if not args.skip_renders:
@@ -1028,7 +1003,7 @@ def main() -> None:
     total_sec = time.perf_counter() - t_start
     summary = {
         "schema_version": spec.get("schema_version", "2.0.0"),
-        "blend_path": str(BLEND_OUT_PATH),
+        "blend_path": str(output),
         "engine": args.engine,
         "samples": args.samples,
         "mesh_count": len(mesh_objs),
@@ -1039,7 +1014,7 @@ def main() -> None:
         "total_seconds": round(total_sec, 2),
         "qa_outputs": render_stats,
     }
-    summary_path = REPO_ROOT / "build" / "qa" / "assembler_summary.json"
+    summary_path = (output.parent / "qa" / "assembler_summary.json")
     summary_path.parent.mkdir(parents=True, exist_ok=True)
     with summary_path.open("w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2)

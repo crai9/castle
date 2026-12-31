@@ -31,6 +31,19 @@ SETUP = (
     "docs/lake_study.md",
     "docs/blender_env.md",
     "src/sessions.py",
+    "docs/studio.md",
+    "docs/storage.md",
+    "docs/scene_archives.md",
+    "docs/visual_scoring.md",
+    "docs/incremental.md",
+    "src/studio/activity.py",
+    "src/studio/service.py",
+    "src/studio/test_studio.py",
+    "src/studio/__init__.py",
+    "src/studio/__main__.py",
+    "src/studio/boards.py",
+    "src/studio/library.py",
+    "src/studio/records.py",
     "src/storage.py",
     "src/test_storage.py",
     "src/receipts.py",
@@ -215,11 +228,13 @@ def main():
             print(f"Primary  {root}  lake, placement, shared code, reference intake and integration")
             for name, record in records.items():
                 print(record["status"], record["branch"], record["module"], folder / name)
+            from src.studio import HOME
+            print("Castle Studio ·", HOME, "· make studio-start · make studio-notes")
             if ROOT == root:
                 print("Here: primary. Keep lake work here. Claim a building before editing it.")
                 review = root / "build/lake/recon4/review.html"
                 if review.is_file():
-                    print("Private Z and Z2 review:", review)
+                    print("Private Z and Z2 review:", HOME + "#review")
             storage.preflight(root, "workspace", enforce=False)
             if ROOT.parent == folder and ROOT.name in records:
                 print("Here:", ROOT, "·", records[ROOT.name]["status"], "· run make session-check")
@@ -232,8 +247,8 @@ def main():
 
                 pending = sum(j["state"] in (*ACTIVE, "local", "waiting") for j in visible_jobs())
                 print(
-                    "Render desk:",
-                    farm / "index.html",
+                    "Render queue:",
+                    HOME + "#renders",
                     "·",
                     pending,
                     "active or waiting · make render-jobs",

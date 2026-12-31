@@ -31,7 +31,7 @@ Leave the Mac logged in, on power, lid open and connected to the home network. T
 | Command | Purpose |
 | --- | --- |
 | `make render-jobs` | List jobs, states and IDs across sessions without probing the PC. |
-| `make render-dashboard` | Refresh and print the local Render desk at `build/render-farm/index.html`. Open that file in a browser. It reloads every eight seconds. The runner updates snapshots during activity and about once a minute when idle. |
+| `make render-dashboard` | Print the [Studio queue](http://127.0.0.1:8765/#renders) and refresh the fallback snapshot at `build/render-farm/index.html`. [Studio](studio.md) reads local jobs and frame logs directly every four seconds in the visible tab. |
 | `make render-pause` / `make render-resume` | Pause new background dispatch after the active job or resume the queue. Foreground work remains independent. |
 | `make render-cancel JOB=job-...` | Cancel one waiting background request. Retain its evidence. |
 | `make render-stop` / `make render-start` | Unload the idle runner for this login or enable it again. Leave running work alone. |
@@ -64,7 +64,7 @@ make lake-plan BEFORE=build/lake/l2d/N/foot.blend \
   ALSO="build/lake/l2d/Q/candidate.blend build/lake/l2d/R/candidate.blend" LAKE_MODE=clear
 ```
 
-One batch renders each view of the baseline once. The output directory contains `inputs.json`, `receipt.json` and a labelled `review/cycles.html`. Use `review/before`, `review/after`, `review/after_2` and so on in input order. Read the receipt for backend, scene hashes, timings and projection bounds. Historical L2 scripts expect Metal log lines and a different directory structure. Preserve them for their original evidence. In new viewers consume the new job outputs and keep geometry, reference and camera checks intact. Never mix archived Metal frames into an OptiX comparison.
+One batch renders each view of the baseline once. The output directory contains `inputs.json`, `receipt.json` and a labelled `review/cycles.review.json`. Use `review/before`, `review/after`, `review/after_2` and so on in input order. Read the receipt for backend, scene hashes, timings and projection bounds. Historical L2 scripts expect Metal log lines and a different directory structure. Preserve them for their original evidence. In new viewers consume the new job outputs and keep geometry, reference and camera checks intact. Never mix archived Metal frames into an OptiX comparison.
 
 A single-candidate review uses the same interface.
 
@@ -72,7 +72,7 @@ A single-candidate review uses the same interface.
 make lake-review BEFORE=build/lake/l2c/N/thickets.blend AFTER=build/lake/l2c/N/foot.blend LAKE_MODE=clear
 ```
 
-Use `clear` for daylight, `air` for the L2 atmosphere or `bare` to hide planting while keeping mountain ranges. All scenes use the same mode and the two L0 projections with a 32 km far clip. The private board is under `build/lake-reviews/job-.../review/cycles.html`. Compare with both original paintings separately.
+Use `clear` for daylight, `air` for the L2 atmosphere or `bare` to hide planting while keeping mountain ranges. All scenes use the same mode and the two L0 projections with a 32 km far clip. [Studio](studio.md) reads the private comparison from `build/lake-reviews/job-.../review/cycles.review.json`. Compare with both original paintings separately.
 
 Use the L2 directory format under `build/lake/`. Each folder needs `recipe.json`, `after/solid-cameras.json`, `after/checks.json` and the scene's `<stem>-edits.json` with its SHA-256. Variants other than `candidate.blend` also need `<stem>-checks.json`. Preserve the pose, size, light, crop, reference hashes, sampling and checks. Inspect the variant itself before submitting. The old daylight scripts remain local. The fixed F pilot is for commissioning only.
 
@@ -133,4 +133,4 @@ The supported review targets offload building pairs and lake batches. The prepar
 
 The host serialises PC jobs through the primary checkout's `build/refinements/.rtx.lock`. The worker also takes a Windows file lock. Local Blender uses its existing independent queue. Never delete a lock to clear a wait. Keep the Mac awake and on the LAN for the entire SSH transfer, render and retrieval.
 
-Windows refinement results stay in `build/refinements/<feature>/rtx/job-.../`. Open `review/cycles.html` after validation. Each attempt keeps a separate job, receipt and log. The Mac's existing Metal images and reuse stamps remain separate. If a job fails, inspect the job ID and log on both machines before retrying. Check available disk space before large batches. There is no automatic scene deletion.
+Windows refinement results stay in `build/refinements/<feature>/rtx/job-.../`. Use the printed Studio link to `review/cycles.review.json` after validation. Each attempt keeps a separate job, receipt and log. The Mac's existing Metal images and reuse stamps remain separate. If a job fails, inspect the job ID and log on both machines before retrying. Check available disk space before large batches. There is no automatic scene deletion.

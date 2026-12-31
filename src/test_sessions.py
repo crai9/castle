@@ -26,6 +26,9 @@ class BuildingSessions(unittest.TestCase):
             path.parent.mkdir(exist_ok=True, parents=True)
             if name in {
                 "src/sessions.py",
+                "src/studio/__init__.py",
+                "src/studio/__main__.py",
+                "src/studio/records.py",
                 "src/storage.py",
                 "src/blender_queue.py",
                 "src/thermal.py",
@@ -88,6 +91,13 @@ class BuildingSessions(unittest.TestCase):
         self.assertIn("detail/hall", snapshot)
         self.assertIn("make session-check", snapshot)
         self.assertIn("home mode", snapshot)
+        self.assertIn("Castle Studio", snapshot)
+        subprocess.run(
+            [sys.executable, "-B", "-m", "src.studio", "work", "hall", "--title", "Hall doors"],
+            cwd=self.hall, check=True, capture_output=True, timeout=10,
+        )
+        self.assertEqual(read(self.root / "build/studio/work/hall.json")["title"], "Hall doors")
+        self.assertFalse((self.hall / "build/studio").exists())
         (self.hall / "src/study/hall.py").write_text("detail")
         self.assertIn(
             "Generator changed", self.result(self.launch("session-check", root=self.hall))

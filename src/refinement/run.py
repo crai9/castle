@@ -3,7 +3,6 @@ import argparse
 from contextlib import contextmanager, nullcontext, ExitStack
 import fcntl
 import hashlib
-import html
 import json
 import math
 import os
@@ -288,40 +287,12 @@ def comparison(work, phase, recipe, *, labels=None):
     from src.refinement.evidence import evidence
     evidence(work, phase, recipe)
     labels = labels or {"before": "Before", "after": "After"}
-    rows = []
-    for v in recipe["views"]:
-        name = v["name"]
-        files = []
-        if v.get("reference"):
-            label = "Reference · fitted camera" if "inspection" in v else "Reference · original"
-            files.append((label, f"reference/{name}.png"))
-        for side, label in labels.items():
-            files.append((label, f"{side}/{phase}-{name}.png"))
-            if phase == "solid" and v.get("reference"):
-                files.append((f"{side.title()} · edges", f"{side}/trace-{name}.png"))
-        cards = "".join(
-            f'<figure><figcaption>{html.escape(label)}</figcaption>'
-            f'<a href="{file}"><img src="{file}"></a></figure>'
-            for label, file in files
-        )
-        rows.append(f"<section><h2>{html.escape(name)}</h2><p>"
-                    f"Frame {v['size']} · crop {v['crop']} · {v['samples']} samples for Cycles"
-                    f"</p><div>{cards}</div></section>")
-    (work / f"{phase}.html").write_text(
-        '<!doctype html><meta charset="utf-8"><title>Castle refinement</title>'
-        '<style>body{font:16px system-ui;margin:24px;background:#17191c;color:#eee}'
-        'section{margin-bottom:40px}section div{display:flex;gap:12px;flex-wrap:wrap}'
-        'figure{margin:0;flex:1;min-width:240px}img{width:100%;height:auto}'
-        'a{color:#9de3ef}figcaption{padding:8px 0}</style>'
-        f"<h1>{html.escape(recipe['feature'])} · {phase}</h1>"
-        "<p>Open each image for its original pixel size. Review geometry and reference targets before approval.</p>"
-        + ('<p><a href="before/checks.json">Before geometry checks</a> · '
-           '<a href="after/checks.json">After geometry checks</a></p>' if phase == "solid" else "")
-        + ('<p><a href="protected-skyline.json">Protected skyline comparison</a></p>'
-           if phase == "solid" and recipe.get("rear_probes") else "")
-        + "".join(rows)
-    )
-    print(f"Review: {work / (phase + '.html')}")
+    # One reusable Studio viewer per workspace. Keep the validated evidence beside its images.
+    from src.studio.boards import comparison as manifest, studio_link
+
+    path = manifest(work, phase, recipe, labels)
+    print(f"Review: {studio_link(path, primary_checkout())}")
+    return path
 
 
 @contextmanager
@@ -375,7 +346,7 @@ def main():
         if digest(candidate) != (work / "candidate.sha256").read_text().strip():
             raise ValueError("Candidate changed after build. Create a new revision.")
         phase = "solid" if args.phase == "diagnose" else "cycles"
-        if phase == "cycles" and not (work / "solid.html").is_file():
+        if phase == "cycles" and not any((work / f).is_file() for f in ("solid.review.json", "solid.html")):
             raise ValueError("Run diagnose and inspect its evidence before review")
         if phase == "cycles":
             checks = json.loads((work / "after/checks.json").read_text())
@@ -396,9 +367,11 @@ def main():
                         folder, timing = remote.submit_review(work, frozen, waited)
                     else:
                         local = stack.enter_context(farm.local_review(work, frozen["feature"], frames, peak.total))
-                        local["cached"] = sum(
-                            render_pair_side(work, side, scene, frozen, lease) for side, scene in scenes
-                        )
+                        local.update(cached=0, finished_sides=[])
+                        for side, scene in scenes:
+                            local["cached"] += render_pair_side(work, side, scene, frozen, lease)
+                            local["finished_sides"].append(side)
+                            farm.record(local, "local")
                 if host == "rtx":
                     farm.complete_now(folder, timing)
                 else:
@@ -408,11 +381,11 @@ def main():
             for side, scene in scenes:
                 (work / side).mkdir(exist_ok=True)
                 run_blender(scene, f"{phase}-{side}", work, f"{phase}-{side}.log", lease)
-        comparison(work, phase, frozen)
+        board = comparison(work, phase, frozen)
         if phase == "solid":
             receipts.record(ROOT, work, phase, [work / "recipe.json", ROOT / "src/refinement/scene.py",
                                                 *(scene for _, scene in scenes)],
-                            [work / "solid.html", *(work / side / "checks.json" for side, _ in scenes)])
+                            [board, *(work / side / "checks.json" for side, _ in scenes)])
             for side in ("before", "after"):
                 checks = json.loads((work / side / "checks.json").read_text())
                 print(side, {key: checks[key]["passed"] for key in ("route", "sockets", "joins")})

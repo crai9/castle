@@ -155,11 +155,11 @@ def register(work, scenes, title, labels=None, *, queue=False, refs=None):
 
 
 @contextmanager
-def local_review(work, title, frames, peak_bytes=None):
+def local_review(work, title, frames, peak_bytes=None, *, labels=None):
     j = dict(
         id="job-" + uuid.uuid4().hex,
         title=title,
-        labels=None,
+        labels=labels,
         created=time.time(),
         work=str(work),
         frames=frames,
@@ -481,7 +481,8 @@ def main():
         for j in visible_jobs():
             print(j["state"], j["id"], j["title"], j.get("message", ""))
     dashboard()
-    print(FARM / "index.html")
+    from src.studio import HOME
+    print("Render queue:", HOME + "#renders")
 
 
 if __name__ == "__main__":

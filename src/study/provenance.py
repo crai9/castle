@@ -42,6 +42,8 @@ def model(layers):
             "src/greybox/rear_high_layout.py",
             "src/greybox/rear_approach_layout.py",
             *rear_sources,
+            *(p.relative_to(ROOT).as_posix() for p in (ROOT / "src/structure").glob("*.py")
+              if not p.name.startswith("test_")),
             *(f"src/study/{name}.py" for name in modules),
         ]
     )

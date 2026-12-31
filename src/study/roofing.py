@@ -77,7 +77,7 @@ def build(scene):
     group = bpy.data.collections.new("Study • Slate")
     scene.collection.children.link(group)
     for obj in list(scene.objects):
-        if obj.type != "MESH" or obj.hide_render:
+        if obj.type != "MESH" or obj.hide_render or obj.get("structure_role"):
             continue
         slots = {i for i, m in enumerate(obj.data.materials) if m and m.name in DECKS}
         if not slots:

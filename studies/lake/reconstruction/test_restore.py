@@ -24,6 +24,16 @@ class ArchiveTests(unittest.TestCase):
                    if f.is_file() and "__pycache__" not in f.parts}
         self.assertEqual(registered, on_disk)
 
+    def test_studio_keeps_original_pins(self):
+        source = restore.load(restore.HERE / "requirements.json")["upstream"]
+        original = {r["path"]: r["sha256"] for r in source}
+        current = {r["path"]: r["sha256"] for r in restore.studio_host(source)}
+        self.assertTrue(original.keys() <= current.keys())
+        self.assertEqual({key for key, value in original.items() if current[key] != value},
+                         {"src/receipts.py", "src/refinement/run.py"})
+        with self.assertRaisesRegex(ValueError, "original source pin"):
+            restore.studio_host([r for r in source if r["path"] != "src/receipts.py"])
+
     def test_unsafe_paths(self):
         for value in ("", ".", "../child", "/absolute", "a/../b", "a//b", r"a\b", "X:/letter"):
             with self.subTest(path=value), self.assertRaises(ValueError):

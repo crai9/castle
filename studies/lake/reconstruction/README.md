@@ -1,6 +1,6 @@
 # Lake reconstruction · Q, Z and Z2
 
-Run `make check-reconstruction` from the repository root with [the study dependencies](../../../docs/health.md). It installs the archive into a temporary directory, checks the current host sources and replays both studies. Add `PRIVATE_ROOT=.` to check the local Q geometry and planting inputs. The [earlier host runner](upstream/run.py.txt) is retained byte for byte. The current runner adds storage checks and receipts. Both fingerprints are in `requirements.json`. The earlier file is historical evidence. Never install it over the active runner.
+Run `make check-reconstruction` from the repository root with [the study dependencies](../../../docs/health.md). It installs the archive into a temporary directory, checks the current host sources and replays both studies. Add `PRIVATE_ROOT=.` to check the local Q geometry and planting inputs. The [earlier host runner](upstream/run.py.txt) is retained byte for byte. The December runner added storage checks and receipts. Its fingerprint and the older fingerprint stay frozen in `requirements.json`, which also backs the private geometry receipts. [Studio host pins](studio-host.json) record the new comparison writer, the two changed host files and their exact predecessors at `3c25ea7`. The Studio check verifies every inherited dependency and rejects an incorrect predecessor. Never install the earlier file over the active runner.
 
 This is the source record of the December 2026 placement study. **Start from J for the approved lake study baseline.** Q is a corrected experiment built from J. Z and Z2 each start from corrected Q. They test different positions of one High Lantern. Gate 2, the approved buildings, the promoted layout and the lawn route retain their existing status.
 
@@ -31,7 +31,7 @@ The numerical checks start separate Python processes because both generations ha
 Run these read-only checks against the checkout containing the working files. Use `--hash` to read complete files with known digests. The report distinguishes presence from measured identity.
 
 ```sh
-.venv/bin/python "$STUDY/restore.py" needs . --group upstream --hash
+.venv/bin/python "$STUDY/restore.py" needs . --group studio --hash
 .venv/bin/python "$STUDY/restore.py" needs . --group packet
 .venv/bin/python "$STUDY/restore.py" needs . --group cameras
 .venv/bin/python "$STUDY/restore.py" needs . --group historical
@@ -39,7 +39,8 @@ Run these read-only checks against the checkout containing the working files. Us
 
 | Group | Purpose |
 |---|---|
-| upstream | Selected repository dependencies for the scene builder, walk, layout and raster checks. Compare revisions when these change. |
+| studio | Current host tools and inherited scene, walk, layout and raster dependencies. Used by `make check-reconstruction`. |
+| upstream | Historical host tools at `3c25ea7`. Two host files differ intentionally in a Studio workspace. |
 | packet | Corrected Q scenes, pre-correction Q arrays, raw object arrays and metadata, source tree pairs, J comparison arrays and the distant mountains. The J arrays and mountains support later audits. |
 | cameras | The local image files for the 28 inspection views. Several views share a source. No image is embedded in this archive. |
 | historical | Inputs for investigating the older Q pipeline, including J, terrain and planting measurements and precomputed Q edits. Additional source files and images can be needed by older fitting scripts. |

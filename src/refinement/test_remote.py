@@ -146,7 +146,7 @@ class RemoteTests(unittest.TestCase):
             patch("sys.argv", ["run", "review", "--recipe", str(source)]),
         ):
             run.main()
-        self.assertEqual(len(list((work / "rtx").glob("job-*/review/cycles.html"))), 1)
+        self.assertEqual(len(list((work / "rtx").glob("job-*/review/cycles.review.json"))), 1)
 
     def test_three_way_lake_board(self):
         from src.refinement.run import comparison
@@ -165,10 +165,12 @@ class RemoteTests(unittest.TestCase):
         recipe = dict(self.recipe, feature="Three lake variants")
         labels = {"before": "Baseline", "after": "P", "after_2": "Q"}
         comparison(output, "cycles", recipe, labels=labels)
-        board = (output / "cycles.html").read_text()
-        self.assertEqual(board.count("<figure>"), 3)
-        for side in labels:
-            self.assertIn(f"{side}/cycles-west.png", board)
+        board = json.loads((output / "cycles.review.json").read_bytes())
+        self.assertFalse((output / "cycles.html").exists())
+        self.assertEqual([v["name"] for v in board["views"]], ["west"])
+        images = board["views"][0]["images"]
+        self.assertEqual([i["label"] for i in images], list(labels.values()))
+        self.assertEqual([i["path"] for i in images], [f"{s}/cycles-west.png" for s in labels])
 
     def test_reject_cpu_or_misregistered_return(self):
         for changes in (dict(device="CPU"), dict(offset=0.02), dict(size=1)):

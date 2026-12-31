@@ -2,6 +2,8 @@
 
 Run `make sessions`, `make disk` and `make refs` in the assigned checkout. Use [offline health checks](health.md) before a new batch. Keep private scenes, local originals, research workspaces, machine settings and rendered evidence under the existing ignore rules. The only versioned Blender file is the promoted greybox.
 
+See [Studio storage](http://127.0.0.1:8765/#storage) for live free space and the most recent inventory. Keep [shared geometry](incremental.md) and its parents together. Use [historical scene archives](scene_archives.md) for eligible old trials. A successful restore provides evidence for a separate retention decision.
+
 ## Forecast a batch
 
 `make disk` reports free space and the active or waiting jobs in the primary checkout. Supply bytes for a custom job. For example, a 1.5 GB scene, a 2 GB array and a 600 MB result can be checked with this command.
@@ -24,7 +26,7 @@ make consumers FILE=build/lake/recon4/Z/candidate.blend
 make check-receipt RECEIPT=build/refinements/example/provenance/build-<digest>.json
 ```
 
-Replace the example receipt path with an actual file. `make inventory` replaces only the derived `build/consumers.json` index. `make consumers` scans live records again and follows products to downstream consumers. It can trace a missing file. The scan covers the current checkout's build receipts, local viewer paths, camera metadata, freeze records, queue records and archive manifests. It skips independent investigation folders, maintenance snapshots and libraries. Other checkouts and dynamically computed paths can have additional consumers. A lookup never authorises removal.
+Replace the example receipt path with an actual file. `make inventory` replaces only the derived `build/consumers.json` index. `make consumers` scans live records again and follows products to downstream consumers. It can trace a missing file. The scan covers the current checkout's build receipts, local viewer paths, Studio comparison frames and checks, camera metadata, freeze records, queue records and archive manifests. It skips independent investigation folders, maintenance snapshots and libraries. Other checkouts and dynamically computed paths can have additional consumers. A lookup never authorises removal.
 
 New refinement preparation, builds, diagnostics and staged job bundles have read-only, content-addressed JSON receipts in the corresponding local `provenance/` directory. The render worker receives only `bundle/`. Old reviews keep their existing receipts. Rechecking a historical build can legitimately report a changed generator. Compare the recorded version before interpreting that as a damaged output.
 

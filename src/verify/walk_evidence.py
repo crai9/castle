@@ -53,6 +53,11 @@ def walk(plan, gates):
 
 
 def saved_walk(root):
+    if (root / "specs/study/structure_release.json").exists():
+        from src.structure.release import active
+
+        active()
+        return
     report = read(root / "build/study/rear/checks.json")
     pins = read(root / "specs/study/session_inputs.json")
     for name, key in (("specs/masterplan.json", "masterplan_sha256"), ("build/castle_greybox.blend", "base_sha256")):

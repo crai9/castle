@@ -8,7 +8,7 @@ Start a new conversation in the primary castle checkout for each building. Name 
 | Building · private worktree | Local detail on one physical feature in one generator, close-up measurements and private comparisons | Placement, massing, silhouette, structural openings, neighbouring joins and shared systems |
 | Integrator · primary checkout | Assignment conflicts, shared helpers, roofing, surfaces, planting, lights, cameras, canonical references and the combined rebuild | Accepted files and rollback until the owner approves a replacement |
 
-The primary session can also act as integrator. Keep one writer for shared files.
+The primary session can also act as integrator. Keep one writer for shared files. Use [Studio work reports](studio.md#agent-workflow) for each assignment. Update its ID when evidence is available or a decision is needed. The integrator records progress for sessions with restricted write access. The [live queue](http://127.0.0.1:8765/#renders) reads both GPU histories from the primary checkout.
 
 ## Independent analysis
 

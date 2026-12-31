@@ -110,7 +110,7 @@ def run(before, after, mode, host, also=(), *, plan=False, queue=False):
     if queue:
         return farm.register(work, scenes, title, labels, queue=True, refs=refs)
     if local:
-        with farm.local_review(work, title, len(paths) * len(CAMERAS), peak.total):
+        with farm.local_review(work, title, len(paths) * len(CAMERAS), peak.total, labels=labels):
             output = remote.receive(work, remote.mac(work))
             comparison(output, "cycles", dict(recipe, feature=title), labels=labels)
         return

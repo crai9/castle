@@ -35,7 +35,7 @@ def row(j):
     state = j["state"]
     log = path / "worker.log"
     board = path / "review/cycles.html"
-    if j.get("host") == "Metal" and (path / "cycles.html").exists():
+    if j.get("host") == "Metal" and any((path / f).is_file() for f in ("cycles.html", "cycles.review.json")):
         board = path / "cycles.html"
     elapsed = j.get("seconds")
     note = escape(j.get("message", ""))
@@ -56,6 +56,11 @@ def row(j):
         if link.exists()
         else ""
     )
+    # New reviews have a JSON manifest. Old self-contained HTML stays readable.
+    manifest = board.with_suffix(".review.json")
+    if state == "done" and manifest.is_file():
+        from src.studio import HOME
+        anchor = f'<a href="{HOME}#renders?job={escape(j["id"])}">Review in Studio</a>'
     return f"""<div class="row"><strong class="tag {escape(state)}">{escape(state.title())}</strong>
     <div class="title"><strong>{escape(j["title"])}</strong><br><small>{escape(j.get("host", "RTX"))} · {j["frames"]} frames · {stamp(j["created"])}</small></div>
     <small>{note}</small>{anchor}

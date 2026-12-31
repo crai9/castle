@@ -84,10 +84,22 @@ def install(pending):
             stream.write(data)
 
 
+def studio_host(upstream):
+    """Preserve the frozen packet receipt while checking the current comparison writer."""
+    pinned = {row["path"]: row for row in upstream}
+    for row in load(HERE / "studio-host.json"):
+        name = row["path"]
+        if pinned.get(name, {}).get("sha256") != row.get("sha256_at_3c25ea7"):
+            raise ValueError(f"Host revision disagrees with the original source pin for {name}")
+        pinned[name] = row
+    return list(pinned.values())
+
+
 def requirements(root, group, hash_files):
     groups = load(HERE / "requirements.json")
     missing = 0
-    for item in groups[group]:
+    files = studio_host(groups["upstream"]) if group == "studio" else groups[group]
+    for item in files:
         target = child(root, item["path"])
         if not target.is_file():
             status = "missing"
@@ -104,7 +116,7 @@ def main(args=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("verify", "plan", "install", "needs"))
     parser.add_argument("root", type=Path, nargs="?")
-    parser.add_argument("--group", choices=("packet", "cameras", "historical", "upstream"), default="packet")
+    parser.add_argument("--group", choices=("packet", "cameras", "historical", "upstream", "studio"), default="packet")
     parser.add_argument("--hash", action="store_true", help="Read full local inputs when hashes are recorded")
     options = parser.parse_args(args)
     if options.mode != "verify" and options.root is None:

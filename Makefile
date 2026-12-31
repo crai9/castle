@@ -3,12 +3,14 @@
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 BLENDER ?= /Applications/Blender.app/Contents/MacOS/Blender
 export BLENDER
+export CASTLE_HOST_PYTHON := $(PYTHON)
 BASE = build/castle_greybox.blend
 CAMPUS = build/study/campus/castle_study.blend
 OPEN = "$(PYTHON)" -m src.blender_queue -b
 RUN = --python-exit-code 1 -P
 VIEWS = above below wp2 court garden entry wp12 lancets flyers bridge wp3 wp5 wp6 wp7
 WORKERS ?= 1
+export WORKERS
 SELECT = $(if $(SOURCE),--source "$(SOURCE)",--layers $(LAYERS))
 LAYERS ?= hall court
 
@@ -36,7 +38,8 @@ check-receipt:
 sessions session session-check release-session:
 	"$(PYTHON)" -m src.sessions $@ --feature "$$FEATURE" --module "$$MODULE"
 
-test:
+test: check-studio
+	"$(PYTHON)" -B -m unittest -b src.structure.test_guard src.structure.test_pair
 	"$(PYTHON)" -m unittest -b src.refinement.test_remote src.refinement.test_farm
 	"$(PYTHON)" -m unittest -b src.verify.test_health src.verify.test_linked_cameras src.verify.test_viewer_links src.verify.test_camera_retention src.verify.test_blend_pack src.test_storage src.test_receipts
 	"$(PYTHON)" -B studies/lake/reconstruction/test_restore.py
@@ -66,6 +69,17 @@ draft: refs
 	"$(PYTHON)" -m src.storage --enforce --label "campus draft" --copies 500000000
 	$(OPEN) $(BASE) $(RUN) src/study/build.py -- --name draft --views
 	$(OPEN) build/study/draft/castle_study.blend $(RUN) src/study/check.py -- --geometry-only
+
+.PHONY: structure check-structure
+structure:
+	"$(PYTHON)" -B -m src.verify.structure_inputs
+	"$(PYTHON)" -B -m src.storage --enforce --label "structural pair" --copies 2200000000
+	"$(PYTHON)" -B -m src.structure.packet
+	WORKERS=1 CYCLES_DEVICE_TYPE=METAL $(OPEN) --factory-startup --disable-autoexec $(RUN) src/structure/build_pair.py
+
+check-structure:
+	"$(PYTHON)" -B -m unittest -b src.structure.test_guard src.structure.test_pair
+	"$(PYTHON)" -B -m src.structure.release
 
 base-check:
 	$(OPEN) --factory-startup $(RUN) src/verify/layout_sync.py -- --engine CYCLES --skip-renders
@@ -200,7 +214,7 @@ check-studies: test
 
 check-reconstruction:
 	"$(PYTHON)" -B studies/lake/reconstruction/restore.py verify
-	"$(PYTHON)" -B studies/lake/reconstruction/restore.py needs . --group upstream --hash
+	"$(PYTHON)" -B studies/lake/reconstruction/restore.py needs . --group studio --hash
 	PYTHONPATH="$(CURDIR)" "$(PYTHON)" -B studies/lake/reconstruction/check_study.py --scratch $(if $(PRIVATE_ROOT),--private "$$PRIVATE_ROOT")
 
 check-viewers:
@@ -212,3 +226,45 @@ check-checkpoints:
 	"$(PYTHON)" -B -m src.verify.check_checkpoint || status=1; \
 	"$(PYTHON)" -B -m src.verify.rear_checkpoint check || status=1; \
 	exit $$status
+
+# The operator's single local workspace and isolated numerical tools. No render or promotion.
+.PHONY: studio studio-serve studio-start studio-status studio-restart studio-stop studio-notes check-studio check-studio-http check-tools
+studio:
+	"$(PYTHON)" -B -m src.studio start
+
+studio-serve studio-start studio-status studio-restart studio-stop studio-notes:
+	"$(PYTHON)" -B -m src.studio $(patsubst studio-%,%,$@)
+
+check-studio:
+	"$(PYTHON)" -B -m unittest discover -s src/studio -t . -p 'test_*.py'
+
+check-studio-http:
+	"$(PYTHON)" -B -m src.studio.check_http
+
+check-tools: check-studio
+	"$(PYTHON)" -B -m unittest -b src.incremental.test_store src.scene_archive.test_archive src.visual_score.test_score
+
+.PHONY: scene-inventory incremental check-incremental incremental-preview incremental-derive visual-score
+scene-inventory:
+	"$(PYTHON)" -B -m src.scene_archive inventory
+
+export REVISIONS ?= Z Z2
+incremental:
+	"$(PYTHON)" -B -m src.incremental verify $$REVISIONS
+
+check-incremental: incremental
+	"$(PYTHON)" -B -m src.incremental.audit $$REVISIONS
+
+incremental-preview:
+	WORKERS=1 "$(PYTHON)" -B -m src.incremental preview $$REVISIONS
+
+incremental-derive:
+	@test -n "$$REVISION" || { echo "Specify REVISION=name with an existing private recipe"; exit 2; }
+	"$(PYTHON)" -B -m src.incremental derive "$$REVISION"
+
+visual-score:
+	"$(PYTHON)" -B -m src.visual_score $(if $(SCORE_RUN),--run "$$SCORE_RUN") $(if $(DELTA),--delta "$$DELTA")
+
+.PHONY: check-z2
+check-z2:
+	"$(PYTHON)" -B -m src.z2.check

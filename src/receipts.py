@@ -119,7 +119,13 @@ class Index:
         data = json.loads(path.read_bytes())
         if not isinstance(data, dict):
             return
-        if path.name.startswith("job-") and home.name == "jobs":
+        if path.name.endswith(".review.json"):
+            for view in data["views"]:
+                for frame in view["images"]:
+                    self.edge(home / frame["path"], path, "viewer")
+            for check in data.get("checks", []):
+                self.edge(home / check, path, "viewer")
+        elif path.name.startswith("job-") and home.name == "jobs":
             for value in [*data.get("scenes", {}).values(), *data.get("refs", {}).keys()]:
                 self.edge(self.root / value, path, "queue " + data["state"])
             if "work" in data:
@@ -181,6 +187,7 @@ class Index:
                 if not (path.suffix == ".html" or path.suffix == ".json" and
                         (home.name in {"linked", "cameras", "reference-cameras", "jobs", "provenance"}
                          or filename in {"recipe.json", "sources.json", "pins.json", "inputs.json", "artifacts.json"}
+                         or filename.endswith(".review.json")
                          or filename == "manifest.json" and "archives" in home.parts)):
                     continue
                 try:
